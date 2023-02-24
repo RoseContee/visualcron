@@ -1,0 +1,99 @@
+.widget {
+    text-align: left;
+    padding: 0;
+    border: solid 1px var(--widget-border-color);
+
+    .widget-title {
+        color: var(--widget-title-color);
+        background-color: var(--widget-title-bg);
+        text-align: left;
+        cursor: move;
+        padding: .25rem {
+            left: .5rem;
+            right: 0;
+        }
+
+        .widget-controls {
+            float: right;
+            .control:not(.close):hover, .control.active {
+                background-color: var(--widget-control-hover-color);
+            }
+        }
+    }
+
+    .widget-content {
+        color: var(--widget-content-color);
+        background-color: var(--widget-content-bg);
+        overflow: auto;
+
+        .settings-container {
+            overflow: hidden;
+            transition: height 0.2s;
+
+            input, select {
+                color: var(--widget-form-color);
+                background-color: var(--widget-form-bg);
+                border: solid 1px var(--widget-form-border-color);
+    
+                &:hover, &:focus, &:focus-visible, &:active {
+                    outline: none;
+                    border-color: var(--widget-form-hover-border-color);
+                }
+    
+                option:checked {
+                    background-color: var(--widget-control-hover-color);
+                }
+            }
+
+            .form-check {
+                min-height: auto;
+            }
+        }
+
+        table {
+            border-color: var(--widget-content-table-border-color);
+
+            th {
+                text-align: center;
+            }
+
+            th, td {
+                white-space: pre;
+                .icon {
+                    width: 16px;
+                }
+            }
+        }
+
+        .role {
+            display: inline-block;
+            padding: .25rem;
+            margin: .1rem;
+            border: 1px solid var(--widget-form-hover-border-color);
+        }
+
+        .apexcharts-tooltip {
+            background: #17293bad;
+            color: #fff;
+            border-color: #20374e;
+
+            .apexcharts-tooltip-title {
+                background: #17293bad;
+                color: #fff;
+                border-bottom: none;
+                padding: .1rem;
+                margin: 0;
+            }
+
+            .apexcharts-tooltip-series-group {
+                padding: .1rem;
+                margin: 0;
+                background: transparent !important;
+
+                .apexcharts-tooltip-y-group {
+                    padding: 0;
+                }
+            }
+        }
+    }
+}

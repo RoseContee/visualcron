@@ -1,0 +1,14 @@
+.drag-drop-context {
+    position: relative;
+    overflow: hidden;
+
+    .react-draggable {
+        padding-bottom: .5rem;
+
+        &.react-draggable-dragging {
+            position: absolute;
+            z-index: 1;
+            pointer-events: none;
+        }
+    }
+}

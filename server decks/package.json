@@ -10,11 +10,16 @@
     "@testing-library/jest-dom": "^4.2.4",
     "@testing-library/react": "^9.3.2",
     "@testing-library/user-event": "^7.1.2",
+    "apexcharts": "^3.37.1",
     "bootstrap": "^5.2.3",
     "react": "^16.13.1",
+    "react-apexcharts": "^1.4.0",
     "react-beautiful-dnd": "^13.1.1",
     "react-dom": "^16.13.1",
-    "react-scripts": "3.4.3"
+    "react-draggable": "^4.4.5",
+    "react-responsive-carousel": "^3.2.23",
+    "react-scripts": "3.4.3",
+    "sass": "^1.57.1"
   },
   "scripts": {
     "start": "react-scripts start",
