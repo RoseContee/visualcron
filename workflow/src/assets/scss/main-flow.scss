@@ -1,0 +1,31 @@
+.main-flow {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+
+    .control {
+        width: 300px;
+        border: 1px solid var(--control-border);
+        border-radius: 3px;
+
+        .control-header {
+            padding: 1px;
+            background-color: var(--control-header-bg);
+            border-bottom: 1px solid var(--control-border);
+
+            .control-title {
+                margin-left: .25rem;
+            }
+        }
+
+        .control-body {
+            .drop-activity {
+                text-align: center;
+                color: #6d6d6d;
+                font-style: italic;
+            }
+        }
+    }
+}

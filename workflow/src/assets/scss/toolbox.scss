@@ -1,22 +1,82 @@
 .toolbox-container {
-    width: 320px;
+    width: 300px;
     height: 100vh;
     padding-left: .5rem;
     padding-right: .5rem;
+    border-right: 1px solid var(--toolbox-border);
     overflow-y: auto;
+
     ul {
         padding: 0;
         margin: 0;
         list-style: none;
     }
+
     p {
+        width: 170px;
+        padding: .15rem 0 .15rem .25rem;
         margin: 0;
-        width: 200px;
+        border: 1px solid var(--body-bg);
         cursor: default;
     }
-    .toolbox-group {
-        .toolbox-item-container {
-            margin-left: 20px;
+
+    .tools-group {
+        &.show {
+            .tools-group-text {
+                &:before {
+                    top: 12px;
+                    border-width: 2px;
+                    border-color: transparent #595959 #595959 transparent;
+                }
+
+                &:hover:before {
+                    top: 10px;
+                    left: -3px;
+                    border-width: 3px;
+                    border-color: transparent #4daacb #4daacb transparent;
+                }
+            }
+
+            .tools-menu {
+                display: block;
+            }
+        }
+
+        .tools-group-text {
+            position: relative;
+            padding-left: 1rem;
+
+            &:before {
+                content: '';
+                position: absolute;
+                top: 8px;
+                left: 0;
+                border-style: solid;
+                border-width: 4px;
+                border-color: transparent transparent transparent #fafafa;
+            }
+
+            &:hover:before {
+                border-width: 4px;
+                border-color: transparent transparent transparent #4daacb;
+            }
+        }
+        .tools-menu {
+            display: none;
+            margin-left: 2rem;
+
+            .tools-item {
+                p {
+                    img {
+                        pointer-events: none;
+                    }
+
+                    &:hover {
+                        background-color: var(--tools-hover-bg);
+                        border-color: var(--tools-hover-border);
+                    }
+                }
+            }
         }
     }
 }

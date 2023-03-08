@@ -1,11 +1,11 @@
 import ToolBox from './components/toolbox'
+import Flow from './components/flow'
 
 function App() {
 	return (
 		<div className="main-container">
 			<ToolBox />
-			<div className="main-flow">
-			</div>
+			<Flow />
 		</div>
 	);
 }
