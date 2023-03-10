@@ -25,14 +25,16 @@ const components = {
 }
 
 export default ({ control }) => {
-    const type = control.constructor.name,
+    const type = control.name,
         Component = components[type]
 
     return (
         <div className="control">
             <div className="control-header">
                 {/* <img src={icon} alt="Sequence" /> */}
-                <span className="control-title">Sequence</span>
+                <span className="control-title">
+                    { type }
+                </span>
             </div>
             <div className="control-body">
                 <Component />
