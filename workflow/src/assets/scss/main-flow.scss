@@ -6,25 +6,119 @@
     overflow: auto;
 
     .control {
-        width: 300px;
+        min-width: 300px;
         border: 1px solid var(--control-border);
-        border-radius: 3px;
+        border-radius: 2px;
 
         .control-header {
             padding: 1px;
             background-color: var(--control-header-bg);
             border-bottom: 1px solid var(--control-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
 
             .control-title {
-                margin-left: .25rem;
+                display: flex;
+                align-items: center;
+
+                img {
+                    margin-right: .25rem;
+                    pointer-events: none;
+                }
+            }
+
+            .control-toolbox {
+                padding-left: .25rem;
+
+                .control-tool {
+                    padding-left: .25rem;
+                    padding-right: .25rem;
+                    cursor: pointer;
+                }
             }
         }
 
         .control-body {
+            padding: .5rem;
+
+            .row {
+                --bs-gutter-x: .5rem;
+                --bs-gutter-y: 0;
+            }
+
+            .text-holder {
+                color: var(--text-muted);
+                font-style: italic;
+            }
+
+            hr: {
+                border-color: var(--control-border);
+            }
+
+            .input-group {
+                .input-group-text {
+                    font-size: 12px;
+                    color: var(--body-text);
+                    background: transparent;
+                    border: none;
+                    border-radius: 0;
+                    padding: 0;
+                }
+                .form-control {
+                    font-size: 12px;
+                    color: var(--body-text);
+                    background-color: var(--form-input-bg);
+                    padding: .05rem .35rem;
+                    border-color: var(--form-input-border);
+                    border-radius: 0;
+
+                    &:hover {
+                        border-color: var(--form-input-hover-border);
+                    }
+
+                    &:focus {
+                        box-shadow: none;
+                    }
+                }
+                select.form-control {
+                    position: relative;
+                    background-color: var(--form-select-bg);
+                    border-color: var(--form-select-border);
+                    appearance: auto;
+
+                    &:hover {
+                        background-color: var(--form-select-hover-bg);
+                        border-color: var(--form-select-hover-border);
+                    }
+                }
+                .button {
+                    background-color: var(--button-bg);
+                    line-height: 1;
+                    padding: .1rem;
+                    cursor: pointer;
+                }
+            }
+
             .drop-activity {
                 text-align: center;
-                color: #6d6d6d;
-                font-style: italic;
+
+                .hover-area {
+                    height: 1.5rem;
+                    color: var(--body-text);
+                    margin-top: .5rem;
+                    margin-bottom: .5rem;
+                    overflow: hidden;
+                    transition: height .2s;
+
+                    &:hover {
+                        // height: 3.5rem;
+                    }
+                }
+            }
+
+            .if-flow {
+                border: 1px solid var(--if-flow-border);
             }
         }
     }

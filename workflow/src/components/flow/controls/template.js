@@ -1,4 +1,6 @@
-import React from 'react'
+import React, { useState } from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faAnglesUp, faAnglesDown } from '@fortawesome/free-solid-svg-icons'
 import If from './conditions/if'
 import Switch from './conditions/switch'
 import TryCatch from './error-handlings/try-catch'
@@ -24,20 +26,35 @@ const components = {
     Assign, Sequence, Wait,
 }
 
-export default ({ control }) => {
-    const type = control.name,
+export default function App({ control, disableDraggable }) {
+    const type = control.constructor.name,
         Component = components[type]
+    const [collapsed, setCollapsed] = useState(control.collapsed)
+
+    const toggleCollapse = () => {
+        setCollapsed(control.collapsed = !control.collapsed)
+    }
 
     return (
-        <div className="control">
+        <div className="control" draggable={!disableDraggable}
+            style={(collapsed || control.width) ? {minWidth: collapsed ? control.collapsedWidth : control.width} : {}}
+        >
             <div className="control-header">
-                {/* <img src={icon} alt="Sequence" /> */}
-                <span className="control-title">
-                    { type }
-                </span>
+                <div className="control-title">
+                    <img src={control.icon} alt="Sequence" />
+                    { control.title }
+                </div>
+                <div className="control-toolbox">
+                    {
+                        !control.hideCollapse &&
+                        <span className="control-tool" onClick={toggleCollapse} title="Collapse">
+                            <FontAwesomeIcon icon={collapsed ? faAnglesDown : faAnglesUp} />
+                        </span>
+                    }
+                </div>
             </div>
             <div className="control-body">
-                <Component />
+                <Component control={control} collapsed={collapsed} />
             </div>
         </div>
     )

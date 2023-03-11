@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import Tool from './tool'
 
-export default ({ group }) => {
+export default function App({ group }) {
     const [open, SetOpen] = useState(true)
 
     return (
@@ -11,8 +11,8 @@ export default ({ group }) => {
             </p>
             <ul className="tools-menu">
                 {
-                    group.tools.map((tool, index) => (
-                        <Tool key={index} tool={tool} />
+                    group.tools.map((control, index) => (
+                        <Tool key={index} control={control} />
                     ))
                 }
             </ul>

@@ -1,11 +1,14 @@
 import React from 'react'
+import controls from '../../lib/data'
 
-export default ({ tool }) => {
+export default function App({ control }) {
+    const tool = new controls[control]()
+
     return (
         <li className="tools-item">
-            <p draggable={true}>
+            <p draggable data-control={control}>
                 <img src={tool.icon} alt={tool.title} />
-                <span className="ps-1">{ tool.title }</span>
+                { tool.title }
             </p>
         </li>
     )

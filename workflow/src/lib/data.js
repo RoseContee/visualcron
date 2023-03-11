@@ -1,10 +1,33 @@
+import IconIf from '../assets/images/icons/controls/if.png'
+import IconSwitch from '../assets/images/icons/controls/switch.png'
+import IconTryCatch from '../assets/images/icons/controls/try-catch.png'
+import IconRethrow from '../assets/images/icons/controls/rethrow.png'
+import IconThrow from '../assets/images/icons/controls/throw.png'
+import IconWhile from '../assets/images/icons/controls/while.png'
+import IconDoWhile from '../assets/images/icons/controls/do-while.png'
+import IconFor from '../assets/images/icons/controls/for.png'
+import IconForEach from '../assets/images/icons/controls/for-each.png'
+import IconFlow from '../assets/images/icons/controls/flow.png'
+import IconLabel from '../assets/images/icons/controls/label.png'
+import IconGoTo from '../assets/images/icons/controls/go-to.png'
+import IconEndLoop from '../assets/images/icons/controls/end-loop.png'
+import IconContinueLoop from '../assets/images/icons/controls/continue-loop.png'
+import IconAssign from '../assets/images/icons/controls/assign.png'
+import IconSequence from '../assets/images/icons/controls/sequence.png'
+import IconWait from '../assets/images/icons/controls/wait.png'
+
 class Base {
     constructor() {
+        this.hideCollapse = false
+        this.collapsed = false
+        this.collapsedWidth = 200
     }
 }
 class If extends Base {
     constructor() {
         super()
+        this.title = 'If (simple)'
+        this.icon = IconIf
         this.leftOp = this.operator = this.rightOp = null
         this.type = null
         this.then = new Sequence()
@@ -14,6 +37,9 @@ class If extends Base {
 class Switch extends Base {
     constructor() {
         super()
+        this.title = 'Switch'
+        this.icon = IconSwitch
+        this.width = 400
         this.expression = null
         this.cases = []
         this.default = new Sequence()
@@ -28,6 +54,8 @@ class Switch extends Base {
 class TryCatch extends Base {
     constructor() {
         super()
+        this.title = 'Try Catch'
+        this.icon = IconTryCatch
         this.try = null
         this.catches = []
         this.finally = new Sequence()
@@ -42,16 +70,22 @@ class TryCatch extends Base {
 class Rethrow extends Base {
     constructor() {
         super()
+        this.title = 'Rethrow'
+        this.icon = IconRethrow
     }
 }
 class Throw extends Base {
     constructor() {
         super()
+        this.title = 'Throw'
+        this.icon = IconThrow
     }
 }
 class While extends Base {
     constructor() {
         super()
+        this.title = 'While'
+        this.icon = IconWhile
         this.leftOp = this.operator = this.rightOp = null
         this.type = null
         this.body = new Sequence()
@@ -60,6 +94,8 @@ class While extends Base {
 class DoWhile extends Base {
     constructor() {
         super()
+        this.title = 'Do While'
+        this.icon = IconDoWhile
         this.leftOp = this.operator = this.rightOp = null
         this.type = null
         this.body = new Sequence()
@@ -68,6 +104,8 @@ class DoWhile extends Base {
 class For extends Base {
     constructor() {
         super()
+        this.title = 'For'
+        this.icon = IconFor
         this.init = this.to = this.step = null
         this.body = new Sequence()
     }
@@ -75,6 +113,8 @@ class For extends Base {
 class ForEach extends Base {
     constructor() {
         super()
+        this.title = 'For Each'
+        this.icon = IconForEach
         this.x = null
         this.column = 0
         this.fieldSeparator = 'Tab'
@@ -87,34 +127,46 @@ class ForEach extends Base {
 class Flow extends Base {
     constructor() {
         super()
+        this.title = 'Flow'
+        this.icon = IconFlow
         this.activities = []
     }
 }
 class Label extends Base {
     constructor(name = null) {
         super()
+        this.title = 'Label'
+        this.icon = IconLabel
         this.name = name
     }
 }
 class GoTo extends Base {
     constructor() {
         super()
+        this.title = 'Go To'
+        this.icon = IconGoTo
         this.label = null
     }
 }
 class EndLoop extends Base {
     constructor() {
         super()
+        this.title = 'End Loop'
+        this.icon = IconEndLoop
     }
 }
 class ContinueLoop extends Base {
     constructor() {
         super()
+        this.title = 'Continue Loop'
+        this.icon = IconContinueLoop
     }
 }
 class Assign extends Base {
     constructor() {
         super()
+        this.title = 'Assign'
+        this.icon = IconAssign
         this.var = null
         this.value = null
     }
@@ -122,19 +174,28 @@ class Assign extends Base {
 class Sequence extends Base {
     constructor() {
         super()
+        this.title = 'Sequence'
+        this.icon = IconSequence
+        this.width = 200
         this.activities = []
+    }
+    AddActivity(control) {
+        this.activities.push(control)
     }
 }
 class Wait extends Base {
     constructor() {
         super()
+        this.title = 'Wait'
+        this.icon = IconWait
         this.hours = this.minutes = this.seconds = this.milliseconds = 0
     }
 }
 
-export default {
+const Data = {
     If, Switch,
     TryCatch, Rethrow, Throw,
     While, DoWhile, For, ForEach, Flow, Label, GoTo, EndLoop, ContinueLoop,
     Assign, Sequence, Wait,
 }
+export default Data

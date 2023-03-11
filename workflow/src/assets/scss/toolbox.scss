@@ -67,7 +67,11 @@
 
             .tools-item {
                 p {
+                    display: flex;
+                    align-items: center;
+
                     img {
+                        margin-right: .25rem;
                         pointer-events: none;
                     }
 
