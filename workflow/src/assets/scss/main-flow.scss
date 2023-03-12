@@ -9,6 +9,9 @@
         min-width: 300px;
         border: 1px solid var(--control-border);
         border-radius: 2px;
+        &.collapsed {
+            min-width: 200px;
+        }
 
         .control-header {
             padding: 1px;
@@ -52,8 +55,26 @@
                 font-style: italic;
             }
 
-            hr: {
+            hr {
+                opacity: 1;
                 border-color: var(--control-border);
+            }
+
+            .border {
+                border-color: var(--control-border) !important;
+            }
+
+            input:focus, input:focus-visible {
+                outline: none;
+                box-shadow: none;
+            }
+
+            .text-muted {
+                color: var(--text-muted) !important;
+            }
+
+            .text-dark {
+                color: var(--text-dark) !important;
             }
 
             .input-group {
@@ -75,10 +96,6 @@
 
                     &:hover {
                         border-color: var(--form-input-hover-border);
-                    }
-
-                    &:focus {
-                        box-shadow: none;
                     }
                 }
                 select.form-control {
@@ -119,6 +136,15 @@
 
             .if-flow {
                 border: 1px solid var(--if-flow-border);
+            }
+
+            .case-control {
+                padding: .05rem .35rem;
+                background-color: #fff;
+                border: 1px solid var(--body-bg);
+                &:hover {
+                    border: 1px solid var(--form-input-hover-border);
+                }
             }
         }
     }

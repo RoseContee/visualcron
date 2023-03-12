@@ -20,7 +20,6 @@ class Base {
     constructor() {
         this.hideCollapse = false
         this.collapsed = false
-        this.collapsedWidth = 200
     }
 }
 class If extends Base {
@@ -30,8 +29,8 @@ class If extends Base {
         this.icon = IconIf
         this.leftOp = this.operator = this.rightOp = null
         this.type = null
-        this.then = new Sequence()
-        this.else = new Sequence()
+        this.then = null
+        this.else = null
     }
 }
 class Switch extends Base {
@@ -39,16 +38,19 @@ class Switch extends Base {
         super()
         this.title = 'Switch'
         this.icon = IconSwitch
-        this.width = 400
+        this.width = 450
         this.expression = null
+        this.default = null
         this.cases = []
-        this.default = new Sequence()
     }
     AddNewCase(value) {
         this.cases.push({
             value: value,
-            activity: new Sequence()
+            activity: null
         })
+    }
+    UpdateCaseValue(index, value) {
+        this.cases[index].value = value
     }
 }
 class TryCatch extends Base {
@@ -56,9 +58,10 @@ class TryCatch extends Base {
         super()
         this.title = 'Try Catch'
         this.icon = IconTryCatch
+        this.width = 400
         this.try = null
         this.catches = []
-        this.finally = new Sequence()
+        this.finally = null
     }
     AddNewCatch(exception) {
         this.catches.push({

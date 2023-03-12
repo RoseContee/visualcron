@@ -6,3 +6,7 @@ export const operators = [
 export const types = [
     'Boolean', 'Decimal', 'Double', 'Date Time', 'Int16', 'Int32', 'Int64', 'String'
 ]
+
+export const cases = [
+    '(null)', '(empty)'
+]

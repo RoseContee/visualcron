@@ -36,8 +36,8 @@ export default function App({ control, disableDraggable }) {
     }
 
     return (
-        <div className="control" draggable={!disableDraggable}
-            style={(collapsed || control.width) ? {minWidth: collapsed ? control.collapsedWidth : control.width} : {}}
+        <div className={`control ${collapsed ? 'collapsed' : ''}`} draggable={!disableDraggable}
+            style={!collapsed && control.width ? {minWidth: control.width} : {}}
         >
             <div className="control-header">
                 <div className="control-title">
