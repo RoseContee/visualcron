@@ -8,11 +8,6 @@ export default function App({ control, collapsed }) {
         [cases, setCases] = useState(control.cases),
         [addNew, setAddNew] = useState(false)
 
-    const onUpdateValue = (index, value) => {
-        control.UpdateCaseValue(index, value)
-        setCases(Array.from(control.cases))
-    }
-
     const onKeyDown = e => {
         if (e.keyCode === 13) {
             const value = caseRef.current.value
@@ -23,6 +18,11 @@ export default function App({ control, collapsed }) {
             }
             setAddNew(false)
         }
+    }
+
+    const onUpdateValue = (index, value) => {
+        control.UpdateCaseValue(index, value)
+        setCases(Array.from(control.cases))
     }
 
     if (collapsed) {
@@ -47,13 +47,17 @@ export default function App({ control, collapsed }) {
             }
             {
                 !addNew ?
-                <div className="text-holder" onClick={() => setAddNew(true)}>Add new case</div>
+                <div className="text-holder"
+                    onClick={() => setAddNew(true)}
+                >
+                    Add new case
+                </div>
                 :
                 <div className="d-flex align-items-center mt-1">
                     <label className="me-1">Case value</label>
-                    <input type="text" className="case-control" autoComplete="off" list="cases-value"
-                        ref={caseRef}
-                        autoFocus={true}
+                    <input type="text" className="case-control"
+                        autoComplete="off" list="cases-value"
+                        ref={caseRef} autoFocus={true}
                         onBlur={() => setAddNew(false)}
                         onKeyDown={onKeyDown}
                     />

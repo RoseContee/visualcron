@@ -3,15 +3,13 @@
     height: 100vh;
     padding-left: .5rem;
     padding-right: .5rem;
-    border-right: 1px solid var(--toolbox-border);
+    border-right: 1px solid var(--primary-border);
     overflow-y: auto;
-
     ul {
         padding: 0;
         margin: 0;
         list-style: none;
     }
-
     p {
         width: 170px;
         padding: .15rem 0 .15rem .25rem;
@@ -19,7 +17,6 @@
         border: 1px solid var(--body-bg);
         cursor: default;
     }
-
     .tools-group {
         &.show {
             .tools-group-text {
@@ -28,7 +25,6 @@
                     border-width: 2px;
                     border-color: transparent #595959 #595959 transparent;
                 }
-
                 &:hover:before {
                     top: 10px;
                     left: -3px;
@@ -36,16 +32,13 @@
                     border-color: transparent #4daacb #4daacb transparent;
                 }
             }
-
             .tools-menu {
                 display: block;
             }
         }
-
         .tools-group-text {
             position: relative;
             padding-left: 1rem;
-
             &:before {
                 content: '';
                 position: absolute;
@@ -55,7 +48,6 @@
                 border-width: 4px;
                 border-color: transparent transparent transparent #fafafa;
             }
-
             &:hover:before {
                 border-width: 4px;
                 border-color: transparent transparent transparent #4daacb;
@@ -64,20 +56,17 @@
         .tools-menu {
             display: none;
             margin-left: 2rem;
-
             .tools-item {
                 p {
                     display: flex;
                     align-items: center;
-
                     img {
                         margin-right: .25rem;
                         pointer-events: none;
                     }
-
                     &:hover {
-                        background-color: var(--tools-hover-bg);
-                        border-color: var(--tools-hover-border);
+                        background-color: var(--primary-bg);
+                        border-color: var(--secondary-border);
                     }
                 }
             }

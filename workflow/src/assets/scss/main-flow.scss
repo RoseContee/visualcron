@@ -4,36 +4,30 @@
     align-items: center;
     justify-content: center;
     overflow: auto;
-
     .control {
         min-width: 300px;
-        border: 1px solid var(--control-border);
+        border: 1px solid var(--primary-border);
         border-radius: 2px;
         &.collapsed {
             min-width: 200px;
         }
-
         .control-header {
             padding: 1px;
-            background-color: var(--control-header-bg);
-            border-bottom: 1px solid var(--control-border);
+            background-color: var(--primary-bg);
+            border-bottom: 1px solid var(--primary-border);
             display: flex;
             align-items: center;
             justify-content: space-between;
-
             .control-title {
                 display: flex;
                 align-items: center;
-
                 img {
                     margin-right: .25rem;
                     pointer-events: none;
                 }
             }
-
             .control-toolbox {
                 padding-left: .25rem;
-
                 .control-tool {
                     padding-left: .25rem;
                     padding-right: .25rem;
@@ -41,85 +35,78 @@
                 }
             }
         }
-
         .control-body {
             padding: .5rem;
-
             .row {
                 --bs-gutter-x: .5rem;
                 --bs-gutter-y: 0;
             }
-
             .text-holder {
                 color: var(--text-muted);
                 font-style: italic;
             }
-
             hr {
                 opacity: 1;
-                border-color: var(--control-border);
+                border-color: var(--primary-border);
             }
-
             .border {
-                border-color: var(--control-border) !important;
+                border-color: var(--primary-border) !important;
             }
-
-            input:focus, input:focus-visible {
+            input:focus, input:focus-visible,
+            select:focus, select:focus-visible {
                 outline: none;
                 box-shadow: none;
             }
-
             .text-muted {
                 color: var(--text-muted) !important;
             }
-
             .text-dark {
                 color: var(--text-dark) !important;
             }
-
+            .activity-frame {
+                border: 1px solid var(--dark-bg);
+            }
+            .input-group-text {
+                font-size: 12px;
+                color: var(--body-text);
+                background: transparent;
+                border: none;
+                border-radius: 0;
+                padding: 0;
+            }
+            .form-control,
+            input {
+                width: 20px;
+                font-size: 12px;
+                color: var(--body-text);
+                background-color: var(--primary-bg);
+                padding: .05rem .35rem;
+                border: 1px solid var(--white-border);
+                border-radius: 0;
+                &:hover {
+                    border-color: var(--light2-border);
+                }
+            }
+            select.form-control {
+                position: relative;
+                background-color: var(--dark-bg);
+                border-color: var(--dark-border);
+                appearance: auto;
+                &:hover {
+                    background-color: var(--secondary-bg);
+                    border-color: var(--light-border);
+                }
+            }
             .input-group {
-                .input-group-text {
-                    font-size: 12px;
-                    color: var(--body-text);
-                    background: transparent;
-                    border: none;
-                    border-radius: 0;
-                    padding: 0;
-                }
-                .form-control {
-                    font-size: 12px;
-                    color: var(--body-text);
-                    background-color: var(--form-input-bg);
-                    padding: .05rem .35rem;
-                    border-color: var(--form-input-border);
-                    border-radius: 0;
-
-                    &:hover {
-                        border-color: var(--form-input-hover-border);
-                    }
-                }
-                select.form-control {
-                    position: relative;
-                    background-color: var(--form-select-bg);
-                    border-color: var(--form-select-border);
-                    appearance: auto;
-
-                    &:hover {
-                        background-color: var(--form-select-hover-bg);
-                        border-color: var(--form-select-hover-border);
-                    }
-                }
                 .button {
-                    background-color: var(--button-bg);
+                    background-color: var(--primary-bg);
                     line-height: 1;
                     padding: .1rem;
                     cursor: pointer;
                 }
             }
-
             .drop-activity {
                 text-align: center;
-
                 .hover-area {
                     height: 1.5rem;
                     color: var(--body-text);
@@ -127,24 +114,39 @@
                     margin-bottom: .5rem;
                     overflow: hidden;
                     transition: height .2s;
-
                     &:hover {
                         // height: 3.5rem;
                     }
                 }
             }
-
-            .if-flow {
-                border: 1px solid var(--if-flow-border);
-            }
-
-            .case-control {
+            .case-control,
+            input.exception-control {
                 padding: .05rem .35rem;
                 background-color: #fff;
-                border: 1px solid var(--body-bg);
+                border: 1px solid #fff;
                 &:hover {
-                    border: 1px solid var(--form-input-hover-border);
+                    border: 1px solid var(--light2-border);
                 }
+            }
+            select.exception-control {
+                background-color: var(--dark-bg);
+                border-color: var(--dark-border);
+                color: var(--body-text);
+                margin-top: .25rem;
+                margin-bottom: .25rem;
+                &:hover {
+                    background-color: var(--secondary-bg);
+                    border-color: var(--light-border);
+                }
+            }
+            input.exception-control {
+                margin-right: .1rem;
+                padding-top: 0;
+                padding-bottom: 0;
+                line-height: 1;
+            }
+            input.assign-control {
+                border-style: inset;
             }
         }
     }

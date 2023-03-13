@@ -20,8 +20,13 @@ export default function App({ default_value = false, value = null, activity = nu
 
     return (
         <>
-            <div className={active ? `border border-bottom-0 mb-1 ${!default_value ? 'border-top-0' : ''}` : ''}>
-                <div className="d-flex justify-content-between" onClick={() => !active && onActivate()}>
+            <div className={
+                active ? `border border-bottom-0 mb-1 ${!default_value ? 'border-top-0' : ''}`
+                : ''
+            }>
+                <div className="d-flex align-items-center justify-content-between"
+                    onClick={() => !active && onActivate()}
+                >
                     {
                         default_value ?
                         <p className="m-0">Default</p>
@@ -30,9 +35,9 @@ export default function App({ default_value = false, value = null, activity = nu
                             <span className="text-muted me-2">Case</span>
                             {
                                 update ?
-                                <input type="text" className="case-control" autoComplete="off" list="cases-value"
-                                    ref={caseRef}
-                                    autoFocus={true}
+                                <input type="text" className="case-control"
+                                    autoComplete="off" list="cases-value"
+                                    ref={caseRef} autoFocus={true}
                                     onBlur={() => setUpdate(false)}
                                     onKeyDown={onKeyDown}
                                 />
@@ -47,7 +52,9 @@ export default function App({ default_value = false, value = null, activity = nu
                     }
                     {
                         !active &&
-                        <span className="text-holder">Add an activity</span>
+                        <span className="text-holder" title="Add an activity">
+                            Add an activity
+                        </span>
                     }
                 </div>
                 {

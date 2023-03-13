@@ -39,7 +39,7 @@ export default function App({ control, disableDraggable }) {
         <div className={`control ${collapsed ? 'collapsed' : ''}`} draggable={!disableDraggable}
             style={!collapsed && control.width ? {minWidth: control.width} : {}}
         >
-            <div className="control-header">
+            <div className={`control-header ${control.noBody ? 'border-bottom-0' : ''}`}>
                 <div className="control-title">
                     <img src={control.icon} alt="Sequence" />
                     { control.title }
@@ -53,9 +53,12 @@ export default function App({ control, disableDraggable }) {
                     }
                 </div>
             </div>
-            <div className="control-body">
-                <Component control={control} collapsed={collapsed} />
-            </div>
+            {
+                !control.noBody &&
+                <div className="control-body">
+                    <Component control={control} collapsed={collapsed} />
+                </div>
+            }
         </div>
     )
 }

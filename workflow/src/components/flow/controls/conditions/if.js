@@ -51,14 +51,14 @@ export default function App({ control, collapsed }) {
             <div className="row">
                 <div className="col-6">
                     <p className="text-center m-0">Then:</p>
-                    <div className="if-flow">
-                        <DropActivity hover={false} label={true} className="py-3"/>
+                    <div className="activity-frame">
+                        <DropActivity className="py-3" hover={false} label={true} />
                     </div>
                 </div>
                 <div className="col-6">
                     <p className="text-center m-0">Else:</p>
-                    <div className="if-flow">
-                        <DropActivity hover={false} label={true} className="py-3"/>
+                    <div className="activity-frame">
+                        <DropActivity className="py-3" hover={false} label={true} />
                     </div>
                 </div>
             </div>

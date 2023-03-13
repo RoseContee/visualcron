@@ -66,8 +66,12 @@ class TryCatch extends Base {
     AddNewCatch(exception) {
         this.catches.push({
             exception: exception,
+            name: 'exception',
             activity: new Sequence()
         })
+    }
+    UpdateCatchName(index, name) {
+        this.catches[index].name = name
     }
 }
 class Rethrow extends Base {
@@ -75,6 +79,9 @@ class Rethrow extends Base {
         super()
         this.title = 'Rethrow'
         this.icon = IconRethrow
+        this.hideCollapse = true
+        this.noBody = true
+        this.width = 200
     }
 }
 class Throw extends Base {
@@ -82,6 +89,9 @@ class Throw extends Base {
         super()
         this.title = 'Throw'
         this.icon = IconThrow
+        this.hideCollapse = true
+        this.noBody = true
+        this.width = 200
     }
 }
 class While extends Base {
@@ -109,6 +119,7 @@ class For extends Base {
         super()
         this.title = 'For'
         this.icon = IconFor
+        this.width = 360
         this.init = this.to = this.step = null
         this.body = new Sequence()
     }
@@ -118,6 +129,7 @@ class ForEach extends Base {
         super()
         this.title = 'For Each'
         this.icon = IconForEach
+        this.width = 340
         this.x = null
         this.column = 0
         this.fieldSeparator = 'Tab'
@@ -132,6 +144,7 @@ class Flow extends Base {
         super()
         this.title = 'Flow'
         this.icon = IconFlow
+        this.width = 320
         this.activities = []
     }
 }
@@ -140,6 +153,7 @@ class Label extends Base {
         super()
         this.title = 'Label'
         this.icon = IconLabel
+        this.width = 200
         this.name = name
     }
 }
@@ -148,6 +162,7 @@ class GoTo extends Base {
         super()
         this.title = 'Go To'
         this.icon = IconGoTo
+        this.width = 200
         this.label = null
     }
 }
@@ -156,6 +171,7 @@ class EndLoop extends Base {
         super()
         this.title = 'End Loop'
         this.icon = IconEndLoop
+        this.width = 200
     }
 }
 class ContinueLoop extends Base {
@@ -163,6 +179,7 @@ class ContinueLoop extends Base {
         super()
         this.title = 'Continue Loop'
         this.icon = IconContinueLoop
+        this.width = 200
     }
 }
 class Assign extends Base {
@@ -170,6 +187,7 @@ class Assign extends Base {
         super()
         this.title = 'Assign'
         this.icon = IconAssign
+        this.width = 240
         this.var = null
         this.value = null
     }
@@ -191,6 +209,7 @@ class Wait extends Base {
         super()
         this.title = 'Wait'
         this.icon = IconWait
+        this.width = 200
         this.hours = this.minutes = this.seconds = this.milliseconds = 0
     }
 }

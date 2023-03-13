@@ -2,7 +2,7 @@ import React from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 
-export default function App({ className, style, hover = true, label }) {
+export default function App({ className, style, hover = true, label, placeholder = 'Drop activity here' }) {
     return (
         <div className={`drop-activity ${className ? className : ''}`} style={style}>
             {
@@ -15,9 +15,7 @@ export default function App({ className, style, hover = true, label }) {
             }
             {
                 label &&
-                <div className="text-holder">
-                    Drop activity here
-                </div>
+                <div className="text-holder">{ placeholder }</div>
             }
         </div>
     )
