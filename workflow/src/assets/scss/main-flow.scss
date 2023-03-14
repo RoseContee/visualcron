@@ -3,6 +3,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: .5rem;
     overflow: auto;
     .control {
         min-width: 300px;
@@ -28,6 +29,8 @@
             }
             .control-toolbox {
                 padding-left: .25rem;
+                display: flex;
+                align-items: center;
                 .control-tool {
                     padding-left: .25rem;
                     padding-right: .25rem;
@@ -113,9 +116,9 @@
                     margin-top: .5rem;
                     margin-bottom: .5rem;
                     overflow: hidden;
-                    transition: height .2s;
-                    &:hover {
-                        // height: 3.5rem;
+                    //transition: height .1s;
+                    &.active {
+                        height: 3.5rem;
                     }
                 }
             }

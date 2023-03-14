@@ -18,6 +18,9 @@ import ContinueLoop from './loops/continue-loop'
 import Assign from './other/assign'
 import Sequence from './other/sequence'
 import Wait from './other/wait'
+import store from '../../../store'
+
+import IconFailure from '../../../assets/images/icons/failure.png'
 
 const components = {
     If, Switch,
@@ -31,6 +34,19 @@ export default function App({ control, disableDraggable }) {
         Component = components[type]
     const [collapsed, setCollapsed] = useState(control.collapsed)
 
+    const onDragStart = e => {
+        e.dataTransfer.setData('control', control)
+        e.dataTransfer.effectAllowed = 'copy'
+        store.dispatch({type: 'drag/dragStart'})
+    }
+
+    const onDragEnd = e => {
+        e.dataTransfer.clearData('control')
+        e.dataTransfer.effectAllowed = 'none'
+        e.dataTransfer.dropEffect = 'none'
+        store.dispatch({type: 'drag/dragEnd'})
+    }
+
     const toggleCollapse = () => {
         setCollapsed(control.collapsed = !control.collapsed)
     }
@@ -38,13 +54,19 @@ export default function App({ control, disableDraggable }) {
     return (
         <div className={`control ${collapsed ? 'collapsed' : ''}`} draggable={!disableDraggable}
             style={!collapsed && control.width ? {minWidth: control.width} : {}}
+            onDragStart={e => !disableDraggable && onDragStart(e)}
+            onDragEnd={e => !disableDraggable && onDragEnd(e)}
         >
             <div className={`control-header ${control.noBody ? 'border-bottom-0' : ''}`}>
                 <div className="control-title">
-                    <img src={control.icon} alt="Sequence" />
+                    <img src={control.icon} className="icon" alt="Sequence" />
                     { control.title }
                 </div>
                 <div className="control-toolbox">
+                    {
+                        control.hasError &&
+                        <img src={IconFailure} className="icon" alt="Failure" />
+                    }
                     {
                         !control.hideCollapse &&
                         <span className="control-tool" onClick={toggleCollapse} title="Collapse">

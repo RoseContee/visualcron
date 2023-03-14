@@ -11,10 +11,10 @@ export default function App({ control, collapsed }) {
         <>
             <DropActivity label={!control.activities.length} />
             {
-                control.activities.map((control, index) => (
+                control.activities.map((el, index) => (
                     <React.Fragment key={index}>
                         <div className="d-flex align-items-center justify-content-center">
-                            <Control key={index} control={control} />
+                            <Control key={index} control={el} />
                         </div>
                         <DropActivity />
                     </React.Fragment>

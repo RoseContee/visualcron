@@ -7,8 +7,8 @@ export default function App() {
         <div className="toolbox-container">
             <ul>
                 {
-                    toolbox.map((group, index) => (
-                        <ToolsGroup key={index} group={group} />
+                    toolbox.map((el, index) => (
+                        <ToolsGroup key={index} group={el} />
                     ))
                 }
             </ul>

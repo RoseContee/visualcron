@@ -14,7 +14,7 @@ export default function App({ control, collapsed }) {
         const init = () => {
             let exceptions = Array.from(Exceptions)
             control.catches.map(el => {
-                return exceptions = exceptions.filter(ex => ex !== el.exception)
+                return exceptions = exceptions.filter(e => e !== el.exception)
             })
             setExceptions(exceptions)
         }
@@ -51,8 +51,8 @@ export default function App({ control, collapsed }) {
             <p className="text-dark fw-bold m-0">Catches</p>
             <hr className="my-0" />
             {
-                catches.map((c, index) => (
-                    <Activity key={index} which={c.exception} name={c.name}
+                catches.map((el, index) => (
+                    <Activity key={index} which={el.exception} name={el.name}
                         active={active === index + 1} onActivate={() => setActive(index + 1)}
                         onUpdateName={name => onUpdateName(index, name)}
                     />
@@ -74,8 +74,8 @@ export default function App({ control, collapsed }) {
                     >
                         <option value=""></option>
                         {
-                            exceptions.map((e, index) => (
-                                <option key={index} value={e}>{ e }</option>
+                            exceptions.map((el, index) => (
+                                <option key={index} value={el}>{ el }</option>
                             ))
                         }
                     </select>

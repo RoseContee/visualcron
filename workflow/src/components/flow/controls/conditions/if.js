@@ -2,6 +2,7 @@ import React from 'react'
 import DropActivity from '../drop-activity'
 import CollapsedView from '../collapsed'
 import { operators, types } from '../../../../lib/data-type'
+
 import IconVariables from '../../../../assets/images/icons/variables.png'
 
 export default function App({ control, collapsed }) {
@@ -15,7 +16,7 @@ export default function App({ control, collapsed }) {
                 <input type="text" className="form-control" />
                 <div className="input-group-text ps-1">
                     <span className="button">
-                        <img src={IconVariables} alt="Variables" />
+                        <img src={IconVariables} className="icon" alt="Variables" />
                     </span>
                 </div>
             </div>
@@ -23,8 +24,8 @@ export default function App({ control, collapsed }) {
                 <span className="input-group-text pe-1">Operator:</span>
                 <select className="form-control">
                     {
-                        operators.map((op, index) => (
-                            <option key={index} value={op}>{ op }</option>
+                        operators.map((el, index) => (
+                            <option key={index} value={el}>{ el }</option>
                         ))
                     }
                 </select>
@@ -34,7 +35,7 @@ export default function App({ control, collapsed }) {
                 <input type="text" className="form-control" />
                 <div className="input-group-text ps-1">
                     <span className="button">
-                        <img src={IconVariables} alt="Variables" />
+                        <img src={IconVariables} className="icon" alt="Variables" />
                     </span>
                 </div>
             </div>
@@ -42,8 +43,8 @@ export default function App({ control, collapsed }) {
                 <span className="input-group-text pe-1">Type:</span>
                 <select className="form-control">
                     {
-                        types.map((type, index) => (
-                            <option key={index} value={type}>{ type }</option>
+                        types.map((el, index) => (
+                            <option key={index} value={el}>{ el }</option>
                         ))
                     }
                 </select>

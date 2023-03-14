@@ -38,8 +38,8 @@ export default function App({ control, collapsed }) {
                 active={active === 0} onActivate={() => setActive(0)}
             />
             {
-                cases.map((c, index) => (
-                    <Case key={index} value={c.value} activity={c.activity}
+                cases.map((el, index) => (
+                    <Case key={index} value={el.value} activity={el.activity}
                         active={active === index + 1} onActivate={() => setActive(index + 1)}
                         onUpdateValue={value => onUpdateValue(index, value)}
                     />

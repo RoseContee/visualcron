@@ -200,8 +200,8 @@ class Sequence extends Base {
         this.width = 200
         this.activities = []
     }
-    AddActivity(control) {
-        this.activities.push(control)
+    AddActivity(index, control) {
+        this.activities.splice(index, 0, control)
     }
 }
 class Wait extends Base {

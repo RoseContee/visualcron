@@ -1,4 +1,4 @@
-export default [{
+const toolbox = [{
     title: 'Conditions',
     tools: ['If', 'Switch']
 }, {
@@ -11,3 +11,4 @@ export default [{
     title: 'Other',
     tools: ['Assign', 'Sequence', 'Wait']
 }]
+export default toolbox

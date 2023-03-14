@@ -11,8 +11,8 @@ export default function App({ group }) {
             </p>
             <ul className="tools-menu">
                 {
-                    group.tools.map((control, index) => (
-                        <Tool key={index} control={control} />
+                    group.tools.map((el, index) => (
+                        <Tool key={index} control={el} />
                     ))
                 }
             </ul>
