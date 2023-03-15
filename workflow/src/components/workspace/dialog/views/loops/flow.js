@@ -1,18 +1,37 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
+import controls from '../../../../../lib/control-types'
 
 export default function App({ data }) {
+    const [activities, setActivites] = useState(data.activities)
+
+    useEffect(() => {
+        updateState()
+        // eslint-disable-next-line
+    }, [data])
+
+    const updateState = () => {
+        setActivites(Array.from(data.activities))
+    }
+
+    const onAdd = (index, type) => {
+        const control = new controls[type]()
+        if (['Label', 'GoTo'].includes(type)) control.setError(false)
+        data.AddActivity(index, control)
+        updateState()
+    }
+
     return (
         <>
-            <DropActivity label={!data.activities.length} />
+            <DropActivity label={!activities.length} onAdd={type => onAdd(0, type)} />
             {
-                data.activities.map((el, index) => (
+                activities.map((el, index) => (
                     <React.Fragment key={index}>
                         <div className="d-flex align-items-center justify-content-center">
-                            <Dialog data={el} />
+                            <Dialog control={el} />
                         </div>
-                        <DropActivity />
+                        <DropActivity onAdd={type => onAdd(index + 1, type)} />
                     </React.Fragment>
                 ))
             }

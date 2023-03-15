@@ -1,16 +1,25 @@
 .workspace {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     padding: .5rem;
     overflow: auto;
+    .workspace-area {
+        display: flex;
+        align-items: center;
+        min-height: calc(100vh - 1rem);
+    }
     .dialog {
-        min-width: 300px;
+        margin-left: auto;
+        margin-right: auto;
+        min-width: 200px;
         border: 1px solid var(--primary-border);
         border-radius: 2px;
         &.collapsed {
             min-width: 200px;
+            .dialog-body {
+                p {
+                    margin-top: -.25rem !important;
+                    margin-bottom: -.25rem !important;
+                }
+            }
         }
         &.empty {
             .dialog-header {
@@ -47,9 +56,9 @@
             }
         }
         .dialog-body {
-            padding: 8px;
+            padding: .5rem;
             .row {
-                --bs-gutter-x: 8px;
+                --bs-gutter-x: .5rem;
                 --bs-gutter-y: 0;
             }
             .text-holder {
@@ -78,6 +87,7 @@
                 height: calc(100% - 18px);
                 display: flex;
                 align-items: center;
+                justify-content: center;
                 border: 1px solid var(--dark-bg);
             }
             .input-group-text {
@@ -120,7 +130,6 @@
                 }
             }
             .drop-activity {
-                min-width: 95px;
                 width: 100%;
                 text-align: center;
                 &.active {
@@ -144,6 +153,7 @@
                     }
                 }
                 .text-holder {
+                    white-space: nowrap;
                     width: 100%;
                 }
                 .bar-area {
@@ -152,11 +162,17 @@
                     padding-bottom: .25rem;
                 }
             }
+            .case-control {
+                margin-top: .25rem;
+            }
             .case-control,
             input.exception-control {
-                padding: .05rem .35rem;
+                width: auto;
+                padding: .05rem .2rem;
                 background-color: #fff;
                 border: 1px solid #fff;
+                line-height: 1;
+                color: #000;
                 &:hover {
                     border: 1px solid var(--light2-border);
                 }

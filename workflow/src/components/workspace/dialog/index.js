@@ -18,7 +18,8 @@ import ContinueLoop from './views/loops/continue-loop'
 import Assign from './views/other/assign'
 import Sequence from './views/other/sequence'
 import Wait from './views/other/wait'
-import store from '../../../store'
+// import store from '../../../store'
+import { getDialogWidth } from '../../../lib/utils'
 
 import IconFailure from '../../../assets/images/icons/failure.png'
 
@@ -29,30 +30,20 @@ const views = {
     Assign, Sequence, Wait,
 }
 
-const isEmpty = dialog => {
-    return ['Rethrow', 'Throw'].includes(dialog)
-}
+export default function App({ control, root }) {
+    const name = control.constructor.name,
+        View = views[name], w = getDialogWidth(name)
+    const [collapsed, setCollapsed] = useState(control.collapsed),
+        [width, setWidth] = useState(!control.collapsed && w)
 
-const isNoBody = dialog => {
-    return ['Rethrow', 'Throw', 'EndLoop', 'ContinueLoop'].includes(dialog)
-}
-
-export default function App({ data, draggable = true, collapsable = true }) {
-    const name = data.constructor.name, View = views[name]
-    const [collapsed, setCollapsed] = useState(data.collapsed),
-        [empty, setEmpty] = useState(isEmpty(name)),
-        [noBody, setNoBody] = useState(isNoBody(name)),
-        [width, setWidth] = useState(data.width)
-    
     useEffect(() => {
-        resetState()
-    }, [data])
+        resizeLayout()
+        // eslint-disable-next-line
+    }, [control])
 
-    const resetState = () => {
-        setCollapsed(data.collapsed)
-        setEmpty(isEmpty(name))
-        setNoBody(isNoBody(name))
-        setWidth(data.width)
+    const resizeLayout = () => {
+        setCollapsed(control.collapsed)
+        setWidth(!control.collapsed && w)
     }
 
     const onDragStart = e => {
@@ -74,33 +65,33 @@ export default function App({ data, draggable = true, collapsable = true }) {
     }
 
     const toggleCollapse = () => {
-        data.toggleCollapse()
-        resetState()
+        control.toggleCollapse()
+        resizeLayout()
     }
 
-    const onResize = w => {
-        setWidth(w + 8 + 2) //2 = border width
+    const onChildChange = child => {
+        if (root) setWidth(child ? 'auto' : null)
     }
 
     return (
-        <div className={`dialog ${collapsed ? 'collapsed' : ''} ${empty ? 'empty' : ''}`}
-            draggable={draggable}
+        <div className={`dialog ${collapsed ? 'collapsed' : ''} ${control.data === false ? 'empty' : ''}`}
+            draggable={!root}
             style={{minWidth: width}}
-            onDragStart={e => draggable && onDragStart(e)}
-            onDragEnd={e => draggable && onDragEnd(e)}
+            onDragStart={e => !root && onDragStart(e)}
+            onDragEnd={e => !root && onDragEnd(e)}
         >
             <div className="dialog-header">
                 <div className="dialog-title">
-                    <img src={data.icon} className="icon" alt="Sequence" />
-                    { data.title }
+                    <img src={control.icon} className="icon" alt="Sequence" />
+                    { control.title }
                 </div>
                 <div className="dialog-toolbox">
                     {
-                        data.error &&
-                        <img src={IconFailure} className="icon" alt={data.error} />
+                        control.error &&
+                        <img src={IconFailure} className="icon" alt="Failure" title={control.error} />
                     }
                     {
-                        !empty && collapsable &&
+                        control.data !== false && !root &&
                         <span className="dialog-tool" title={collapsed ? 'Expand' : 'Collapse'}
                             onClick={toggleCollapse}
                         >
@@ -111,10 +102,10 @@ export default function App({ data, draggable = true, collapsable = true }) {
             </div>
             <div className="dialog-body">
                 {
-                    collapsed && !noBody ?
+                    collapsed && control.data ?
                     <p className="text-center m-0">This is the collapsed view</p>
                     :
-                    <View data={data} onResize={onResize} />
+                    <View data={control.data} onChildChange={onChildChange} />
                 }
             </div>
         </div>

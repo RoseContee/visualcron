@@ -19,6 +19,7 @@ import IconWait from '../assets/images/icons/controls/wait.png'
 class Base {
     constructor() {
         this.collapsed = this.error = false
+        this.data = null
     }
     toggleCollapse() {
         this.collapsed = !this.collapsed
@@ -32,15 +33,24 @@ class If extends Base {
         super()
         this.title = 'If (simple)'
         this.icon = IconIf
-        this.leftOp = this.operator =
-        this.rightOp = this.type =
-        this.then = this.else = null
+        this.data = {
+            leftOp: 'Value 1',
+            operator: 'Equal',
+            rightOp: 'Value 2',
+            type: 'String',
+            then: null,
+            else: null,
+            UpdateValue: this.UpdateValue,
+            AddActivity: this.AddActivity
+        }
     }
-    updateValue(which, op) {
-        this[which] = op
+    UpdateValue(which, value) {
+        const data = this.data || this
+        data[which] = value
     }
     AddActivity(which, control) {
-        this[which] = control
+        const data = this.data || this
+        data[which] = control
     }
 }
 class Switch extends Base {
@@ -48,19 +58,35 @@ class Switch extends Base {
         super()
         this.title = 'Switch'
         this.icon = IconSwitch
-        this.width = 450
-        this.expression = null
-        this.default = null
-        this.cases = []
+        this.data = {
+            expression: '"value"',
+            default: null,
+            cases: [],
+            UpdateExpression: this.UpdateExpression,
+            AddNewCase: this.AddNewCase,
+            UpdateCaseValue: this.UpdateCaseValue,
+            AddActivity: this.AddActivity
+        }
+    }
+    UpdateExpression(value) {
+        const data = this.data || this
+        data.expression = value
     }
     AddNewCase(value) {
-        this.cases.push({
+        const data = this.data || this
+        data.cases.push({
             value: value,
             activity: null
         })
     }
     UpdateCaseValue(index, value) {
-        this.cases[index].value = value
+        const data = this.data || this
+        data.cases[index].value = value
+    }
+    AddActivity(which, control) {
+        const data = this.data || this
+        if (!which) data.default = control
+        else  data.cases[which - 1].activity = control
     }
 }
 class TryCatch extends Base {
@@ -68,20 +94,32 @@ class TryCatch extends Base {
         super()
         this.title = 'Try Catch'
         this.icon = IconTryCatch
-        this.width = 400
-        this.try = null
-        this.catches = []
-        this.finally = null
+        this.data = {
+            try: null,
+            catches: [],
+            finally: null,
+            AddNewCatch: this.AddNewCatch,
+            UpdateCatchName: this.UpdateCatchName,
+            AddActivity: this.AddActivity
+        }
     }
     AddNewCatch(exception) {
-        this.catches.push({
+        const data = this.data || this
+        data.catches.push({
             exception: exception,
             name: 'exception',
-            activity: new Sequence()
+            activity: null
         })
     }
     UpdateCatchName(index, name) {
-        this.catches[index].name = name
+        const data = this.data || this
+        data.catches[index].name = name
+    }
+    AddActivity(which, control) {
+        const data = this.data || this
+        if (!which) data.try = control
+        else if (which === data.catches.length + 1) data.finally = control
+        else  data.catches[which - 1].activity = control
     }
 }
 class Rethrow extends Base {
@@ -89,7 +127,8 @@ class Rethrow extends Base {
         super()
         this.title = 'Rethrow'
         this.icon = IconRethrow
-        this.width = 200
+        this.data = false
+        this.error = `Rethrow activity 'Rethrow' must be the child of a Catch handler of a TryCatch activity.`
     }
 }
 class Throw extends Base {
@@ -97,7 +136,8 @@ class Throw extends Base {
         super()
         this.title = 'Throw'
         this.icon = IconThrow
-        this.width = 200
+        this.data = false
+        this.error = `Value for a required activity argument 'Exception' was not supplied.`
     }
 }
 class While extends Base {
@@ -105,9 +145,23 @@ class While extends Base {
         super()
         this.title = 'While'
         this.icon = IconWhile
-        this.leftOp = this.operator = this.rightOp = null
-        this.type = null
-        this.body = new Sequence()
+        this.data = {
+            leftOp: 'Value 1',
+            operator: 'Equal',
+            rightOp: 'Value 2',
+            type: 'String',
+            body: null,
+            UpdateValue: this.UpdateValue,
+            AddActivity: this.AddActivity
+        }
+    }
+    UpdateValue(which, value) {
+        const data = this.data || this
+        data[which] = value
+    }
+    AddActivity(control) {
+        const data = this.data || this
+        data.body = control
     }
 }
 class DoWhile extends Base {
@@ -115,9 +169,23 @@ class DoWhile extends Base {
         super()
         this.title = 'Do While'
         this.icon = IconDoWhile
-        this.leftOp = this.operator = this.rightOp = null
-        this.type = null
-        this.body = new Sequence()
+        this.data = {
+            body: null,
+            leftOp: 'Value 1',
+            operator: 'Equal',
+            rightOp: 'Value 2',
+            type: 'String',
+            AddActivity: this.AddActivity,
+            UpdateValue: this.UpdateValue
+        }
+    }
+    AddActivity(control) {
+        const data = this.data || this
+        data.body = control
+    }
+    UpdateValue(which, value) {
+        const data = this.data || this
+        data[which] = value
     }
 }
 class For extends Base {
@@ -125,9 +193,22 @@ class For extends Base {
         super()
         this.title = 'For'
         this.icon = IconFor
-        this.width = 360
-        this.init = this.to = this.step = null
-        this.body = new Sequence()
+        this.data = {
+            x: 1,
+            y: 3,
+            step: 1,
+            body: null,
+            UpdateValue: this.UpdateValue,
+            AddActivity: this.AddActivity
+        }
+    }
+    UpdateValue(which, value) {
+        const data = this.data || this
+        data[which] = value
+    }
+    AddActivity(control) {
+        const data = this.data || this
+        data.body = control
     }
 }
 class ForEach extends Base {
@@ -135,14 +216,25 @@ class ForEach extends Base {
         super()
         this.title = 'For Each'
         this.icon = IconForEach
-        this.width = 340
-        this.x = null
-        this.column = 0
-        this.fieldSeparator = 'Tab'
-        this.textQualifier = null
-        this.lineBreak = 'CrLf'
-        this.startRow = 1
-        this.body = new Sequence()
+        this.data = {
+            x: '',
+            column: 0,
+            fieldSeparator: 'Tab',
+            textQualifier: '',
+            lineBreak: 'CrLf',
+            startRow: 1,
+            body: null,
+            UpdateValue: this.UpdateValue,
+            AddActivity: this.AddActivity
+        }
+    }
+    UpdateValue(which, value) {
+        const data = this.data || this
+        data[which] = value
+    }
+    AddActivity(control) {
+        const data = this.data || this
+        data.body = control
     }
 }
 class Flow extends Base {
@@ -150,17 +242,22 @@ class Flow extends Base {
         super()
         this.title = 'Flow'
         this.icon = IconFlow
-        this.width = 320
-        this.activities = []
+        this.data = {
+            activities: [],
+            AddActivity: this.AddActivity
+        }
+    }
+    AddActivity(index, control) {
+        const data = this.data || this
+        data.activities.splice(index, 0, control)
     }
 }
 class Label extends Base {
-    constructor(name = null) {
+    constructor() {
         super()
         this.title = 'Label'
         this.icon = IconLabel
-        this.width = 200
-        this.name = name
+        this.error = 'GotoLabel has to be inside a Flow action.'
     }
 }
 class GoTo extends Base {
@@ -168,8 +265,10 @@ class GoTo extends Base {
         super()
         this.title = 'Go To'
         this.icon = IconGoTo
-        this.width = 200
-        this.label = null
+        this.data = {
+            label: null
+        }
+        this.error = 'GoTo has to be inside a Flow action.'
     }
 }
 class EndLoop extends Base {
@@ -177,7 +276,6 @@ class EndLoop extends Base {
         super()
         this.title = 'End Loop'
         this.icon = IconEndLoop
-        this.width = 200
     }
 }
 class ContinueLoop extends Base {
@@ -185,7 +283,6 @@ class ContinueLoop extends Base {
         super()
         this.title = 'Continue Loop'
         this.icon = IconContinueLoop
-        this.width = 200
     }
 }
 class Assign extends Base {
@@ -193,9 +290,15 @@ class Assign extends Base {
         super()
         this.title = 'Assign'
         this.icon = IconAssign
-        this.width = 240
-        this.var = null
-        this.value = null
+        this.data = {
+            to: '',
+            expression: '',
+            UpdateValue: this.UpdateValue
+        }
+    }
+    UpdateValue(which, value) {
+        const data = this.data || this
+        data[which] = value
     }
 }
 class Sequence extends Base {
@@ -203,11 +306,14 @@ class Sequence extends Base {
         super()
         this.title = 'Sequence'
         this.icon = IconSequence
-        this.width = 200
-        this.activities = []
+        this.data = {
+            activities: [],
+            AddActivity: this.AddActivity
+        }
     }
     AddActivity(index, control) {
-        this.activities.splice(index, 0, control)
+        const data = this.data || this
+        data.activities.splice(index, 0, control)
     }
 }
 class Wait extends Base {
@@ -215,8 +321,17 @@ class Wait extends Base {
         super()
         this.title = 'Wait'
         this.icon = IconWait
-        this.width = 200
-        this.hours = this.minutes = this.seconds = this.milliseconds = 0
+        this.data = {
+            hours: 0,
+            minutes: 0,
+            seconds: 0,
+            milliseconds: 0,
+            UpdateValue: this.UpdateValue
+        }
+    }
+    UpdateValue(which, value) {
+        const data = this.data || this
+        data[which] = value
     }
 }
 

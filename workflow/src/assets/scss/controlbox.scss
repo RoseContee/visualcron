@@ -1,9 +1,15 @@
 .controlbox {
-    width: 300px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 220px;
     min-height: 100vh;
     padding: .5rem;
     border-right: 1px solid var(--primary-border);
     overflow-y: auto;
+    & + .workspace {
+        margin-left: 220px;
+    }
     ul {
         padding: 0;
         margin: 0;

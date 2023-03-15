@@ -4,10 +4,13 @@ import controls from '../../lib/control-types'
 import { cases } from '../../lib/constants'
 
 export default function App() {
-    const data = new controls['Sequence']()
+    const control = new controls['Sequence']()
+
     return (
         <div className="workspace">
-            <Dialog data={data} draggable={false} collapsable={false} />
+            <div className="workspace-area">
+                <Dialog control={control} root={true} />
+            </div>
             <datalist id="cases-value">
                 {
                     cases.map((el, index) => (

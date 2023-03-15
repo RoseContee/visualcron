@@ -1,12 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react'
 import Activity from './try-catch-activity'
 import { exceptions as Exceptions } from '../../../../../lib/constants'
+import controls from '../../../../../lib/control-types'
 
 export default function App({ data }) {
-    const exceptionRef = useRef(),
-        [active, setActive] = useState(0),
+    const [tryActivity, setTryActivity] = useState(data.try),
+        [finallyActivity, setFinallyActivity] = useState(data.finally),
         [catches, setCatches] = useState(data.catches),
         [exceptions, setExceptions] = useState(Exceptions),
+        [active, setActive] = useState(0),
         [addNew, setAddNew] = useState(false)
 
     useEffect(() => {
@@ -18,11 +20,11 @@ export default function App({ data }) {
             setExceptions(exceptions)
         }
         init()
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        // eslint-disable-next-line
     }, [])
 
-    const onBlur = () => {
-        const value = exceptionRef.current.value
+    const onBlur = e => {
+        const value = e.target.value
         if (value && value !== 'Browse for Types...') {
             data.AddNewCatch(value)
             setCatches(Array.from(data.catches))
@@ -39,18 +41,46 @@ export default function App({ data }) {
         setCatches(Array.from(data.catches))
     }
 
+    const onAddActivity = (which, where, type) => {
+        const control = new controls[type](),
+            activity = !which ? data.try
+                        : which === data.catches.length + 1 ? data.finally
+                        : data.catches[which - 1].activity
+        let newActivity = control
+        if (activity) {
+            newActivity = new controls['Sequence']()
+            if (!where) {
+                newActivity.AddActivity(0, control)
+                newActivity.AddActivity(1, activity)
+            } else {
+                newActivity.AddActivity(0, activity)
+                newActivity.AddActivity(1, control)
+            }
+        }
+        data.AddActivity(which, newActivity)
+        if (!which) setTryActivity(data.try)
+        else if (which === data.catches.length + 1) setFinallyActivity(data.finally)
+        else setCatches(Array.from(data.catches))
+    }
+
     return (
         <>
-            <Activity which="Try"
-                active={active === 0} onActivate={() => setActive(0)}
+            <Activity type="Try"
+                active={active === 0}
+                activity={tryActivity}
+                onActivate={() => setActive(0)}
+                onAddActivity={(where, type) => onAddActivity(0, where, type)}
             />
             <p className="text-dark fw-bold m-0">Catches</p>
             <hr className="my-0" />
             {
                 catches.map((el, index) => (
-                    <Activity key={index} which={el.exception} name={el.name}
-                        active={active === index + 1} onActivate={() => setActive(index + 1)}
+                    <Activity key={index} type={el.exception} name={el.name}
+                        active={active === index + 1}
+                        activity={el.activity}
+                        onActivate={() => setActive(index + 1)}
                         onUpdateName={name => onUpdateName(index, name)}
+                        onAddActivity={(where, type) => onAddActivity(index + 1, where, type)}
                     />
                 ))
             }
@@ -65,7 +95,7 @@ export default function App({ data }) {
                 <div className="d-flex align-items-center">
                     <label className="me-2">Exception</label>
                     <select className="exception-control"
-                        ref={exceptionRef} autoFocus={true}
+                        autoFocus={true}
                         onBlur={onBlur}
                     >
                         <option value=""></option>
@@ -78,8 +108,11 @@ export default function App({ data }) {
                 </div>
             }
             <hr className="mt-0 mb-3" />
-            <Activity which="Finally"
-                active={active === catches.length + 1} onActivate={() => setActive(catches.length + 1)}
+            <Activity type="Finally"
+                active={active === catches.length + 1}
+                activity={finallyActivity}
+                onActivate={() => setActive(catches.length + 1)}
+                onAddActivity={(where, type) => onAddActivity(catches.length + 1, where, type)}
             />
         </>
     )
