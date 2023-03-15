@@ -3,14 +3,14 @@ import { createSlice } from '@reduxjs/toolkit'
 const dragSlice = createSlice({
     name: 'drag',
     initialState: {
-        dragging: false
+        source: null
     },
     reducers: {
-        dragStart(state) {
-            state.dragging = true
+        Start(state, action) {
+            state.source = action.payload
         },
-        dragEnd(state) {
-            state.dragging = false
+        End(state) {
+            state.source = null
         }
     }
 })

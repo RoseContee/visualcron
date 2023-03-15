@@ -1,0 +1,56 @@
+import React from 'react'
+import DropActivity from '../../components/drop-activity'
+import { operators, types } from '../../../../../lib/constants'
+
+import IconVariables from '../../../../../assets/images/icons/variables.png'
+
+export default function App({ data }) {
+    return (
+        <div className="py-2">
+            <div className="input-group mb-2">
+                <span className="input-group-text pe-1">Left operand:</span>
+                <input type="text" className="form-control" />
+                <div className="input-group-text ps-1">
+                    <span className="button">
+                        <img src={IconVariables} className="icon" alt="Variables" />
+                    </span>
+                </div>
+            </div>
+            <div className="input-group mb-2">
+                <span className="input-group-text pe-1">Operator:</span>
+                <select className="form-control">
+                    {
+                        operators.map((el, index) => (
+                            <option key={index} value={el}>{ el }</option>
+                        ))
+                    }
+                </select>
+            </div>
+            <div className="input-group mb-2">
+                <span className="input-group-text pe-1">Right operand:</span>
+                <input type="text" className="form-control" />
+                <div className="input-group-text ps-1">
+                    <span className="button">
+                        <img src={IconVariables} className="icon" alt="Variables" />
+                    </span>
+                </div>
+            </div>
+            <div className="input-group mb-2">
+                <span className="input-group-text pe-1">Type:</span>
+                <select className="form-control">
+                    {
+                        types.map((el, index) => (
+                            <option key={index} value={el}>{ el }</option>
+                        ))
+                    }
+                </select>
+            </div>
+            <p className="mb-2">Body:</p>
+            <div className="activity-frame">
+                <DropActivity className="py-3" hover={false} label={true}
+                    placeholder="Drop Sequence Here"
+                />
+            </div>
+        </div>
+    )
+}
