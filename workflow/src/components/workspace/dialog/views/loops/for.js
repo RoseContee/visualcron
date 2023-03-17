@@ -40,40 +40,36 @@ export default function App({ data }) {
             <div className="row">
                 <div className="col-6">
                     <div className="input-group mb-2">
-                        <span className="input-group-text pe-1">For X:</span>
-                        <input type="text" className="form-control for-control"
-                            value={x} onChange={({ target: { value } }) => onChange('x', value)}
+                        <span className="input-group-text me-1">For X:</span>
+                        <input type="text" className="form-control"
+                            value={x} onChange={e => onChange('x', e.target.value)}
                         />
-                        <div className="input-group-text ps-1">
-                            <span className="button">
-                                <img src={IconVariables} className="icon" alt="Variables" />
-                            </span>
+                        <div className="input-group-text form-button ms-1">
+                            <img src={IconVariables} className="icon" alt="Variables" />
                         </div>
                     </div>
                 </div>
                 <div className="col-6">
                     <div className="input-group mb-2">
-                        <span className="input-group-text pe-1">For Y:</span>
-                        <input type="text" className="form-control for-control"
-                            value={y} onChange={({ target: { value } }) => onChange('y', value)}
+                        <span className="input-group-text me-1">For Y:</span>
+                        <input type="text" className="form-control"
+                            value={y} onChange={e => onChange('y', e.target.value)}
                         />
-                        <div className="input-group-text ps-1">
-                            <span className="button">
-                                <img src={IconVariables} className="icon" alt="Variables" />
-                            </span>
+                        <div className="input-group-text form-button ms-1">
+                            <img src={IconVariables} className="icon" alt="Variables" />
                         </div>
                     </div>
                 </div>
+            </div>
+            <div className="row">
                 <div className="col-6">
                     <div className="input-group mb-2">
-                        <span className="input-group-text pe-1">Step:</span>
-                        <input type="text" className="form-control for-control"
-                            value={step} onChange={({ target: { value } }) => onChange('step', value)}
+                        <span className="input-group-text me-1">Step:</span>
+                        <input type="text" className="form-control"
+                            value={step} onChange={e => onChange('step', e.target.value)}
                         />
-                        <div className="input-group-text ps-1">
-                            <span className="button">
-                                <img src={IconVariables} className="icon" alt="Variables" />
-                            </span>
+                        <div className="input-group-text form-button ms-1">
+                            <img src={IconVariables} className="icon" alt="Variables" />
                         </div>
                     </div>
                 </div>

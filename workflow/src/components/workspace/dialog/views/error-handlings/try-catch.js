@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
+import Select from '../../components/select'
 import Activity from './try-catch-activity'
 import { exceptions as Exceptions } from '../../../../../lib/constants'
 import controls from '../../../../../lib/control-types'
@@ -23,21 +24,18 @@ export default function App({ data }) {
         // eslint-disable-next-line
     }, [])
 
-    const onBlur = e => {
-        const value = e.target.value
+    const onAddNewCatch = value => {
         if (value && value !== 'Browse for Types...') {
             data.AddNewCatch(value)
             setCatches(Array.from(data.catches))
             setActive(data.catches.length)
-            let e = Array.from(exceptions)
-            e = e.filter(el => el !== value)
-            setExceptions(e)
+            setExceptions(exceptions.filter(el => el !== value))
         }
         setAddNew(false)
     }
 
-    const onUpdateName = (index, name) => {
-        data.UpdateCatchName(index, name)
+    const onUpdateExceptionName = (index, name) => {
+        data.UpdateExceptionName(index, name)
         setCatches(Array.from(data.catches))
     }
 
@@ -79,7 +77,7 @@ export default function App({ data }) {
                         active={active === index + 1}
                         activity={el.activity}
                         onActivate={() => setActive(index + 1)}
-                        onUpdateName={name => onUpdateName(index, name)}
+                        onUpdateName={name => onUpdateExceptionName(index, name)}
                         onAddActivity={(where, type) => onAddActivity(index + 1, where, type)}
                     />
                 ))
@@ -92,19 +90,14 @@ export default function App({ data }) {
                     Add new case
                 </div>
                 :
-                <div className="d-flex align-items-center">
+                <div className="d-flex align-items-center my-1">
                     <label className="me-2">Exception</label>
-                    <select className="exception-control"
+                    
+                    <Select className="w-50"
                         autoFocus={true}
-                        onBlur={onBlur}
-                    >
-                        <option value=""></option>
-                        {
-                            exceptions.map((el, index) => (
-                                <option key={index} value={el}>{ el }</option>
-                            ))
-                        }
-                    </select>
+                        options={exceptions}
+                        onBlur={value => onAddNewCatch(value)}
+                    />
                 </div>
             }
             <hr className="mt-0 mb-3" />

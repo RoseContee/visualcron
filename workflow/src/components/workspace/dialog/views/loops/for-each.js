@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import Select from '../../components/select'
 import BlockArea from '../../components/block-area'
 import controls from '../../../../../lib/control-types'
 import { fieldSeparators, lineBreaks } from '../../../../../lib/constants'
@@ -45,60 +46,44 @@ export default function App({ data }) {
     return (
         <div className="py-2">
             <div className="input-group mb-2">
-                <span className="input-group-text pe-1">For each row x in:</span>
+                <span className="input-group-text me-1">For each row x in:</span>
                 <input type="text" className="form-control"
-                    value={x} onChange={({ target: { value } }) => onChange('x', value)}
+                    value={x} onChange={e => onChange('x', e.target.value)}
                 />
-                <div className="input-group-text ps-1">
-                    <span className="button">
-                        <img src={IconVariables} className="icon" alt="Variables" />
-                    </span>
+                <div className="input-group-text form-button ms-1">
+                    <img src={IconVariables} className="icon" alt="Variables" />
                 </div>
-                <div className="input-group-text px-2">Use column:</div>
-                <input type="text" className="px-1"
-                    value={column} onChange={({ target: { value } }) => onChange('column', value)}
+                <div className="input-group-text mx-2">Use column:</div>
+                <input type="text" className="form-control"
+                    value={column} onChange={e => onChange('column', e.target.value)}
                 />
             </div>
             <div className="input-group mb-2">
-                <span className="input-group-text pe-1">Field separator:</span>
-                <select className="form-control px-0"
-                    value={fieldSeparator} onChange={({ target: { value } }) => onChange('fieldSeparator', value)}
-                >
-                    {
-                        fieldSeparators.map((el, index) => (
-                            <option key={index} value={el}>{ el }</option>
-                        ))
-                    }
-                </select>
-                <div className="input-group-text px-2">Text qualifier:</div>
-                <input type="text" className="form-control"
-                    value={textQualifier} onChange={({ target: { value } }) => onChange('textQualifier', value)}
+                <span className="input-group-text me-1">Field separator:</span>
+                <Select className="form-control border-0 p-0"
+                    options={fieldSeparators}
+                    value={fieldSeparator} onChange={value => onChange('fieldSeparator', value)}
                 />
-                <div className="input-group-text ps-1">
-                    <span className="button">
-                        <img src={IconVariables} className="icon" alt="Variables" />
-                    </span>
+                <div className="input-group-text mx-2">Text qualifier:</div>
+                <input type="text" className="form-control"
+                    value={textQualifier} onChange={e => onChange('textQualifier', e.target.value)}
+                />
+                <div className="input-group-text form-button ms-1">
+                    <img src={IconVariables} className="icon" alt="Variables" />
                 </div>
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text pe-1">Line break:</span>
-                <select className="form-control px-0"
-                    value={lineBreak} onChange={({ target: { value } }) => onChange('lineBreak', value)}
-                >
-                    {
-                        lineBreaks.map((el, index) => (
-                            <option key={index} value={el}>{ el }</option>
-                        ))
-                    }
-                </select>
-                <div className="input-group-text px-2">Start row:</div>
-                <input type="text" className="form-control"
-                    value={startRow} onChange={({ target: { value } }) => onChange('startRow', value)}
+                <Select className="form-control border-0 p-0"
+                    options={lineBreaks}
+                    value={lineBreak} onChange={value => onChange('lineBreak', value)}
                 />
-                <div className="input-group-text ps-1">
-                    <span className="button">
-                        <img src={IconVariables} className="icon" alt="Variables" />
-                    </span>
+                <div className="input-group-text mx-2">Start row:</div>
+                <input type="text" className="form-control"
+                    value={startRow} onChange={e => onChange('startRow', e.target.value)}
+                />
+                <div className="input-group-text form-button ms-1">
+                    <img src={IconVariables} className="icon" alt="Variables" />
                 </div>
             </div>
             <p className="mb-2">Body:</p>

@@ -12,7 +12,7 @@ export const cases = [
 ]
 
 export const exceptions = [
-    'System.ArgumentException', 'System.NullReferenceException', 'System.IO.IOException',
+    '', 'System.ArgumentException', 'System.NullReferenceException', 'System.IO.IOException',
     'System.InvalidOperationException', 'System.Exception', 'Browse for Types...',
 ]
 

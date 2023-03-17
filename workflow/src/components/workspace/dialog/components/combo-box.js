@@ -2,17 +2,18 @@ import React, { useEffect, useRef, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 
-let dataIndex, focus, comboValue
-export default function App({ className, autoFocus, datalist, value, onChange }) {
+export default function App({
+    className, autoFocus, forceFocus, datalist, value, onChange, onForceFocused
+}) {
     const inputRef = useRef(),
+        [focus, setFocus] = useState(!!autoFocus),
         [val, setVal] = useState(value || ''),
-        [autoCompleted, setAutoCompleted] = useState(-1),
+        [selectFrom, setSelectFrom] = useState(-1),
         [open, setOpen] = useState(false),
-        [selectedData, setSelectedData] = useState(false),
+        [dataIndex, setDataIndex] = useState(datalist.findIndex(el => el === value)),
         [hover, setHover] = useState(-1)
 
     useEffect(() => {
-        dataIndex = -1
         document.addEventListener('mousedown', onClickOutsideComboBox)
         return () => {
             document.removeEventListener('mousedown', onClickOutsideComboBox)
@@ -21,40 +22,39 @@ export default function App({ className, autoFocus, datalist, value, onChange })
     }, [])
 
     useEffect(() => {
-        focus = !!autoFocus
-    }, [autoFocus])
-
-    useEffect(() => {
-        comboValue = val
-    }, [val])
-
-    useEffect(() => {
-        if (autoCompleted > -1) {
-            inputRef.current.setSelectionRange(autoCompleted, -1)
-        }
-    }, [autoCompleted])
-
-    useEffect(() => {
-        if (selectedData) {
+        if (forceFocus) {
             inputRef.current.select()
-            setSelectedData(false)
+            setFocus(true)
+            if (onForceFocused) onForceFocused()
         }
-    }, [selectedData])
+        // eslint-disable-next-line
+    }, [forceFocus])
+
+    useEffect(() => {
+        if (!focus && onChange) onChange(val)
+        // eslint-disable-next-line
+    }, [focus])
+
+    useEffect(() => {
+        if (selectFrom > -1) {
+            if (selectFrom) {
+                inputRef.current.setSelectionRange(selectFrom, -1)
+            } else {
+                inputRef.current.select()
+                setSelectFrom(-1)
+            }
+        }
+    }, [selectFrom])
 
     const onClickOutsideComboBox = e => {
-        let node = e.target, exit = true
-        do {
-            if (node.nodeName === 'BODY') break
-            if (node.classList.contains('combo-box')) {
-                exit = false
-                break
-            }
-            node = node.parentNode
-        } while (node)
-        if (exit) {
-            //e.preventDefault()
+        let node = e.target, inside
+        while (!(inside = node.classList.contains('combo-box'))
+            && node.nodeName !== 'BODY'
+            && (node = node.parentNode)
+        ) {}
+        if (!inside) {
             setOpen(false)
-            if (focus) onChange(comboValue)
+            if (focus) setFocus(false)
         }
     }
 
@@ -63,73 +63,77 @@ export default function App({ className, autoFocus, datalist, value, onChange })
         if (['ArrowDown', 'ArrowUp'].includes(key)) {
             e.preventDefault()
             if (!datalist.length) return
-            if (key === 'ArrowUp' && dataIndex > 0) dataIndex--
-            else if (key === 'ArrowDown' && dataIndex < datalist.length - 1) dataIndex++
+            let index = dataIndex
+            if (key === 'ArrowUp' && index > 0) index--
+            else if (key === 'ArrowDown' && index < datalist.length - 1) index++
             else return
-            setVal(datalist[dataIndex])
-            setSelectedData(true)
-            setHover(dataIndex)
-        }
-        if (e.keyCode === 13) {
+            setValAndSelectFrom(datalist[index], 0)
+            setDataIndexAndHover(index, index)
+        } else if (key === 'Enter') {
             e.preventDefault()
             if (open) {
                 if (-1 < hover && hover < datalist.length) {
-                    dataIndex = hover
-                    setVal(datalist[dataIndex])
-                    setSelectedData(true)
+                    let index = hover
+                    setDataIndexAndHover(index)
+                    setValAndSelectFrom(datalist[index], 0)
                 }
                 setOpen(false)
             } else {
-                onChange(e.target.value)
+                inputRef.current.blur()
+                setFocus(false)
             }
         }
     }
 
     const onValChange = e => {
         const val = e.target.value, key = e.nativeEvent.inputType
-        let i, selected = null
-        if (!['deleteContentBackward', 'deleteContentForward'].includes(key)) {
+        let i, selected = null, selectFrom = -1, index = -1
+        if (val && !['deleteContentBackward', 'deleteContentForward'].includes(key)) {
             for (i = 0; i < datalist.length; i++) {
-                if (val && datalist[i].toLowerCase().startsWith(val.toLowerCase())) {
-                    selected = datalist[i]
+                if (datalist[i].toLowerCase().startsWith(val.toLowerCase())) {
+                    index = i
+                    selected = datalist[index]
+                    selectFrom = val.length
                     break
                 }
             }
         }
-        if (selected) {
-            dataIndex = i
-            setVal(selected)
-            setAutoCompleted(val.length)
-            setHover(dataIndex)
-        } else {
-            setVal(val)
-            setAutoCompleted(-1)
-            if (!open) dataIndex = -1
-        }
+        setValAndSelectFrom(selected || val, selectFrom)
+        if (selected) setDataIndexAndHover(index, index)
+        else if (!open) setDataIndexAndHover(index)
     }
 
-    const toggleDatalist = () => {
+    const onToggleDatalist = () => {
+        setValAndSelectFrom(null, 0)
         setOpen(!open)
-        setHover(dataIndex)
-        inputRef.current.select()
+        setDataIndexAndHover(null, dataIndex)
     }
 
     const onSelectData = index => {
-        dataIndex = index
-        setVal(datalist[dataIndex])
+        setValAndSelectFrom(datalist[index], 0)
         setOpen(false)
-        setSelectedData(true)
+        setDataIndexAndHover(index)
+    }
+
+    const setValAndSelectFrom = (val = null, selectFrom = null) => {
+        if (val != null) setVal(val)
+        if (selectFrom != null) setSelectFrom(selectFrom)
+    }
+
+    const setDataIndexAndHover = (index = null, hover = null) => {
+        if (index !== null) setDataIndex(index)
+        if (hover != null) setHover(hover)
     }
 
     return (
-        <div className={`combo-box ${className || ''}`} onClick={() => focus = true}>
+        <div className={`combo-box ${className || ''}`} onClick={() => setFocus(true)}>
             <div className="input-group">
                 <input type="text" className="form-control"
                     ref={inputRef} autoFocus={!!autoFocus}
                     value={val} onKeyDown={onValKeyDown} onChange={onValChange}
-                    onClick={() => setOpen(false)}
+                    onClick={() => open && setOpen(false)}
                 />
-                <div className="input-group-text" onClick={toggleDatalist}>
+                <div className="input-group-text" onClick={onToggleDatalist}>
                     <FontAwesomeIcon icon={faCaretDown} />
                 </div>
             </div>

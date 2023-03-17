@@ -1,5 +1,7 @@
-import React, { useState } from 'react'
+import React from 'react'
 import BlockArea from '../../components/block-area'
+
+import IconVariables from '../../../../../assets/images/icons/variables.png'
 
 export default function App({ type, name, activity, active, onActivate, onUpdateName, onAddActivity }) {
     return (
@@ -8,7 +10,7 @@ export default function App({ type, name, activity, active, onActivate, onUpdate
                 active ? `border border-bottom-0 mb-1 ${!['Try', 'Finally'].includes(type) ? 'border-top-0' : ''}`
                 : ''
             }>
-                <div className="d-flex align-items-center justify-content-between"
+                <div className={`d-flex align-items-center justify-content-between ${active ? 'pt-1' : ''}`}
                     onClick={() => !active && onActivate()}
                 >
                     <span className={['Try', 'Finally'].includes(type) ? 'fw-bold' : ''}
@@ -19,9 +21,17 @@ export default function App({ type, name, activity, active, onActivate, onUpdate
                     {
                         active ?
                         !['Try', 'Finally'].includes(type) &&
-                        <input type="text" className="exception-control mt-1"
-                            value={name} onChange={({ target: { value } }) => onUpdateName(value)}
-                        />
+                        <div className="">
+                            <div className="input-group">
+                                <input type="text" className="form-control"
+                                    value={name}
+                                    onChange={e => onUpdateName(e.target.value)}
+                                />
+                                <div className="input-group-text form-button ms-1">
+                                    <img src={IconVariables} className="icon" alt="Variables" />
+                                </div>
+                            </div>
+                        </div>
                         :
                         <span className="text-holder" title="Add an activity">
                             Add an activity

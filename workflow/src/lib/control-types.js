@@ -99,7 +99,7 @@ class TryCatch extends Base {
             catches: [],
             finally: null,
             AddNewCatch: this.AddNewCatch,
-            UpdateCatchName: this.UpdateCatchName,
+            UpdateExceptionName: this.UpdateExceptionName,
             AddActivity: this.AddActivity
         }
     }
@@ -111,7 +111,7 @@ class TryCatch extends Base {
             activity: null
         })
     }
-    UpdateCatchName(index, name) {
+    UpdateExceptionName(index, name) {
         const data = this.data || this
         data.catches[index].name = name
     }

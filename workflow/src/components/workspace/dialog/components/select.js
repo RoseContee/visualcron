@@ -2,8 +2,9 @@ import React, { useEffect, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 
-export default function App({ className, value, options, onChange }) {
-    const [selectedIndex, setSelectedIndex] = useState(-1),
+export default function App({ className, autoFocus, value, options, onChange, onBlur }) {
+    const [focus, setFocus] = useState(!!autoFocus),
+        [selectedIndex, setSelectedIndex] = useState(-1),
         [text, setText] = useState(''),
         [active, setActive] = useState(false),
         [hover, setHover] = useState(-1)
@@ -13,11 +14,20 @@ export default function App({ className, value, options, onChange }) {
         return () => {
             document.removeEventListener('mousedown', onClickOutsideSelect)
         }
+        // eslint-disable-next-line
     }, [])
 
     useEffect(() => {
         setSelectedIndex(options.findIndex(el => (el.value !== undefined ? el.value : el) === value))
     }, [value, options])
+
+    useEffect(() => {
+        if (!focus && onBlur) {
+            const option = options[selectedIndex]
+            onBlur((option || {}).value !== undefined ? option.value : option)
+        }
+        // eslint-disable-next-line
+    }, [focus])
 
     useEffect(() => {
         const option = options[selectedIndex]
@@ -26,34 +36,37 @@ export default function App({ className, value, options, onChange }) {
     }, [selectedIndex])
 
     const onClickOutsideSelect = e => {
-        let node = e.target, exit = true
-        do {
-            if (node.nodeName === 'BODY') break
-            if (node.classList.contains('custom-select')) {
-                exit = false
-                break
-            }
-            node = node.parentNode
-        } while (node)
-        if (exit) setActive(false)
+        let node = e.target, inside
+        while (!(inside = node.classList.contains('custom-select'))
+            && node.nodeName !== 'BODY'
+            && (node = node.parentNode)
+        ) {}
+        if (!inside) {
+            setActive(false)
+            if (focus) setFocus(false)
+        }
     }
 
-    const toggleOptions = () => {
+    const onToggleOptions = () => {
         setActive(!active)
         setHover(selectedIndex)
     }
 
     const onClickValue = index => {
-        const option = options[index]
-        onChange((option || {}).value !== undefined ? option.value : option)
+        if (onChange) {
+            const option = options[index]
+            onChange((option || {}).value !== undefined ? option.value : option)
+        }
         setSelectedIndex(index)
         setActive(false)
     }
 
     return (
-        <div className={`custom-select ${active ? 'active' : ''} ${className || ''}`}>
+        <div className={`custom-select ${active ? 'active' : ''} ${className || ''}`}
+            onClick={() => setFocus(true)}
+        >
             <div className="selected-text input-group"
-                onClick={toggleOptions}
+                onClick={onToggleOptions}
             >
                 <div className="form-control">{ text }</div>
                 <div className="input-group-text">
@@ -69,7 +82,7 @@ export default function App({ className, value, options, onChange }) {
                                     onMouseEnter={() => setHover(index)}
                                     onClick={() => onClickValue(index)}
                                 >
-                                    { option.text !== undefined ? option.text : option }
+                                    { (option.text !== undefined ? option.text : option) || '\u00A0' }
                                 </li>
                             )
                         })

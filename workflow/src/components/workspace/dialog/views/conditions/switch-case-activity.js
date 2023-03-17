@@ -5,24 +5,23 @@ import { cases as caseValues } from '../../../../../lib/constants'
 
 export default function App({
     value, active, activity = null,
-    onActivate, onUpdateValue, onAddActivity, existsCaseValue
+    onActivate, onUpdateCaseValue, onAddActivity, existsCaseValue
 }) {
-    const [caseValue, setCaseValue] = useState(value)
+    const [caseValue, setCaseValue] = useState(value),
+        [focus, setFocus] = useState(false)
     let prevValue = value
 
     useEffect(() => {
-        if (!active) {
-            setCaseValue(prevValue)
-        }
+        if (!active) setCaseValue(prevValue)
         // eslint-disable-next-line
     }, [active])
 
     const onValueChange = value => {
-        if (!value) return alert('Please choose case key')
-        if (existsCaseValue(value)) return
+        if (!value) value = '(empty)'
+        if (existsCaseValue(value)) return setFocus(true)
         prevValue = value
         setCaseValue(value)
-        onUpdateValue(value)
+        onUpdateCaseValue(value)
     }
 
     return (
@@ -38,18 +37,18 @@ export default function App({
                         !value ?
                         <p className="m-0">Default</p>
                         :
-                        <div className="d-flex align-items-center">
+                        <div className={`d-flex align-items-center ${active ? 'mt-1' : ''}`}>
                             <span className="text-muted me-2">Case</span>
                             {
                                 active ?
-                                <ComboBox className="mt-1"
-                                    autoFocus={true} datalist={caseValues}
-                                    value={caseValue} onChange={onValueChange}
+                                <ComboBox autoFocus={true} forceFocus={focus}
+                                    datalist={caseValues}
+                                    value={caseValue}
+                                    onChange={onValueChange}
+                                    onForceFocused={() => setFocus(false)}
                                 />
                                 :
-                                <p className="m-0">
-                                    { caseValue }
-                                </p>
+                                <p className="m-0">{ caseValue }</p>
                             }
                         </div>
                     }
