@@ -1,26 +1,22 @@
-import React, { useRef, useState } from 'react'
+import React, { useState } from 'react'
+import ComboBox from '../../components/combo-box'
 import Activity from './switch-case-activity'
 import controls from '../../../../../lib/control-types'
+import { cases as caseValues } from '../../../../../lib/constants'
 
 export default function App({ data }) {
-    const caseRef = useRef(),
-        [expression, setExpression] = useState(data.expression),
-        [defaultCase, setDefaultCase] = useState(data.default),
+    const [expression, setExpression] = useState(data.expression),
+        [defaultActivity, setDefaultActivity] = useState(data.default),
         [cases, setCases] = useState(data.cases),
         [active, setActive] = useState(-1),
         [addNew, setAddNew] = useState(false)
-    
+
     const onExpressionChange = value => {
         data.UpdateExpression(value)
         setExpression(value)
     }
 
-    const onCaseKeyDown = e => {
-        if (e.keyCode === 13) caseRef.current.blur()
-    }
-
-    const onCaseBlur = e => {
-        const value = e.target.value
+    const onValueChange = value => {
         if (value) {
             if (existsCaseValue(value)) return
             data.AddNewCase(value)
@@ -65,7 +61,7 @@ export default function App({ data }) {
             }
         }
         data.AddActivity(which, newActivity)
-        if (!which) setDefaultCase(data.default)
+        if (!which) setDefaultActivity(data.default)
         else setCases(Array.from(data.cases))
     }
 
@@ -78,7 +74,7 @@ export default function App({ data }) {
                 />
             </div>
             <Activity active={active === 0}
-                activity={defaultCase}
+                activity={defaultActivity}
                 onActivate={() => setActive(0)}
                 onAddActivity={(where, type) => onAddActivity(0, where, type)}
             />
@@ -104,10 +100,9 @@ export default function App({ data }) {
                 :
                 <div className="d-flex align-items-center">
                     <label className="me-1">Case value</label>
-                    <input type="text" className="case-control"
-                        autoComplete="off" list="cases-value" autoFocus={true}
-                        ref={caseRef}
-                        onKeyDown={onCaseKeyDown} onBlur={onCaseBlur}
+                    <ComboBox className="mt-1"
+                        autoFocus={true} datalist={caseValues}
+                        onChange={onValueChange}
                     />
                 </div>
             }

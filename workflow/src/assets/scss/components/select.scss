@@ -1,0 +1,53 @@
+.custom-select {
+    position: relative;
+    .selected-text.input-group {
+        &:hover {
+            .form-control,
+            .input-group-text {
+                border-color: var(--form-control-hover-border) !important;
+            }
+        }
+        .form-control {
+            min-height: 20px;
+        }
+        .input-group-text {
+            padding: 0 .25rem !important;
+            background-color: var(--form-control-bg) !important;
+            border: 1px solid var(--form-control-border) !important;
+            transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
+            &:hover {
+                background-color: var(--body-bg) !important;
+            }
+        }
+    }
+    &.active {
+        ul.custom-select-options {
+            display: block;
+        }
+    }
+    ul.custom-select-options {
+        display: none;
+        position: absolute;
+        width: 100%;
+        padding: 0;
+        margin: 0;
+        border: 1px solid var(--form-control-border);
+        border-radius: 3px;
+        max-height: 200px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        z-index: 99999;
+        li:nth-of-type(2n) {
+            background-color: var(--form-control-option-even-bg);
+        }
+        li {
+            list-style: none;
+            padding: 0 .25rem;
+            background-color: var(--form-control-option-bg);
+            &:hover,
+            &.selected {
+                background-color: var(--form-control-option-hover-bg);
+            }
+        }
+    }
+}

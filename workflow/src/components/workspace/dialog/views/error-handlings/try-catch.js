@@ -71,7 +71,7 @@ export default function App({ data }) {
                 onActivate={() => setActive(0)}
                 onAddActivity={(where, type) => onAddActivity(0, where, type)}
             />
-            <p className="text-dark fw-bold m-0">Catches</p>
+            <p className="fw-bold m-0">Catches</p>
             <hr className="my-0" />
             {
                 catches.map((el, index) => (

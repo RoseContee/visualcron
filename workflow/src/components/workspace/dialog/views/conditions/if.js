@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import Select from '../../components/select'
 import BlockArea from '../../components/block-area'
 import controls from '../../../../../lib/control-types'
 import { operators, types } from '../../../../../lib/constants'
@@ -54,50 +55,36 @@ export default function App({ data }) {
     return (
         <div className="py-2">
             <div className="input-group mb-2">
-                <span className="input-group-text pe-1">Left operand:</span>
+                <span className="input-group-text me-1">Left operand:</span>
                 <input type="text" className="form-control"
                     value={leftOp} onChange={({ target: { value } }) => onChange('leftOp', value)}
                 />
-                <div className="input-group-text ps-1">
-                    <span className="button">
-                        <img src={IconVariables} className="icon" alt="Variables" />
-                    </span>
+                <div className="input-group-text button ms-1">
+                    <img src={IconVariables} className="icon" alt="Variables" />
                 </div>
             </div>
             <div className="input-group mb-2">
-                <span className="input-group-text pe-1">Operator:</span>
-                <select className="form-control"
-                    value={operator} onChange={({ target: { value } }) => onChange('operator', value)}
-                >
-                    {
-                        operators.map((el, index) => (
-                            <option key={index} value={el}>{ el }</option>
-                        ))
-                    }
-                </select>
+                <span className="input-group-text me-1">Operator:</span>
+                <Select className="form-control border-0 p-0"
+                    options={operators}
+                    value={operator} onChange={value => onChange('operator', value)}
+                />
             </div>
             <div className="input-group mb-2">
-                <span className="input-group-text pe-1">Right operand:</span>
+                <span className="input-group-text me-1">Right operand:</span>
                 <input type="text" className="form-control"
                     value={rightOp} onChange={({ target: { value } }) => onChange('rightOp', value)}
                 />
-                <div className="input-group-text ps-1">
-                    <span className="button">
-                        <img src={IconVariables} className="icon" alt="Variables" />
-                    </span>
+                <div className="input-group-text button ms-1">
+                    <img src={IconVariables} className="icon" alt="Variables" />
                 </div>
             </div>
             <div className="input-group mb-2">
-                <span className="input-group-text pe-1">Type:</span>
-                <select className="form-control"
-                    value={type} onChange={({ target: { value } }) => onChange('type', value)}
-                >
-                    {
-                        types.map((el, index) => (
-                            <option key={index} value={el}>{ el }</option>
-                        ))
-                    }
-                </select>
+                <span className="input-group-text me-1">Type:</span>
+                <Select className="form-control border-0 p-0"
+                    options={types}
+                    value={type} onChange={value => onChange('type', value)}
+                />
             </div>
             <div className={thenActivity || elseActivity ? 'd-flex' : 'row'}>
                 <BlockFlow hasChild={thenActivity || elseActivity}

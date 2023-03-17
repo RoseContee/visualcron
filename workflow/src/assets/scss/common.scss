@@ -7,12 +7,35 @@ body {
     -moz-osx-font-smoothing: grayscale;
     font-size: 12px;
     background-color: var(--body-bg);
-	  color: var(--body-text);
+    color: var(--body-text);
 }
 code {
     font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
+input:focus, input:focus-visible,
+select:focus, select:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
+hr {
+    border-color: var(--primary-border);
+    opacity: 1;
+}
 .icon {
     width: 16px;
     height: 16px;
+}
+.row {
+    --bs-gutter-x: .5rem;
+    --bs-gutter-y: 0;
+}
+.text-holder {
+    color: var(--text-muted);
+    font-style: italic;
+}
+.text-muted {
+    color: var(--text-muted) !important;
+}
+.border {
+    border-color: var(--primary-border) !important;
 }

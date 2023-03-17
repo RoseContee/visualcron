@@ -11,7 +11,7 @@ export default function App({ type, name, activity, active, onActivate, onUpdate
                 <div className="d-flex align-items-center justify-content-between"
                     onClick={() => !active && onActivate()}
                 >
-                    <span className={['Try', 'Finally'].includes(type) ? 'text-dark fw-bold' : ''}
+                    <span className={['Try', 'Finally'].includes(type) ? 'fw-bold' : ''}
                         title={!['Try', 'Finally'].includes(type) ? type : ''}
                     >
                         { type.split('.').pop() }

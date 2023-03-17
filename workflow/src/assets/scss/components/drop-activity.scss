@@ -1,0 +1,33 @@
+.drop-activity {
+    width: 100%;
+    text-align: center;
+    &.active {
+        .hover-area {
+            //transition: height .2s;
+            height: 3.5rem;
+        }
+        & > .bar-area {
+            background-color: var(--body-text);
+        }
+    }
+    .hover-area {
+        width: 100%;
+        height: 1.5rem;
+        color: var(--body-text);
+        margin-top: .5rem;
+        margin-bottom: .5rem;
+        overflow: hidden;
+        .bar-area {
+            background-color: var(--body-text);
+        }
+    }
+    .text-holder {
+        white-space: nowrap;
+        width: 100%;
+    }
+    .bar-area {
+        width: 100%;
+        padding-top: .25rem;
+        padding-bottom: .25rem;
+    }
+}

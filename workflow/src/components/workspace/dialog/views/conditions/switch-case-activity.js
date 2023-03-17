@@ -1,35 +1,28 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useState } from 'react'
+import ComboBox from '../../components/combo-box'
 import BlockArea from '../../components/block-area'
+import { cases as caseValues } from '../../../../../lib/constants'
 
 export default function App({
     value, active, activity = null,
     onActivate, onUpdateValue, onAddActivity, existsCaseValue
 }) {
-    const caseRef = useRef(),
-        [caseValue, setCaseValue] = useState(value),
-        [update, setUpdate] = useState(false)
+    const [caseValue, setCaseValue] = useState(value)
     let prevValue = value
 
     useEffect(() => {
         if (!active) {
             setCaseValue(prevValue)
-            setUpdate(false)
         }
         // eslint-disable-next-line
     }, [active])
 
-    const onKeyDown = e => {
-        if (e.keyCode === 13) caseRef.current.blur()
-    }
-
-    const onBlur = e => {
-        const value = e.target.value
+    const onValueChange = value => {
         if (!value) return alert('Please choose case key')
         if (existsCaseValue(value)) return
         prevValue = value
         setCaseValue(value)
         onUpdateValue(value)
-        setUpdate(false)
     }
 
     return (
@@ -48,17 +41,13 @@ export default function App({
                         <div className="d-flex align-items-center">
                             <span className="text-muted me-2">Case</span>
                             {
-                                update && active ?
-                                <input type="text" className="case-control"
-                                    autoComplete="off" list="cases-value" autoFocus={true}
-                                    ref={caseRef} value={caseValue}
-                                    onChange={({ target: { value } }) => setCaseValue(value)}
-                                    onKeyDown={onKeyDown} onBlur={onBlur}
+                                active ?
+                                <ComboBox className="mt-1"
+                                    autoFocus={true} datalist={caseValues}
+                                    value={caseValue} onChange={onValueChange}
                                 />
                                 :
-                                <p className="text-dark m-0" style={{minWidth: '158px'}}
-                                    onClick={() => active && setUpdate(true)}
-                                >
+                                <p className="m-0">
                                     { caseValue }
                                 </p>
                             }
