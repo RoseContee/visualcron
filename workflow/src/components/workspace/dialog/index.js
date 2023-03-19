@@ -18,7 +18,7 @@ import ContinueLoop from './views/loops/continue-loop'
 import Assign from './views/other/assign'
 import Sequence from './views/other/sequence'
 import Wait from './views/other/wait'
-// import store from '../../../store'
+import store from '../../../store'
 import { getDialogWidth } from '../../../lib/utils'
 
 import IconFailure from '../../../assets/images/icons/failure.png'
@@ -32,14 +32,21 @@ const views = {
 
 export default function App({ control, root }) {
     const name = control.constructor.name,
-        View = views[name], w = getDialogWidth(name)
+        View = views[name],
+        w = getDialogWidth(name),
+        parentErrorMsg = 'One or more children have validation errors or warnings.'
     const [collapsed, setCollapsed] = useState(control.collapsed),
-        [width, setWidth] = useState(!control.collapsed && w)
+        [width, setWidth] = useState(!control.collapsed && w),
+        [title, setTitle] = useState(control.title),
+        [editTitle, setEditTitle] = useState(false),
+        [error, setError] = useState(control.error || (control.errorChild ? parentErrorMsg : null))
 
     useEffect(() => {
         resizeLayout()
+        setTitle(control.title)
+        setError(control.error || (control.errorChild ? parentErrorMsg : null))
         // eslint-disable-next-line
-    }, [control])
+    }, [control.collapsed, control.title, control.error, control.errorChild])
 
     const resizeLayout = () => {
         setCollapsed(control.collapsed)
@@ -47,25 +54,31 @@ export default function App({ control, root }) {
     }
 
     const onDragStart = e => {
-        // e.dataTransfer.setData('control', name)
-        // e.dataTransfer.effectAllowed = 'copy'
-        // store.dispatch({
-        //     type: 'drag/Start',
-        //     payload: 'dialog'
-        // })
+        store.dispatch({
+            type: 'drag/Start',
+            payload: 'dialog'
+        })
+        e.dataTransfer.setData('dragging', control.index)
+        e.dataTransfer.effectAllowed = 'copy'
     }
 
     const onDragEnd = e => {
-        // e.dataTransfer.clearData('control')
-        // e.dataTransfer.effectAllowed = 'none'
-        // e.dataTransfer.dropEffect = 'none'
-        // store.dispatch({
-        //     type: 'drag/End'
-        // })
+        store.dispatch({
+            type: 'drag/End'
+        })
+        e.dataTransfer.clearData('dragging')
+        e.dataTransfer.effectAllowed = 'none'
+        e.dataTransfer.dropEffect = 'none'
     }
 
-    const toggleCollapse = () => {
-        control.toggleCollapse()
+    const onTitleChange = e => {
+        const title = e.target.value
+        control.UpdateTitle(title)
+        setTitle(title)
+    }
+
+    const onToggleCollapse = () => {
+        control.ToggleCollapse()
         resizeLayout()
     }
 
@@ -75,25 +88,35 @@ export default function App({ control, root }) {
 
     return (
         <div className={`dialog ${collapsed ? 'collapsed' : ''} ${control.data === false ? 'empty' : ''}`}
+            dialog={control.index}
             draggable={!root}
             style={{minWidth: width}}
             onDragStart={e => !root && onDragStart(e)}
             onDragEnd={e => !root && onDragEnd(e)}
         >
             <div className="dialog-header">
-                <div className="dialog-title">
+                <div className="dialog-title" title={`Type:   ${name}\nName: ${title}`}>
                     <img src={control.icon} className="icon" alt="Sequence" />
-                    { control.title }
+                    {
+                        editTitle ?
+                        <input type="text" className="form-control"
+                            autoFocus={true}
+                            value={title} onChange={onTitleChange}
+                            onBlur={() => setEditTitle(false)}
+                        />
+                        :
+                        <span onClick={() => setEditTitle(true)}>{ title }</span>
+                    }
                 </div>
                 <div className="dialog-toolbox">
                     {
-                        control.error &&
-                        <img src={IconFailure} className="icon" alt="Failure" title={control.error} />
+                        error &&
+                        <img src={IconFailure} className="icon" alt="Failure" title={error} />
                     }
                     {
                         control.data !== false && !root &&
                         <span className="dialog-tool" title={collapsed ? 'Expand' : 'Collapse'}
-                            onClick={toggleCollapse}
+                            onClick={onToggleCollapse}
                         >
                             <FontAwesomeIcon icon={collapsed ? faAnglesDown : faAnglesUp} />
                         </span>

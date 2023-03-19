@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import Select from '../../components/select'
 import BlockArea from '../../components/block-area'
-import controls from '../../../../../lib/control-types'
 import { operators, types } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/images/icons/variables.png'
@@ -33,21 +32,8 @@ export default function App({ data }) {
         else if (which === 'type') setType(value)
     }
 
-    const onAddActivity = (which, where, type) => {
-        const control = new controls[type](),
-            activity = data[which]
-        let newActivity = control
-        if (activity) {
-            newActivity = new controls['Sequence']()
-            if (!where) {
-                newActivity.AddActivity(0, control)
-                newActivity.AddActivity(1, activity)
-            } else {
-                newActivity.AddActivity(0, activity)
-                newActivity.AddActivity(1, control)
-            }
-        }
-        data.AddActivity(which, newActivity)
+    const onAddActivity = (which, where, control) => {
+        data.AddActivity(which, where, control)
         if (which === 'then') setThenActivity(data.then)
         else setElseActivity(data.else)
     }
@@ -89,11 +75,11 @@ export default function App({ data }) {
             <div className={thenActivity || elseActivity ? 'd-flex' : 'row'}>
                 <BlockFlow hasChild={thenActivity || elseActivity}
                     title="Then" activity={thenActivity}
-                    onAdd={(where, type) => onAddActivity('then', where, type)}
+                    onAdd={(where, control) => onAddActivity('then', where, control)}
                 />
                 <BlockFlow hasChild={thenActivity || elseActivity}
                     title="Else" activity={elseActivity}
-                    onAdd={(where, type) => onAddActivity('else', where, type)}
+                    onAdd={(where, control) => onAddActivity('else', where, control)}
                 />
             </div>
         </div>

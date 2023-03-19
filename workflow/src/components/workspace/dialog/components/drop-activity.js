@@ -2,11 +2,9 @@ import React, { useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 import store from '../../../../store'
+import controls from '../../../../lib/control-types'
 
-export default function App({
-    className, style, hover = true, label, placeholder, bar,
-    onAdd
-}) {
+export default function App({className, style, hover = true, label, placeholder, bar, onAdd}) {
     const [hovered, setHovered] = useState(false)
 
     const onDragOver = e => {
@@ -22,16 +20,27 @@ export default function App({
 
     const onDrop = e => {
         e.preventDefault()
-        const control = e.dataTransfer.getData('control')
-        if (control) onAdd(control)
         setHovered(false)
+        const state = store.getState(),
+            source = state.drag.source
+        if (onAdd && source) {
+            const type = e.dataTransfer.getData('dragging')
+            if (source === 'controlbox') {
+                onAdd(new controls[type](state.control.index))
+                store.dispatch({
+                    type: 'control/IncreaseIndex'
+                })
+            } else if (source === 'dialog') {
+                console.log(type)
+                //onAdd()
+            }
+        }
     }
 
     return (
         <div className={`drop-activity ${hovered ? 'active' : ''} ${className || ''}`}
             style={style || {}}
-            onDragOver={onDragOver} onDragLeave={onDragLeave}
-            onDrop={onDrop}
+            onDragOver={onDragOver} onDragLeave={onDragLeave} onDrop={onDrop}
         >
             {
                 !bar && hover &&
@@ -43,9 +52,7 @@ export default function App({
             }
             {
                 !bar && label &&
-                <div className="text-holder">
-                    { placeholder || 'Drop activity here' }
-                </div>
+                <div className="text-holder">{ placeholder || 'Drop activity here' }</div>
             }
             {
                 bar &&

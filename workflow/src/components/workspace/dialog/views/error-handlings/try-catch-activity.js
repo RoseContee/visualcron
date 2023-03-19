@@ -11,7 +11,7 @@ export default function App({ type, name, activity, active, onActivate, onUpdate
                 : ''
             }>
                 <div className={`d-flex align-items-center justify-content-between ${active ? 'pt-1' : ''}`}
-                    onClick={() => !active && onActivate()}
+                    onClick={() => !active && onActivate && onActivate()}
                 >
                     <span className={['Try', 'Finally'].includes(type) ? 'fw-bold' : ''}
                         title={!['Try', 'Finally'].includes(type) ? type : ''}
@@ -25,7 +25,7 @@ export default function App({ type, name, activity, active, onActivate, onUpdate
                             <div className="input-group">
                                 <input type="text" className="form-control"
                                     value={name}
-                                    onChange={e => onUpdateName(e.target.value)}
+                                    onChange={e => onUpdateName && onUpdateName(e.target.value)}
                                 />
                                 <div className="input-group-text form-button ms-1">
                                     <img src={IconVariables} className="icon" alt="Variables" />

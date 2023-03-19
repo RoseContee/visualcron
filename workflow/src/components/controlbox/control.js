@@ -2,31 +2,31 @@ import React from 'react'
 import store from '../../store'
 import controls from '../../lib/control-types'
 
-export default function App({ name }) {
-    const control = new controls[name]()
+export default function App({ type }) {
+    const control = new controls[type]()
 
     const onDragStart = e => {
-        e.dataTransfer.setData('control', name)
-        e.dataTransfer.effectAllowed = 'copy'
         store.dispatch({
             type: 'drag/Start',
             payload: 'controlbox'
         })
+        e.dataTransfer.setData('dragging', type)
+        e.dataTransfer.effectAllowed = 'copy'
     }
 
     const onDragEnd = e => {
-        e.dataTransfer.clearData('control')
-        e.dataTransfer.effectAllowed = 'none'
-        e.dataTransfer.dropEffect = 'none'
         store.dispatch({
             type: 'drag/End'
         })
+        e.dataTransfer.clearData('dragging')
+        e.dataTransfer.effectAllowed = 'none'
+        e.dataTransfer.dropEffect = 'none'
     }
 
     return (
         <li>
-            <p className="control-item" draggable
-                onDragStart={onDragStart} onDragEnd={onDragEnd}
+            <p className="control-item" title={control.tooltip}
+                draggable onDragStart={onDragStart} onDragEnd={onDragEnd}
             >
                 <img src={control.icon} className="icon" alt={control.title} />
                 { control.title }

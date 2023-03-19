@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import ComboBox from '../../components/combo-box'
 import Activity from './switch-case-activity'
-import controls from '../../../../../lib/control-types'
 import { cases as caseValues } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/images/icons/variables.png'
@@ -46,22 +45,8 @@ export default function App({ data }) {
         setCases(Array.from(data.cases))
     }
 
-    const onAddActivity = (which, where, type) => {
-        const control = new controls[type](),
-            activity = !which ? data.default
-                        : data.cases[which - 1].activity
-        let newActivity = control
-        if (activity) {
-            newActivity = new controls['Sequence']()
-            if (!where) {
-                newActivity.AddActivity(0, control)
-                newActivity.AddActivity(1, activity)
-            } else {
-                newActivity.AddActivity(0, activity)
-                newActivity.AddActivity(1, control)
-            }
-        }
-        data.AddActivity(which, newActivity)
+    const onAddActivity = (which, where, control) => {
+        data.AddActivity(which, where, control)
         if (!which) setDefaultActivity(data.default)
         else setCases(Array.from(data.cases))
     }
@@ -80,7 +65,7 @@ export default function App({ data }) {
             <Activity active={activeCase === 0}
                 activity={defaultActivity}
                 onActivate={() => setActiveCase(0)}
-                onAddActivity={(where, type) => onAddActivity(0, where, type)}
+                onAddActivity={(where, control) => onAddActivity(0, where, control)}
             />
             {
                 cases.map((el, index) => (
@@ -89,7 +74,7 @@ export default function App({ data }) {
                         activity={el.activity}
                         onActivate={() => setActiveCase(index + 1)}
                         onUpdateCaseValue={value => onUpdateCaseValue(index, value)}
-                        onAddActivity={(where, type) => onAddActivity(index + 1, where, type)}
+                        onAddActivity={(where, control) => onAddActivity(index + 1, where, control)}
                         existsCaseValue={value => existsCaseValue(value, index + 1)}
                     />
                 ))

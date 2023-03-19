@@ -2,7 +2,6 @@ import React, { useEffect, useState } from 'react'
 import Select from '../../components/select'
 import Activity from './try-catch-activity'
 import { exceptions as Exceptions } from '../../../../../lib/constants'
-import controls from '../../../../../lib/control-types'
 
 export default function App({ data }) {
     const [tryActivity, setTryActivity] = useState(data.try),
@@ -39,23 +38,8 @@ export default function App({ data }) {
         setCatches(Array.from(data.catches))
     }
 
-    const onAddActivity = (which, where, type) => {
-        const control = new controls[type](),
-            activity = !which ? data.try
-                        : which === data.catches.length + 1 ? data.finally
-                        : data.catches[which - 1].activity
-        let newActivity = control
-        if (activity) {
-            newActivity = new controls['Sequence']()
-            if (!where) {
-                newActivity.AddActivity(0, control)
-                newActivity.AddActivity(1, activity)
-            } else {
-                newActivity.AddActivity(0, activity)
-                newActivity.AddActivity(1, control)
-            }
-        }
-        data.AddActivity(which, newActivity)
+    const onAddActivity = (which, where, control) => {
+        data.AddActivity(which, where, control)
         if (!which) setTryActivity(data.try)
         else if (which === data.catches.length + 1) setFinallyActivity(data.finally)
         else setCatches(Array.from(data.catches))
@@ -67,7 +51,7 @@ export default function App({ data }) {
                 active={active === 0}
                 activity={tryActivity}
                 onActivate={() => setActive(0)}
-                onAddActivity={(where, type) => onAddActivity(0, where, type)}
+                onAddActivity={(where, control) => onAddActivity(0, where, control)}
             />
             <p className="fw-bold m-0">Catches</p>
             <hr className="my-0" />
@@ -78,7 +62,7 @@ export default function App({ data }) {
                         activity={el.activity}
                         onActivate={() => setActive(index + 1)}
                         onUpdateName={name => onUpdateExceptionName(index, name)}
-                        onAddActivity={(where, type) => onAddActivity(index + 1, where, type)}
+                        onAddActivity={(where, control) => onAddActivity(index + 1, where, control)}
                     />
                 ))
             }
@@ -105,7 +89,7 @@ export default function App({ data }) {
                 active={active === catches.length + 1}
                 activity={finallyActivity}
                 onActivate={() => setActive(catches.length + 1)}
-                onAddActivity={(where, type) => onAddActivity(catches.length + 1, where, type)}
+                onAddActivity={(where, control) => onAddActivity(catches.length + 1, where, control)}
             />
         </>
     )

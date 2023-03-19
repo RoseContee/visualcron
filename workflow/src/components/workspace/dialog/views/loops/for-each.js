@@ -1,7 +1,6 @@
 import React, { useState } from 'react'
 import Select from '../../components/select'
 import BlockArea from '../../components/block-area'
-import controls from '../../../../../lib/control-types'
 import { fieldSeparators, lineBreaks } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/images/icons/variables.png'
@@ -25,21 +24,8 @@ export default function App({ data }) {
         else if (which === 'startRow') setStartRow(value)
     }
 
-    const onAddActivity = (where, type) => {
-        const control = new controls[type](),
-            activity = data.body
-        let newActivity = control
-        if (activity) {
-            newActivity = new controls['Sequence']()
-            if (!where) {
-                newActivity.AddActivity(0, control)
-                newActivity.AddActivity(1, activity)
-            } else {
-                newActivity.AddActivity(0, activity)
-                newActivity.AddActivity(1, control)
-            }
-        }
-        data.AddActivity(newActivity)
+    const onAddActivity = (where, control) => {
+        data.AddActivity(where, control)
         setBodyActivity(data.body)
     }
     

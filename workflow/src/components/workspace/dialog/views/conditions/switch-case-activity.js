@@ -18,10 +18,10 @@ export default function App({
 
     const onValueChange = value => {
         if (!value) value = '(empty)'
-        if (existsCaseValue(value)) return setFocus(true)
+        if (existsCaseValue && existsCaseValue(value)) return setFocus(true)
         prevValue = value
         setCaseValue(value)
-        onUpdateCaseValue(value)
+        if (onUpdateCaseValue) onUpdateCaseValue(value)
     }
 
     return (
@@ -31,7 +31,7 @@ export default function App({
                 : ''
             }>
                 <div className="d-flex align-items-center justify-content-between"
-                    onClick={() => !active && onActivate()}
+                    onClick={() => !active && onActivate && onActivate()}
                 >
                     {
                         !value ?

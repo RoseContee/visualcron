@@ -14,7 +14,7 @@ export default function App({ title, controls }) {
             <ul className="controls-list">
                 {
                     controls.map((el, index) => (
-                        <Control key={index} name={el} />
+                        <Control key={index} type={el} />
                     ))
                 }
             </ul>

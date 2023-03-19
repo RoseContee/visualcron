@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
-import controls from '../../../../../lib/control-types'
 
 export default function App({ data, onChildChange }) {
     const [activities, setActivites] = useState(data.activities)
@@ -13,18 +12,11 @@ export default function App({ data, onChildChange }) {
 
     const updateState = () => {
         setActivites(Array.from(data.activities))
-        onChildChange(data.activities.length)
+        if (onChildChange) onChildChange(data.activities.length)
     }
 
-    const onAdd = (index, type) => {
-        const control = new controls[type]()
-        let activity = control
-        if (['Label', 'GoTo'].includes(type)) {
-            control.setError(false)
-            activity = new controls['Flow']()
-            activity.AddActivity(0, control)
-        }
-        data.AddActivity(index, activity)
+    const onAdd = (index, control) => {
+        data.AddActivity(index, control)
         updateState()
     }
 
