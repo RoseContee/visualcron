@@ -26,7 +26,7 @@ export default function App({ data }) {
             <div className="row">
                 <div className="col-6">
                     <div className="input-group mb-2">
-                        <span className="input-group-text me-1">For X:</span>
+                        <span className="input-group-text w-20">For X:</span>
                         <input type="text" className="form-control"
                             value={x} onChange={e => onChange('x', e.target.value)}
                         />
@@ -37,7 +37,7 @@ export default function App({ data }) {
                 </div>
                 <div className="col-6">
                     <div className="input-group mb-2">
-                        <span className="input-group-text me-1">For Y:</span>
+                        <span className="input-group-text w-20">For Y:</span>
                         <input type="text" className="form-control"
                             value={y} onChange={e => onChange('y', e.target.value)}
                         />
@@ -50,7 +50,7 @@ export default function App({ data }) {
             <div className="row">
                 <div className="col-6">
                     <div className="input-group mb-2">
-                        <span className="input-group-text me-1">Step:</span>
+                        <span className="input-group-text w-20">Step:</span>
                         <input type="text" className="form-control"
                             value={step} onChange={e => onChange('step', e.target.value)}
                         />

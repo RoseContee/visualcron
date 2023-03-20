@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 import store from '../../../../store'
-import controls from '../../../../lib/control-types'
+import { newControl } from '../../../../lib/utils'
 
 export default function App({className, style, hover = true, label, placeholder, bar, onAdd}) {
     const [hovered, setHovered] = useState(false)
@@ -26,10 +26,7 @@ export default function App({className, style, hover = true, label, placeholder,
         if (onAdd && source) {
             const type = e.dataTransfer.getData('dragging')
             if (source === 'controlbox') {
-                onAdd(new controls[type](state.control.index))
-                store.dispatch({
-                    type: 'control/IncreaseIndex'
-                })
+                onAdd(newControl(type))
             } else if (source === 'dialog') {
                 console.log(type)
                 //onAdd()

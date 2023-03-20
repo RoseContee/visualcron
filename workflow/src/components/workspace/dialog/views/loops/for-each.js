@@ -31,45 +31,69 @@ export default function App({ data }) {
     
     return (
         <div className="py-2">
-            <div className="input-group mb-2">
-                <span className="input-group-text me-1">For each row x in:</span>
-                <input type="text" className="form-control"
-                    value={x} onChange={e => onChange('x', e.target.value)}
-                />
-                <div className="input-group-text form-button ms-1">
-                    <img src={IconVariables} className="icon" alt="Variables" />
+            <div className="row">
+                <div className="col-6">
+                    <div className="input-group mb-2">
+                        <span className="input-group-text w-40">For each row x in:</span>
+                        <input type="text" className="form-control"
+                            value={x} onChange={e => onChange('x', e.target.value)}
+                        />
+                        <div className="input-group-text form-button ms-1">
+                            <img src={IconVariables} className="icon" alt="Variables" />
+                        </div>
+                    </div>
                 </div>
-                <div className="input-group-text mx-2">Use column:</div>
-                <input type="text" className="form-control"
-                    value={column} onChange={e => onChange('column', e.target.value)}
-                />
-            </div>
-            <div className="input-group mb-2">
-                <span className="input-group-text me-1">Field separator:</span>
-                <Select className="form-control border-0 p-0"
-                    options={fieldSeparators}
-                    value={fieldSeparator} onChange={value => onChange('fieldSeparator', value)}
-                />
-                <div className="input-group-text mx-2">Text qualifier:</div>
-                <input type="text" className="form-control"
-                    value={textQualifier} onChange={e => onChange('textQualifier', e.target.value)}
-                />
-                <div className="input-group-text form-button ms-1">
-                    <img src={IconVariables} className="icon" alt="Variables" />
+                <div className="col-6">
+                    <div className="input-group mb-2">
+                        <div className="input-group-text w-40">Use column:</div>
+                        <input type="text" className="form-control"
+                            value={column} onChange={e => onChange('column', e.target.value)}
+                        />
+                    </div>
                 </div>
             </div>
-            <div className="input-group mb-2">
-                <span className="input-group-text pe-1">Line break:</span>
-                <Select className="form-control border-0 p-0"
-                    options={lineBreaks}
-                    value={lineBreak} onChange={value => onChange('lineBreak', value)}
-                />
-                <div className="input-group-text mx-2">Start row:</div>
-                <input type="text" className="form-control"
-                    value={startRow} onChange={e => onChange('startRow', e.target.value)}
-                />
-                <div className="input-group-text form-button ms-1">
-                    <img src={IconVariables} className="icon" alt="Variables" />
+            <div className="row">
+                <div className="col-6">
+                    <div className="input-group mb-2">
+                        <span className="input-group-text w-40">Field separator:</span>
+                        <Select className="form-control border-0 p-0"
+                            options={fieldSeparators}
+                            value={fieldSeparator} onChange={value => onChange('fieldSeparator', value)}
+                        />
+                    </div>
+                </div>
+                <div className="col-6">
+                    <div className="input-group mb-2">
+                        <div className="input-group-text w-40">Text qualifier:</div>
+                        <input type="text" className="form-control"
+                            value={textQualifier} onChange={e => onChange('textQualifier', e.target.value)}
+                        />
+                        <div className="input-group-text form-button ms-1">
+                            <img src={IconVariables} className="icon" alt="Variables" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div className="row">
+                <div className="col-6">
+                    <div className="input-group mb-2">
+                        <span className="input-group-text w-40">Line break:</span>
+                        <Select className="form-control border-0 p-0"
+                            options={lineBreaks}
+                            value={lineBreak} onChange={value => onChange('lineBreak', value)}
+                        />
+                    </div>
+                </div>
+                <div className="col-6">
+                    <div className="input-group mb-2">
+                        <div className="input-group-text w-40">Start row:</div>
+                        <input type="text" className="form-control"
+                            value={startRow} onChange={e => onChange('startRow', e.target.value)}
+                        />
+                        <div className="input-group-text form-button ms-1">
+                            <img src={IconVariables} className="icon" alt="Variables" />
+                        </div>
+                    </div>
                 </div>
             </div>
             <p className="mb-2">Body:</p>

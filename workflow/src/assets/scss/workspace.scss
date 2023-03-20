@@ -42,6 +42,9 @@
                         margin-right: .25rem;
                         pointer-events: none;
                     }
+                    span {
+                        min-width: 100px;
+                    }
                 }
                 .dialog-toolbox {
                     padding-left: .25rem;
@@ -61,7 +64,10 @@
                     display: flex;
                     align-items: center;
                     justify-content: center;
-                    border: 1px solid var(--form-control-bg);
+                    border: 1px solid var(--primary-border);
+                    &:hover {
+                        border-color: var(--form-control-hover-border);
+                    }
                 }
             }
         }

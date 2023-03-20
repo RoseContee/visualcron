@@ -1,3 +1,6 @@
+import store from '../store'
+import { newControl } from './utils'
+
 import IconIf from '../assets/images/icons/controls/if.png'
 import IconSwitch from '../assets/images/icons/controls/switch.png'
 import IconTryCatch from '../assets/images/icons/controls/try-catch.png'
@@ -29,53 +32,167 @@ class Base {
     ToggleCollapse() {
         this.collapsed = !this.collapsed
     }
-    AddActivityInBlockArea(where, control, oldActivity) {
+    AddNewActivity(which, control, where, oldActivity) {
+        //Old Parent
+        this.AdjustParentError(control.parent, -(control.errorChild + (control.error ? 1 : 0)))
+        this.CheckError(control.parent)
+        //Old Parent
+
         let newActivity = control
         if (oldActivity) {
-            newActivity = new Sequence()
-            if (!where) {
-                newActivity.AddActivity(0, control)
-                newActivity.AddActivity(1, oldActivity)
-            } else {
-                newActivity.AddActivity(0, oldActivity)
-                newActivity.AddActivity(1, control)
-            }
+            newActivity = newControl('Sequence')
+            control.parent = newActivity
+            if (where) newActivity.data.activities.push(oldActivity, control)
+            else newActivity.data.activities.push(control, oldActivity)
+            newActivity.errorChild = oldActivity.errorChild + (oldActivity.error ? 1 : 0)
+        } else if (this.constructor.name === 'Sequence'
+            && ['Label', 'GoTo'].includes(control.constructor.name)
+        ) {
+            newActivity = newControl('Flow')
+            control.parent = newActivity
+            newActivity.data.activities.push(control)
         }
         newActivity.parent = this
-        this.CheckError(newActivity)
-        return newActivity
+        const type = this.constructor.name
+        if (type === 'If') {
+            this.data[which] = newActivity
+        } else if (type === 'Switch') {
+            if (!which) this.data.default = newActivity
+            else this.data.cases[which - 1].activity = newActivity
+        } else if (type === 'TryCatch') {
+            if (!which) this.data.try = newActivity
+            else if (which === this.data.catches.length + 1) this.data.finally = newActivity
+            else this.data.catches[which - 1].activity = newActivity
+        } else if (['While', 'DoWhile', 'For', 'ForEach'].includes(type)) {
+            this.data.body = newActivity
+        } else if (['Flow', 'Sequence'].includes(type)) {
+            this.data.activities.splice(which, 0, newActivity)
+        }
+
+        //New Parent
+        this.AdjustParentError(control.parent, control.errorChild)
+        this.CheckError(control.parent)
+        this.CheckError(control)
+        //New Parent
+
+        store.dispatch({
+            type: 'control/Rendering'
+        })
     }
     CheckError(control) {
-        const type = control.constructor.name
+        if (!control) return
+        const type = control.constructor.name, oldError = control.error
+        let node = control.parent
         if (type === 'TryCatch') {
-            if (!control.data.finally && !control.data.catches.length) {
-                control.SetError(`Catch or Finally excepted for TryCatch activity '${control.title}'.`)
-            }
+            control.error = (control.data.finally || control.data.catches.length) ? false
+                    : `Catch or Finally excepted for TryCatch activity '${control.title}'.`
         } else if (type === 'Rethrow') {
-            control.SetError(`Rethrow activity '${control.title}' must be the child of a Catch handler of a TryCatch activity.`)
+            let error = true
+            while (node && node.constructor.name !== 'TryCatch') {
+                node = node.parent
+            }
+            if (node) {
+                for (let i = 0; i < node.data.catches.length; i++) {
+                    if (node.data.catches[i].activity
+                        && node.data.catches[i].activity.SearchControl(control.index)
+                    ) {
+                        error = false
+                        break
+                    }
+                }
+            }
+            control.error = !error ? false
+                    : `Rethrow activity '${control.title}' must be the child of a Catch handler of a TryCatch activity.`
         } else if (type === 'Throw') {
-            control.SetError(`Value for a required activity argument 'Exception' was not supplied.`)
+            control.error = `Value for a required activity argument 'Exception' was not supplied.`
         } else if (type === 'Label') {
-            if (control.parent.constructor.name !== 'Flow') {
-                control.SetError('GotoLabel has to be inside a Flow action.')
+            while (node && node.constructor.name !== 'Flow') {
+                node = node.parent
             }
+            control.error = node ? false
+                    : 'GotoLabel has to be inside a Flow action.'
         } else if (type === 'GoTo') {
-            if (control.parent.constructor.name !== 'Flow') {
-                control.SetError('GoTo has to be inside a Flow action.')
+            while (node && node.constructor.name !== 'Flow') {
+                node = node.parent
             }
+            control.error = node ? false
+                    : 'GoTo has to be inside a Flow action.'
         } else if (type === 'EndLoop') {
-            control.SetError('EndLoop has to be inside a Loop (While, DoWhile, For, ForEach, GetFiles) action.')
+            while (node && !['While', 'DoWhile', 'For', 'ForEach', 'GetFiles'].includes(node.constructor.name)) {
+                node = node.parent
+            }
+            control.error = node ? false
+                    : 'EndLoop has to be inside a Loop (While, DoWhile, For, ForEach, GetFiles) action.'
         } else if (type === 'ContinueLoop') {
-            control.SetError('ContinueLoop has to be inside a Loop (While, DoWhile, For, ForEach, GetFiles) action.')
+            while (node && !['While', 'DoWhile', 'For', 'ForEach', 'GetFiles'].includes(node.constructor.name)) {
+                node = node.parent
+            }
+            control.error = node ? false
+                    : 'ContinueLoop has to be inside a Loop (While, DoWhile, For, ForEach, GetFiles) action.'
+        }
+        this.AdjustParentError(
+            control.parent,
+            control.error && !oldError ? 1
+            : !control.error && oldError ? -1
+            : 0
+        )
+    }
+    AdjustParentError(node, number) {
+        while (node) {
+            node.errorChild += number
+            node = node.parent
         }
     }
-    SetError(error) {
-        this.error = error
-        let control = this
-        while ((control = control.parent)) {
-            if (error) control.errorChild++
-            else control.errorChild--
+    GetMinWidth() {
+        const type = this.constructor.name
+        return type === 'If' ? 200 //300
+            : type === 'Switch' ? 400 //450
+            : type === 'TryCatch' ? 400
+            : type === 'While' ? 200 //300
+            : type === 'DoWhile' ? 200 //300
+            : type === 'For' ? 200 //360
+            : type === 'ForEach' ? 200 //340
+            : type === 'Flow' ? 320
+            : type === 'Assign' ? 200 //240
+            : null
+    }
+    SearchControl(index) {
+        if (this.index === index) return this
+        const type = this.constructor.name, data = this.data
+        let control, i
+        if (type === 'If') {
+            if (data.then && (control = data.then.SearchControl(index))) return control
+            if (data.else && (control = data.else.SearchControl(index))) return control
+        } else if (type === 'Switch') {
+            if (data.default && (control = data.default.SearchControl(index))) return control
+            for (i = 0; i < data.cases.length; i++) {
+                if (data.cases[i].activity && (control = data.cases[i].activity.SearchControl(index))) {
+                    return control
+                }
+            }
+        } else if (type === 'TryCatch') {
+            if (data.try && (control = data.try.SearchControl(index))) return control
+            for (i = 0; i < data.catches.length; i++) {
+                if (data.catches[i].activity && (control = data.catches[i].activity.SearchControl(index))) {
+                    return control
+                }
+            }
+            if (data.finally && (control = data.finally.SearchControl(index))) return control
+        } else if (['While', 'DoWhile', 'For', 'ForEach'].includes(type)) {
+            if (data.body && (control = data.body.SearchControl(index))) return control
+        } else if (['Flow', 'Sequence'].includes(type)) {
+            for (i = 0; i < data.activities.length; i++) {
+                if (data.activities[i] && (control = data.activities[i].SearchControl(index))) {
+                    return control
+                }
+            }
+        } else if (
+            [
+                'Throw', 'Rethrow', 'Label', 'GoTo', 'EndLoop', 'ContinueLoop', 'Assign', 'Wait'
+            ].includes(type)
+        ) {
         }
+        return null
     }
 }
 class If extends Base {
@@ -99,7 +216,7 @@ class If extends Base {
         this.data[which] = value
     }
     AddActivity(which, where, control) {
-        this.data[which] = this.AddActivityInBlockArea(where, control, this.data[which])
+        this.AddNewActivity(which, control, where, this.data[which])
     }
 }
 class Switch extends Base {
@@ -132,10 +249,8 @@ class Switch extends Base {
     }
     AddActivity(which, where, control) {
         const activity = !which ? this.data.default
-                        : this.data.cases[which - 1].activity,
-            newActivity = this.AddActivityInBlockArea(where, control, activity)
-        if (!which) this.data.default = newActivity
-        else this.data.cases[which - 1].activity = newActivity
+                    : this.data.cases[which - 1].activity
+        this.AddNewActivity(which, control, where, activity)
     }
 }
 class TryCatch extends Base {
@@ -165,15 +280,9 @@ class TryCatch extends Base {
     }
     AddActivity(which, where, control) {
         const activity = !which ? this.data.try
-                        : which === this.data.catches.length + 1 ? this.data.finally
-                        : this.data.catches[which - 1].activity,
-            newActivity = this.AddActivityInBlockArea(where, control, activity)
-        if (which && !this.data.finally && !this.data.catches.length) {
-            this.SetError(false)
-        }
-        if (!which) this.data.try = newActivity
-        else if (which === this.data.catches.length + 1) this.data.finally = newActivity
-        else this.data.catches[which - 1].activity = newActivity
+                    : which === this.data.catches.length + 1 ? this.data.finally
+                    : this.data.catches[which - 1].activity
+        this.AddNewActivity(which, control, where, activity)
     }
 }
 class Rethrow extends Base {
@@ -214,7 +323,7 @@ class While extends Base {
         this.data[which] = value
     }
     AddActivity(where, control) {
-        this.data.body = this.AddActivityInBlockArea(where, control, this.data.body)
+        this.AddNewActivity(null, control, where, this.data.body)
     }
 }
 class DoWhile extends Base {
@@ -234,7 +343,7 @@ class DoWhile extends Base {
         }
     }
     AddActivity(where, control) {
-        this.data.body = this.AddActivityInBlockArea(where, control, this.data.body)
+        this.AddNewActivity(null, control, where, this.data.body)
     }
     UpdateValue(which, value) {
         this.data[which] = value
@@ -259,7 +368,7 @@ class For extends Base {
         this.data[which] = value
     }
     AddActivity(where, control) {
-        this.data.body = this.AddActivityInBlockArea(where, control, this.data.body)
+        this.AddNewActivity(null, control, where, this.data.body)
     }
 }
 class ForEach extends Base {
@@ -284,7 +393,7 @@ class ForEach extends Base {
         this.data[which] = value
     }
     AddActivity(where, control) {
-        this.data.body = this.AddActivityInBlockArea(where, control, this.data.body)
+        this.AddNewActivity(null, control, where, this.data.body)
     }
 }
 class Flow extends Base {
@@ -299,9 +408,7 @@ class Flow extends Base {
         }
     }
     AddActivity(index, control) {
-        control.parent = this
-        this.CheckError(control)
-        this.data.activities.splice(index, 0, control)
+        this.AddNewActivity(index, control)
     }
 }
 class Label extends Base {
@@ -367,14 +474,7 @@ class Sequence extends Base {
         }
     }
     AddActivity(index, control) {
-        let activity = control
-        if (['Label', 'GoTo'].includes(control.constructor.name)) {
-            activity = new Flow()
-            activity.AddActivity(0, control)
-        }
-        activity.parent = this
-        this.CheckError(activity)
-        this.data.activities.splice(index, 0, activity)
+        this.AddNewActivity(index, control)
     }
 }
 class Wait extends Base {

@@ -1,12 +1,10 @@
-export const getDialogWidth = dialog => {
-    return dialog === 'If' ? 200 //300
-        : dialog === 'Switch' ? 400 //450
-        : dialog === 'TryCatch' ? 400
-        : dialog === 'While' ? 200 //300
-        : dialog === 'DoWhile' ? 200 //300
-        : dialog === 'For' ? 200 //360
-        : dialog === 'ForEach' ? 200 //340
-        : dialog === 'Flow' ? 320
-        : dialog === 'Assign' ? 200 //240
-        : null
+import controls from './control-types'
+import store from '../store'
+
+export const newControl = type => {
+    const control = new controls[type](store.getState().control.index)
+    store.dispatch({
+        type: 'control/IncreaseIndex'
+    })
+    return control
 }

@@ -17,25 +17,25 @@ export default function App({ data }) {
     return (
         <>
             <div className="input-group mb-2">
-                <span className="input-group-text w-50 pe-1">Hours:</span>
+                <span className="input-group-text w-35">Hours:</span>
                 <input type="text" className="form-control"
                     value={hours} onChange={e => onChange('hours', e.target.value)}
                 />
             </div>
             <div className="input-group mb-2">
-                <span className="input-group-text w-50 pe-1">Minutes:</span>
+                <span className="input-group-text w-35">Minutes:</span>
                 <input type="text" className="form-control"
                     value={minutes} onChange={e => onChange('minutes', e.target.value)}
                 />
             </div>
             <div className="input-group mb-2">
-                <span className="input-group-text w-50 pe-1">Seconds:</span>
+                <span className="input-group-text w-35">Seconds:</span>
                 <input type="text" className="form-control"
                     value={seconds} onChange={e => onChange('seconds', e.target.value)}
                 />
             </div>
             <div className="input-group">
-                <span className="input-group-text w-50 pe-1">Milliseconds:</span>
+                <span className="input-group-text w-35">Milliseconds:</span>
                 <input type="text" className="form-control"
                     value={milliseconds} onChange={e => onChange('milliseconds', e.target.value)}
                 />

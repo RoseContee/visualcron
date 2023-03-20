@@ -41,7 +41,7 @@ export default function App({ data }) {
     return (
         <div className="py-2">
             <div className="input-group mb-2">
-                <span className="input-group-text me-1">Left operand:</span>
+                <span className="input-group-text w-35">Left operand:</span>
                 <input type="text" className="form-control"
                     value={leftOp} onChange={e => onChange('leftOp', e.target.value)}
                 />
@@ -50,14 +50,14 @@ export default function App({ data }) {
                 </div>
             </div>
             <div className="input-group mb-2">
-                <span className="input-group-text me-1">Operator:</span>
+                <span className="input-group-text w-35">Operator:</span>
                 <Select className="form-control border-0 p-0"
                     options={operators}
                     value={operator} onChange={value => onChange('operator', value)}
                 />
             </div>
             <div className="input-group mb-2">
-                <span className="input-group-text me-1">Right operand:</span>
+                <span className="input-group-text w-35">Right operand:</span>
                 <input type="text" className="form-control"
                     value={rightOp} onChange={e => onChange('rightOp', e.target.value)}
                 />
@@ -66,7 +66,7 @@ export default function App({ data }) {
                 </div>
             </div>
             <div className="input-group mb-2">
-                <span className="input-group-text me-1">Type:</span>
+                <span className="input-group-text w-35">Type:</span>
                 <Select className="form-control border-0 p-0"
                     options={types}
                     value={type} onChange={value => onChange('type', value)}
