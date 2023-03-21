@@ -36,8 +36,19 @@ hr {
 .text-muted {
     color: var(--text-muted) !important;
 }
-.border {
-    border-color: var(--primary-border) !important;
+.text-link {
+    color: var(--text-link) !important;
+    text-decoration: underline;
+}
+.text-danger {
+    color: var(--text-danger) !important;
+}
+.border,
+.border-top,
+.border-right,
+.border-bottom,
+.border-left {
+    --bs-border-color: var(--primary-border);
 }
 .w-15 {
     width: 15%;

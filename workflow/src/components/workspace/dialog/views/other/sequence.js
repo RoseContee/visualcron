@@ -1,23 +1,17 @@
-import React, { useEffect, useState } from 'react'
+import React, { useLayoutEffect, useState } from 'react'
 import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
 
-export default function App({ data, onChildChange }) {
-    const [activities, setActivites] = useState(data.activities)
+export default function App({ data }) {
+    const [activities, setActivites] = useState([])
 
-    useEffect(() => {
-        updateState()
+    useLayoutEffect(() => {
+        setActivites(data.activities)
         // eslint-disable-next-line
-    }, [data])
-
-    const updateState = () => {
-        setActivites(Array.from(data.activities))
-        if (onChildChange) onChildChange(data.activities.length)
-    }
+    }, [data.activities])
 
     const onAdd = (index, control) => {
         data.AddActivity(index, control)
-        updateState()
     }
 
     return (

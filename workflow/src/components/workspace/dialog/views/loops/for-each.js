@@ -49,6 +49,7 @@ export default function App({ data }) {
                         <input type="text" className="form-control"
                             value={column} onChange={e => onChange('column', e.target.value)}
                         />
+                        <div className="input-group-text form-button ms-1 invisible" />
                     </div>
                 </div>
             </div>
@@ -60,6 +61,7 @@ export default function App({ data }) {
                             options={fieldSeparators}
                             value={fieldSeparator} onChange={value => onChange('fieldSeparator', value)}
                         />
+                        <div className="input-group-text form-button ms-1 invisible" />
                     </div>
                 </div>
                 <div className="col-6">
@@ -82,6 +84,7 @@ export default function App({ data }) {
                             options={lineBreaks}
                             value={lineBreak} onChange={value => onChange('lineBreak', value)}
                         />
+                        <div className="input-group-text form-button ms-1 invisible" />
                     </div>
                 </div>
                 <div className="col-6">
@@ -96,12 +99,10 @@ export default function App({ data }) {
                     </div>
                 </div>
             </div>
-            <p className="mb-2">Body:</p>
-            <div className="activity-frame">
-                <BlockArea placeholder="Drop Sequence Here"
-                    activity={bodyActivity} onAdd={onAddActivity}
-                />
-            </div>
+            <p className="mb-0">Body:</p>
+            <BlockArea placeholder="Drop Sequence Here"
+                activity={bodyActivity} onAdd={onAddActivity}
+            />
         </div>
     )
 }

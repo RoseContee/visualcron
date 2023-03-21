@@ -1,28 +1,30 @@
 .drop-activity {
+    & * {
+        pointer-events: none;
+    }
     width: 100%;
     text-align: center;
     &.active {
-        .hover-area {
-            height: 3.5rem;
-        }
-        & > .bar-area {
+        .bar-area {
             background-color: var(--body-text);
+        }
+        .hover-area > *:not(:first-child) {
+            display: block;
         }
     }
     .hover-area {
         width: 100%;
-        height: 1.5rem;
         color: var(--body-text);
         margin-top: .5rem;
         margin-bottom: .5rem;
         overflow: hidden;
-        .bar-area {
-            background-color: var(--body-text);
+        & > *:not(:first-child) {
+            display: none;
         }
     }
     .text-holder {
-        white-space: nowrap;
         width: 100%;
+        white-space: nowrap;
     }
     .bar-area {
         width: 100%;

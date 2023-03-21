@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import ComboBox from '../../components/combo-box'
 import Activity from './switch-case-activity'
 import { cases as caseValues } from '../../../../../lib/constants'
@@ -12,17 +12,28 @@ export default function App({ data }) {
         [activeCase, setActiveCase] = useState(-1),
         [addNew, setAddNew] = useState(false),
         [focusAddNew, setFocusAddNew] = useState(false)
+    
+    useEffect(() => {
+        resetLayout()
+        // eslint-disable-next-line
+    }, [data, data.default, data.cases])
+
+    const resetLayout = () => {
+        setExpression(data.expression)
+        setDefaultActivity(data.default)
+        setCases(data.cases)
+    }
 
     const onExpressionChange = value => {
         data.UpdateExpression(value)
-        setExpression(value)
+        resetLayout()
     }
 
     const onAddNewCase = value => {
         if (value) {
             if (existsCaseValue(value)) return setFocusAddNew(true)
             data.AddNewCase(value)
-            setCases(Array.from(data.cases))
+            resetLayout()
             setActiveCase(data.cases.length)
         }
         setAddNew(false)
@@ -42,19 +53,17 @@ export default function App({ data }) {
 
     const onUpdateCaseValue = (index, value) => {
         data.UpdateCaseValue(index, value)
-        setCases(Array.from(data.cases))
+        resetLayout()
     }
 
     const onAddActivity = (which, where, control) => {
         data.AddActivity(which, where, control)
-        if (!which) setDefaultActivity(data.default)
-        else setCases(Array.from(data.cases))
     }
 
     return (
         <>
             <div className="input-group mb-3">
-                <span className="input-group-text pe-1">Expression</span>
+                <span className="input-group-text pe-1">Expression:</span>
                 <input type="text" className="form-control" placeholder="Enter a VB expression"
                     value={expression} onChange={e => onExpressionChange(e.target.value)}
                 />
@@ -90,10 +99,10 @@ export default function App({ data }) {
                     />
                 </div>
                 :
-                <div className="text-holder"
+                <div className="text-link"
                     onClick={() => setAddNew(true)}
                 >
-                    Add new case
+                    Add New Case
                 </div>
             }
         </>

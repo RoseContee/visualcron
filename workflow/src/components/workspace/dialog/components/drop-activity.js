@@ -1,11 +1,18 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 import store from '../../../../store'
 import { newControl } from '../../../../lib/utils'
 
-export default function App({className, style, hover = true, label, placeholder, bar, onAdd}) {
+export default function App({
+    className, style, hover = true, label, placeholder, bar,
+    onAdd, onHover
+}) {
     const [hovered, setHovered] = useState(false)
+
+    useEffect(() => {
+        if (onHover) onHover(hovered)
+    }, [hovered, onHover])
 
     const onDragOver = e => {
         e.preventDefault()
@@ -35,7 +42,7 @@ export default function App({className, style, hover = true, label, placeholder,
     }
 
     return (
-        <div className={`drop-activity ${hovered ? 'active' : ''} ${className || ''}`}
+        <div className={`drop-activity ${className || ''} ${hovered ? 'active' : ''}`}
             style={style || {}}
             onDragOver={onDragOver} onDragLeave={onDragLeave} onDrop={onDrop}
         >

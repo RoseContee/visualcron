@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faAnglesUp, faAnglesDown } from '@fortawesome/free-solid-svg-icons'
+import { faAnglesUp, faAnglesDown, faTimes } from '@fortawesome/free-solid-svg-icons'
 import If from './views/conditions/if'
 import Switch from './views/conditions/switch'
 import TryCatch from './views/error-handlings/try-catch'
@@ -18,7 +18,10 @@ import ContinueLoop from './views/loops/continue-loop'
 import Assign from './views/other/assign'
 import Sequence from './views/other/sequence'
 import Wait from './views/other/wait'
-import store from '../../../store'
+import store, {
+    dragStart as dragStartDialog, dragEnd as dragEndDialog, forceRendering
+} from '../../../store'
+import { DIALOG, DRAG_DATA_FORMAT } from '../../../lib/constants'
 
 import IconFailure from '../../../assets/images/icons/failure.png'
 
@@ -29,25 +32,15 @@ const views = {
     Assign, Sequence, Wait,
 }
 
-export default function App({ control, root }) {
+export default function App({ control, root, rendering }) {
     const type = control.constructor.name, View = views[type],
         {icon, index, data} = control, w = control.GetMinWidth(),
-        parentErrorMsg = 'One or more children have validation errors or warnings.'
-    const [rendering, setRendering] = useState(0),
+        parentErrorMsg = 'One or more children have validation errors or warnings.',
         [collapsed, setCollapsed] = useState(control.collapsed),
         [width, setWidth] = useState(!control.collapsed && w),
         [title, setTitle] = useState(control.title),
         [error, setError] = useState(control.error || (control.errorChild ? parentErrorMsg : null)),
         [editTitle, setEditTitle] = useState(false)
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().control.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -62,19 +55,15 @@ export default function App({ control, root }) {
     }
 
     const onDragStart = e => {
-        store.dispatch({
-            type: 'drag/Start',
-            payload: 'dialog'
-        })
-        e.dataTransfer.setData('dragging', index)
+        if (store.getState().drag.source) return
+        dragStartDialog(DIALOG)
+        e.dataTransfer.setData(DRAG_DATA_FORMAT, index)
         e.dataTransfer.effectAllowed = 'copy'
     }
 
     const onDragEnd = e => {
-        store.dispatch({
-            type: 'drag/End'
-        })
-        e.dataTransfer.clearData('dragging')
+        dragEndDialog()
+        e.dataTransfer.clearData(DRAG_DATA_FORMAT)
         e.dataTransfer.effectAllowed = 'none'
         e.dataTransfer.dropEffect = 'none'
     }
@@ -89,15 +78,16 @@ export default function App({ control, root }) {
         resetLayout()
     }
 
-    const onChildChange = child => {
-        if (root) setWidth(child ? 'auto' : null)
+    const onDelete = () => {
+        control.RemoveActivity(control)
+        forceRendering()
     }
 
     return (
         <div className={`dialog ${collapsed ? 'collapsed' : ''} ${data === false ? 'empty' : ''}`}
             dialog={index}
             draggable={!root}
-            style={{minWidth: width}}
+            style={{minWidth: root && data.activities.length ? 'auto' : width}}
             onDragStart={e => !root && onDragStart(e)}
             onDragEnd={e => !root && onDragEnd(e)}
         >
@@ -122,10 +112,20 @@ export default function App({ control, root }) {
                     }
                     {
                         data !== false && !root &&
-                        <span className="dialog-tool" title={collapsed ? 'Expand' : 'Collapse'}
+                        <span className="dialog-button" title={collapsed ? 'Expand' : 'Collapse'}
                             onClick={onToggleCollapse}
                         >
                             <FontAwesomeIcon icon={collapsed ? faAnglesDown : faAnglesUp} />
+                        </span>
+                    }
+                    {
+                        root ?
+                        <span className="dialog-button invisible" />
+                        :
+                        <span className="dialog-button close" title="Delete"
+                            onClick={onDelete}
+                        >
+                            <FontAwesomeIcon icon={faTimes} />
                         </span>
                     }
                 </div>
@@ -135,7 +135,7 @@ export default function App({ control, root }) {
                     collapsed && data ?
                     <p className="text-center m-0">This is the collapsed view</p>
                     :
-                    <View data={data} onChildChange={onChildChange} />
+                    <View data={data} />
                 }
             </div>
         </div>

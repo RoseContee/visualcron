@@ -50,22 +50,31 @@
                     padding-left: .25rem;
                     display: flex;
                     align-items: center;
-                    .dialog-tool {
-                        padding-left: .25rem;
-                        padding-right: .25rem;
+                    .dialog-button {
+                        width: 20px;
+                        height: 20px;
+                        display: flex;
+                        align-items: center;
+                        justify-content: center;
                         cursor: pointer;
+                        &:hover {
+                            background-color: var(--form-control-border);
+                            &.close {
+                                background-color: var(--text-danger);
+                            }
+                        }
                     }
                 }
             }
             .dialog-body {
                 padding: .5rem;
                 .activity-frame {
+                    padding: .5rem;
                     height: calc(100% - 18px);
                     display: flex;
-                    align-items: center;
                     justify-content: center;
                     border: 1px solid var(--primary-border);
-                    &:hover {
+                    &:hover, &.active {
                         border-color: var(--form-control-hover-border);
                     }
                 }

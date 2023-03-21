@@ -1,24 +1,22 @@
 import React from 'react'
-import store from '../../store'
+import {
+    dragStart as dragStartControl, dragEnd as dragEndControl
+} from '../../store'
+import { CONTROLBOX, DRAG_DATA_FORMAT } from '../../lib/constants'
 import controls from '../../lib/control-types'
 
 export default function App({ type }) {
     const control = new controls[type]()
 
     const onDragStart = e => {
-        store.dispatch({
-            type: 'drag/Start',
-            payload: 'controlbox'
-        })
-        e.dataTransfer.setData('dragging', type)
+        dragStartControl(CONTROLBOX)
+        e.dataTransfer.setData(DRAG_DATA_FORMAT, type)
         e.dataTransfer.effectAllowed = 'copy'
     }
 
     const onDragEnd = e => {
-        store.dispatch({
-            type: 'drag/End'
-        })
-        e.dataTransfer.clearData('dragging')
+        dragEndControl()
+        e.dataTransfer.clearData(DRAG_DATA_FORMAT)
         e.dataTransfer.effectAllowed = 'none'
         e.dataTransfer.dropEffect = 'none'
     }

@@ -27,12 +27,10 @@ export default function App({ data }) {
 
     return (
         <div className="py-2">
-            <p className="mb-2">Body:</p>
-            <div className="activity-frame mb-3">
-                <BlockArea placeholder="Drop Sequence Here"
-                    activity={bodyActivity} onAdd={onAddActivity}
-                />
-            </div>
+            <p className="mb-0">Body:</p>
+            <BlockArea className="mb-2" placeholder="Drop Sequence Here"
+                activity={bodyActivity} onAdd={onAddActivity}
+            />
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Left operand:</span>
                 <input type="text" className="form-control"
@@ -48,6 +46,7 @@ export default function App({ data }) {
                     options={operators}
                     value={operator} onChange={value => onChange('operator', value)}
                 />
+                <div className="input-group-text form-button ms-1 invisible" />
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Right operand:</span>
@@ -64,6 +63,7 @@ export default function App({ data }) {
                     options={types}
                     value={type} onChange={value => onChange('type', value)}
                 />
+                <div className="input-group-text form-button ms-1 invisible" />
             </div>
         </div>
     )

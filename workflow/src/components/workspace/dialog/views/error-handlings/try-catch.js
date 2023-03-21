@@ -53,8 +53,7 @@ export default function App({ data }) {
                 onActivate={() => setActive(0)}
                 onAddActivity={(where, control) => onAddActivity(0, where, control)}
             />
-            <p className="fw-bold m-0">Catches</p>
-            <hr className="my-0" />
+            <p className="fw-bold border-bottom m-0 mt-2">Catch</p>
             {
                 catches.map((el, index) => (
                     <Activity key={index} type={el.exception} name={el.name}
@@ -67,28 +66,27 @@ export default function App({ data }) {
                 ))
             }
             {
-                !addNew ?
-                <div className="text-holder"
-                    onClick={() => setAddNew(true)}
-                >
-                    Add new case
-                </div>
-                :
+                addNew ?
                 <div className="d-flex align-items-center my-1">
                     <label className="me-2">Exception</label>
-                    
                     <Select className="w-50"
                         autoFocus={true}
                         options={exceptions}
+                        value={exceptions[0]}
                         onBlur={value => onAddNewCatch(value)}
                     />
                 </div>
+                :
+                <div className="text-link"
+                    onClick={() => setAddNew(true)}
+                >
+                    Add New Case
+                </div>
             }
-            <hr className="mt-0 mb-3" />
+            <hr className="mt-0 mb-2" />
             <Activity type="Finally"
-                active={active === catches.length + 1}
+                active={true}
                 activity={finallyActivity}
-                onActivate={() => setActive(catches.length + 1)}
                 onAddActivity={(where, control) => onAddActivity(catches.length + 1, where, control)}
             />
         </>

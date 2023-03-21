@@ -25,48 +25,40 @@ export default function App({
     }
 
     return (
-        <>
-            <div className={
-                active ? `border border-bottom-0 mb-1 ${value ? 'border-top-0' : ''}`
-                : ''
-            }>
-                <div className="d-flex align-items-center justify-content-between"
-                    onClick={() => !active && onActivate && onActivate()}
-                >
-                    {
-                        !value ?
-                        <p className="m-0">Default</p>
-                        :
-                        <div className={`d-flex align-items-center ${active ? 'mt-1' : ''}`}>
-                            <span className="text-muted me-2">Case</span>
-                            {
-                                active ?
-                                <ComboBox autoFocus={true} forceFocus={focus}
-                                    datalist={caseValues}
-                                    value={caseValue}
-                                    onChange={onValueChange}
-                                    onForceFocused={() => setFocus(false)}
-                                />
-                                :
-                                <p className="m-0">{ caseValue }</p>
-                            }
-                        </div>
-                    }
-                    {
-                        !active &&
-                        <span className="text-holder" title="Add an activity">
-                            Add an activity
-                        </span>
-                    }
-                </div>
+        <div className={!active ? 'border-bottom' : ''}>
+            <div className="d-flex align-items-center justify-content-between"
+                onClick={() => !active && onActivate && onActivate()}
+            >
                 {
-                    active &&
-                    <BlockArea className="py-5"
-                        activity={activity} onAdd={onAddActivity}
-                    />
+                    value ?
+                    <div className={`d-flex align-items-center ${active ? 'my-1' : ''}`}>
+                        <span className="text-muted me-2">Case</span>
+                        {
+                            active ?
+                            <ComboBox autoFocus={true} forceFocus={focus}
+                                datalist={caseValues}
+                                value={caseValue}
+                                onChange={onValueChange}
+                                onForceFocused={() => setFocus(false)}
+                            />
+                            :
+                            <p className="m-0">{ caseValue }</p>
+                        }
+                    </div>
+                    :
+                    <p className="m-0">Default</p>
+                }
+                {
+                    !active &&
+                    <span className="text-link" title="Add an activity">
+                        Add an activity
+                    </span>
                 }
             </div>
-            <hr className="my-0" />
-        </>
+            {
+                active &&
+                <BlockArea activity={activity} onAdd={onAddActivity} />
+            }
+        </div>
     )
 }

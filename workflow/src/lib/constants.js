@@ -1,3 +1,5 @@
+export const CONTROLBOX = 'controlbox', DIALOG = 'dialog', DRAG_DATA_FORMAT = 'dragging'
+
 export const operators = [
     'Equal', 'Not Equal', 'Contains', 'Smaller', 'Larger', 'SmallerOrEqual',
     'LargerOrEqual', 'NotContains', 'NotCheck', 'RegExMatch', 'RegExNoMatch',
@@ -12,7 +14,7 @@ export const cases = [
 ]
 
 export const exceptions = [
-    '', 'System.ArgumentException', 'System.NullReferenceException', 'System.IO.IOException',
+    'System.ArgumentException', 'System.NullReferenceException', 'System.IO.IOException',
     'System.InvalidOperationException', 'System.Exception', 'Browse for Types...',
 ]
 

@@ -12,9 +12,6 @@ const controlSlice = createSlice({
         IncreaseIndex(state) {
             state.index++
         },
-        DecreaseIndex(state) {
-            state.index--
-        },
         Rendering(state) {
             state.rendering = (state.rendering + 1) % MAX_LIMIT
         }

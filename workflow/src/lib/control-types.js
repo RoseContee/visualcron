@@ -1,4 +1,4 @@
-import store from '../store'
+import { forceRendering } from '../store'
 import { newControl } from './utils'
 
 import IconIf from '../assets/images/icons/controls/if.png'
@@ -34,8 +34,7 @@ class Base {
     }
     AddNewActivity(which, control, where, oldActivity) {
         //Old Parent
-        this.AdjustParentError(control.parent, -(control.errorChild + (control.error ? 1 : 0)))
-        this.CheckError(control.parent)
+        this.RemoveActivity(control)
         //Old Parent
 
         let newActivity = control
@@ -67,6 +66,7 @@ class Base {
             this.data.body = newActivity
         } else if (['Flow', 'Sequence'].includes(type)) {
             this.data.activities.splice(which, 0, newActivity)
+            this.data.activities = Array.from(this.data.activities)
         }
 
         //New Parent
@@ -75,9 +75,100 @@ class Base {
         this.CheckError(control)
         //New Parent
 
-        store.dispatch({
-            type: 'control/Rendering'
-        })
+        forceRendering()
+    }
+    RemoveActivity(control) {
+        const {parent, index} = control
+        if (!parent) return
+
+        this.AdjustParentError(parent, -(control.errorChild + (control.error ? 1 : 0)))
+        this.CheckError(parent)
+
+        const type = parent.constructor.name, data = parent.data
+        let i
+        if (type === 'If') {
+            if (data.then && data.then.index === index) data.then = null
+            else if (data.else && data.else.index === index) data.else = null
+        } else if (type === 'Switch') {
+            if (data.default && data.default.index === index) data.default = null
+            else {
+                for (i = 0; i < data.cases.length; i++) {
+                    if (data.cases[i].activity && data.cases[i].activity.index === index) {
+                        data.cases.splice(i, 1)
+                        break
+                    }
+                }
+            }
+        } else if (type === 'TryCatch') {
+            if (data.try && data.try.index === index) data.try = null
+            else if (data.finally && data.finally.index === index) data.finally = null
+            else {
+                for (i = 0; i < data.catches.length; i++) {
+                    if (data.catches[i].activity && data.catches[i].activity.index === index) {
+                        data.catches.splice(i, 1)
+                        break
+                    }
+                }
+            }
+        } else if (['While', 'DoWhile', 'For', 'ForEach'].includes(type)) {
+            if (data.body && data.body.index === index) data.body = null
+        } else if (['Flow', 'Sequence'].includes(type)) {
+            console.log(546)
+            data.activities = data.activities.filter(el => el.index !== index)
+            // for (i = 0; i < data.activities.length; i++) {
+            //     if (data.activities[i] && data.activities[i].index === index) {
+            //         data.activities.splice(i, 1)
+            //         break
+            //     }
+            // }
+        } else if (
+            [
+                'Throw', 'Rethrow', 'Label', 'GoTo', 'EndLoop', 'ContinueLoop', 'Assign', 'Wait'
+            ].includes(type)
+        ) {
+        }
+    }
+    SearchActivity(index) {
+        if (this.index === index) return this
+        const type = this.constructor.name, data = this.data
+        let control, i
+        if (type === 'If') {
+            if (data.then && (control = data.then.SearchControl(index))) return control
+            else if (data.else && (control = data.else.SearchControl(index))) return control
+        } else if (type === 'Switch') {
+            if (data.default && (control = data.default.SearchControl(index))) return control
+            else {
+                for (i = 0; i < data.cases.length; i++) {
+                    if (data.cases[i].activity && (control = data.cases[i].activity.SearchControl(index))) {
+                        return control
+                    }
+                }
+            }
+        } else if (type === 'TryCatch') {
+            if (data.try && (control = data.try.SearchControl(index))) return control
+            else if (data.finally && (control = data.finally.SearchControl(index))) return control
+            else {
+                for (i = 0; i < data.catches.length; i++) {
+                    if (data.catches[i].activity && (control = data.catches[i].activity.SearchControl(index))) {
+                        return control
+                    }
+                }
+            }
+        } else if (['While', 'DoWhile', 'For', 'ForEach'].includes(type)) {
+            if (data.body && (control = data.body.SearchControl(index))) return control
+        } else if (['Flow', 'Sequence'].includes(type)) {
+            for (i = 0; i < data.activities.length; i++) {
+                if (data.activities[i] && (control = data.activities[i].SearchControl(index))) {
+                    return control
+                }
+            }
+        } else if (
+            [
+                'Throw', 'Rethrow', 'Label', 'GoTo', 'EndLoop', 'ContinueLoop', 'Assign', 'Wait'
+            ].includes(type)
+        ) {
+        }
+        return null
     }
     CheckError(control) {
         if (!control) return
@@ -156,44 +247,6 @@ class Base {
             : type === 'Assign' ? 200 //240
             : null
     }
-    SearchControl(index) {
-        if (this.index === index) return this
-        const type = this.constructor.name, data = this.data
-        let control, i
-        if (type === 'If') {
-            if (data.then && (control = data.then.SearchControl(index))) return control
-            if (data.else && (control = data.else.SearchControl(index))) return control
-        } else if (type === 'Switch') {
-            if (data.default && (control = data.default.SearchControl(index))) return control
-            for (i = 0; i < data.cases.length; i++) {
-                if (data.cases[i].activity && (control = data.cases[i].activity.SearchControl(index))) {
-                    return control
-                }
-            }
-        } else if (type === 'TryCatch') {
-            if (data.try && (control = data.try.SearchControl(index))) return control
-            for (i = 0; i < data.catches.length; i++) {
-                if (data.catches[i].activity && (control = data.catches[i].activity.SearchControl(index))) {
-                    return control
-                }
-            }
-            if (data.finally && (control = data.finally.SearchControl(index))) return control
-        } else if (['While', 'DoWhile', 'For', 'ForEach'].includes(type)) {
-            if (data.body && (control = data.body.SearchControl(index))) return control
-        } else if (['Flow', 'Sequence'].includes(type)) {
-            for (i = 0; i < data.activities.length; i++) {
-                if (data.activities[i] && (control = data.activities[i].SearchControl(index))) {
-                    return control
-                }
-            }
-        } else if (
-            [
-                'Throw', 'Rethrow', 'Label', 'GoTo', 'EndLoop', 'ContinueLoop', 'Assign', 'Wait'
-            ].includes(type)
-        ) {
-        }
-        return null
-    }
 }
 class If extends Base {
     constructor(index) {
@@ -208,6 +261,8 @@ class If extends Base {
             type: 'String',
             then: null,
             else: null,
+            RemoveActivity: (...args) => this.RemoveActivity(...args),
+            SearchActivity: (...args) => this.SearchActivity(...args),
             UpdateValue: (...args) => this.UpdateValue(...args),
             AddActivity: (...args) => this.AddActivity(...args)
         }
@@ -300,7 +355,9 @@ class Throw extends Base {
         this.icon = IconThrow
         this.title = 'Throw'
         this.tooltip = 'Throws an exception.'
-        this.data = false
+        this.data = {
+            exception: ''
+        }
     }
 }
 class While extends Base {

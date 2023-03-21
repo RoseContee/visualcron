@@ -60,12 +60,10 @@ export default function App({ data }) {
                     </div>
                 </div>
             </div>
-            <p className="mb-2">Body:</p>
-            <div className="activity-frame">
-                <BlockArea placeholder="Drop Sequence Here"
-                    activity={bodyActivity} onAdd={onAddActivity}
-                />
-            </div>
+            <p className="mb-0">Body:</p>
+            <BlockArea placeholder="Drop Sequence Here"
+                activity={bodyActivity} onAdd={onAddActivity}
+            />
         </div>
     )
 }
