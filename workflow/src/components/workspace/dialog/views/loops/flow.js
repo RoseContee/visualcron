@@ -6,17 +6,16 @@ export default function App({ data }) {
     const [activities, setActivites] = useState(data.activities)
 
     useEffect(() => {
-        updateState()
+        resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [data, data.activities])
 
-    const updateState = () => {
-        setActivites(Array.from(data.activities))
+    const resetLayout = () => {
+        setActivites(data.activities)
     }
 
     const onAdd = (index, control) => {
         data.AddActivity(index, control)
-        updateState()
     }
 
     return (

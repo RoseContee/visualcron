@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Select from '../../components/select'
 import BlockArea from '../../components/block-area'
 import { operators, types } from '../../../../../lib/constants'
@@ -12,17 +12,26 @@ export default function App({ data }) {
         [type, setType] = useState(data.type),
         [bodyActivity, setBodyActivity] = useState(data.body)
 
-    const onChange = (which, value) => {
+    useEffect(() => {
+        resetLayout()
+        // eslint-disable-next-line
+    }, [data, data.body])
+
+    const resetLayout = () => {
+        setLeftOp(data.leftOp)
+        setOperator(data.operator)
+        setRightOp(data.rightOp)
+        setType(data.type)
+        setBodyActivity(data.body)
+    }
+
+    const onValueChange = (which, value) => {
         data.UpdateValue(which, value)
-        if (which === 'leftOp') setLeftOp(value)
-        else if (which === 'operator') setOperator(value)
-        else if (which === 'rightOp') setRightOp(value)
-        else if (which === 'type') setType(value)
+        resetLayout()
     }
 
     const onAddActivity = (where, control) => {
         data.AddActivity(where, control)
-        setBodyActivity(data.body)
     }
 
     return (
@@ -30,7 +39,7 @@ export default function App({ data }) {
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Left operand:</span>
                 <input type="text" className="form-control"
-                    value={leftOp} onChange={e => onChange('leftOp', e.target.value)}
+                    value={leftOp} onChange={e => onValueChange('leftOp', e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -40,14 +49,14 @@ export default function App({ data }) {
                 <span className="input-group-text w-35">Operator:</span>
                 <Select className="form-control border-0 p-0"
                     options={operators}
-                    value={operator} onChange={value => onChange('operator', value)}
+                    value={operator} onChange={value => onValueChange('operator', value)}
                 />
                 <div className="input-group-text form-button ms-1 invisible" />
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Right operand:</span>
                 <input type="text" className="form-control"
-                    value={rightOp} onChange={e => onChange('rightOp', e.target.value)}
+                    value={rightOp} onChange={e => onValueChange('rightOp', e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -57,7 +66,7 @@ export default function App({ data }) {
                 <span className="input-group-text w-35">Type:</span>
                 <Select className="form-control border-0 p-0"
                     options={types}
-                    value={type} onChange={value => onChange('type', value)}
+                    value={type} onChange={value => onValueChange('type', value)}
                 />
                 <div className="input-group-text form-button ms-1 invisible" />
             </div>

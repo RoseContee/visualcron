@@ -29,7 +29,7 @@ export default function App({ data }) {
         setHasChild(data.then || data.else)
     }
 
-    const onChange = (which, value) => {
+    const onValueChange = (which, value) => {
         data.UpdateValue(which, value)
         resetLayout()
     }
@@ -43,7 +43,7 @@ export default function App({ data }) {
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Left operand:</span>
                 <input type="text" className="form-control"
-                    value={leftOp} onChange={e => onChange('leftOp', e.target.value)}
+                    value={leftOp} onChange={e => onValueChange('leftOp', e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -53,14 +53,14 @@ export default function App({ data }) {
                 <span className="input-group-text w-35">Operator:</span>
                 <Select className="form-control border-0 p-0"
                     options={operators}
-                    value={operator} onChange={value => onChange('operator', value)}
+                    value={operator} onChange={value => onValueChange('operator', value)}
                 />
                 <div className="input-group-text form-button ms-1 invisible" />
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Right operand:</span>
                 <input type="text" className="form-control"
-                    value={rightOp} onChange={e => onChange('rightOp', e.target.value)}
+                    value={rightOp} onChange={e => onValueChange('rightOp', e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -70,7 +70,7 @@ export default function App({ data }) {
                 <span className="input-group-text w-35">Type:</span>
                 <Select className="form-control border-0 p-0"
                     options={types}
-                    value={type} onChange={value => onChange('type', value)}
+                    value={type} onChange={value => onValueChange('type', value)}
                 />
                 <div className="input-group-text form-button ms-1 invisible" />
             </div>

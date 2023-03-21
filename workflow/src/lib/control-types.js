@@ -57,11 +57,21 @@ class Base {
             this.data[which] = newActivity
         } else if (type === 'Switch') {
             if (!which) this.data.default = newActivity
-            else this.data.cases[which - 1].activity = newActivity
+            else {
+                this.data.cases = this.data.cases.map((el, index) => {
+                    if (index === which - 1) el.activity = newActivity
+                    return el
+                })
+            }
         } else if (type === 'TryCatch') {
             if (!which) this.data.try = newActivity
             else if (which === this.data.catches.length + 1) this.data.finally = newActivity
-            else this.data.catches[which - 1].activity = newActivity
+            else {
+                this.data.catches = this.data.catches.map((el, index) => {
+                    if (index === which - 1) el.activity = newActivity
+                    return el
+                })
+            }
         } else if (['While', 'DoWhile', 'For', 'ForEach'].includes(type)) {
             this.data.body = newActivity
         } else if (['Flow', 'Sequence'].includes(type)) {
@@ -85,42 +95,30 @@ class Base {
         this.CheckError(parent)
 
         const type = parent.constructor.name, data = parent.data
-        let i
         if (type === 'If') {
             if (data.then && data.then.index === index) data.then = null
             else if (data.else && data.else.index === index) data.else = null
         } else if (type === 'Switch') {
             if (data.default && data.default.index === index) data.default = null
             else {
-                for (i = 0; i < data.cases.length; i++) {
-                    if (data.cases[i].activity && data.cases[i].activity.index === index) {
-                        data.cases.splice(i, 1)
-                        break
-                    }
-                }
+                data.cases = data.cases.map(el => {
+                    if (el.activity && el.activity.index === index) el.activity = null
+                    return el
+                })
             }
         } else if (type === 'TryCatch') {
             if (data.try && data.try.index === index) data.try = null
             else if (data.finally && data.finally.index === index) data.finally = null
             else {
-                for (i = 0; i < data.catches.length; i++) {
-                    if (data.catches[i].activity && data.catches[i].activity.index === index) {
-                        data.catches.splice(i, 1)
-                        break
-                    }
-                }
+                data.catches = data.catches.map(el => {
+                    if (el.activity && el.activity.index === index) el.activity = null
+                    return el
+                })
             }
         } else if (['While', 'DoWhile', 'For', 'ForEach'].includes(type)) {
             if (data.body && data.body.index === index) data.body = null
         } else if (['Flow', 'Sequence'].includes(type)) {
-            console.log(546)
             data.activities = data.activities.filter(el => el.index !== index)
-            // for (i = 0; i < data.activities.length; i++) {
-            //     if (data.activities[i] && data.activities[i].index === index) {
-            //         data.activities.splice(i, 1)
-            //         break
-            //     }
-            // }
         } else if (
             [
                 'Throw', 'Rethrow', 'Label', 'GoTo', 'EndLoop', 'ContinueLoop', 'Assign', 'Wait'
@@ -294,10 +292,8 @@ class Switch extends Base {
         this.data.expression = value
     }
     AddNewCase(value) {
-        this.data.cases.push({
-            value: value,
-            activity: null
-        })
+        this.data.cases.push({value: value, activity: null})
+        this.data.cases = Array.from(this.data.cases)
     }
     UpdateCaseValue(index, value) {
         this.data.cases[index].value = value
@@ -324,11 +320,8 @@ class TryCatch extends Base {
         }
     }
     AddNewCatch(exception) {
-        this.data.catches.push({
-            exception: exception,
-            name: 'exception',
-            activity: null
-        })
+        this.data.catches.push({exception: exception, name: 'exception', activity: null})
+        this.data.catches = Array.from(this.data.catches)
     }
     UpdateExceptionName(index, name) {
         this.data.catches[index].name = name
@@ -356,8 +349,12 @@ class Throw extends Base {
         this.title = 'Throw'
         this.tooltip = 'Throws an exception.'
         this.data = {
-            exception: ''
+            exception: '',
+            UpdateException: (...args) => this.UpdateException(...args)
         }
+    }
+    UpdateException(exception) {
+        this.data.exception = exception
     }
 }
 class While extends Base {
@@ -483,8 +480,12 @@ class GoTo extends Base {
         this.title = 'Go To'
         this.tooltip = 'Goto the specified label.'
         this.data = {
-            label: null
+            label: null,
+            UpdateLabel: (...args) => this.UpdateLabel(...args)
         }
+    }
+    UpdateLabel(label) {
+        this.data.label = label
     }
 }
 class EndLoop extends Base {

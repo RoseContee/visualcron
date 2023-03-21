@@ -119,9 +119,7 @@ export default function App({ control, root, rendering }) {
                         </span>
                     }
                     {
-                        root ?
-                        <span className="dialog-button invisible" />
-                        :
+                        !root &&
                         <span className="dialog-button close" title="Delete"
                             onClick={onDelete}
                         >

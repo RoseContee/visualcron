@@ -1,14 +1,18 @@
-import React, { useLayoutEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
 
 export default function App({ data }) {
-    const [activities, setActivites] = useState([])
+    const [activities, setActivites] = useState(data.activities)
 
-    useLayoutEffect(() => {
-        setActivites(data.activities)
+    useEffect(() => {
+        resetLayout()
         // eslint-disable-next-line
-    }, [data.activities])
+    }, [data, data.activities])
+
+    const resetLayout = () => {
+        setActivites(data.activities)
+    }
 
     const onAdd = (index, control) => {
         data.AddActivity(index, control)
@@ -16,14 +20,14 @@ export default function App({ data }) {
 
     return (
         <>
-            <DropActivity label={!activities.length} onAdd={type => onAdd(0, type)} />
+            <DropActivity label={!activities.length} onAdd={control => onAdd(0, control)} />
             {
                 activities.map((el, index) => (
                     <React.Fragment key={index}>
                         <div className="d-flex align-items-center justify-content-center">
                             <Dialog control={el} />
                         </div>
-                        <DropActivity onAdd={type => onAdd(index + 1, type)} />
+                        <DropActivity onAdd={control => onAdd(index + 1, control)} />
                     </React.Fragment>
                 ))
             }

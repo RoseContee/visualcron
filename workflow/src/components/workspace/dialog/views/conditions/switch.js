@@ -53,7 +53,6 @@ export default function App({ data }) {
 
     const onUpdateCaseValue = (index, value) => {
         data.UpdateCaseValue(index, value)
-        resetLayout()
     }
 
     const onAddActivity = (which, where, control) => {

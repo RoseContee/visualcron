@@ -23,26 +23,33 @@ export default function App({ data }) {
         // eslint-disable-next-line
     }, [])
 
+    useEffect(() => {
+        resetLayout()
+        // eslint-disable-next-line
+    }, [data, data.try, data.finally, data.catches])
+
+    const resetLayout = () => {
+        setTryActivity(data.try)
+        setFinallyActivity(data.finally)
+        setCatches(data.catches)
+    }
+
     const onAddNewCatch = value => {
         if (value && value !== 'Browse for Types...') {
             data.AddNewCatch(value)
-            setCatches(Array.from(data.catches))
-            setActive(data.catches.length)
+            resetLayout()
             setExceptions(exceptions.filter(el => el !== value))
+            setActive(data.catches.length)
         }
         setAddNew(false)
     }
 
     const onUpdateExceptionName = (index, name) => {
         data.UpdateExceptionName(index, name)
-        setCatches(Array.from(data.catches))
     }
 
     const onAddActivity = (which, where, control) => {
         data.AddActivity(which, where, control)
-        if (!which) setTryActivity(data.try)
-        else if (which === data.catches.length + 1) setFinallyActivity(data.finally)
-        else setCatches(Array.from(data.catches))
     }
 
     return (

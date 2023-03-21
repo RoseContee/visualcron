@@ -46,16 +46,19 @@
                         min-width: 100px;
                     }
                 }
+                .dialog-icon,
+                .dialog-button {
+                    width: 20px;
+                    height: 20px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                }
                 .dialog-toolbox {
                     padding-left: .25rem;
                     display: flex;
                     align-items: center;
                     .dialog-button {
-                        width: 20px;
-                        height: 20px;
-                        display: flex;
-                        align-items: center;
-                        justify-content: center;
                         cursor: pointer;
                         &:hover {
                             background-color: var(--form-control-border);
