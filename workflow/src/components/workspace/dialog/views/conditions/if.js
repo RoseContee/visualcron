@@ -5,8 +5,9 @@ import { operators, types } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/images/icons/variables.png'
 
-export default function App({ data }) {
-    const [leftOp, setLeftOp] = useState(data.leftOp),
+export default function App({ control }) {
+    const data = control.data,
+        [leftOp, setLeftOp] = useState(data.leftOp),
         [operator, setOperator] = useState(data.operator),
         [rightOp, setRightOp] = useState(data.rightOp),
         [type, setType] = useState(data.type),
@@ -30,12 +31,12 @@ export default function App({ data }) {
     }
 
     const onValueChange = (which, value) => {
-        data.UpdateValue(which, value)
+        control.UpdateValue(which, value)
         resetLayout()
     }
 
-    const onAddActivity = (which, where, control) => {
-        data.AddActivity(which, where, control)
+    const onAddActivity = (which, where, activity) => {
+        control.AddActivity(which, where, activity)
     }
 
     return (
@@ -77,14 +78,16 @@ export default function App({ data }) {
             <div className={hasChild ? 'd-flex' : 'row'}>
                 <div className={hasChild ? 'me-2' : 'col'}>
                     <p className="text-center m-0">Then:</p>
-                    <BlockArea activity={thenActivity}
-                        onAdd={(where, control) => onAddActivity('then', where, control)}
+                    <BlockArea control={control}
+                        activity={thenActivity}
+                        onAdd={(where, activity) => onAddActivity('then', where, activity)}
                     />
                 </div>
                 <div className={hasChild ? '' : 'col'}>
                     <p className="text-center m-0">Else:</p>
-                    <BlockArea activity={elseActivity}
-                        onAdd={(where, control) => onAddActivity('else', where, control)}
+                    <BlockArea control={control}
+                        activity={elseActivity}
+                        onAdd={(where, activity) => onAddActivity('else', where, activity)}
                     />
                 </div>
             </div>

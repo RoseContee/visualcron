@@ -4,7 +4,7 @@ import BlockArea from '../../components/block-area'
 import IconVariables from '../../../../../assets/images/icons/variables.png'
 
 export default function App({
-    type, name, activity, active,
+    control, type, name, activity, active,
     onActivate, onUpdateName, onAddActivity
 }) {
     const [exceptionName, setExceptionName] = useState(name)
@@ -29,9 +29,7 @@ export default function App({
                     active ?
                     <div>
                         {
-                            ['Try', 'Finally'].includes(type) ?
-                            <></>
-                            :
+                            !['Try', 'Finally'].includes(type) &&
                             <div className="input-group">
                                 <input type="text" className="form-control"
                                     value={exceptionName} onChange={onExceptionNameChange}
@@ -50,7 +48,10 @@ export default function App({
             </div>
             {
                 active &&
-                <BlockArea activity={activity} onAdd={onAddActivity} />
+                <BlockArea control={control}
+                    activity={activity}
+                    onAdd={onAddActivity}
+                />
             }
         </div>
     )

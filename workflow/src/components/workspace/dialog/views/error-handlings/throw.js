@@ -2,8 +2,9 @@ import React, { useEffect, useState } from 'react'
 
 import IconVariables from '../../../../../assets/images/icons/variables.png'
 
-export default function App({ data }) {
-    const [exception, setException] = useState(data.exception)
+export default function App({ control }) {
+    const data = control.data,
+        [exception, setException] = useState(data.exception)
 
     useEffect(() => {
         resetLayout()
@@ -15,7 +16,7 @@ export default function App({ data }) {
     }
 
     const onExceptionChange = e => {
-        data.UpdateException(e.target.value)
+        control.UpdateException(e.target.value)
         resetLayout()
     }
 

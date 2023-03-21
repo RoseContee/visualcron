@@ -5,8 +5,9 @@ import { cases as caseValues } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/images/icons/variables.png'
 
-export default function App({ data }) {
-    const [expression, setExpression] = useState(data.expression),
+export default function App({ control }) {
+    const data = control.data,
+        [expression, setExpression] = useState(data.expression),
         [defaultActivity, setDefaultActivity] = useState(data.default),
         [cases, setCases] = useState(data.cases),
         [activeCase, setActiveCase] = useState(-1),
@@ -25,14 +26,14 @@ export default function App({ data }) {
     }
 
     const onExpressionChange = value => {
-        data.UpdateExpression(value)
+        control.UpdateExpression(value)
         resetLayout()
     }
 
     const onAddNewCase = value => {
         if (value) {
             if (existsCaseValue(value)) return setFocusAddNew(true)
-            data.AddNewCase(value)
+            control.AddNewCase(value)
             resetLayout()
             setActiveCase(data.cases.length)
         }
@@ -52,11 +53,11 @@ export default function App({ data }) {
     }
 
     const onUpdateCaseValue = (index, value) => {
-        data.UpdateCaseValue(index, value)
+        control.UpdateCaseValue(index, value)
     }
 
-    const onAddActivity = (which, where, control) => {
-        data.AddActivity(which, where, control)
+    const onAddActivity = (which, where, activity) => {
+        control.AddActivity(which, where, activity)
     }
 
     return (
@@ -70,19 +71,22 @@ export default function App({ data }) {
                     <img src={IconVariables} className="icon" alt="Variables" />
                 </div>
             </div>
-            <Activity active={activeCase === 0}
+            <Activity control={control}
+                active={activeCase === 0}
                 activity={defaultActivity}
                 onActivate={() => setActiveCase(0)}
-                onAddActivity={(where, control) => onAddActivity(0, where, control)}
+                onAddActivity={(where, activity) => onAddActivity(0, where, activity)}
             />
             {
                 cases.map((el, index) => (
                     <Activity key={index}
-                        value={el.value} active={activeCase === index + 1}
+                        control={control}
+                        value={el.value}
+                        active={activeCase === index + 1}
                         activity={el.activity}
                         onActivate={() => setActiveCase(index + 1)}
                         onUpdateCaseValue={value => onUpdateCaseValue(index, value)}
-                        onAddActivity={(where, control) => onAddActivity(index + 1, where, control)}
+                        onAddActivity={(where, activity) => onAddActivity(index + 1, where, activity)}
                         existsCaseValue={value => existsCaseValue(value, index + 1)}
                     />
                 ))

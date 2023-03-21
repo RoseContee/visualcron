@@ -3,8 +3,9 @@ import Select from '../../components/select'
 import Activity from './try-catch-activity'
 import { exceptions as Exceptions } from '../../../../../lib/constants'
 
-export default function App({ data }) {
-    const [tryActivity, setTryActivity] = useState(data.try),
+export default function App({ control }) {
+    const data = control.data,
+        [tryActivity, setTryActivity] = useState(data.try),
         [finallyActivity, setFinallyActivity] = useState(data.finally),
         [catches, setCatches] = useState(data.catches),
         [exceptions, setExceptions] = useState(Exceptions),
@@ -36,7 +37,7 @@ export default function App({ data }) {
 
     const onAddNewCatch = value => {
         if (value && value !== 'Browse for Types...') {
-            data.AddNewCatch(value)
+            control.AddNewCatch(value)
             resetLayout()
             setExceptions(exceptions.filter(el => el !== value))
             setActive(data.catches.length)
@@ -45,30 +46,34 @@ export default function App({ data }) {
     }
 
     const onUpdateExceptionName = (index, name) => {
-        data.UpdateExceptionName(index, name)
+        control.UpdateExceptionName(index, name)
     }
 
-    const onAddActivity = (which, where, control) => {
-        data.AddActivity(which, where, control)
+    const onAddActivity = (which, where, activity) => {
+        control.AddActivity(which, where, activity)
     }
 
     return (
         <>
-            <Activity type="Try"
+            <Activity control={control}
+                type="Try"
                 active={active === 0}
                 activity={tryActivity}
                 onActivate={() => setActive(0)}
-                onAddActivity={(where, control) => onAddActivity(0, where, control)}
+                onAddActivity={(where, activity) => onAddActivity(0, where, activity)}
             />
             <p className="fw-bold border-bottom m-0 mt-2">Catch</p>
             {
                 catches.map((el, index) => (
-                    <Activity key={index} type={el.exception} name={el.name}
+                    <Activity key={index}
+                        control={control}
+                        type={el.exception}
+                        name={el.name}
                         active={active === index + 1}
                         activity={el.activity}
                         onActivate={() => setActive(index + 1)}
                         onUpdateName={name => onUpdateExceptionName(index, name)}
-                        onAddActivity={(where, control) => onAddActivity(index + 1, where, control)}
+                        onAddActivity={(where, activity) => onAddActivity(index + 1, where, activity)}
                     />
                 ))
             }
@@ -91,10 +96,11 @@ export default function App({ data }) {
                 </div>
             }
             <hr className="mt-0 mb-2" />
-            <Activity type="Finally"
+            <Activity control={control}
+                type="Finally"
                 active={true}
                 activity={finallyActivity}
-                onAddActivity={(where, control) => onAddActivity(catches.length + 1, where, control)}
+                onAddActivity={(where, activity) => onAddActivity(catches.length + 1, where, activity)}
             />
         </>
     )

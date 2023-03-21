@@ -3,7 +3,8 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 
 export default function App({
-    className, autoFocus, forceFocus, datalist, value, onChange, onForceFocused
+    className, autoFocus, forceFocus, datalist, value,
+    onChange, onForceFocused
 }) {
     const inputRef = useRef(),
         [focus, setFocus] = useState(!!autoFocus),

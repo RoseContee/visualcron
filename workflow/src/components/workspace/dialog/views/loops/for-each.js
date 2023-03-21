@@ -5,8 +5,9 @@ import { fieldSeparators, lineBreaks } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/images/icons/variables.png'
 
-export default function App({ data }) {
-    const [x, setX] = useState(data.x),
+export default function App({ control }) {
+    const data = control.data,
+        [x, setX] = useState(data.x),
         [column, setColumn] = useState(data.column),
         [fieldSeparator, setFieldSeparator] = useState(data.fieldSeparator),
         [textQualifier, setTextQualifier] = useState(data.textQualifier),
@@ -30,12 +31,12 @@ export default function App({ data }) {
     }
 
     const onValueChange = (which, value) => {
-        data.UpdateValue(which, value)
+        control.UpdateValue(which, value)
         resetLayout()
     }
 
-    const onAddActivity = (where, control) => {
-        data.AddActivity(where, control)
+    const onAddActivity = (where, activity) => {
+        control.AddActivity(where, activity)
     }
     
     return (
@@ -109,8 +110,10 @@ export default function App({ data }) {
                 </div>
             </div>
             <p className="mb-0">Body:</p>
-            <BlockArea placeholder="Drop Sequence Here"
-                activity={bodyActivity} onAdd={onAddActivity}
+            <BlockArea control={control}
+                placeholder="Drop Sequence Here"
+                activity={bodyActivity}
+                onAdd={onAddActivity}
             />
         </div>
     )

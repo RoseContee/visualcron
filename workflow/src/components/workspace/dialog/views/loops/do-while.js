@@ -5,8 +5,9 @@ import { operators, types } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/images/icons/variables.png'
 
-export default function App({ data }) {
-    const [bodyActivity, setBodyActivity] = useState(data.body),
+export default function App({ control }) {
+    const data = control.data,
+        [bodyActivity, setBodyActivity] = useState(data.body),
         [leftOp, setLeftOp] = useState(data.leftOp),
         [operator, setOperator] = useState(data.operator),
         [rightOp, setRightOp] = useState(data.rightOp),
@@ -25,20 +26,23 @@ export default function App({ data }) {
         setType(data.type)
     }
 
-    const onAddActivity = (where, control) => {
-        data.AddActivity(where, control)
+    const onAddActivity = (where, activity) => {
+        control.AddActivity(where, activity)
     }
 
     const onValueChange = (which, value) => {
-        data.UpdateValue(which, value)
+        control.UpdateValue(which, value)
         resetLayout()
     }
 
     return (
         <div className="py-2">
             <p className="mb-0">Body:</p>
-            <BlockArea className="mb-2" placeholder="Drop Sequence Here"
-                activity={bodyActivity} onAdd={onAddActivity}
+            <BlockArea control={control}
+                className="mb-2"
+                placeholder="Drop Sequence Here"
+                activity={bodyActivity}
+                onAdd={onAddActivity}
             />
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Left operand:</span>

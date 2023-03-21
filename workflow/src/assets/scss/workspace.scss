@@ -12,7 +12,6 @@
             border: 1px solid var(--primary-border);
             border-radius: 2px;
             &.collapsed {
-                min-width: 200px;
                 .dialog-body {
                     p {
                         margin-top: -.25rem !important;

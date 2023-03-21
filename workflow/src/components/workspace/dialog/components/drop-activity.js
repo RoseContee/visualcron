@@ -2,10 +2,11 @@ import React, { useEffect, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 import store from '../../../../store'
-import { newControl } from '../../../../lib/utils'
+import { CONTROLBOX, DIALOG, DRAG_DATA_FORMAT } from '../../../../lib/constants'
+import { newControl, setDragEnd } from '../../../../lib/utils'
 
 export default function App({
-    className, style, hover = true, label, placeholder, bar,
+    control, className, style, hover, label, placeholder, bar,
     onAdd, onHover
 }) {
     const [hovered, setHovered] = useState(false)
@@ -31,13 +32,17 @@ export default function App({
         const state = store.getState(),
             source = state.drag.source
         if (onAdd && source) {
-            const type = e.dataTransfer.getData('dragging')
-            if (source === 'controlbox') {
-                onAdd(newControl(type))
-            } else if (source === 'dialog') {
-                console.log(type)
-                //onAdd()
+            const type = e.dataTransfer.getData(DRAG_DATA_FORMAT)
+            let activity
+            if (source === CONTROLBOX) {
+                activity = newControl(type)
+            } else if (source === DIALOG) {
+                const index = parseInt(type),
+                    root = control.GetRoot()
+                activity = root.SearchActivity(index)
             }
+            onAdd(activity)
+            setDragEnd(e)
         }
     }
 

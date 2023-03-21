@@ -5,8 +5,9 @@ import { operators, types } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/images/icons/variables.png'
 
-export default function App({ data }) {
-    const [leftOp, setLeftOp] = useState(data.leftOp),
+export default function App({ control }) {
+    const data = control.data,
+        [leftOp, setLeftOp] = useState(data.leftOp),
         [operator, setOperator] = useState(data.operator),
         [rightOp, setRightOp] = useState(data.rightOp),
         [type, setType] = useState(data.type),
@@ -26,12 +27,12 @@ export default function App({ data }) {
     }
 
     const onValueChange = (which, value) => {
-        data.UpdateValue(which, value)
+        control.UpdateValue(which, value)
         resetLayout()
     }
 
-    const onAddActivity = (where, control) => {
-        data.AddActivity(where, control)
+    const onAddActivity = (where, activity) => {
+        control.AddActivity(where, activity)
     }
 
     return (
@@ -71,8 +72,10 @@ export default function App({ data }) {
                 <div className="input-group-text form-button ms-1 invisible" />
             </div>
             <p className="mb-0">Body:</p>
-            <BlockArea placeholder="Drop Sequence Here"
-                activity={bodyActivity} onAdd={onAddActivity}
+            <BlockArea control={control}
+                placeholder="Drop Sequence Here"
+                activity={bodyActivity}
+                onAdd={onAddActivity}
             />
         </div>
     )

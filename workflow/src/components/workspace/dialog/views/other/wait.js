@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react'
 
-export default function App({ data }) {
-    const [hours, setHours] = useState(data.hours),
+export default function App({ control }) {
+    const data = control.data,
+        [hours, setHours] = useState(data.hours),
         [minutes, setMinutes] = useState(data.minutes),
         [seconds, setSeconds] = useState(data.seconds),
         [milliseconds, setMilliseconds] = useState(data.milliseconds)
@@ -19,7 +20,7 @@ export default function App({ data }) {
     }
 
     const onValueChange = (which, value) => {
-        data.UpdateValue(which, value)
+        control.UpdateValue(which, value)
         resetLayout()
     }
 

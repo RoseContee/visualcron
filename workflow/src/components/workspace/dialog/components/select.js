@@ -2,7 +2,10 @@ import React, { useEffect, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 
-export default function App({ className, autoFocus, value, options, onChange, onBlur }) {
+export default function App({
+    className, autoFocus, value, options,
+    onChange, onBlur
+}) {
     const [focus, setFocus] = useState(!!autoFocus),
         [selectedIndex, setSelectedIndex] = useState(-1),
         [text, setText] = useState(''),

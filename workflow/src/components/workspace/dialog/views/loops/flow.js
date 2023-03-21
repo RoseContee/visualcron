@@ -2,8 +2,9 @@ import React, { useEffect, useState } from 'react'
 import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
 
-export default function App({ data }) {
-    const [activities, setActivites] = useState(data.activities)
+export default function App({ control }) {
+    const data = control.data,
+        [activities, setActivites] = useState(data.activities)
 
     useEffect(() => {
         resetLayout()
@@ -14,20 +15,27 @@ export default function App({ data }) {
         setActivites(data.activities)
     }
 
-    const onAdd = (index, control) => {
-        data.AddActivity(index, control)
+    const onAddActivity = (index, activity) => {
+        control.AddActivity(index, activity)
     }
 
     return (
         <>
-            <DropActivity label={!activities.length} onAdd={control => onAdd(0, control)} />
+            <DropActivity control={control}
+                hover={true}
+                label={!activities.length}
+                onAdd={activity => onAddActivity(0, activity)}
+            />
             {
                 activities.map((el, index) => (
                     <React.Fragment key={index}>
                         <div className="d-flex align-items-center justify-content-center">
                             <Dialog control={el} />
                         </div>
-                        <DropActivity onAdd={control => onAdd(index + 1, control)} />
+                        <DropActivity control={control}
+                            hover={true}
+                            onAdd={activity => onAddActivity(index + 1, activity)}
+                        />
                     </React.Fragment>
                 ))
             }

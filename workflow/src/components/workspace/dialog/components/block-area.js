@@ -2,7 +2,10 @@ import React, { useState } from 'react'
 import Dialog from '../index'
 import DropActivity from './drop-activity'
 
-export default function App({ className, placeholder, activity, onAdd }) {
+export default function App({
+    control, className, placeholder, activity,
+    onAdd
+}) {
     const [hovered, setHovered] = useState(false)
 
     return (
@@ -11,21 +14,30 @@ export default function App({ className, placeholder, activity, onAdd }) {
                 activity ?
                 <div className="d-flex justify-content-center">
                     <div>
-                        <DropActivity className="py-1" bar={true}
-                            onAdd={control => onAdd && onAdd(0, control)}
+                        <DropActivity control={control}
+                            className="py-1"
+                            hover={true}
+                            bar={true}
+                            onAdd={activity => onAdd && onAdd(0, activity)}
                             onHover={setHovered}
                         />
                         <Dialog control={activity} />
-                        <DropActivity className="py-1" bar={true}
-                            onAdd={control => onAdd && onAdd(1, control)}
+                        <DropActivity control={control}
+                            className="py-1"
+                            hover={true}
+                            bar={true}
+                            onAdd={activity => onAdd && onAdd(1, activity)}
                             onHover={setHovered}
                         />
                     </div>
                 </div>
                 :
-                <DropActivity className="d-flex align-items-center h-100 py-2"
-                    hover={false} label={true} placeholder={placeholder}
-                    onAdd={control => onAdd && onAdd(0, control)}
+                <DropActivity control={control}
+                    className="d-flex align-items-center h-100 py-2"
+                    hover={false}
+                    label={true}
+                    placeholder={placeholder}
+                    onAdd={activity => onAdd && onAdd(0, activity)}
                     onHover={setHovered}
                 />
             }

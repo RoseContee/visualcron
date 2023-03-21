@@ -2,8 +2,9 @@ import React, { useEffect, useState } from 'react'
 
 import IconVariables from '../../../../../assets/images/icons/variables.png'
 
-export default function App({ data }) {
-    const [to, setTo] = useState(data.to),
+export default function App({ control }) {
+    const data = control.data,
+        [to, setTo] = useState(data.to),
         [expression, setExpression] = useState(data.expression)
 
     useEffect(() => {
@@ -17,7 +18,7 @@ export default function App({ data }) {
     }
 
     const onValueChange = (which, value) => {
-        data.UpdateValue(which, value)
+        control.UpdateValue(which, value)
         resetLayout()
     }
 

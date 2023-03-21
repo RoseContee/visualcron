@@ -4,7 +4,7 @@ import BlockArea from '../../components/block-area'
 import { cases as caseValues } from '../../../../../lib/constants'
 
 export default function App({
-    value, active, activity = null,
+    control, value, active, activity = null,
     onActivate, onUpdateCaseValue, onAddActivity, existsCaseValue
 }) {
     const [caseValue, setCaseValue] = useState(value),
@@ -57,7 +57,10 @@ export default function App({
             </div>
             {
                 active &&
-                <BlockArea activity={activity} onAdd={onAddActivity} />
+                <BlockArea control={control}
+                    activity={activity}
+                    onAdd={onAddActivity}
+                />
             }
         </div>
     )

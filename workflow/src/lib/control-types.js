@@ -26,6 +26,10 @@ class Base {
         this.collapsed = this.error = false
         this.errorChild = 0
     }
+    GetRoot() {
+        if (!this.parent) return this
+        return this.parent.GetRoot()
+    }
     UpdateTitle(title) {
         this.title = title
     }
@@ -34,12 +38,13 @@ class Base {
     }
     AddNewActivity(which, control, where, oldActivity) {
         //Old Parent
-        this.RemoveActivity(control)
+        this.RemoveActivity(control, false)
         //Old Parent
 
         let newActivity = control
         if (oldActivity) {
             newActivity = newControl('Sequence')
+            oldActivity.parent = newActivity
             control.parent = newActivity
             if (where) newActivity.data.activities.push(oldActivity, control)
             else newActivity.data.activities.push(control, oldActivity)
@@ -87,7 +92,7 @@ class Base {
 
         forceRendering()
     }
-    RemoveActivity(control) {
+    RemoveActivity(control, needRendering = true) {
         const {parent, index} = control
         if (!parent) return
 
@@ -125,38 +130,42 @@ class Base {
             ].includes(type)
         ) {
         }
+
+        if (needRendering) forceRendering()
     }
     SearchActivity(index) {
         if (this.index === index) return this
         const type = this.constructor.name, data = this.data
         let control, i
         if (type === 'If') {
-            if (data.then && (control = data.then.SearchControl(index))) return control
-            else if (data.else && (control = data.else.SearchControl(index))) return control
+            if (data.then && (control = data.then.SearchActivity(index))) return control
+            else if (data.else && (control = data.else.SearchActivity(index))) return control
         } else if (type === 'Switch') {
-            if (data.default && (control = data.default.SearchControl(index))) return control
+            if (data.default && (control = data.default.SearchActivity(index))) return control
             else {
                 for (i = 0; i < data.cases.length; i++) {
-                    if (data.cases[i].activity && (control = data.cases[i].activity.SearchControl(index))) {
+                    control = data.cases[i].activity
+                    if (control && (control = control.SearchActivity(index))) {
                         return control
                     }
                 }
             }
         } else if (type === 'TryCatch') {
-            if (data.try && (control = data.try.SearchControl(index))) return control
-            else if (data.finally && (control = data.finally.SearchControl(index))) return control
+            if (data.try && (control = data.try.SearchActivity(index))) return control
+            else if (data.finally && (control = data.finally.SearchActivity(index))) return control
             else {
                 for (i = 0; i < data.catches.length; i++) {
-                    if (data.catches[i].activity && (control = data.catches[i].activity.SearchControl(index))) {
+                    control = data.catches[i].activity
+                    if (control && (control = control.SearchActivity(index))) {
                         return control
                     }
                 }
             }
         } else if (['While', 'DoWhile', 'For', 'ForEach'].includes(type)) {
-            if (data.body && (control = data.body.SearchControl(index))) return control
+            if (data.body && (control = data.body.SearchActivity(index))) return control
         } else if (['Flow', 'Sequence'].includes(type)) {
             for (i = 0; i < data.activities.length; i++) {
-                if (data.activities[i] && (control = data.activities[i].SearchControl(index))) {
+                if ((control = data.activities[i].SearchActivity(index))) {
                     return control
                 }
             }
@@ -183,7 +192,7 @@ class Base {
             if (node) {
                 for (let i = 0; i < node.data.catches.length; i++) {
                     if (node.data.catches[i].activity
-                        && node.data.catches[i].activity.SearchControl(control.index)
+                        && node.data.catches[i].activity.SearchActivity(control.index)
                     ) {
                         error = false
                         break
@@ -234,15 +243,9 @@ class Base {
     }
     GetMinWidth() {
         const type = this.constructor.name
-        return type === 'If' ? 200 //300
-            : type === 'Switch' ? 400 //450
+        return type === 'Switch' ? 400 //450
             : type === 'TryCatch' ? 400
-            : type === 'While' ? 200 //300
-            : type === 'DoWhile' ? 200 //300
-            : type === 'For' ? 200 //360
-            : type === 'ForEach' ? 200 //340
             : type === 'Flow' ? 320
-            : type === 'Assign' ? 200 //240
             : null
     }
 }
@@ -258,11 +261,7 @@ class If extends Base {
             rightOp: 'Value 2',
             type: 'String',
             then: null,
-            else: null,
-            RemoveActivity: (...args) => this.RemoveActivity(...args),
-            SearchActivity: (...args) => this.SearchActivity(...args),
-            UpdateValue: (...args) => this.UpdateValue(...args),
-            AddActivity: (...args) => this.AddActivity(...args)
+            else: null
         }
     }
     UpdateValue(which, value) {
@@ -281,11 +280,7 @@ class Switch extends Base {
         this.data = {
             expression: '"value"',
             default: null,
-            cases: [],
-            UpdateExpression: (...args) => this.UpdateExpression(...args),
-            AddNewCase: (...args) => this.AddNewCase(...args),
-            UpdateCaseValue: (...args) => this.UpdateCaseValue(...args),
-            AddActivity: (...args) => this.AddActivity(...args)
+            cases: []
         }
     }
     UpdateExpression(value) {
@@ -313,10 +308,7 @@ class TryCatch extends Base {
         this.data = {
             try: null,
             catches: [],
-            finally: null,
-            AddNewCatch: (...args) => this.AddNewCatch(...args),
-            UpdateExceptionName: (...args) => this.UpdateExceptionName(...args),
-            AddActivity: (...args) => this.AddActivity(...args)
+            finally: null
         }
     }
     AddNewCatch(exception) {
@@ -349,8 +341,7 @@ class Throw extends Base {
         this.title = 'Throw'
         this.tooltip = 'Throws an exception.'
         this.data = {
-            exception: '',
-            UpdateException: (...args) => this.UpdateException(...args)
+            exception: ''
         }
     }
     UpdateException(exception) {
@@ -368,9 +359,7 @@ class While extends Base {
             operator: 'Equal',
             rightOp: 'Value 2',
             type: 'String',
-            body: null,
-            UpdateValue: (...args) => this.UpdateValue(...args),
-            AddActivity: (...args) => this.AddActivity(...args)
+            body: null
         }
     }
     UpdateValue(which, value) {
@@ -391,9 +380,7 @@ class DoWhile extends Base {
             leftOp: 'Value 1',
             operator: 'Equal',
             rightOp: 'Value 2',
-            type: 'String',
-            AddActivity: (...args) => this.AddActivity(...args),
-            UpdateValue: (...args) => this.UpdateValue(...args)
+            type: 'String'
         }
     }
     AddActivity(where, control) {
@@ -413,9 +400,7 @@ class For extends Base {
             x: 1,
             y: 3,
             step: 1,
-            body: null,
-            UpdateValue: (...args) => this.UpdateValue(...args),
-            AddActivity: (...args) => this.AddActivity(...args)
+            body: null
         }
     }
     UpdateValue(which, value) {
@@ -438,9 +423,7 @@ class ForEach extends Base {
             textQualifier: '',
             lineBreak: 'CrLf',
             startRow: 1,
-            body: null,
-            UpdateValue: (...args) => this.UpdateValue(...args),
-            AddActivity: (...args) => this.AddActivity(...args)
+            body: null
         }
     }
     UpdateValue(which, value) {
@@ -457,8 +440,7 @@ class Flow extends Base {
         this.title = 'Flow'
         this.tooltip = 'Executes the specified action sequece with support goto features.'
         this.data = {
-            activities: [],
-            AddActivity: (...args) => this.AddActivity(...args)
+            activities: []
         }
     }
     AddActivity(index, control) {
@@ -480,8 +462,7 @@ class GoTo extends Base {
         this.title = 'Go To'
         this.tooltip = 'Goto the specified label.'
         this.data = {
-            label: null,
-            UpdateLabel: (...args) => this.UpdateLabel(...args)
+            label: null
         }
     }
     UpdateLabel(label) {
@@ -512,8 +493,7 @@ class Assign extends Base {
         this.tooltip = 'Sets System.Activities.Argument values from within a workflow.'
         this.data = {
             to: '',
-            expression: '',
-            UpdateValue: (...args) => this.UpdateValue(...args)
+            expression: ''
         }
     }
     UpdateValue(which, value) {
@@ -527,8 +507,7 @@ class Sequence extends Base {
         this.title = 'Sequence'
         this.tooltip = 'Executes a set of child activities according to a single, defined ordering.'
         this.data = {
-            activities: [],
-            AddActivity: (...args) => this.AddActivity(...args)
+            activities: []
         }
     }
     AddActivity(index, control) {
@@ -545,8 +524,7 @@ class Wait extends Base {
             hours: 0,
             minutes: 0,
             seconds: 0,
-            milliseconds: 0,
-            UpdateValue: (...args) => this.UpdateValue(...args)
+            milliseconds: 0
         }
     }
     UpdateValue(which, value) {

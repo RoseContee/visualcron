@@ -18,10 +18,9 @@ import ContinueLoop from './views/loops/continue-loop'
 import Assign from './views/other/assign'
 import Sequence from './views/other/sequence'
 import Wait from './views/other/wait'
-import store, {
-    dragStart as dragStartDialog, dragEnd as dragEndDialog, forceRendering
-} from '../../../store'
-import { DIALOG, DRAG_DATA_FORMAT } from '../../../lib/constants'
+import store from '../../../store'
+import { DIALOG } from '../../../lib/constants'
+import { setDragStart, setDragEnd } from '../../../lib/utils'
 
 import IconFailure from '../../../assets/images/icons/failure.png'
 
@@ -32,7 +31,7 @@ const views = {
     Assign, Sequence, Wait,
 }
 
-export default function App({ control, root, rendering }) {
+export default function App({ control, root }) {
     const type = control.constructor.name, View = views[type],
         {icon, index, data} = control, w = control.GetMinWidth(),
         parentErrorMsg = 'One or more children have validation errors or warnings.',
@@ -41,6 +40,16 @@ export default function App({ control, root, rendering }) {
         [title, setTitle] = useState(control.title),
         [error, setError] = useState(control.error || (control.errorChild ? parentErrorMsg : null)),
         [editTitle, setEditTitle] = useState(false)
+
+    const [rendering, setRendering] = useState(0)
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().control.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -56,16 +65,11 @@ export default function App({ control, root, rendering }) {
 
     const onDragStart = e => {
         if (store.getState().drag.source) return
-        dragStartDialog(DIALOG)
-        e.dataTransfer.setData(DRAG_DATA_FORMAT, index)
-        e.dataTransfer.effectAllowed = 'copy'
+        setDragStart(e, DIALOG, index)
     }
 
     const onDragEnd = e => {
-        dragEndDialog()
-        e.dataTransfer.clearData(DRAG_DATA_FORMAT)
-        e.dataTransfer.effectAllowed = 'none'
-        e.dataTransfer.dropEffect = 'none'
+        setDragEnd(e)
     }
 
     const onTitleChange = e => {
@@ -80,7 +84,6 @@ export default function App({ control, root, rendering }) {
 
     const onDelete = () => {
         control.RemoveActivity(control)
-        forceRendering()
     }
 
     return (
@@ -137,7 +140,7 @@ export default function App({ control, root, rendering }) {
                     collapsed && data ?
                     <p className="text-center m-0">This is the collapsed view</p>
                     :
-                    <View data={data} />
+                    <View control={control} />
                 }
             </div>
         </div>

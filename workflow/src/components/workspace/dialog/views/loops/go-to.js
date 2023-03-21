@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import Select from '../../components/select'
 
-export default function App({ data }) {
-    const [label, setLabel] = useState(data.label)
+export default function App({ control }) {
+    const data = control.data,
+        [label, setLabel] = useState(data.label)
 
     useEffect(() => {
         resetLayout()
@@ -14,7 +15,7 @@ export default function App({ data }) {
     }
 
     const onLabelChange = label => {
-        data.UpdateLabel(label)
+        control.UpdateLabel(label)
         resetLayout()
     }
 
