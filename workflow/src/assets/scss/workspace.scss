@@ -38,21 +38,13 @@
                 .dialog-title {
                     display: flex;
                     align-items: center;
-                    img {
-                        margin-right: .25rem;
+                    .dialog-icon {
+                        margin-right: .1rem;
                         pointer-events: none;
                     }
                     span {
                         min-width: 100px;
                     }
-                }
-                .dialog-icon,
-                .dialog-button {
-                    width: 20px;
-                    height: 20px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
                 }
                 .dialog-toolbox {
                     padding-left: .25rem;
@@ -67,6 +59,14 @@
                             }
                         }
                     }
+                }
+                .dialog-icon,
+                .dialog-button {
+                    width: 20px;
+                    height: 20px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
                 }
             }
             .dialog-body {

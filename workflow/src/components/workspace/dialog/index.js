@@ -93,7 +93,9 @@ export default function App({ control, root, rendering }) {
         >
             <div className="dialog-header">
                 <div className="dialog-title" title={`Type:   ${type}\nName: ${title}`}>
-                    <img src={icon} className="icon" alt="Sequence" />
+                    <div className="dialog-icon">
+                        <img src={icon} className="icon" alt="Dialog" />
+                    </div>
                     {
                         editTitle ?
                         <input type="text" className="form-control px-0"
@@ -108,7 +110,9 @@ export default function App({ control, root, rendering }) {
                 <div className="dialog-toolbox">
                     {
                         error &&
-                        <img src={IconFailure} className="icon" alt="Failure" title={error} />
+                        <span className="dialog-icon">
+                            <img src={IconFailure} className="icon" alt="Failure" title={error} />
+                        </span>
                     }
                     {
                         data !== false && !root &&
