@@ -10,7 +10,7 @@ const store = configureStore({
 })
 export default store
 
-export const dragStart = source => {
+export const dragStart = (source: string) => {
     store.dispatch({
         type: 'drag/Start',
         payload: source

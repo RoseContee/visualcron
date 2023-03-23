@@ -20,7 +20,8 @@ import IconSequence from '../assets/images/icons/controls/sequence.png'
 import IconWait from '../assets/images/icons/controls/wait.png'
 
 class Base {
-    constructor(index) {
+    [key: string]: any,
+    constructor(index: number) {
         this.data = this.parent = null
         this.index = index || 0
         this.collapsed = this.error = false
@@ -30,13 +31,13 @@ class Base {
         if (!this.parent) return this
         return this.parent.GetRoot()
     }
-    UpdateTitle(title) {
+    UpdateTitle(title: string) {
         this.title = title
     }
     ToggleCollapse() {
         this.collapsed = !this.collapsed
     }
-    AddNewActivity(which, control, where, oldActivity) {
+    AddNewActivity(which: any, control: Base, where?: number, oldActivity?: Base) {
         //Old Parent
         this.RemoveActivity(control, false)
         //Old Parent
@@ -63,7 +64,7 @@ class Base {
         } else if (type === 'Switch') {
             if (!which) this.data.default = newActivity
             else {
-                this.data.cases = this.data.cases.map((el, index) => {
+                this.data.cases = this.data.cases.map((el: any, index: number) => {
                     if (index === which - 1) el.activity = newActivity
                     return el
                 })
@@ -72,7 +73,7 @@ class Base {
             if (!which) this.data.try = newActivity
             else if (which === this.data.catches.length + 1) this.data.finally = newActivity
             else {
-                this.data.catches = this.data.catches.map((el, index) => {
+                this.data.catches = this.data.catches.map((el: any, index: number) => {
                     if (index === which - 1) el.activity = newActivity
                     return el
                 })
@@ -92,7 +93,7 @@ class Base {
 
         forceRendering()
     }
-    RemoveActivity(control, needRendering = true) {
+    RemoveActivity(control: Base, needRendering: boolean = true) {
         const {parent, index} = control
         if (!parent) return
 
@@ -106,7 +107,7 @@ class Base {
         } else if (type === 'Switch') {
             if (data.default && data.default.index === index) data.default = null
             else {
-                data.cases = data.cases.map(el => {
+                data.cases = data.cases.map((el: any) => {
                     if (el.activity && el.activity.index === index) el.activity = null
                     return el
                 })
@@ -115,7 +116,7 @@ class Base {
             if (data.try && data.try.index === index) data.try = null
             else if (data.finally && data.finally.index === index) data.finally = null
             else {
-                data.catches = data.catches.map(el => {
+                data.catches = data.catches.map((el: any) => {
                     if (el.activity && el.activity.index === index) el.activity = null
                     return el
                 })
@@ -123,7 +124,7 @@ class Base {
         } else if (['While', 'DoWhile', 'For', 'ForEach'].includes(type)) {
             if (data.body && data.body.index === index) data.body = null
         } else if (['Flow', 'Sequence'].includes(type)) {
-            data.activities = data.activities.filter(el => el.index !== index)
+            data.activities = data.activities.filter((el: any) => el.index !== index)
         } else if (
             [
                 'Throw', 'Rethrow', 'Label', 'GoTo', 'EndLoop', 'ContinueLoop', 'Assign', 'Wait'
@@ -133,7 +134,7 @@ class Base {
 
         if (needRendering) forceRendering()
     }
-    SearchActivity(index) {
+    SearchActivity(index: number) {
         if (this.index === index) return this
         const type = this.constructor.name, data = this.data
         let control, i
@@ -177,7 +178,7 @@ class Base {
         }
         return null
     }
-    CheckError(control) {
+    CheckError(control: Base) {
         if (!control) return
         const type = control.constructor.name, oldError = control.error
         let node = control.parent
@@ -235,7 +236,7 @@ class Base {
             : 0
         )
     }
-    AdjustParentError(node, number) {
+    AdjustParentError(node: Base, number: number) {
         while (node) {
             node.errorChild += number
             node = node.parent
@@ -250,7 +251,7 @@ class Base {
     }
 }
 class If extends Base {
-    constructor(index) {
+    constructor(index: number) {
         super(index)
         this.icon = IconIf
         this.title = 'If (simple)'
@@ -264,15 +265,15 @@ class If extends Base {
             else: null
         }
     }
-    UpdateValue(which, value) {
+    UpdateValue(which: string, value: string) {
         this.data[which] = value
     }
-    AddActivity(which, where, control) {
+    AddActivity(which: string, where: number, control: Base) {
         this.AddNewActivity(which, control, where, this.data[which])
     }
 }
 class Switch extends Base {
-    constructor(index) {
+    constructor(index: number) {
         super(index)
         this.icon = IconSwitch
         this.title = 'Switch'
@@ -283,24 +284,24 @@ class Switch extends Base {
             cases: []
         }
     }
-    UpdateExpression(value) {
+    UpdateExpression(value: string) {
         this.data.expression = value
     }
-    AddNewCase(value) {
+    AddNewCase(value: string) {
         this.data.cases.push({value: value, activity: null})
         this.data.cases = Array.from(this.data.cases)
     }
-    UpdateCaseValue(index, value) {
+    UpdateCaseValue(index: number, value: string) {
         this.data.cases[index].value = value
     }
-    AddActivity(which, where, control) {
+    AddActivity(which: number, where: number, control: Base) {
         const activity = !which ? this.data.default
                     : this.data.cases[which - 1].activity
         this.AddNewActivity(which, control, where, activity)
     }
 }
 class TryCatch extends Base {
-    constructor(index) {
+    constructor(index: number) {
         super(index)
         this.icon = IconTryCatch
         this.title = 'Try Catch'
@@ -311,14 +312,14 @@ class TryCatch extends Base {
             finally: null
         }
     }
-    AddNewCatch(exception) {
+    AddNewCatch(exception: string) {
         this.data.catches.push({exception: exception, name: 'exception', activity: null})
         this.data.catches = Array.from(this.data.catches)
     }
-    UpdateExceptionName(index, name) {
+    UpdateExceptionName(index: number, name: string) {
         this.data.catches[index].name = name
     }
-    AddActivity(which, where, control) {
+    AddActivity(which: number, where: number, control: Base) {
         const activity = !which ? this.data.try
                     : which === this.data.catches.length + 1 ? this.data.finally
                     : this.data.catches[which - 1].activity
@@ -326,7 +327,7 @@ class TryCatch extends Base {
     }
 }
 class Rethrow extends Base {
-    constructor(index) {
+    constructor(index: number) {
         super(index)
         this.icon = IconRethrow
         this.title = 'Rethrow'
@@ -335,7 +336,7 @@ class Rethrow extends Base {
     }
 }
 class Throw extends Base {
-    constructor(index) {
+    constructor(index: number) {
         super(index)
         this.icon = IconThrow
         this.title = 'Throw'
@@ -344,12 +345,12 @@ class Throw extends Base {
             exception: ''
         }
     }
-    UpdateException(exception) {
+    UpdateException(exception: string) {
         this.data.exception = exception
     }
 }
 class While extends Base {
-    constructor(index) {
+    constructor(index: number) {
         super(index)
         this.icon = IconWhile
         this.title = 'While'
@@ -362,15 +363,15 @@ class While extends Base {
             body: null
         }
     }
-    UpdateValue(which, value) {
+    UpdateValue(which: string, value: string) {
         this.data[which] = value
     }
-    AddActivity(where, control) {
+    AddActivity(where: number, control: Base) {
         this.AddNewActivity(null, control, where, this.data.body)
     }
 }
 class DoWhile extends Base {
-    constructor(index) {
+    constructor(index: number) {
         super(index)
         this.icon = IconDoWhile
         this.title = 'Do While'
@@ -383,15 +384,15 @@ class DoWhile extends Base {
             type: 'String'
         }
     }
-    AddActivity(where, control) {
+    AddActivity(where: number, control: Base) {
         this.AddNewActivity(null, control, where, this.data.body)
     }
-    UpdateValue(which, value) {
+    UpdateValue(which: string, value: string) {
         this.data[which] = value
     }
 }
 class For extends Base {
-    constructor(index) {
+    constructor(index: number) {
         super(index)
         this.icon = IconFor
         this.title = 'For'
@@ -403,15 +404,15 @@ class For extends Base {
             body: null
         }
     }
-    UpdateValue(which, value) {
+    UpdateValue(which: string, value: string) {
         this.data[which] = value
     }
-    AddActivity(where, control) {
+    AddActivity(where: number, control: Base) {
         this.AddNewActivity(null, control, where, this.data.body)
     }
 }
 class ForEach extends Base {
-    constructor(index) {
+    constructor(index: number) {
         super(index)
         this.icon = IconForEach
         this.title = 'For Each'
@@ -426,15 +427,15 @@ class ForEach extends Base {
             body: null
         }
     }
-    UpdateValue(which, value) {
+    UpdateValue(which: string, value: string) {
         this.data[which] = value
     }
-    AddActivity(where, control) {
+    AddActivity(where: number, control: Base) {
         this.AddNewActivity(null, control, where, this.data.body)
     }
 }
 class Flow extends Base {
-    constructor(index) {
+    constructor(index: number) {
         super(index)
         this.icon = IconFlow
         this.title = 'Flow'
@@ -443,12 +444,12 @@ class Flow extends Base {
             activities: []
         }
     }
-    AddActivity(index, control) {
+    AddActivity(index: number, control: Base) {
         this.AddNewActivity(index, control)
     }
 }
 class Label extends Base {
-    constructor(index) {
+    constructor(index: number) {
         super(index)
         this.icon = IconLabel
         this.title = 'Label'
@@ -456,7 +457,7 @@ class Label extends Base {
     }
 }
 class GoTo extends Base {
-    constructor(index) {
+    constructor(index: number) {
         super(index)
         this.icon = IconGoTo
         this.title = 'Go To'
@@ -465,12 +466,12 @@ class GoTo extends Base {
             label: null
         }
     }
-    UpdateLabel(label) {
+    UpdateLabel(label: string) {
         this.data.label = label
     }
 }
 class EndLoop extends Base {
-    constructor(index) {
+    constructor(index: number) {
         super(index)
         this.icon = IconEndLoop
         this.title = 'End Loop'
@@ -478,7 +479,7 @@ class EndLoop extends Base {
     }
 }
 class ContinueLoop extends Base {
-    constructor(index) {
+    constructor(index: number) {
         super(index)
         this.icon = IconContinueLoop
         this.title = 'Continue Loop'
@@ -486,7 +487,7 @@ class ContinueLoop extends Base {
     }
 }
 class Assign extends Base {
-    constructor(index) {
+    constructor(index: number) {
         super(index)
         this.icon = IconAssign
         this.title = 'Assign'
@@ -496,12 +497,12 @@ class Assign extends Base {
             expression: ''
         }
     }
-    UpdateValue(which, value) {
+    UpdateValue(which: string, value: string) {
         this.data[which] = value
     }
 }
 class Sequence extends Base {
-    constructor(index) {
+    constructor(index: number) {
         super(index)
         this.icon = IconSequence
         this.title = 'Sequence'
@@ -510,12 +511,12 @@ class Sequence extends Base {
             activities: []
         }
     }
-    AddActivity(index, control) {
+    AddActivity(index: number, control: Base) {
         this.AddNewActivity(index, control)
     }
 }
 class Wait extends Base {
-    constructor(index) {
+    constructor(index: number) {
         super(index)
         this.icon = IconWait
         this.title = 'Wait'
@@ -527,15 +528,14 @@ class Wait extends Base {
             milliseconds: 0
         }
     }
-    UpdateValue(which, value) {
+    UpdateValue(which: number, value: string) {
         this.data[which] = value
     }
 }
 
-const ControlTypes = {
+export default {
     If, Switch,
     TryCatch, Rethrow, Throw,
     While, DoWhile, For, ForEach, Flow, Label, GoTo, EndLoop, ContinueLoop,
     Assign, Sequence, Wait,
 }
-export default ControlTypes
