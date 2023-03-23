@@ -1,12 +1,16 @@
 import React, { useEffect, useState } from 'react'
 import ComboBox from '../../components/combo-box'
 import BlockArea from '../../components/block-area'
-import { cases as caseValues } from '../../../../../lib/constants'
+import { CASES } from '../../../../../lib/constants'
+import { Base } from '../../../../../lib/control-types'
 
-export default function App({
-    control, value, active, activity = null,
-    onActivate, onUpdateCaseValue, onAddActivity, existsCaseValue
-}) {
+export default function SwitchCaseActivity(
+    {control, value, active, activity, onActivate, onUpdateCaseValue, onAddActivity, existsCaseValue}
+        : {control: Base, value?: string, active?: boolean, activity: Base | null,
+            onActivate?: Function, onUpdateCaseValue?: Function, onAddActivity?: Function,
+            existsCaseValue?: Function
+        }
+) {
     const [caseValue, setCaseValue] = useState(value),
         [focus, setFocus] = useState(false)
     let prevValue = value
@@ -16,7 +20,7 @@ export default function App({
         // eslint-disable-next-line
     }, [active])
 
-    const onValueChange = value => {
+    const onValueChange = (value: string) => {
         if (!value) value = '(empty)'
         if (existsCaseValue && existsCaseValue(value)) return setFocus(true)
         prevValue = value
@@ -36,7 +40,7 @@ export default function App({
                         {
                             active ?
                             <ComboBox autoFocus={true} forceFocus={focus}
-                                datalist={caseValues}
+                                datalist={CASES}
                                 value={caseValue}
                                 onChange={onValueChange}
                                 onForceFocused={() => setFocus(false)}

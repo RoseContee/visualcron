@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react'
+import { Base } from '../../../../../lib/control-types'
 
 import IconVariables from '../../../../../assets/images/icons/variables.png'
 
-export default function App({ control }) {
+export default function Assign({ control }: {control: Base}) {
     const data = control.data,
         [to, setTo] = useState(data.to),
         [expression, setExpression] = useState(data.expression)
@@ -17,7 +18,7 @@ export default function App({ control }) {
         setExpression(data.expression)
     }
 
-    const onValueChange = (which, value) => {
+    const onValueChange = (which: string, value: string) => {
         control.UpdateValue(which, value)
         resetLayout()
     }
@@ -26,7 +27,8 @@ export default function App({ control }) {
         <div className="input-group">
             <input type="text" className="form-control"
                 placeholder="To"
-                value={to} onChange={e => onValueChange('to', e.target.value)}
+                value={to}
+                onChange={e => onValueChange('to', e.target.value)}
             />
             <div className="input-group-text form-button ms-1">
                 <img src={IconVariables} className="icon" alt="Variables" />
@@ -34,7 +36,8 @@ export default function App({ control }) {
             <span className="input-group-text mx-1">=</span>
             <input type="text" className="form-control"
                 placeholder="Enter a VB expression"
-                value={expression} onChange={e => onValueChange('expression', e.target.value)}
+                value={expression}
+                onChange={e => onValueChange('expression', e.target.value)}
             />
             <div className="input-group-text form-button ms-1">
                 <img src={IconVariables} className="icon" alt="Variables" />

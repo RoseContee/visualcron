@@ -1,28 +1,28 @@
 import React, { useState } from 'react'
-import Group from './group'
-import { controlbox } from '../../lib/menu'
+import Group from './control-group'
+import { controlbox as treeMenu } from '../../lib/menu'
 
 import IconClear from '../../assets/images/icons/clear.png'
 
-export default function App() {
+export default function ControlBox() {
     const [keyword, setKeyword] = useState(''),
-        [menu, setMenu] = useState(controlbox)
+        [menu, setMenu] = useState(treeMenu)
 
-    const onSearch = e => {
+    const onSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
         const search = e.target.value
         setMenu(filterMenu(search))
         setKeyword(search)
     }
 
     const onClearFilter = () => {
-        setMenu(controlbox)
+        setMenu(treeMenu)
         setKeyword('')
     }
 
-    const filterMenu = keyword => {
-        if (!keyword) return controlbox
-        const filteredMenu = []
-        controlbox.map((group, index) => (
+    const filterMenu = (keyword: string) => {
+        if (!keyword) return treeMenu
+        const filteredMenu: Array<{title: string, controls: Array<string>}> = []
+        treeMenu.map((group, index) => (
             filteredMenu.push({
                 title: group.title,
                 controls: group.controls.filter(el => el.toLowerCase().includes(keyword.toLowerCase()))

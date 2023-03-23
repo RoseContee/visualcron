@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import ComboBox from '../../components/combo-box'
 import Activity from './switch-case-activity'
-import { cases as caseValues } from '../../../../../lib/constants'
+import { Base } from '../../../../../lib/control-types'
+import { CASES } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/images/icons/variables.png'
 
-export default function App({ control }) {
+export default function Switch({ control }: {control: Base}) {
     const data = control.data,
         [expression, setExpression] = useState(data.expression),
         [defaultActivity, setDefaultActivity] = useState(data.default),
@@ -25,14 +26,14 @@ export default function App({ control }) {
         setCases(data.cases)
     }
 
-    const onExpressionChange = value => {
+    const onExpressionChange = (value: string) => {
         control.UpdateExpression(value)
         resetLayout()
     }
 
-    const onAddNewCase = value => {
+    const onAddNewCase = (value: string) => {
         if (value) {
-            if (existsCaseValue(value)) return setFocusAddNew(true)
+            if (existsCaseValue(value, 0)) return setFocusAddNew(true)
             control.AddNewCase(value)
             resetLayout()
             setActiveCase(data.cases.length)
@@ -40,7 +41,7 @@ export default function App({ control }) {
         setAddNew(false)
     }
 
-    const existsCaseValue = (value, index) => {
+    const existsCaseValue = (value: string, index: number) => {
         let exist = false, i = 0
         while (i < data.cases.length
             && !(exist = data.cases[i].value === value && (!index || index - 1 !== i))
@@ -52,11 +53,11 @@ export default function App({ control }) {
         return exist
     }
 
-    const onUpdateCaseValue = (index, value) => {
+    const onUpdateCaseValue = (index: number, value: string) => {
         control.UpdateCaseValue(index, value)
     }
 
-    const onAddActivity = (which, where, activity) => {
+    const onAddActivity = (which: number, where: number, activity: Base) => {
         control.AddActivity(which, where, activity)
     }
 
@@ -75,19 +76,19 @@ export default function App({ control }) {
                 active={activeCase === 0}
                 activity={defaultActivity}
                 onActivate={() => setActiveCase(0)}
-                onAddActivity={(where, activity) => onAddActivity(0, where, activity)}
+                onAddActivity={(where: number, activity: Base) => onAddActivity(0, where, activity)}
             />
             {
-                cases.map((el, index) => (
+                cases.map((el: {value: string, activity: Base | null}, index: number) => (
                     <Activity key={index}
                         control={control}
                         value={el.value}
                         active={activeCase === index + 1}
                         activity={el.activity}
                         onActivate={() => setActiveCase(index + 1)}
-                        onUpdateCaseValue={value => onUpdateCaseValue(index, value)}
-                        onAddActivity={(where, activity) => onAddActivity(index + 1, where, activity)}
-                        existsCaseValue={value => existsCaseValue(value, index + 1)}
+                        onUpdateCaseValue={(value: string) => onUpdateCaseValue(index, value)}
+                        onAddActivity={(where: number, activity: Base) => onAddActivity(index + 1, where, activity)}
+                        existsCaseValue={(value: string) => existsCaseValue(value, index + 1)}
                     />
                 ))
             }
@@ -96,7 +97,7 @@ export default function App({ control }) {
                 <div className="d-flex align-items-center mt-1">
                     <label className="me-1">Case value</label>
                     <ComboBox autoFocus={true} forceFocus={focusAddNew}
-                        datalist={caseValues}
+                        datalist={CASES}
                         onChange={onAddNewCase}
                         onForceFocused={() => setFocusAddNew(false)}
                     />

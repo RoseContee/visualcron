@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react'
 import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
+import { Base } from '../../../../../lib/control-types'
 
-export default function App({ control }) {
+export default function Sequence({ control }: {control: Base}) {
     const data = control.data,
         [activities, setActivites] = useState(data.activities)
 
@@ -15,7 +16,7 @@ export default function App({ control }) {
         setActivites(data.activities)
     }
 
-    const onAddActivity = (index, activity) => {
+    const onAddActivity = (index: number, activity: Base) => {
         control.AddActivity(index, activity)
     }
 
@@ -24,17 +25,17 @@ export default function App({ control }) {
             <DropActivity control={control}
                 hover={true}
                 label={!activities.length}
-                onAdd={activity => onAddActivity(0, activity)}
+                onAdd={(activity: Base) => onAddActivity(0, activity)}
             />
             {
-                activities.map((el, index) => (
+                activities.map((el: Base, index: number) => (
                     <React.Fragment key={index}>
                         <div className="d-flex align-items-center justify-content-center">
                             <Dialog control={el} />
                         </div>
                         <DropActivity control={control}
                             hover={true}
-                            onAdd={activity => onAddActivity(index + 1, activity)}
+                            onAdd={(activity: Base) => onAddActivity(index + 1, activity)}
                         />
                     </React.Fragment>
                 ))

@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react'
 import Select from '../../components/select'
 import BlockArea from '../../components/block-area'
-import { fieldSeparators, lineBreaks } from '../../../../../lib/constants'
+import { Base } from '../../../../../lib/control-types'
+import { FIELD_SEPARATORS, LINE_BREAKS } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/images/icons/variables.png'
 
-export default function App({ control }) {
+export default function ForEach({ control }: {control: Base}) {
     const data = control.data,
         [x, setX] = useState(data.x),
         [column, setColumn] = useState(data.column),
@@ -30,12 +31,12 @@ export default function App({ control }) {
         setBodyActivity(data.body)
     }
 
-    const onValueChange = (which, value) => {
+    const onValueChange = (which: string, value: string) => {
         control.UpdateValue(which, value)
         resetLayout()
     }
 
-    const onAddActivity = (where, activity) => {
+    const onAddActivity = (where: number, activity: Base) => {
         control.AddActivity(where, activity)
     }
     
@@ -46,7 +47,8 @@ export default function App({ control }) {
                     <div className="input-group mb-2">
                         <span className="input-group-text w-40">For each row x in:</span>
                         <input type="text" className="form-control"
-                            value={x} onChange={e => onValueChange('x', e.target.value)}
+                            value={x}
+                            onChange={e => onValueChange('x', e.target.value)}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />
@@ -57,7 +59,8 @@ export default function App({ control }) {
                     <div className="input-group mb-2">
                         <div className="input-group-text w-40">Use column:</div>
                         <input type="text" className="form-control"
-                            value={column} onChange={e => onValueChange('column', e.target.value)}
+                            value={column}
+                            onChange={e => onValueChange('column', e.target.value)}
                         />
                         <div className="input-group-text form-button ms-1 invisible" />
                     </div>
@@ -68,8 +71,9 @@ export default function App({ control }) {
                     <div className="input-group mb-2">
                         <span className="input-group-text w-40">Field separator:</span>
                         <Select className="form-control border-0 p-0"
-                            options={fieldSeparators}
-                            value={fieldSeparator} onChange={value => onValueChange('fieldSeparator', value)}
+                            options={FIELD_SEPARATORS}
+                            value={fieldSeparator}
+                            onChange={(value: string) => onValueChange('fieldSeparator', value)}
                         />
                         <div className="input-group-text form-button ms-1 invisible" />
                     </div>
@@ -78,7 +82,8 @@ export default function App({ control }) {
                     <div className="input-group mb-2">
                         <div className="input-group-text w-40">Text qualifier:</div>
                         <input type="text" className="form-control"
-                            value={textQualifier} onChange={e => onValueChange('textQualifier', e.target.value)}
+                            value={textQualifier}
+                            onChange={e => onValueChange('textQualifier', e.target.value)}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />
@@ -91,8 +96,9 @@ export default function App({ control }) {
                     <div className="input-group mb-2">
                         <span className="input-group-text w-40">Line break:</span>
                         <Select className="form-control border-0 p-0"
-                            options={lineBreaks}
-                            value={lineBreak} onChange={value => onValueChange('lineBreak', value)}
+                            options={LINE_BREAKS}
+                            value={lineBreak}
+                            onChange={(value: string) => onValueChange('lineBreak', value)}
                         />
                         <div className="input-group-text form-button ms-1 invisible" />
                     </div>
@@ -101,7 +107,8 @@ export default function App({ control }) {
                     <div className="input-group mb-2">
                         <div className="input-group-text w-40">Start row:</div>
                         <input type="text" className="form-control"
-                            value={startRow} onChange={e => onValueChange('startRow', e.target.value)}
+                            value={startRow}
+                            onChange={e => onValueChange('startRow', e.target.value)}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />

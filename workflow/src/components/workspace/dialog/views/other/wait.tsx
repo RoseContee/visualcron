@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react'
+import { Base } from '../../../../../lib/control-types'
 
-export default function App({ control }) {
+export default function Wait({ control }: {control: Base}) {
     const data = control.data,
         [hours, setHours] = useState(data.hours),
         [minutes, setMinutes] = useState(data.minutes),
@@ -19,7 +20,7 @@ export default function App({ control }) {
         setMilliseconds(data.milliseconds)
     }
 
-    const onValueChange = (which, value) => {
+    const onValueChange = (which: string, value: string) => {
         control.UpdateValue(which, value)
         resetLayout()
     }
@@ -29,25 +30,29 @@ export default function App({ control }) {
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Hours:</span>
                 <input type="text" className="form-control"
-                    value={hours} onChange={e => onValueChange('hours', e.target.value)}
+                    value={hours}
+                    onChange={e => onValueChange('hours', e.target.value)}
                 />
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Minutes:</span>
                 <input type="text" className="form-control"
-                    value={minutes} onChange={e => onValueChange('minutes', e.target.value)}
+                    value={minutes}
+                    onChange={e => onValueChange('minutes', e.target.value)}
                 />
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Seconds:</span>
                 <input type="text" className="form-control"
-                    value={seconds} onChange={e => onValueChange('seconds', e.target.value)}
+                    value={seconds}
+                    onChange={e => onValueChange('seconds', e.target.value)}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-35">Milliseconds:</span>
                 <input type="text" className="form-control"
-                    value={milliseconds} onChange={e => onValueChange('milliseconds', e.target.value)}
+                    value={milliseconds}
+                    onChange={e => onValueChange('milliseconds', e.target.value)}
                 />
             </div>
         </>

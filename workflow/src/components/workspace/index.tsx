@@ -1,10 +1,10 @@
 import React from 'react'
 import Dialog from './dialog'
-import controls from '../../lib/control-types'
+import { newControl } from '../../lib/utils'
 
-const control = new controls['Sequence']()
+const control = newControl('Sequence')
 
-export default function App() {
+export default function Workspace() {
     return (
         <div className="workspace">
             <div className="workspace-area">

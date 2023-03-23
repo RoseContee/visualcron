@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import Control from './control'
 
-export default function App({ title, controls }) {
+export default function ControlGroup({ title, controls }: { title: string, controls: Array<string>}) {
     const [active, setActive] = useState(true)
 
     return (

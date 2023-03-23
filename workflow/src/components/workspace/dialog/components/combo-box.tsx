@@ -2,16 +2,19 @@ import React, { useEffect, useRef, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 
-export default function App({
-    className, autoFocus, forceFocus, datalist, value,
-    onChange, onForceFocused
-}) {
-    const inputRef = useRef(),
+export default function ComboBox(
+    {className, autoFocus, forceFocus, datalist, value, onChange, onForceFocused}
+        : {className?: string, autoFocus?: boolean, forceFocus?: boolean,
+            datalist?: Array<string>, value?: string,
+            onChange?: Function, onForceFocused?: Function
+        }
+) {
+    const inputRef = useRef<HTMLInputElement>(null),
         [focus, setFocus] = useState(!!autoFocus),
         [val, setVal] = useState(value || ''),
         [selectFrom, setSelectFrom] = useState(-1),
         [open, setOpen] = useState(false),
-        [dataIndex, setDataIndex] = useState(datalist.findIndex(el => el === value)),
+        [dataIndex, setDataIndex] = useState((datalist || []).findIndex((el: string) => el === value)),
         [hover, setHover] = useState(-1)
 
     useEffect(() => {
@@ -24,7 +27,7 @@ export default function App({
 
     useEffect(() => {
         if (forceFocus) {
-            inputRef.current.select()
+            inputRef.current!.select()
             setFocus(true)
             if (onForceFocused) onForceFocused()
         }
@@ -39,19 +42,19 @@ export default function App({
     useEffect(() => {
         if (selectFrom > -1) {
             if (selectFrom) {
-                inputRef.current.setSelectionRange(selectFrom, -1)
+                inputRef.current!.setSelectionRange(selectFrom, -1)
             } else {
-                inputRef.current.select()
+                inputRef.current!.select()
                 setSelectFrom(-1)
             }
         }
     }, [selectFrom])
 
-    const onClickOutsideComboBox = e => {
-        let node = e.target, inside
+    const onClickOutsideComboBox = (e: MouseEvent) => {
+        let node = e.target as Element, inside = false
         while (!(inside = node.classList.contains('combo-box'))
             && node.nodeName !== 'BODY'
-            && (node = node.parentNode)
+            && (node = node.parentNode as Element)
         ) {}
         if (!inside) {
             setOpen(false)
@@ -59,11 +62,11 @@ export default function App({
         }
     }
 
-    const onValKeyDown = e => {
+    const onValKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
         const key = e.key
         if (['ArrowDown', 'ArrowUp'].includes(key)) {
             e.preventDefault()
-            if (!datalist.length) return
+            if (!datalist || !datalist.length) return
             let index = dataIndex
             if (key === 'ArrowUp' && index > 0) index--
             else if (key === 'ArrowDown' && index < datalist.length - 1) index++
@@ -73,23 +76,23 @@ export default function App({
         } else if (key === 'Enter') {
             e.preventDefault()
             if (open) {
-                if (-1 < hover && hover < datalist.length) {
+                if (datalist && -1 < hover && hover < datalist.length) {
                     let index = hover
                     setDataIndexAndHover(index)
                     setValAndSelectFrom(datalist[index], 0)
                 }
                 setOpen(false)
             } else {
-                inputRef.current.blur()
+                inputRef.current!.blur()
                 setFocus(false)
             }
         }
     }
 
-    const onValChange = e => {
-        const val = e.target.value, key = e.nativeEvent.inputType
+    const onValChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const val = e.target.value, key = (e.nativeEvent as InputEvent).inputType
         let i, selected = null, selectFrom = -1, index = -1
-        if (val && !['deleteContentBackward', 'deleteContentForward'].includes(key)) {
+        if (val && !['deleteContentBackward', 'deleteContentForward'].includes(key) && datalist) {
             for (i = 0; i < datalist.length; i++) {
                 if (datalist[i].toLowerCase().startsWith(val.toLowerCase())) {
                     index = i
@@ -110,18 +113,20 @@ export default function App({
         setDataIndexAndHover(null, dataIndex)
     }
 
-    const onSelectData = index => {
-        setValAndSelectFrom(datalist[index], 0)
-        setOpen(false)
-        setDataIndexAndHover(index)
+    const onSelectData = (index: number) => {
+        if (datalist) {
+            setValAndSelectFrom(datalist[index], 0)
+            setOpen(false)
+            setDataIndexAndHover(index)
+        }
     }
 
-    const setValAndSelectFrom = (val = null, selectFrom = null) => {
+    const setValAndSelectFrom = (val: string | null = null, selectFrom: number | null = null) => {
         if (val != null) setVal(val)
         if (selectFrom != null) setSelectFrom(selectFrom)
     }
 
-    const setDataIndexAndHover = (index = null, hover = null) => {
+    const setDataIndexAndHover = (index: number | null = null, hover: number | null = null) => {
         if (index !== null) setDataIndex(index)
         if (hover != null) setHover(hover)
     }
@@ -140,9 +145,9 @@ export default function App({
             </div>
             <ul className={`datalist ${open ? 'open' : ''}`}>
                 {
-                    datalist.map((data, index) => {
+                    (datalist || []).map((data, index) => {
                         return (
-                            <li key={index} className={hover === index ? 'hover' : null}
+                            <li key={index} className={hover === index ? 'hover' : undefined}
                                 onMouseEnter={() => setHover(index)}
                                 onClick={() => onSelectData(index)}
                             >

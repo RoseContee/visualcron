@@ -19,6 +19,7 @@ import Assign from './views/other/assign'
 import Sequence from './views/other/sequence'
 import Wait from './views/other/wait'
 import store from '../../../store'
+import { Base } from '../../../lib/control-types'
 import { DIALOG } from '../../../lib/constants'
 import { setDragStart, setDragEnd } from '../../../lib/utils'
 
@@ -31,12 +32,12 @@ const views = {
     Assign, Sequence, Wait,
 }
 
-export default function App({ control, root }) {
-    const type = control.constructor.name, View = views[type],
+export default function Dialog({ control, root = false }: {control: Base, root?: boolean}) {
+    const type = control.constructor.name, View = views[type as keyof typeof views],
         {icon, index, data} = control, w = control.GetMinWidth(),
         parentErrorMsg = 'One or more children have validation errors or warnings.',
         [collapsed, setCollapsed] = useState(control.collapsed),
-        [width, setWidth] = useState(!control.collapsed && w),
+        [width, setWidth] = useState(!control.collapsed ? w : undefined),
         [title, setTitle] = useState(control.title),
         [error, setError] = useState(control.error || (control.errorChild ? parentErrorMsg : null)),
         [editTitle, setEditTitle] = useState(false)
@@ -58,21 +59,21 @@ export default function App({ control, root }) {
 
     const resetLayout = () => {
         setCollapsed(control.collapsed)
-        setWidth(!control.collapsed && w)
+        setWidth(!control.collapsed ? w : undefined)
         setTitle(control.title)
         setError(control.error || (control.errorChild ? parentErrorMsg : null))
     }
 
-    const onDragStart = e => {
+    const onDragStart = (e: React.DragEvent<HTMLDivElement>) => {
         if (store.getState().drag.source) return
         setDragStart(e, DIALOG, index)
     }
 
-    const onDragEnd = e => {
+    const onDragEnd = (e: React.DragEvent<HTMLDivElement>) => {
         setDragEnd(e)
     }
 
-    const onTitleChange = e => {
+    const onTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         control.UpdateTitle(e.target.value)
         resetLayout()
     }
@@ -88,7 +89,7 @@ export default function App({ control, root }) {
 
     return (
         <div className={`dialog ${collapsed ? 'collapsed' : ''} ${data === false ? 'empty' : ''}`}
-            dialog={index}
+            data-dialog={index}
             draggable={!root}
             style={{minWidth: root && data.activities.length ? 'auto' : width}}
             onDragStart={e => !root && onDragStart(e)}

@@ -2,31 +2,36 @@ import React, { useEffect, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 import store from '../../../../store'
+import { Base } from '../../../../lib/control-types'
 import { CONTROLBOX, DIALOG, DRAG_DATA_FORMAT } from '../../../../lib/constants'
 import { newControl, setDragEnd } from '../../../../lib/utils'
 
-export default function App({
-    control, className, style, hover, label, placeholder, bar,
-    onAdd, onHover
-}) {
+export default function DropActivity(
+    {control, className, style, hover, label, placeholder, bar, onAdd, onHover}
+        : {
+            control: Base, className?: string, style?: React.CSSProperties, hover?: boolean,
+            label?: boolean, placeholder?: string, bar?: boolean,
+            onAdd?: Function, onHover?: Function
+        }
+) {
     const [hovered, setHovered] = useState(false)
 
     useEffect(() => {
         if (onHover) onHover(hovered)
     }, [hovered, onHover])
 
-    const onDragOver = e => {
+    const onDragOver = (e: React.DragEvent<HTMLDivElement>) => {
         e.preventDefault()
         if (hovered) return
         if (store.getState().drag.source) setHovered(true)
     }
 
-    const onDragLeave = e => {
+    const onDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
         e.preventDefault()
         setHovered(false)
     }
 
-    const onDrop = e => {
+    const onDrop = (e: React.DragEvent<HTMLDivElement>) => {
         e.preventDefault()
         setHovered(false)
         const state = store.getState(),
@@ -48,7 +53,7 @@ export default function App({
 
     return (
         <div className={`drop-activity ${className || ''} ${hovered ? 'active' : ''}`}
-            style={style || {}}
+            style={style}
             onDragOver={onDragOver} onDragLeave={onDragLeave} onDrop={onDrop}
         >
             {

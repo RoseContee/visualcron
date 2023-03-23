@@ -3,14 +3,14 @@ import controls from '../../lib/control-types'
 import { CONTROLBOX } from '../../lib/constants'
 import { setDragStart, setDragEnd } from '../../lib/utils'
 
-export default function App({ type }) {
-    const control = new controls[type]()
+export default function Control({ type }: { type: string }) {
+    const control = new controls[type as keyof typeof controls](0)
 
-    const onDragStart = e => {
+    const onDragStart = (e: React.DragEvent<HTMLParagraphElement>) => {
         setDragStart(e, CONTROLBOX, type)
     }
 
-    const onDragEnd = e => {
+    const onDragEnd = (e: React.DragEvent<HTMLParagraphElement>) => {
         setDragEnd(e)
     }
 

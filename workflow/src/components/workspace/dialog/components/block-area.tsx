@@ -1,11 +1,14 @@
 import React, { useState } from 'react'
 import Dialog from '../index'
 import DropActivity from './drop-activity'
+import { Base } from '../../../../lib/control-types'
 
-export default function App({
-    control, className, placeholder, activity,
-    onAdd
-}) {
+export default function BlockArea(
+    {control, className, placeholder, activity, onAdd}
+        : {control: Base, className?: string, placeholder?: string, activity: Base | null,
+            onAdd?: Function
+        }
+) {
     const [hovered, setHovered] = useState(false)
 
     return (
@@ -18,7 +21,7 @@ export default function App({
                             className="py-1"
                             hover={true}
                             bar={true}
-                            onAdd={activity => onAdd && onAdd(0, activity)}
+                            onAdd={(activity: Base) => onAdd && onAdd(0, activity)}
                             onHover={setHovered}
                         />
                         <Dialog control={activity} />
@@ -26,7 +29,7 @@ export default function App({
                             className="py-1"
                             hover={true}
                             bar={true}
-                            onAdd={activity => onAdd && onAdd(1, activity)}
+                            onAdd={(activity: Base) => onAdd && onAdd(1, activity)}
                             onHover={setHovered}
                         />
                     </div>
@@ -37,7 +40,7 @@ export default function App({
                     hover={false}
                     label={true}
                     placeholder={placeholder}
-                    onAdd={activity => onAdd && onAdd(0, activity)}
+                    onAdd={(activity: Base) => onAdd && onAdd(0, activity)}
                     onHover={setHovered}
                 />
             }

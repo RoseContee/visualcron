@@ -19,7 +19,7 @@ import IconAssign from '../assets/images/icons/controls/assign.png'
 import IconSequence from '../assets/images/icons/controls/sequence.png'
 import IconWait from '../assets/images/icons/controls/wait.png'
 
-class Base {
+export class Base {
     [key: string]: any,
     constructor(index: number) {
         this.data = this.parent = null
@@ -37,7 +37,7 @@ class Base {
     ToggleCollapse() {
         this.collapsed = !this.collapsed
     }
-    AddNewActivity(which: any, control: Base, where?: number, oldActivity?: Base) {
+    AddNewActivity(which: string | number | null, control: Base, where?: number, oldActivity?: Base | null) {
         //Old Parent
         this.RemoveActivity(control, false)
         //Old Parent
@@ -59,21 +59,21 @@ class Base {
         }
         newActivity.parent = this
         const type = this.constructor.name
-        if (type === 'If') {
+        if (type === 'If' && typeof which === 'string') {
             this.data[which] = newActivity
-        } else if (type === 'Switch') {
+        } else if (type === 'Switch' && typeof which === 'number') {
             if (!which) this.data.default = newActivity
             else {
-                this.data.cases = this.data.cases.map((el: any, index: number) => {
+                this.data.cases = this.data.cases.map((el: {value: string, activity: Base | null}, index: number) => {
                     if (index === which - 1) el.activity = newActivity
                     return el
                 })
             }
-        } else if (type === 'TryCatch') {
+        } else if (type === 'TryCatch' && typeof which === 'number') {
             if (!which) this.data.try = newActivity
             else if (which === this.data.catches.length + 1) this.data.finally = newActivity
             else {
-                this.data.catches = this.data.catches.map((el: any, index: number) => {
+                this.data.catches = this.data.catches.map((el: {exception: string, name: string, activity: Base | null}, index: number) => {
                     if (index === which - 1) el.activity = newActivity
                     return el
                 })
@@ -107,7 +107,7 @@ class Base {
         } else if (type === 'Switch') {
             if (data.default && data.default.index === index) data.default = null
             else {
-                data.cases = data.cases.map((el: any) => {
+                data.cases = data.cases.map((el: {value: string, activity: Base | null}) => {
                     if (el.activity && el.activity.index === index) el.activity = null
                     return el
                 })
@@ -116,7 +116,7 @@ class Base {
             if (data.try && data.try.index === index) data.try = null
             else if (data.finally && data.finally.index === index) data.finally = null
             else {
-                data.catches = data.catches.map((el: any) => {
+                data.catches = data.catches.map((el: {exception: string, name: string, activity: Base | null}) => {
                     if (el.activity && el.activity.index === index) el.activity = null
                     return el
                 })
@@ -124,7 +124,7 @@ class Base {
         } else if (['While', 'DoWhile', 'For', 'ForEach'].includes(type)) {
             if (data.body && data.body.index === index) data.body = null
         } else if (['Flow', 'Sequence'].includes(type)) {
-            data.activities = data.activities.filter((el: any) => el.index !== index)
+            data.activities = data.activities.filter((el: Base) => el.index !== index)
         } else if (
             [
                 'Throw', 'Rethrow', 'Label', 'GoTo', 'EndLoop', 'ContinueLoop', 'Assign', 'Wait'
@@ -247,7 +247,7 @@ class Base {
         return type === 'Switch' ? 400 //450
             : type === 'TryCatch' ? 400
             : type === 'Flow' ? 320
-            : null
+            : undefined
     }
 }
 class If extends Base {
@@ -533,9 +533,10 @@ class Wait extends Base {
     }
 }
 
-export default {
+const ControlTypes = {
     If, Switch,
     TryCatch, Rethrow, Throw,
     While, DoWhile, For, ForEach, Flow, Label, GoTo, EndLoop, ContinueLoop,
     Assign, Sequence, Wait,
 }
+export default ControlTypes

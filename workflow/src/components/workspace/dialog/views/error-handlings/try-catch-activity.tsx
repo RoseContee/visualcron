@@ -1,15 +1,18 @@
 import React, { useState } from 'react'
 import BlockArea from '../../components/block-area'
+import { Base } from '../../../../../lib/control-types'
 
 import IconVariables from '../../../../../assets/images/icons/variables.png'
 
-export default function App({
-    control, type, name, activity, active,
-    onActivate, onUpdateName, onAddActivity
-}) {
+export default function TryCatchActivity(
+    {control, type, name, activity, active, onActivate, onUpdateName, onAddActivity}
+        : {control: Base, type: string, name?: string, activity: Base | null, active: boolean,
+            onActivate?: Function, onUpdateName?: Function, onAddActivity?: Function
+        }
+) {
     const [exceptionName, setExceptionName] = useState(name)
 
-    const onExceptionNameChange = e => {
+    const onExceptionNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const name = e.target.value
         setExceptionName(name)
         if (onUpdateName) onUpdateName(name)
@@ -32,7 +35,8 @@ export default function App({
                             !['Try', 'Finally'].includes(type) &&
                             <div className="input-group">
                                 <input type="text" className="form-control"
-                                    value={exceptionName} onChange={onExceptionNameChange}
+                                    value={exceptionName}
+                                    onChange={onExceptionNameChange}
                                 />
                                 <div className="input-group-text form-button ms-1">
                                     <img src={IconVariables} className="icon" alt="Variables" />

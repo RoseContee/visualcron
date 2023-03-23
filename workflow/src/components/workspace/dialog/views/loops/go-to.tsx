@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import Select from '../../components/select'
+import { Base } from '../../../../../lib/control-types'
 
-export default function App({ control }) {
+export default function GoTo({ control }: {control: Base}) {
     const data = control.data,
         [label, setLabel] = useState(data.label)
 
@@ -14,7 +15,7 @@ export default function App({ control }) {
         setLabel(data.label)
     }
 
-    const onLabelChange = label => {
+    const onLabelChange = (label: string) => {
         control.UpdateLabel(label)
         resetLayout()
     }

@@ -2,10 +2,12 @@ import React, { useEffect, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 
-export default function App({
-    className, autoFocus, value, options,
-    onChange, onBlur
-}) {
+export default function Select(
+    {className, autoFocus, value, options, onChange, onBlur}
+        : {className?: string, autoFocus?: boolean, value?: string, options: Array<{text: string, value: string}> | Array<string>,
+            onChange?: Function, onBlur?: Function
+        }
+) {
     const [focus, setFocus] = useState(!!autoFocus),
         [selectedIndex, setSelectedIndex] = useState(-1),
         [text, setText] = useState(''),
@@ -21,28 +23,31 @@ export default function App({
     }, [])
 
     useEffect(() => {
-        setSelectedIndex(options.findIndex(el => (el.value !== undefined ? el.value : el) === value))
+        const index = options.findIndex((el: {text: string, value: string} | string) => {
+            return (!el || typeof el === 'string' ? el : el.value) === value
+        })
+        setSelectedIndex(index)
     }, [value, options])
 
     useEffect(() => {
         if (!focus && onBlur) {
             const option = options[selectedIndex]
-            onBlur((option || {}).value !== undefined ? option.value : option)
+            onBlur(!option || typeof option === 'string' ? option : option.value)
         }
         // eslint-disable-next-line
     }, [focus])
 
     useEffect(() => {
         const option = options[selectedIndex]
-        setText((option || {}).text !== undefined ? option.text : option)
+        setText(!option || typeof option === 'string' ? option : option.text)
         // eslint-disable-next-line
     }, [selectedIndex])
 
-    const onClickOutsideSelect = e => {
-        let node = e.target, inside
+    const onClickOutsideSelect = (e: MouseEvent) => {
+        let node = e.target as Element, inside
         while (!(inside = node.classList.contains('custom-select'))
             && node.nodeName !== 'BODY'
-            && (node = node.parentNode)
+            && (node = node.parentNode as Element)
         ) {}
         if (!inside) {
             setActive(false)
@@ -55,10 +60,10 @@ export default function App({
         setHover(selectedIndex)
     }
 
-    const onClickValue = index => {
+    const onClickValue = (index: number) => {
         if (onChange) {
             const option = options[index]
-            onChange((option || {}).value !== undefined ? option.value : option)
+            onChange(typeof option === 'string' ? option : option.value)
         }
         setSelectedIndex(index)
         setActive(false)
@@ -81,11 +86,11 @@ export default function App({
                     options.length ?
                         options.map((option, index) => {
                             return (
-                                <li key={index} className={hover === index ? 'selected' : null}
+                                <li key={index} className={hover === index ? 'selected' : undefined}
                                     onMouseEnter={() => setHover(index)}
                                     onClick={() => onClickValue(index)}
                                 >
-                                    { (option.text !== undefined ? option.text : option) || '\u00A0' }
+                                    { (!option || typeof option === 'string' ? option : option.text) || '\u00A0' }
                                 </li>
                             )
                         })

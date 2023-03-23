@@ -1,9 +1,10 @@
 import React, { useEffect, useState } from 'react'
 import BlockArea from '../../components/block-area'
+import { Base } from '../../../../../lib/control-types'
 
 import IconVariables from '../../../../../assets/images/icons/variables.png'
 
-export default function App({ control }) {
+export default function For({ control }: {control: Base}) {
     const data = control.data,
         [x, setX] = useState(data.x),
         [y, setY] = useState(data.y),
@@ -22,12 +23,12 @@ export default function App({ control }) {
         setBodyActivity(data.body)
     }
 
-    const onValueChange = (which, value) => {
+    const onValueChange = (which: string, value: string) => {
         control.UpdateValue(which, value)
         resetLayout()
     }
 
-    const onAddActivity = (where, activity) => {
+    const onAddActivity = (where: number, activity: Base) => {
         control.AddActivity(where, activity)
     }
 
@@ -38,7 +39,8 @@ export default function App({ control }) {
                     <div className="input-group mb-2">
                         <span className="input-group-text w-20">For X:</span>
                         <input type="text" className="form-control"
-                            value={x} onChange={e => onValueChange('x', e.target.value)}
+                            value={x}
+                            onChange={e => onValueChange('x', e.target.value)}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />
@@ -49,7 +51,8 @@ export default function App({ control }) {
                     <div className="input-group mb-2">
                         <span className="input-group-text w-20">For Y:</span>
                         <input type="text" className="form-control"
-                            value={y} onChange={e => onValueChange('y', e.target.value)}
+                            value={y}
+                            onChange={e => onValueChange('y', e.target.value)}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />
@@ -62,7 +65,8 @@ export default function App({ control }) {
                     <div className="input-group mb-2">
                         <span className="input-group-text w-20">Step:</span>
                         <input type="text" className="form-control"
-                            value={step} onChange={e => onValueChange('step', e.target.value)}
+                            value={step}
+                            onChange={e => onValueChange('step', e.target.value)}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />
