@@ -44,7 +44,7 @@ export default function DropActivity(
             } else if (source === DIALOG) {
                 const index = parseInt(type),
                     root = control.GetRoot()
-                activity = root.SearchActivity(index)
+                activity = root.Search(index)
             }
             if (activity) onAdd(activity)
             setDragEnd(e)

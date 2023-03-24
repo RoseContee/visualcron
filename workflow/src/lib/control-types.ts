@@ -30,6 +30,7 @@ import IconMinimizeWindow from '../assets/images/icons/controls/minimize-window.
 import IconRestoreWindow from '../assets/images/icons/controls/restore-window.png'
 import IconResizeWindow from '../assets/images/icons/controls/resize-window.png'
 import IconMoveWindow from '../assets/images/icons/controls/move-window.png'
+import IconSendText from '../assets/images/icons/controls/send-text.png'
 
 export class Base {
     [key: string]: any,
@@ -148,45 +149,8 @@ export class Base {
 
         if (needRendering) forceRendering()
     }
-    SearchActivity(index: number): Base | null {
+    Search(index: number) {
         if (this.index === index) return this
-        const type = this.constructor.name, data = this.data
-        let control, i
-        if (type === 'If') {
-            if (data.then && (control = data.then.SearchActivity(index))) return control
-            else if (data.else && (control = data.else.SearchActivity(index))) return control
-        } else if (type === 'Switch') {
-            if (data.default && (control = data.default.SearchActivity(index))) return control
-            else {
-                for (i = 0; i < data.cases.length; i++) {
-                    control = data.cases[i].activity
-                    if (control && (control = control.SearchActivity(index))) {
-                        return control
-                    }
-                }
-            }
-        } else if (type === 'TryCatch') {
-            if (data.try && (control = data.try.SearchActivity(index))) return control
-            else if (data.finally && (control = data.finally.SearchActivity(index))) return control
-            else {
-                for (i = 0; i < data.catches.length; i++) {
-                    control = data.catches[i].activity
-                    if (control && (control = control.SearchActivity(index))) {
-                        return control
-                    }
-                }
-            }
-        } else if (['While', 'DoWhile', 'For', 'ForEach'].includes(type)) {
-            if (data.body && (control = data.body.SearchActivity(index))) return control
-        } else if (['Flow', 'Sequence'].includes(type)) {
-            for (i = 0; i < data.activities.length; i++) {
-                if ((control = data.activities[i].SearchActivity(index))) {
-                    return control
-                }
-            }
-        } else if (['AttachWindow', 'GetActiveWindow'].includes(type)) {
-            if (data.activity && (control = data.activity.SearchActivity(index))) return control
-        }
         return null
     }
     CheckError() {
@@ -248,7 +212,8 @@ export class Base {
             : type === 'Flow' ? 320
             : [
                 'AttachWindow', 'GetActiveWindow', 'CloseWindow', 'HideWindow', 'ShowWindow',
-                'MaximizeWindow', 'MinimizeWindow', 'RestoreWindow', 'ResizeWindow', 'MoveWindow'
+                'MaximizeWindow', 'MinimizeWindow', 'RestoreWindow', 'ResizeWindow', 'MoveWindow',
+                'SendText'
             ].includes(type) ? 300
             : undefined
     }
@@ -270,6 +235,14 @@ class If extends Base {
     }
     AddActivity(which: string, where: number, control: Base) {
         this.AddNewActivity(which, control, where, this.data[which])
+    }
+    Search(index: number) {
+        if (this.index === index) return this
+        const data = this.data
+        let control
+        if (data.then && (control = data.then.Search(index))) return control
+        if (data.else && (control = data.else.Search(index))) return control
+        return null
     }
 }
 class Switch extends Base {
@@ -296,6 +269,17 @@ class Switch extends Base {
                     : this.data.cases[which - 1].activity
         this.AddNewActivity(which, control, where, activity)
     }
+    Search(index: number) {
+        if (this.index === index) return this
+        const data = this.data
+        let control
+        if (data.default && (control = data.default.Search(index))) return control
+        for (let i = 0; i < data.cases[i]; i++) {
+            control = data.cases[i].activity
+            if (control && (control = control.Search(index))) return control
+        }
+        return null
+    }
 }
 class TryCatch extends Base {
     constructor(index: number) {
@@ -321,6 +305,18 @@ class TryCatch extends Base {
                     : which === this.data.catches.length + 1 ? this.data.finally
                     : this.data.catches[which - 1].activity
         this.AddNewActivity(which, control, where, activity)
+    }
+    Search(index: number) {
+        if (this.index === index) return this
+        const data = this.data
+        let control
+        if (data.try && (control = data.try.Search(index))) return control
+        if (data.finally && (control = data.finally.Search(index))) return control
+        for (let i = 0; i < data.catches[i].activity; i++) {
+            control = data.catches[i].activity
+            if (control && (control = control.Search(index))) return control
+        }
+        return null
     }
 }
 class Rethrow extends Base {
@@ -360,6 +356,13 @@ class While extends Base {
     AddActivity(where: number, control: Base) {
         this.AddNewActivity(null, control, where, this.data.body)
     }
+    Search(index: number) {
+        if (this.index === index) return this
+        const data = this.data
+        let control
+        if (data.body && (control = data.body.Search(index))) return control
+        return null
+    }
 }
 class DoWhile extends Base {
     constructor(index: number) {
@@ -378,6 +381,13 @@ class DoWhile extends Base {
     AddActivity(where: number, control: Base) {
         this.AddNewActivity(null, control, where, this.data.body)
     }
+    Search(index: number) {
+        if (this.index === index) return this
+        const data = this.data
+        let control
+        if (data.body && (control = data.body.Search(index))) return control
+        return null
+    }
 }
 class For extends Base {
     constructor(index: number) {
@@ -394,6 +404,13 @@ class For extends Base {
     }
     AddActivity(where: number, control: Base) {
         this.AddNewActivity(null, control, where, this.data.body)
+    }
+    Search(index: number) {
+        if (this.index === index) return this
+        const data = this.data
+        let control
+        if (data.body && (control = data.body.Search(index))) return control
+        return null
     }
 }
 class ForEach extends Base {
@@ -415,6 +432,13 @@ class ForEach extends Base {
     AddActivity(where: number, control: Base) {
         this.AddNewActivity(null, control, where, this.data.body)
     }
+    Search(index: number) {
+        if (this.index === index) return this
+        const data = this.data
+        let control
+        if (data.body && (control = data.body.Search(index))) return control
+        return null
+    }
 }
 class Flow extends Base {
     constructor(index: number) {
@@ -428,6 +452,15 @@ class Flow extends Base {
     }
     AddActivity(index: number, control: Base) {
         this.AddNewActivity(index, control)
+    }
+    Search(index: number) {
+        if (this.index === index) return this
+        const data = this.data
+        let control
+        for (let i = 0; i < data.activities.length; i++) {
+            if ((control = data.activities[i].Search(index))) return control
+        }
+        return null
     }
 }
 class Label extends Base {
@@ -490,6 +523,15 @@ class Sequence extends Base {
     AddActivity(index: number, control: Base) {
         this.AddNewActivity(index, control)
     }
+    Search(index: number) {
+        if (this.index === index) return this
+        const data = this.data
+        let control
+        for (let i = 0; i < data.activities.length; i++) {
+            if ((control = data.activities[i].Search(index))) return control
+        }
+        return null
+    }
 }
 class Wait extends Base {
     constructor(index: number) {
@@ -545,6 +587,13 @@ class AttachWindow extends Base {
     AddActivity(control: Base) {
         this.AddNewActivity(null, control)
     }
+    Search(index: number) {
+        if (this.index === index) return this
+        const data = this.data
+        let control
+        if (data.activity && (control = data.activity.Search(index))) return control
+        return null
+    }
 }
 class GetActiveWindow extends Base {
     constructor(index: number) {
@@ -562,6 +611,13 @@ class GetActiveWindow extends Base {
     }
     AddActivity(control: Base) {
         this.AddNewActivity(null, control)
+    }
+    Search(index: number) {
+        if (this.index === index) return this
+        const data = this.data
+        let control
+        if (data.activity && (control = data.activity.Search(index))) return control
+        return null
     }
 }
 class CloseWindow extends Base {
@@ -642,6 +698,17 @@ class MoveWindow extends Base {
         }
     }
 }
+class SendText extends Base {
+    constructor(index: number) {
+        super(index)
+        this.icon = IconSendText
+        this.title = 'Send Text'
+        this.tooltip = 'Find the process or window or element if specified, set focus, and simulate a text typing. If nothing is specified, the action will simulate a text typing to active window. If the process name or window or element is specified and not found, the action will throw an exception.'
+        this.data = {
+            text: ''
+        }
+    }
+}
 
 const ControlTypes = {
     If, Switch,
@@ -650,5 +717,6 @@ const ControlTypes = {
     Assign, Sequence, Wait,
     StartProcess, CloseProcess,
     AttachWindow, GetActiveWindow, CloseWindow, HideWindow, ShowWindow, MaximizeWindow, MinimizeWindow, RestoreWindow, ResizeWindow, MoveWindow,
+    SendText,
 }
 export default ControlTypes

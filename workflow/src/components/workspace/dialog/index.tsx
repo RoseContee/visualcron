@@ -1,35 +1,15 @@
 import React, { useEffect, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faAnglesUp, faAnglesDown, faTimes } from '@fortawesome/free-solid-svg-icons'
-import If from './views/conditions/if'
-import Switch from './views/conditions/switch'
-import TryCatch from './views/error-handlings/try-catch'
-import Rethrow from './views/error-handlings/rethrow'
-import Throw from './views/error-handlings/throw'
-import While from './views/loops/while'
-import DoWhile from './views/loops/do-while'
-import For from './views/loops/for'
-import ForEach from './views/loops/for-each'
-import Flow from './views/loops/flow'
-import Label from './views/loops/label'
-import GoTo from './views/loops/go-to'
-import EndLoop from './views/loops/end-loop'
-import ContinueLoop from './views/loops/continue-loop'
-import Assign from './views/other/assign'
-import Sequence from './views/other/sequence'
-import Wait from './views/other/wait'
-import StartProcess from './views/processes/start-process'
-import CloseProcess from './views/processes/close-process'
-import AttachWindow from './views/windows/attach-window'
-import GetActiveWindow from './views/windows/get-active-window'
-import CloseWindow from './views/windows/close-window'
-import HideWindow from './views/windows/hide-window'
-import ShowWindow from './views/windows/show-window'
-import MaximizeWindow from './views/windows/maximize-window'
-import MinimizeWindow from './views/windows/minimize-window'
-import RestoreWindow from './views/windows/restore-window'
-import ResizeWindow from './views/windows/resize-window'
-import MoveWindow from './views/windows/move-window'
+
+import { If, Switch } from './views/conditions'
+import { TryCatch, Rethrow, Throw } from './views/error-handlings'
+import { While, DoWhile, For, ForEach, Flow, Label, GoTo, EndLoop, ContinueLoop } from './views/loops'
+import { Assign, Sequence, Wait } from './views/other'
+import { StartProcess, CloseProcess } from './views/processes'
+import { AttachWindow, GetActiveWindow, CloseWindow, HideWindow, ShowWindow, MaximizeWindow, MinimizeWindow, RestoreWindow, ResizeWindow, MoveWindow } from './views/windows'
+import { SendText } from './views/text'
+
 import store from '../../../store'
 import { Base } from '../../../lib/control-types'
 import { DIALOG } from '../../../lib/constants'
@@ -44,6 +24,7 @@ const views = {
     Assign, Sequence, Wait,
     StartProcess, CloseProcess,
     AttachWindow, GetActiveWindow, CloseWindow, HideWindow, ShowWindow, MaximizeWindow, MinimizeWindow, RestoreWindow, ResizeWindow, MoveWindow,
+    SendText,
 }
 
 export default function Dialog({ control, root = false }: {control: Base, root?: boolean}) {

@@ -16,4 +16,7 @@ export const controlbox = [{
 }, {
     title: 'Windows',
     controls: ['AttachWindow', 'GetActiveWindow', 'CloseWindow', 'HideWindow', 'ShowWindow', 'MaximizeWindow', 'MinimizeWindow', 'RestoreWindow', 'ResizeWindow', 'MoveWindow']
+}, {
+    title: 'Text',
+    controls: ['SendText']
 }]
