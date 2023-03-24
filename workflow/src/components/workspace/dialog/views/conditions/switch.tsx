@@ -27,7 +27,7 @@ export default function Switch({ control }: {control: Base}) {
     }
 
     const onExpressionChange = (value: string) => {
-        control.UpdateExpression(value)
+        control.UpdateValue('expression', value)
         resetLayout()
     }
 
@@ -66,7 +66,8 @@ export default function Switch({ control }: {control: Base}) {
             <div className="input-group mb-3">
                 <span className="input-group-text pe-1">Expression:</span>
                 <input type="text" className="form-control" placeholder="Enter a VB expression"
-                    value={expression} onChange={e => onExpressionChange(e.target.value)}
+                    value={expression}
+                    onChange={e => onExpressionChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

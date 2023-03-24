@@ -50,6 +50,12 @@ hr {
 .border-left {
     --bs-border-color: var(--primary-border);
 }
+.w-5 {
+    width: 5%;
+}
+.w-10 {
+    width: 10%;
+}
 .w-15 {
     width: 15%;
 }
@@ -64,6 +70,9 @@ hr {
 }
 .w-40 {
     width: 40%;
+}
+.w-45 {
+    width: 45%;
 }
 .bg-none {
     background: none !important;

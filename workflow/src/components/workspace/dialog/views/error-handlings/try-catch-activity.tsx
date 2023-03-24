@@ -12,8 +12,7 @@ export default function TryCatchActivity(
 ) {
     const [exceptionName, setExceptionName] = useState(name)
 
-    const onExceptionNameChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const name = e.target.value
+    const onExceptionNameChange = (name: string) => {
         setExceptionName(name)
         if (onUpdateName) onUpdateName(name)
     }
@@ -36,7 +35,7 @@ export default function TryCatchActivity(
                             <div className="input-group">
                                 <input type="text" className="form-control"
                                     value={exceptionName}
-                                    onChange={onExceptionNameChange}
+                                    onChange={e => onExceptionNameChange(e.target.value)}
                                 />
                                 <div className="input-group-text form-button ms-1">
                                     <img src={IconVariables} className="icon" alt="Variables" />

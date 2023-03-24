@@ -10,4 +10,10 @@ export const controlbox = [{
 }, {
     title: 'Other',
     controls: ['Assign', 'Sequence', 'Wait']
+}, {
+    title: 'Processes',
+    controls: ['StartProcess', 'CloseProcess']
+}, {
+    title: 'Windows',
+    controls: ['AttachWindow', 'GetActiveWindow', 'CloseWindow', 'HideWindow', 'ShowWindow', 'MaximizeWindow', 'MinimizeWindow', 'RestoreWindow', 'ResizeWindow', 'MoveWindow']
 }]

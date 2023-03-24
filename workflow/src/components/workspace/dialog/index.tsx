@@ -18,6 +18,18 @@ import ContinueLoop from './views/loops/continue-loop'
 import Assign from './views/other/assign'
 import Sequence from './views/other/sequence'
 import Wait from './views/other/wait'
+import StartProcess from './views/processes/start-process'
+import CloseProcess from './views/processes/close-process'
+import AttachWindow from './views/windows/attach-window'
+import GetActiveWindow from './views/windows/get-active-window'
+import CloseWindow from './views/windows/close-window'
+import HideWindow from './views/windows/hide-window'
+import ShowWindow from './views/windows/show-window'
+import MaximizeWindow from './views/windows/maximize-window'
+import MinimizeWindow from './views/windows/minimize-window'
+import RestoreWindow from './views/windows/restore-window'
+import ResizeWindow from './views/windows/resize-window'
+import MoveWindow from './views/windows/move-window'
 import store from '../../../store'
 import { Base } from '../../../lib/control-types'
 import { DIALOG } from '../../../lib/constants'
@@ -30,6 +42,8 @@ const views = {
     TryCatch, Rethrow, Throw,
     While, DoWhile, For, ForEach, Flow, Label, GoTo, EndLoop, ContinueLoop,
     Assign, Sequence, Wait,
+    StartProcess, CloseProcess,
+    AttachWindow, GetActiveWindow, CloseWindow, HideWindow, ShowWindow, MaximizeWindow, MinimizeWindow, RestoreWindow, ResizeWindow, MoveWindow,
 }
 
 export default function Dialog({ control, root = false }: {control: Base, root?: boolean}) {
@@ -84,7 +98,7 @@ export default function Dialog({ control, root = false }: {control: Base, root?:
     }
 
     const onDelete = () => {
-        control.RemoveActivity(control)
+        control.Remove()
     }
 
     return (

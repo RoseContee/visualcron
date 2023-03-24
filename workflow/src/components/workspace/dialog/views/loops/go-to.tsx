@@ -15,8 +15,8 @@ export default function GoTo({ control }: {control: Base}) {
         setLabel(data.label)
     }
 
-    const onLabelChange = (label: string) => {
-        control.UpdateLabel(label)
+    const onLabelChange = (value: string) => {
+        control.UpdateValue('label', value)
         resetLayout()
     }
 
@@ -25,7 +25,8 @@ export default function GoTo({ control }: {control: Base}) {
             <span className="input-group-text pe-1">Label:</span>
             <Select className="form-control border-0 p-0"
                 options={[]}
-                value={label} onChange={onLabelChange}
+                value={label}
+                onChange={(value: string) => onLabelChange(value)}
             />
         </div>
     )

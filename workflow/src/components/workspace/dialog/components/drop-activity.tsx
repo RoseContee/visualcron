@@ -46,7 +46,7 @@ export default function DropActivity(
                     root = control.GetRoot()
                 activity = root.SearchActivity(index)
             }
-            onAdd(activity)
+            if (activity) onAdd(activity)
             setDragEnd(e)
         }
     }
