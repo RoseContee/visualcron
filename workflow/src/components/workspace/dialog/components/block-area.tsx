@@ -1,14 +1,16 @@
-import React, { useState } from 'react'
+import React, { FC, ReactElement, useState } from 'react'
 import Dialog from '../index'
 import DropActivity from './drop-activity'
-import { Base } from '../../../../lib/control-types'
+import { BaseClass } from '../../../../lib/control'
 
-export default function BlockArea(
-    {control, className, placeholder, activity, onAdd}
-        : {control: Base, className?: string, placeholder?: string, activity: Base | null,
-            onAdd?: Function
-        }
-) {
+interface Props {
+    control: BaseClass, className?: string, placeholder?: string, activity: BaseClass | null,
+    onAdd?: Function
+}
+
+const BlockArea: FC<Props> = (
+    {control, className, placeholder, activity, onAdd}: Props
+): ReactElement => {
     const [hovered, setHovered] = useState(false)
 
     return (
@@ -21,7 +23,7 @@ export default function BlockArea(
                             className="py-1"
                             hover={true}
                             bar={true}
-                            onAdd={(activity: Base) => onAdd && onAdd(0, activity)}
+                            onAdd={(activity: BaseClass) => onAdd && onAdd(0, activity)}
                             onHover={setHovered}
                         />
                         <Dialog control={activity} />
@@ -29,7 +31,7 @@ export default function BlockArea(
                             className="py-1"
                             hover={true}
                             bar={true}
-                            onAdd={(activity: Base) => onAdd && onAdd(1, activity)}
+                            onAdd={(activity: BaseClass) => onAdd && onAdd(1, activity)}
                             onHover={setHovered}
                         />
                     </div>
@@ -40,10 +42,11 @@ export default function BlockArea(
                     hover={false}
                     label={true}
                     placeholder={placeholder}
-                    onAdd={(activity: Base) => onAdd && onAdd(0, activity)}
+                    onAdd={(activity: BaseClass) => onAdd && onAdd(0, activity)}
                     onHover={setHovered}
                 />
             }
         </div>
     )
 }
+export default BlockArea

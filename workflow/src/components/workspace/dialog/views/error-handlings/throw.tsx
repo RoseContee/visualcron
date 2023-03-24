@@ -1,9 +1,13 @@
-import React, { useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control-types'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { BaseClass } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/images/icons/variables.png'
 
-export default function Throw({ control }: {control: Base}) {
+interface Props {
+    control: BaseClass
+}
+
+const Throw: FC<Props> = ({ control }: Props): ReactElement => {
     const data = control.data,
         [exception, setException] = useState(data.exception)
 
@@ -34,3 +38,4 @@ export default function Throw({ control }: {control: Base}) {
         </div>
     )
 }
+export default Throw

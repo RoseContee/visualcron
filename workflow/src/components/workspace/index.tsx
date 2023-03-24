@@ -1,10 +1,12 @@
-import React from 'react'
+import React, { FC, ReactElement } from 'react'
 import Dialog from './dialog'
-import { newControl } from '../../lib/utils'
+import { SequenceClass, newControl } from '../../lib/control'
 
-const control = newControl('Sequence')
+const control = newControl(SequenceClass.name)
 
-export default function Workspace() {
+interface Props {}
+
+const Workspace: FC<Props> = (): ReactElement => {
     return (
         <div className="workspace">
             <div className="workspace-area">
@@ -13,3 +15,4 @@ export default function Workspace() {
         </div>
     )
 }
+export default Workspace

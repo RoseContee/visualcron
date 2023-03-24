@@ -1,12 +1,16 @@
-import React, { useEffect, useState } from 'react'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import BlockArea from '../../components/block-area'
-import { Base } from '../../../../../lib/control-types'
+import { BaseClass } from '../../../../../lib/control'
 import { OPERATORS, TYPES } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/images/icons/variables.png'
 
-export default function While({ control }: {control: Base}) {
+interface Props {
+    control: BaseClass
+}
+
+const While: FC<Props> = ({ control }: Props): ReactElement => {
     const data = control.data,
         [leftOp, setLeftOp] = useState(data.leftOp),
         [operator, setOperator] = useState(data.operator),
@@ -32,8 +36,8 @@ export default function While({ control }: {control: Base}) {
         resetLayout()
     }
 
-    const onAddActivity = (where: number, activity: Base) => {
-        control.AddActivity(where, activity)
+    const onAddActivity = (where: number, activity: BaseClass) => {
+        control.AddActivity(null, where, activity)
     }
 
     return (
@@ -85,3 +89,4 @@ export default function While({ control }: {control: Base}) {
         </div>
     )
 }
+export default While

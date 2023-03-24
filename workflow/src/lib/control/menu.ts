@@ -1,4 +1,4 @@
-export const controlbox = [{
+const ControlboxMenu = [{
     title: 'Conditions',
     controls: ['If', 'Switch']
 }, {
@@ -20,3 +20,4 @@ export const controlbox = [{
     title: 'Text',
     controls: ['SendText']
 }]
+export default ControlboxMenu

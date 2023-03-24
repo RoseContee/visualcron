@@ -1,7 +1,11 @@
-import React, { useEffect } from 'react'
-import { Base } from '../../../../../lib/control-types'
+import React, { FC, ReactElement, useEffect } from 'react'
+import { BaseClass } from '../../../../../lib/control'
 
-export default function MaximizeWindow({ control }: {control: Base}) {
+interface Props {
+    control: BaseClass
+}
+
+const MaximizeWindow: FC<Props> = ({ control }: Props): ReactElement => {
     const data = control.data
 
     useEffect(() => {
@@ -20,3 +24,4 @@ export default function MaximizeWindow({ control }: {control: Base}) {
         </>
     )
 }
+export default MaximizeWindow

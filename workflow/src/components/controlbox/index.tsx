@@ -1,10 +1,12 @@
-import React, { useState } from 'react'
+import React, { FC, ReactElement, useState } from 'react'
 import Group from './control-group'
-import { controlbox as treeMenu } from '../../lib/menu'
+import { ControlMenu as treeMenu } from '../../lib/control'
 
 import IconClear from '../../assets/images/icons/clear.png'
 
-export default function ControlBox() {
+interface Props {}
+
+const ControlBox: FC<Props> = (): ReactElement => {
     const [keyword, setKeyword] = useState(''),
         [menu, setMenu] = useState(treeMenu)
 
@@ -55,3 +57,4 @@ export default function ControlBox() {
         </div>
     )
 }
+export default ControlBox

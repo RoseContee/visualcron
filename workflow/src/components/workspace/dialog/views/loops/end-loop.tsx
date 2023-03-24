@@ -1,8 +1,13 @@
-import React from 'react'
-import { Base } from '../../../../../lib/control-types'
+import React, { FC, ReactElement } from 'react'
+import { BaseClass } from '../../../../../lib/control'
 
-export default function EndLoop({ control }: {control: Base}) {
+interface Props {
+    control: BaseClass
+}
+
+const EndLoop: FC<Props> = ({ control }: Props): ReactElement => {
     return (
         <></>
     )
 }
+export default EndLoop

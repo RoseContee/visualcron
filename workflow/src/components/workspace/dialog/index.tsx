@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faAnglesUp, faAnglesDown, faTimes } from '@fortawesome/free-solid-svg-icons'
 
@@ -11,11 +11,16 @@ import { AttachWindow, GetActiveWindow, CloseWindow, HideWindow, ShowWindow, Max
 import { SendText } from './views/text'
 
 import store from '../../../store'
-import { Base } from '../../../lib/control-types'
+import { BaseClass } from '../../../lib/control'
 import { DIALOG } from '../../../lib/constants'
 import { setDragStart, setDragEnd } from '../../../lib/utils'
 
 import IconFailure from '../../../assets/images/icons/failure.png'
+
+interface Props {
+    control: BaseClass,
+    root?: boolean
+}
 
 const views = {
     If, Switch,
@@ -27,7 +32,7 @@ const views = {
     SendText,
 }
 
-export default function Dialog({ control, root = false }: {control: Base, root?: boolean}) {
+const Dialog: FC<Props> = ({ control, root = false }: Props): ReactElement => {
     const type = control.constructor.name, View = views[type as keyof typeof views],
         {icon, index, data} = control, w = control.GetMinWidth(),
         parentErrorMsg = 'One or more children have validation errors or warnings.',
@@ -61,7 +66,7 @@ export default function Dialog({ control, root = false }: {control: Base, root?:
 
     const onDragStart = (e: React.DragEvent<HTMLDivElement>) => {
         if (store.getState().drag.source) return
-        setDragStart(e, DIALOG, index)
+        setDragStart(e, DIALOG, index.toString())
     }
 
     const onDragEnd = (e: React.DragEvent<HTMLDivElement>) => {
@@ -69,12 +74,12 @@ export default function Dialog({ control, root = false }: {control: Base, root?:
     }
 
     const onTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        control.UpdateTitle(e.target.value)
+        control.title = e.target.value
         resetLayout()
     }
 
     const onToggleCollapse = () => {
-        control.ToggleCollapse()
+        control.collapsed = !control.collapsed
         resetLayout()
     }
 
@@ -142,3 +147,4 @@ export default function Dialog({ control, root = false }: {control: Base, root?:
         </div>
     )
 }
+export default Dialog

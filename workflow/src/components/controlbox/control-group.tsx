@@ -1,7 +1,12 @@
-import React, { useState } from 'react'
+import React, { FC, ReactElement, useState } from 'react'
 import Control from './control'
 
-export default function ControlGroup({ title, controls }: { title: string, controls: Array<string>}) {
+interface Props {
+    title: string,
+    controls: Array<string>
+}
+
+const ControlGroup: FC<Props> = ({ title, controls}: Props): ReactElement => {
     const [active, setActive] = useState(true)
 
     return (
@@ -21,3 +26,4 @@ export default function ControlGroup({ title, controls }: { title: string, contr
         </li>
     )
 }
+export default ControlGroup

@@ -1,12 +1,16 @@
-import React, { useEffect, useState } from 'react'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
 import ComboBox from '../../components/combo-box'
 import Activity from './switch-case-activity'
-import { Base } from '../../../../../lib/control-types'
+import { BaseClass, SwitchClass } from '../../../../../lib/control'
 import { CASES } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/images/icons/variables.png'
 
-export default function Switch({ control }: {control: Base}) {
+interface Props {
+    control: BaseClass
+}
+
+const Switch: FC<Props> = ({ control }: Props): ReactElement => {
     const data = control.data,
         [expression, setExpression] = useState(data.expression),
         [defaultActivity, setDefaultActivity] = useState(data.default),
@@ -33,8 +37,11 @@ export default function Switch({ control }: {control: Base}) {
 
     const onAddNewCase = (value: string) => {
         if (value) {
-            if (existsCaseValue(value, 0)) return setFocusAddNew(true)
-            control.AddNewCase(value)
+            if (existsCaseValue(value, 0)) {
+                setFocusAddNew(true)
+                return
+            }
+            (control as SwitchClass).AddNewCase(value)
             resetLayout()
             setActiveCase(data.cases.length)
         }
@@ -54,10 +61,10 @@ export default function Switch({ control }: {control: Base}) {
     }
 
     const onUpdateCaseValue = (index: number, value: string) => {
-        control.UpdateCaseValue(index, value)
+        (control as SwitchClass).UpdateCaseValue(index, value)
     }
 
-    const onAddActivity = (which: number, where: number, activity: Base) => {
+    const onAddActivity = (which: number, where: number, activity: BaseClass) => {
         control.AddActivity(which, where, activity)
     }
 
@@ -77,10 +84,10 @@ export default function Switch({ control }: {control: Base}) {
                 active={activeCase === 0}
                 activity={defaultActivity}
                 onActivate={() => setActiveCase(0)}
-                onAddActivity={(where: number, activity: Base) => onAddActivity(0, where, activity)}
+                onAddActivity={(where: number, activity: BaseClass) => onAddActivity(0, where, activity)}
             />
             {
-                cases.map((el: {value: string, activity: Base | null}, index: number) => (
+                cases.map((el: {value: string, activity: BaseClass | null}, index: number) => (
                     <Activity key={index}
                         control={control}
                         value={el.value}
@@ -88,7 +95,7 @@ export default function Switch({ control }: {control: Base}) {
                         activity={el.activity}
                         onActivate={() => setActiveCase(index + 1)}
                         onUpdateCaseValue={(value: string) => onUpdateCaseValue(index, value)}
-                        onAddActivity={(where: number, activity: Base) => onAddActivity(index + 1, where, activity)}
+                        onAddActivity={(where: number, activity: BaseClass) => onAddActivity(index + 1, where, activity)}
                         existsCaseValue={(value: string) => existsCaseValue(value, index + 1)}
                     />
                 ))
@@ -113,3 +120,4 @@ export default function Switch({ control }: {control: Base}) {
         </>
     )
 }
+export default Switch

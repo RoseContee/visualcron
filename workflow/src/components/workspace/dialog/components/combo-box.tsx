@@ -1,14 +1,15 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { FC, ReactElement, useEffect, useRef, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 
-export default function ComboBox(
-    {className, autoFocus, forceFocus, datalist, value, onChange, onForceFocused}
-        : {className?: string, autoFocus?: boolean, forceFocus?: boolean,
-            datalist?: Array<string>, value?: string,
-            onChange?: Function, onForceFocused?: Function
-        }
-) {
+interface Props {
+    className?: string, autoFocus?: boolean, forceFocus?: boolean, datalist?: Array<string>, value?: string,
+    onChange?: Function, onForceFocused?: Function
+}
+
+const ComboBox: FC<Props> = (
+    {className, autoFocus, forceFocus, datalist, value, onChange, onForceFocused}: Props
+): ReactElement => {
     const inputRef = useRef<HTMLInputElement>(null),
         [focus, setFocus] = useState(!!autoFocus),
         [val, setVal] = useState(value || ''),
@@ -160,3 +161,4 @@ export default function ComboBox(
         </div>
     )
 }
+export default ComboBox

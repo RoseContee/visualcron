@@ -1,7 +1,11 @@
-import React, { useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control-types'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { BaseClass } from '../../../../../lib/control'
 
-export default function Wait({ control }: {control: Base}) {
+interface Props {
+    control: BaseClass
+}
+
+const Wait: FC<Props> = ({ control }: Props): ReactElement => {
     const data = control.data,
         [hours, setHours] = useState(data.hours),
         [minutes, setMinutes] = useState(data.minutes),
@@ -58,3 +62,4 @@ export default function Wait({ control }: {control: Base}) {
         </>
     )
 }
+export default Wait

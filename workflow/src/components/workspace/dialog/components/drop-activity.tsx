@@ -1,19 +1,21 @@
-import React, { useEffect, useState } from 'react'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 import store from '../../../../store'
-import { Base } from '../../../../lib/control-types'
+import { BaseClass } from '../../../../lib/control'
 import { CONTROLBOX, DIALOG, DRAG_DATA_FORMAT } from '../../../../lib/constants'
-import { newControl, setDragEnd } from '../../../../lib/utils'
+import { newControl } from '../../../../lib/control'
+import { setDragEnd } from '../../../../lib/utils'
 
-export default function DropActivity(
-    {control, className, style, hover, label, placeholder, bar, onAdd, onHover}
-        : {
-            control: Base, className?: string, style?: React.CSSProperties, hover?: boolean,
-            label?: boolean, placeholder?: string, bar?: boolean,
-            onAdd?: Function, onHover?: Function
-        }
-) {
+interface Props {
+    control: BaseClass, className?: string, style?: React.CSSProperties, hover?: boolean,
+    label?: boolean, placeholder?: string, bar?: boolean,
+    onAdd?: Function, onHover?: Function
+}
+
+const DropActivity: FC<Props> = (
+    {control, className, style, hover, label, placeholder, bar, onAdd, onHover}: Props
+): ReactElement => {
     const [hovered, setHovered] = useState(false)
 
     useEffect(() => {
@@ -75,3 +77,4 @@ export default function DropActivity(
         </div>
     )
 }
+export default DropActivity

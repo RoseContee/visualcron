@@ -1,8 +1,12 @@
-import React, { useEffect, useState } from 'react'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
-import { Base } from '../../../../../lib/control-types'
+import { BaseClass } from '../../../../../lib/control'
 
-export default function GoTo({ control }: {control: Base}) {
+interface Props {
+    control: BaseClass
+}
+
+const GoTo: FC<Props> = ({ control }: Props): ReactElement => {
     const data = control.data,
         [label, setLabel] = useState(data.label)
 
@@ -31,3 +35,4 @@ export default function GoTo({ control }: {control: Base}) {
         </div>
     )
 }
+export default GoTo

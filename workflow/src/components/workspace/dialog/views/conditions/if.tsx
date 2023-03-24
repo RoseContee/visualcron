@@ -1,12 +1,16 @@
-import React, { useEffect, useState } from 'react'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import BlockArea from '../../components/block-area'
-import { Base } from '../../../../../lib/control-types'
+import { BaseClass } from '../../../../../lib/control'
 import { OPERATORS, TYPES } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/images/icons/variables.png'
 
-export default function If({ control }: {control: Base}) {
+interface Props {
+    control: BaseClass
+}
+
+const If: FC<Props> = ({ control }: Props): ReactElement => {
     const data = control.data,
         [leftOp, setLeftOp] = useState(data.leftOp),
         [operator, setOperator] = useState(data.operator),
@@ -36,7 +40,7 @@ export default function If({ control }: {control: Base}) {
         resetLayout()
     }
 
-    const onAddActivity = (which: string, where: number, activity: Base) => {
+    const onAddActivity = (which: string, where: number, activity: BaseClass) => {
         control.AddActivity(which, where, activity)
     }
 
@@ -85,17 +89,18 @@ export default function If({ control }: {control: Base}) {
                     <p className="text-center m-0">Then:</p>
                     <BlockArea control={control}
                         activity={thenActivity}
-                        onAdd={(where: number, activity: Base) => onAddActivity('then', where, activity)}
+                        onAdd={(where: number, activity: BaseClass) => onAddActivity('then', where, activity)}
                     />
                 </div>
                 <div className={hasChild ? '' : 'col'}>
                     <p className="text-center m-0">Else:</p>
                     <BlockArea control={control}
                         activity={elseActivity}
-                        onAdd={(where: number, activity: Base) => onAddActivity('else', where, activity)}
+                        onAdd={(where: number, activity: BaseClass) => onAddActivity('else', where, activity)}
                     />
                 </div>
             </div>
         </div>
     )
 }
+export default If

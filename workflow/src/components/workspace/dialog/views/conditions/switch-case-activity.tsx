@@ -1,16 +1,17 @@
-import React, { useEffect, useState } from 'react'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
 import ComboBox from '../../components/combo-box'
 import BlockArea from '../../components/block-area'
+import { BaseClass } from '../../../../../lib/control'
 import { CASES } from '../../../../../lib/constants'
-import { Base } from '../../../../../lib/control-types'
 
-export default function SwitchCaseActivity(
-    {control, value, active, activity, onActivate, onUpdateCaseValue, onAddActivity, existsCaseValue}
-        : {control: Base, value?: string, active?: boolean, activity: Base | null,
-            onActivate?: Function, onUpdateCaseValue?: Function, onAddActivity?: Function,
-            existsCaseValue?: Function
-        }
-) {
+interface Props {
+    control: BaseClass, value?: string, active?: boolean, activity: BaseClass | null,
+    onActivate?: Function, onUpdateCaseValue?: Function, onAddActivity?: Function, existsCaseValue?: Function
+}
+
+const SwitchCaseActivity: FC<Props> = (
+    {control, value, active, activity, onActivate, onUpdateCaseValue, onAddActivity, existsCaseValue}: Props
+): ReactElement => {
     const [caseValue, setCaseValue] = useState(value),
         [focus, setFocus] = useState(false)
     let prevValue = value
@@ -69,3 +70,4 @@ export default function SwitchCaseActivity(
         </div>
     )
 }
+export default SwitchCaseActivity

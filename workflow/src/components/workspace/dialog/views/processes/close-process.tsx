@@ -1,9 +1,13 @@
-import React, { useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control-types'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { BaseClass } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/images/icons/variables.png'
 
-export default function CloseProcess({ control }: {control: Base}) {
+interface Props {
+    control: BaseClass
+}
+
+const CloseProcess: FC<Props> = ({ control }: Props): ReactElement => {
     const data = control.data,
         [processName, setProcessName] = useState(data.processName)
 
@@ -39,3 +43,4 @@ export default function CloseProcess({ control }: {control: Base}) {
         </>
     )
 }
+export default CloseProcess

@@ -1,9 +1,13 @@
-import React, { useEffect, useState } from 'react'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
-import { Base } from '../../../../../lib/control-types'
+import { BaseClass } from '../../../../../lib/control'
 
-export default function AttachWindow({ control }: {control: Base}) {
+interface Props {
+    control: BaseClass
+}
+
+const AttachWindow: FC<Props> = ({ control }: Props): ReactElement => {
     const data = control.data,
         [activity, setActivity] = useState(data.activity)
 
@@ -16,8 +20,8 @@ export default function AttachWindow({ control }: {control: Base}) {
         setActivity(data.activity)
     }
 
-    const onAddActivity = (activity: Base) => {
-        control.AddActivity(activity)
+    const onAddActivity = (activity: BaseClass) => {
+        control.AddActivity(null, null, activity)
     }
 
     return (
@@ -35,9 +39,10 @@ export default function AttachWindow({ control }: {control: Base}) {
                     hover={false}
                     label={true}
                     placeholder="Drop Sequence Here"
-                    onAdd={(activity: Base) => onAddActivity(activity)}
+                    onAdd={(activity: BaseClass) => onAddActivity(activity)}
                 />
             }
         </>
     )
 }
+export default AttachWindow

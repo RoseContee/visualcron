@@ -1,15 +1,17 @@
-import React, { useState } from 'react'
+import React, { FC, ReactElement, useState } from 'react'
 import BlockArea from '../../components/block-area'
-import { Base } from '../../../../../lib/control-types'
+import { BaseClass } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/images/icons/variables.png'
 
-export default function TryCatchActivity(
-    {control, type, name, activity, active, onActivate, onUpdateName, onAddActivity}
-        : {control: Base, type: string, name?: string, activity: Base | null, active: boolean,
-            onActivate?: Function, onUpdateName?: Function, onAddActivity?: Function
-        }
-) {
+interface Props {
+    control: BaseClass, type: string, name?: string, activity: BaseClass | null, active: boolean,
+    onActivate?: Function, onUpdateName?: Function, onAddActivity?: Function
+}
+
+const TryCatchActivity: FC<Props> = (
+    {control, type, name, activity, active, onActivate, onUpdateName, onAddActivity}: Props
+): ReactElement => {
     const [exceptionName, setExceptionName] = useState(name)
 
     const onExceptionNameChange = (name: string) => {
@@ -59,3 +61,4 @@ export default function TryCatchActivity(
         </div>
     )
 }
+export default TryCatchActivity

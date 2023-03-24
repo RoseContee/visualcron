@@ -1,9 +1,13 @@
-import React, { useEffect, useState } from 'react'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
-import { Base } from '../../../../../lib/control-types'
+import { BaseClass } from '../../../../../lib/control'
 
-export default function Flow({ control }: {control: Base}) {
+interface Props {
+    control: BaseClass
+}
+
+const Flow: FC<Props> = ({ control }: Props): ReactElement => {
     const data = control.data,
         [activities, setActivites] = useState(data.activities)
 
@@ -16,8 +20,8 @@ export default function Flow({ control }: {control: Base}) {
         setActivites(data.activities)
     }
 
-    const onAddActivity = (index: number, activity: Base) => {
-        control.AddActivity(index, activity)
+    const onAddActivity = (index: number, activity: BaseClass) => {
+        control.AddActivity(index, null, activity)
     }
 
     return (
@@ -25,17 +29,17 @@ export default function Flow({ control }: {control: Base}) {
             <DropActivity control={control}
                 hover={true}
                 label={!activities.length}
-                onAdd={(activity: Base) => onAddActivity(0, activity)}
+                onAdd={(activity: BaseClass) => onAddActivity(0, activity)}
             />
             {
-                activities.map((el: Base, index: number) => (
+                activities.map((el: BaseClass, index: number) => (
                     <React.Fragment key={index}>
                         <div className="d-flex align-items-center justify-content-center">
                             <Dialog control={el} />
                         </div>
                         <DropActivity control={control}
                             hover={true}
-                            onAdd={(activity: Base) => onAddActivity(index + 1, activity)}
+                            onAdd={(activity: BaseClass) => onAddActivity(index + 1, activity)}
                         />
                     </React.Fragment>
                 ))
@@ -43,3 +47,4 @@ export default function Flow({ control }: {control: Base}) {
         </>
     )
 }
+export default Flow

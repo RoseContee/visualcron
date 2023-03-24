@@ -1,10 +1,14 @@
-import React, { useEffect, useState } from 'react'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
 import BlockArea from '../../components/block-area'
-import { Base } from '../../../../../lib/control-types'
+import { BaseClass } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/images/icons/variables.png'
 
-export default function For({ control }: {control: Base}) {
+interface Props {
+    control: BaseClass
+}
+
+const For: FC<Props> = ({ control }: Props): ReactElement => {
     const data = control.data,
         [x, setX] = useState(data.x),
         [y, setY] = useState(data.y),
@@ -28,8 +32,8 @@ export default function For({ control }: {control: Base}) {
         resetLayout()
     }
 
-    const onAddActivity = (where: number, activity: Base) => {
-        control.AddActivity(where, activity)
+    const onAddActivity = (where: number, activity: BaseClass) => {
+        control.AddActivity(null, where, activity)
     }
 
     return (
@@ -83,3 +87,4 @@ export default function For({ control }: {control: Base}) {
         </div>
     )
 }
+export default For

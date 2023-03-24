@@ -1,9 +1,13 @@
-import React, { useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control-types'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { BaseClass } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/images/icons/variables.png'
 
-export default function ResizeWindow({ control }: {control: Base}) {
+interface Props {
+    control: BaseClass
+}
+
+const ResizeWindow: FC<Props> = ({ control }: Props): ReactElement => {
     const data = control.data,
         [width, setWidth] = useState(data.width),
         [height, setHeight] = useState(data.height)
@@ -51,3 +55,4 @@ export default function ResizeWindow({ control }: {control: Base}) {
         </>
     )
 }
+export default ResizeWindow

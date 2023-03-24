@@ -1,9 +1,13 @@
-import React, { useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control-types'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { BaseClass } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/images/icons/variables.png'
 
-export default function SendText({ control }: {control: Base}) {
+interface Props {
+    control: BaseClass
+}
+
+const SendText: FC<Props> = ({ control }: Props): ReactElement => {
     const data = control.data,
         [text, setText] = useState(data.text)
 
@@ -39,3 +43,4 @@ export default function SendText({ control }: {control: Base}) {
         </>
     )
 }
+export default SendText

@@ -1,13 +1,16 @@
-import React, { useEffect, useState } from 'react'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
+import { SelectOption } from '../../../../lib/data-types'
 
-export default function Select(
-    {className, autoFocus, value, options, onChange, onBlur}
-        : {className?: string, autoFocus?: boolean, value?: string, options: Array<{text: string, value: string}> | Array<string>,
-            onChange?: Function, onBlur?: Function
-        }
-) {
+interface Props {
+    className?: string, autoFocus?: boolean, value?: string, options: Array<SelectOption>,
+    onChange?: Function, onBlur?: Function
+}
+
+const Select: FC<Props> = (
+    {className, autoFocus, value, options, onChange, onBlur}: Props
+): ReactElement => {
     const [focus, setFocus] = useState(!!autoFocus),
         [selectedIndex, setSelectedIndex] = useState(-1),
         [text, setText] = useState(''),
@@ -23,7 +26,7 @@ export default function Select(
     }, [])
 
     useEffect(() => {
-        const index = options.findIndex((el: {text: string, value: string} | string) => {
+        const index = options.findIndex((el: SelectOption) => {
             return (!el || typeof el === 'string' ? el : el.value) === value
         })
         setSelectedIndex(index)
@@ -101,3 +104,4 @@ export default function Select(
         </div>
     )
 }
+export default Select

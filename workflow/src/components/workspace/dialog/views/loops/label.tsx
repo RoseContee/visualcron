@@ -1,8 +1,13 @@
-import React from 'react'
-import { Base } from '../../../../../lib/control-types'
+import React, { FC, ReactElement } from 'react'
+import { BaseClass } from '../../../../../lib/control'
 
-export default function Label({ control }: {control: Base}) {
+interface Props {
+    control: BaseClass
+}
+
+const Label: FC<Props> = ({ control }: Props): ReactElement => {
     return (
         <></>
     )
 }
+export default Label
