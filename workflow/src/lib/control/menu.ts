@@ -19,5 +19,33 @@ const ControlboxMenu = [{
 }, {
     title: 'Text',
     controls: ['SendText']
+}, {
+    title: 'Image',
+    controls: ['TakeScreenshot']
+}, {
+    title: 'Controls',
+    controls: ['Invoke', 'SetValue', 'GetValue', 'SelectionState', 'ExpandCollapse', 'SetFocus']
+}, {
+    title: 'Mouse',
+    controls: ['Click', 'DoubleClick', 'MouseMove', 'MouseKey']
+}, {
+    title: 'OCR',
+    controls: ['SearchTextAndClick', 'SearchTextAndHover', 'RecognizeAndGetText', 'WaitForText']
+}, {
+    title: 'Variables',
+    controls: ['SetVariable']
+}, {
+    title: 'Keyboard',
+    controls: ['KeyEvent', 'PressKey']
+}, {
+    title: 'Clipboard',
+    controls: ['SetClipboard', 'GetClipboard', 'ClearClipboard']
+}, {
+    title: 'File',
+    controls: [
+        'WriteFile', 'AppendFile', 'DeleteFile', 'CopyFile', 'MoveFile', 'FileExists', 'DownloadFile',
+        'ReadFile', 'OpenFile', 'RenameFile', 'TouchFile', 'GetFiles', 'ArchiveCompress', 'ArchiveExtract',
+        'WaitForFile', 'CreateShortcut', 'EmptyRecycleBin'
+    ]
 }]
 export default ControlboxMenu

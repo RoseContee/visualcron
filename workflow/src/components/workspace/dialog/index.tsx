@@ -9,6 +9,9 @@ import { Assign, Sequence, Wait } from './views/other'
 import { StartProcess, CloseProcess } from './views/processes'
 import { AttachWindow, GetActiveWindow, CloseWindow, HideWindow, ShowWindow, MaximizeWindow, MinimizeWindow, RestoreWindow, ResizeWindow, MoveWindow } from './views/windows'
 import { SendText } from './views/text'
+import { TakeScreenshot } from './views/image'
+import { Invoke, SetValue, GetValue, SelectionState, ExpandCollapse, SetFocus } from './views/controls'
+import { Click, DoubleClick, MouseMove, MouseKey } from './views/mouse'
 
 import store from '../../../store'
 import { BaseClass } from '../../../lib/control'
@@ -28,8 +31,12 @@ const views = {
     While, DoWhile, For, ForEach, Flow, Label, GoTo, EndLoop, ContinueLoop,
     Assign, Sequence, Wait,
     StartProcess, CloseProcess,
-    AttachWindow, GetActiveWindow, CloseWindow, HideWindow, ShowWindow, MaximizeWindow, MinimizeWindow, RestoreWindow, ResizeWindow, MoveWindow,
+    AttachWindow, GetActiveWindow, CloseWindow, HideWindow, ShowWindow,
+        MaximizeWindow, MinimizeWindow, RestoreWindow, ResizeWindow, MoveWindow,
     SendText,
+    TakeScreenshot,
+    Invoke, SetValue, GetValue, SelectionState, ExpandCollapse, SetFocus,
+    Click, DoubleClick, MouseMove, MouseKey,
 }
 
 const Dialog: FC<Props> = ({ control, root = false }: Props): ReactElement => {

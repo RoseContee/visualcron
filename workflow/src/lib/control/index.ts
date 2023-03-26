@@ -14,6 +14,11 @@ export {
         MinimizeWindow as MinimizeWindowClass, RestoreWindow as RestoreWindowClass, ResizeWindow as ResizeWindowClass,
         MoveWindow as MoveWindowClass,
     SendText as SendTextClass,
+    TakeScreenshot as TakeScreenshotClass,
+    Invoke as InvokeClass, SetValue as SetValueClass, GetValue as GetValueClass, SelectionState as SelectionStateClass,
+        ExpandCollapse as ExpandCollapseClass, SetFocus as SetFocusClass,
+    Click as ClickClass, DoubleClick as DoubleClickClass, MouseMove as MouseMoveClass, MouseKey as MouseKeyClass,
+
     type ControlClass, type ControlParentClass,
     newControl
 } from './types'

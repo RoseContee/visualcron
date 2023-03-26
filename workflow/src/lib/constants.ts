@@ -21,4 +21,13 @@ export const DRAG_DATA_FORMAT = 'dragging',
     ],
     LINE_BREAKS = [
         'Cr', 'CrLf', 'Lf', 'Comma', 'SemiColon', 'Pipe', 'Tab', 'NoLineBreak',
+    ],
+    VARIABLE_TYPE = [
+        'User', 'Job'
+    ],
+    MOUSE_KEY = [
+        'None', 'Left', 'Right', 'Middle', 'XButton1', 'XButton2', 'HScroll', 'VScroll'
+    ],
+    MOUSE_KEY_STATUS = [
+        'Up', 'Down'
     ]

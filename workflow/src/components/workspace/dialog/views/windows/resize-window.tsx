@@ -23,7 +23,7 @@ const ResizeWindow: FC<Props> = ({ control }: Props): ReactElement => {
     }
 
     const onValueChange = (which: string, name: string) => {
-        control.UpdateValue(which, name, true)
+        control.UpdateValue(which, name)
         resetLayout()
     }
 

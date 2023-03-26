@@ -1,0 +1,46 @@
+import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { BaseClass } from '../../../../../lib/control'
+
+import IconVariables from '../../../../../assets/images/icons/variables.png'
+
+interface Props {
+    control: BaseClass
+}
+
+const SetValue: FC<Props> = ({ control }: Props): ReactElement => {
+    const data = control.data,
+        [value, setValue] = useState(data.value)
+
+    useEffect(() => {
+        resetLayout()
+        // eslint-disable-next-line
+    }, [data])
+
+    const resetLayout = () => {
+        setValue(data.value)
+    }
+
+    const onValueChange = (value: string) => {
+        control.UpdateValue('value', value)
+        resetLayout()
+    }
+
+    return (
+        <>
+            <div className="text-center mb-2">
+                <span className="text-link">Click to select and element</span>
+            </div>
+            <div className="input-group">
+                <span className="input-group-text me-1">Value:</span>
+                <input type="text" className="form-control"
+                    value={value}
+                    onChange={e => onValueChange(e.target.value)}
+                />
+                <div className="input-group-text form-button ms-1">
+                    <img src={IconVariables} className="icon" alt="Variables" />
+                </div>
+            </div>
+        </>
+    )
+}
+export default SetValue

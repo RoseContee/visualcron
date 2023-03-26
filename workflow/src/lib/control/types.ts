@@ -95,11 +95,15 @@ export class Base {
                 || this instanceof AttachWindow || this instanceof GetActiveWindow || this instanceof CloseWindow
                 || this instanceof HideWindow || this instanceof ShowWindow || this instanceof MaximizeWindow
                 || this instanceof MinimizeWindow || this instanceof RestoreWindow || this instanceof ResizeWindow
-                || this instanceof MoveWindow || this instanceof SendText
+                || this instanceof MoveWindow || this instanceof SendText || this instanceof Invoke
+                || this instanceof SetValue || this instanceof SelectionState || this instanceof ExpandCollapse
+                || this instanceof Click || this instanceof DoubleClick || this instanceof MouseMove
+                || this instanceof MouseKey
                 ? 320
             : undefined
     }
 }
+//Conditions
 export class If extends Base {
     constructor(index: number) {
         super(index)
@@ -179,6 +183,7 @@ export class Switch extends Base {
         return null
     }
 }
+//Error handling
 export class TryCatch extends Base {
     constructor(index: number) {
         super(index)
@@ -271,6 +276,7 @@ export class Throw extends Base {
         return `Value for a required activity argument 'Exception' was not supplied.`
     }
 }
+//Loops
 export class While extends Base {
     constructor(index: number) {
         super(index)
@@ -448,6 +454,7 @@ export class ContinueLoop extends Base {
             : `ContinueLoop has to be inside a Loop (While, DoWhile, For, ForEach, GetFiles) action.`
     }
 }
+//Other
 export class Assign extends Base {
     constructor(index: number) {
         super(index)
@@ -498,6 +505,7 @@ export class Wait extends Base {
         }
     }
 }
+//Processes
 export class StartProcess extends Base {
     constructor(index: number) {
         super(index)
@@ -523,6 +531,7 @@ export class CloseProcess extends Base {
             : `The 'ProcessName' field must be filled.`
     }
 }
+//Window
 export class AttachWindow extends Base {
     constructor(index: number) {
         super(index)
@@ -625,12 +634,117 @@ export class MoveWindow extends Base {
         }
     }
 }
+//Text
 export class SendText extends Base {
     constructor(index: number) {
         super(index)
         this.data = {
             text: ''
         }
+    }
+}
+//Image
+export class TakeScreenshot extends Base {
+    constructor(index: number) {
+        super(index)
+        this.data = {}
+    }
+    GetError(): string {
+        return `The 'FilePath' property must be filled.`
+    }
+}
+//Controls
+export class Invoke extends Base {
+    constructor(index: number) {
+        super(index)
+        this.data = {}
+    }
+    GetError(): string {
+        return `The 'ProcessName' field must be filled.\nThe 'Name' or 'ClassName' or 'AutomationId', one of the field must be filled.`
+    }
+}
+export class SetValue extends Base {
+    constructor(index: number) {
+        super(index)
+        this.data = {
+            value: ''
+        }
+    }
+    GetError(): string {
+        return `The 'ProcessName' field must be filled.\nThe 'Name' or 'ClassName' or 'AutomationId', one of the field must be filled.`
+    }
+}
+export class GetValue extends Base {
+    constructor(index: number) {
+        super(index)
+        this.data = {
+            variableType: 'User',
+            variable: ''
+        }
+    }
+    GetError(): string {
+        return `The 'ProcessName' field must be filled.\nThe 'Name' or 'ClassName' or 'AutomationId', one of the field must be filled.`
+    }
+}
+export class SelectionState extends Base {
+    constructor(index: number) {
+        super(index)
+        this.data = {}
+    }
+    GetError(): string {
+        return `The 'ProcessName' field must be filled.\nThe 'Name' or 'ClassName' or 'AutomationId', one of the field must be filled.`
+    }
+}
+export class ExpandCollapse extends Base {
+    constructor(index: number) {
+        super(index)
+        this.title = 'Set Expand or Collpase'
+        this.data = {}
+    }
+    GetError(): string {
+        return `The 'ProcessName' field must be filled.\nThe 'Name' or 'ClassName' or 'AutomationId', one of the field must be filled.`
+    }
+}
+export class SetFocus extends Base {
+}
+//Mouse
+export class Click extends Base {
+    constructor(index: number) {
+        super(index)
+        this.data = {}
+    }
+    GetError(): string {
+        return `The 'ProcessName' field must be filled.\nThe 'Name' or 'ClassName' or 'AutomationId', one of the field must be filled.`
+    }
+}
+export class DoubleClick extends Base {
+    constructor(index: number) {
+        super(index)
+        this.data = {}
+    }
+    GetError(): string {
+        return `The 'ProcessName' field must be filled.\nThe 'Name' or 'ClassName' or 'AutomationId', one of the field must be filled.`
+    }
+}
+export class MouseMove extends Base {
+    constructor(index: number) {
+        super(index)
+        this.data = {}
+    }
+    GetError(): string {
+        return `The 'ProcessName' field must be filled.\nThe 'Name' or 'ClassName' or 'AutomationId', one of the field must be filled.`
+    }
+}
+export class MouseKey extends Base {
+    constructor(index: number) {
+        super(index)
+        this.data = {
+            key: 'Left',
+            status: 'Down'
+        }
+    }
+    GetError(): string {
+        return `The 'ProcessName' field must be filled.\nThe 'Name' or 'ClassName' or 'AutomationId', one of the field must be filled.`
     }
 }
 
@@ -640,21 +754,28 @@ const ControlTypes = {
     While, DoWhile, For, ForEach, Flow, Label, GoTo, EndLoop, ContinueLoop,
     Assign, Sequence, Wait,
     StartProcess, CloseProcess,
-    AttachWindow, GetActiveWindow, CloseWindow, HideWindow, ShowWindow, MaximizeWindow, MinimizeWindow, RestoreWindow, ResizeWindow, MoveWindow,
+    AttachWindow, GetActiveWindow, CloseWindow, HideWindow, ShowWindow,
+        MaximizeWindow, MinimizeWindow, RestoreWindow, ResizeWindow, MoveWindow,
     SendText,
+    TakeScreenshot,
+    Invoke, SetValue, GetValue, SelectionState, ExpandCollapse, SetFocus,
+    Click, DoubleClick, MouseMove, MouseKey,
 }
 
 export type ControlClass = If | Switch
-                | TryCatch | Rethrow | Throw
-                | While | DoWhile | For | ForEach | Flow | Label | GoTo | EndLoop | ContinueLoop
-                | Assign | Sequence | Wait
-                | StartProcess | CloseProcess
-                | AttachWindow | GetActiveWindow | CloseWindow | HideWindow | ShowWindow
-                | MaximizeWindow | MinimizeWindow | RestoreWindow | ResizeWindow | MoveWindow
-                | SendText
+        | TryCatch | Rethrow | Throw
+        | While | DoWhile | For | ForEach | Flow | Label | GoTo | EndLoop | ContinueLoop
+        | Assign | Sequence | Wait
+        | StartProcess | CloseProcess
+        | AttachWindow | GetActiveWindow | CloseWindow | HideWindow | ShowWindow
+            | MaximizeWindow | MinimizeWindow | RestoreWindow | ResizeWindow | MoveWindow
+        | SendText
+        | TakeScreenshot
+        | Invoke | SetValue | GetValue | SelectionState | ExpandCollapse | SetFocus
+        | Click | DoubleClick | MouseMove | MouseKey
 
 export type ControlParentClass = If | Switch | TryCatch | While | DoWhile | For | ForEach | Flow
-                | Sequence | AttachWindow | GetActiveWindow
+        | Sequence | AttachWindow | GetActiveWindow
 
 export const newControl = (type: string): BaseClass => {
     generateControlIndex()
