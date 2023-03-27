@@ -1,0 +1,41 @@
+import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { BaseClass } from '../../../../../lib/control'
+
+import IconVariables from '../../../../../assets/icons/variables.png'
+
+interface Props {
+    control: BaseClass
+}
+
+const OpenFolder: FC<Props> = ({ control }: Props): ReactElement => {
+    const data = control.data,
+        [path, setPath] = useState(data.path)
+
+    useEffect(() => {
+        resetLayout()
+        // eslint-disable-next-line
+    }, [data])
+
+    const resetLayout = () => {
+        setPath(data.path)
+    }
+
+    const onPathChange = (value: string) => {
+        control.UpdateValue('path', value)
+        resetLayout()
+    }
+
+    return (
+        <div className="input-group">
+            <span className="input-group-text me-1">Folder path:</span>
+            <input className="form-control"
+                value={path}
+                onChange={e => onPathChange(e.target.value)}
+            />
+            <div className="input-group-text form-button ms-1">
+                <img src={IconVariables} className="icon" alt="Variables" />
+            </div>
+        </div>
+    )
+}
+export default OpenFolder

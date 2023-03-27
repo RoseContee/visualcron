@@ -4,7 +4,7 @@ import BlockArea from '../../components/block-area'
 import { BaseClass } from '../../../../../lib/control'
 import { FIELD_SEPARATORS, LINE_BREAKS } from '../../../../../lib/constants'
 
-import IconVariables from '../../../../../assets/images/icons/variables.png'
+import IconVariables from '../../../../../assets/icons/variables.png'
 
 interface Props {
     control: BaseClass

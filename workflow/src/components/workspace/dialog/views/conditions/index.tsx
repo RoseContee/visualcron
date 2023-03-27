@@ -1,2 +1,2 @@
-export { default as If } from './if'
-export { default as Switch} from './switch'
+export { default as ConditionsIf } from './if'
+export { default as ConditionsSwitch} from './switch'

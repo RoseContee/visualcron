@@ -2,7 +2,7 @@ import React, { FC, ReactElement, useState } from 'react'
 import Group from './control-group'
 import { ControlMenu as treeMenu } from '../../lib/control'
 
-import IconClear from '../../assets/images/icons/clear.png'
+import IconClear from '../../assets/icons/clear.png'
 
 interface Props {}
 

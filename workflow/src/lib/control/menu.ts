@@ -1,51 +1,111 @@
 const ControlboxMenu = [{
     title: 'Conditions',
-    controls: ['If', 'Switch']
+    controls: ['ConditionsIf', 'ConditionsSwitch']
 }, {
     title: 'Error handling',
-    controls: ['TryCatch', 'Rethrow', 'Throw']
+    controls: ['ErrorHandlingTryCatch', 'ErrorHandlingRethrow', 'ErrorHandlingThrow']
 }, {
     title: 'Loops',
-    controls: ['While', 'DoWhile', 'For', 'ForEach', 'Flow', 'Label', 'GoTo', 'EndLoop', 'ContinueLoop']
+    controls: [
+        'LoopsWhile', 'LoopsDoWhile', 'LoopsFor', 'LoopsForEach', 'LoopsFlow',
+        'LoopsLabel', 'LoopsGoTo', 'LoopsEndLoop', 'LoopsContinueLoop'
+    ]
 }, {
     title: 'Other',
-    controls: ['Assign', 'Sequence', 'Wait']
+    controls: ['OtherAssign', 'OtherSequence', 'OtherWait']
 }, {
     title: 'Processes',
-    controls: ['StartProcess', 'CloseProcess']
+    controls: ['ProcessesStartProcess', 'ProcessesCloseProcess']
 }, {
     title: 'Windows',
-    controls: ['AttachWindow', 'GetActiveWindow', 'CloseWindow', 'HideWindow', 'ShowWindow', 'MaximizeWindow', 'MinimizeWindow', 'RestoreWindow', 'ResizeWindow', 'MoveWindow']
+    controls: [
+        'WindowsAttachWindow', 'WindowsGetActiveWindow', 'WindowsCloseWindow',
+        'WindowsHideWindow', 'WindowsShowWindow', 'WindowsMaximizeWindow',
+        'WindowsMinimizeWindow', 'WindowsRestoreWindow', 'WindowsResizeWindow',
+        'WindowsMoveWindow'
+    ]
 }, {
     title: 'Text',
-    controls: ['SendText']
+    controls: ['TextSendText']
 }, {
     title: 'Image',
-    controls: ['TakeScreenshot']
+    controls: ['ImageTakeScreenshot']
 }, {
     title: 'Controls',
-    controls: ['Invoke', 'SetValue', 'GetValue', 'SelectionState', 'ExpandCollapse', 'SetFocus']
+    controls: [
+        'ControlsInvoke', 'ControlsSetValue', 'ControlsGetValue', 'ControlsSelectionState',
+        'ControlsExpandCollapse', 'ControlsSetFocus'
+    ]
 }, {
     title: 'Mouse',
-    controls: ['Click', 'DoubleClick', 'MouseMove', 'MouseKey']
+    controls: ['MouseClick', 'MouseDoubleClick', 'MouseMouseMove', 'MouseMouseKey']
 }, {
     title: 'OCR',
-    controls: ['SearchTextAndClick', 'SearchTextAndHover', 'RecognizeAndGetText', 'WaitForText']
+    controls: [
+        'OCRSearchTextAndClick', 'OCRSearchTextAndHover', 'OCRRecognizeAndGetText', 'OCRWaitForText'
+    ]
 }, {
     title: 'Variables',
-    controls: ['SetVariable']
+    controls: ['VariablesSetVariable']
 }, {
     title: 'Keyboard',
-    controls: ['KeyEvent', 'PressKey']
+    controls: ['KeyboardKeyEvent', 'KeyboardPressKey']
 }, {
     title: 'Clipboard',
-    controls: ['SetClipboard', 'GetClipboard', 'ClearClipboard']
+    controls: ['ClipboardSetClipboard', 'ClipboardGetClipboard', 'ClipboardClearClipboard']
 }, {
     title: 'File',
     controls: [
-        'WriteFile', 'AppendFile', 'DeleteFile', 'CopyFile', 'MoveFile', 'FileExists', 'DownloadFile',
-        'ReadFile', 'OpenFile', 'RenameFile', 'TouchFile', 'GetFiles', 'ArchiveCompress', 'ArchiveExtract',
-        'WaitForFile', 'CreateShortcut', 'EmptyRecycleBin'
+        'FileWriteFile', 'FileAppendFile', 'FileDeleteFile', 'FileCopyFile', 'FileMoveFile',
+        'FileFileExists', 'FileDownloadFile', 'FileReadFile', 'FileOpenFile', 'FileRenameFile',
+        'FileTouchFile', 'FileGetFiles', 'FileArchiveCompress', 'FileArchiveExtract',
+        'FileWaitForFile', 'FileCreateShortcut', 'FileEmptyRecycleBin'
+    ]
+}, {
+    title: 'Folder',
+    controls: [
+        'FolderCopyFolder', 'FolderCreateFolder', 'FolderDeleteFolder', 'FolderEmptyFolder',
+        'FolderFolderExists', 'FolderMoveFolder', 'FolderOpenFolder', 'FolderRenameFolder',
+        'FolderTouchFolder', 'FolderGetFolders', 'FolderWaitForFolder'
+    ]
+}, {
+    title: 'List Variable',
+    controls: [
+        'ListCreate', 'ListUpdate', 'ListDelete', 'ListClear', 'ListSetValue', 'ListExists',
+        'ListDuplicate', 'ListMerge', 'ListRename', 'ListReverse', 'ListShuffle', 'ListSort',
+        'ListSubtract', 'ListDistinct', 'ListSave', 'ListGetInfo', 'ListColumnCreate',
+        'ListColumnDelete', 'ListColumnDuplicate', 'ListColumnClear', 'ListColumnExists',
+        'ListColumnMove', 'ListColumnRename', 'ListRowAdd', 'ListRowInsert', 'ListRowUpdate',
+        'ListRowDelete', 'ListRowClear', 'ListRowMove'
+    ]
+}, {
+    title: 'Excel',
+    controls: [
+        'ExcelNewExcel', 'ExcelAttachToExcel', 'ExcelQuitExcel', 'ExcelSetExcelVisibility',
+        'ExcelSetExcelInteractivity', 'ExcelSetDisplayAlerts', 'ExcelSetFullScreenMode'
+    ]
+}, {
+    title: 'Excel Cell',
+    controls: [
+        'ExcelCellActivateCell', 'ExcelCellSelectAddress', 'ExcelCellSelectAllCells',
+        'ExcelCellSetCellValue', 'ExcelCellGetCellValue', 'ExcelCellClearCell',
+        'ExcelCellDeleteCell', 'ExcelCellInsertCell', 'ExcelCellCopyCell',
+        'ExcelCellCutCell', 'ExcelCellMergeCells', 'ExcelCellUnmergeCells',
+        'ExcelCellPasteToCell'
+    ]
+}, {
+    title: 'Excel Row',
+    controls: [
+        'ExcelRowSelectRow', 'ExcelRowSetRowValue', 'ExcelRowClearRow', 'ExcelRowDeleteRow',
+        'ExcelRowInsertRow', 'ExcelRowCopyRow', 'ExcelRowCutRow', 'ExcelRowMergeRows',
+        'ExcelRowUnmergeRows'
+    ]
+}, {
+    title: 'Excel Column',
+    controls: [
+        'ExcelColumnSelectColumn', 'ExcelColumnSetColumnValue', 'ExcelColumnClearColumn',
+        'ExcelColumnDeleteColumn', 'ExcelColumnInsertColumn', 'ExcelColumnCopyColumn',
+        'ExcelColumnCutColumn', 'ExcelColumnMergeColumns', 'ExcelColumnUnmergeColumns'
     ]
 }]
 export default ControlboxMenu

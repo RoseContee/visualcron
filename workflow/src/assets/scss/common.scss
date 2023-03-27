@@ -126,3 +126,22 @@ hr {
         border-color: var(--form-control-hover-border);
     }
 }
+.form-check {
+    min-height: auto;
+    margin-bottom: 0;
+    padding-left: 0;
+    display: flex;
+    align-items: center;
+    .form-check-input {
+        width: 15px;
+        height: 15px;
+        background-color: var(--form-control-bg);
+        border-color: var(--form-control-border);
+        float: none;
+        margin: 2px 0 0 0;
+    
+        &[type=checkbox] {
+            border-radius: 0;
+        }
+    }
+}

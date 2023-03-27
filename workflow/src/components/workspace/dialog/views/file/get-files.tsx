@@ -1,0 +1,54 @@
+import React, { FC, ReactElement, useEffect, useState } from 'react'
+import BlockArea from '../../components/block-area'
+import { BaseClass } from '../../../../../lib/control'
+
+interface Props {
+    control: BaseClass
+}
+
+const GetFiles: FC<Props> = ({ control }: Props): ReactElement => {
+    const data = control.data,
+        [name, setName] = useState(data.name),
+        [body, setBody] = useState(data.body)
+
+    useEffect(() => {
+        resetLayout()
+        // eslint-disable-next-line
+    }, [data, data.body])
+
+    const resetLayout = () => {
+        setName(data.name)
+        setBody(data.body)
+    }
+
+    const onNameChange = (value: string) => {
+        control.UpdateValue('name', value)
+        resetLayout()
+    }
+
+    const onAddActivity = (where: number, activity: BaseClass) => {
+        control.AddActivity(null, where, activity)
+    }
+
+    return (
+        <>
+            <div className="input-group mb-2">
+                <span className="input-group-text me-1">File path variable name:</span>
+                <input className="form-control"
+                    value={name}
+                    onChange={e => onNameChange(e.target.value)}
+                />
+                <div className="input-group-text form-button px-1 ms-1">
+                    File filter
+                </div>
+            </div>
+            <p className="mb-0">Body:</p>
+            <BlockArea control={control}
+                placeholder="Drop Sequence Here"
+                activity={body}
+                onAdd={onAddActivity}
+            />
+        </>
+    )
+}
+export default GetFiles

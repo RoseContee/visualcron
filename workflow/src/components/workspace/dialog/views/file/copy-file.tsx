@@ -1,0 +1,55 @@
+import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { BaseClass } from '../../../../../lib/control'
+
+import IconVariables from '../../../../../assets/icons/variables.png'
+
+interface Props {
+    control: BaseClass
+}
+
+const CopyFile: FC<Props> = ({ control }: Props): ReactElement => {
+    const data = control.data,
+        [source, setSource] = useState(data.source),
+        [destination, setDestination] = useState(data.destination)
+
+    useEffect(() => {
+        resetLayout()
+        // eslint-disable-next-line
+    }, [data])
+
+    const resetLayout = () => {
+        setSource(data.source)
+        setDestination(data.destination)
+    }
+
+    const onValueChange = (which: string, value: string) => {
+        control.UpdateValue(which, value)
+        resetLayout()
+    }
+
+    return (
+        <>
+            <div className="input-group mb-2">
+                <span className="input-group-text w-40">Source file path:</span>
+                <input className="form-control"
+                    value={source}
+                    onChange={e => onValueChange('source', e.target.value)}
+                />
+                <div className="input-group-text form-button ms-1">
+                    <img src={IconVariables} className="icon" alt="Variables" />
+                </div>
+            </div>
+            <div className="input-group">
+                <span className="input-group-text w-40">Destination file path:</span>
+                <input className="form-control"
+                    value={destination}
+                    onChange={e => onValueChange('destination', e.target.value)}
+                />
+                <div className="input-group-text form-button ms-1">
+                    <img src={IconVariables} className="icon" alt="Variables" />
+                </div>
+            </div>
+        </>
+    )
+}
+export default CopyFile

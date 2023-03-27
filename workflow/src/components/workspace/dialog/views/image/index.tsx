@@ -1,1 +1,1 @@
-export { default as TakeScreenshot } from './take-screenshot'
+export { default as ImageTakeScreenshot } from './take-screenshot'

@@ -2,7 +2,7 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import BlockArea from '../../components/block-area'
 import { BaseClass } from '../../../../../lib/control'
 
-import IconVariables from '../../../../../assets/images/icons/variables.png'
+import IconVariables from '../../../../../assets/icons/variables.png'
 
 interface Props {
     control: BaseClass

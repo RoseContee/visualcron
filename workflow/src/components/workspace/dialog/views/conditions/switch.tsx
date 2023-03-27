@@ -1,10 +1,10 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import ComboBox from '../../components/combo-box'
 import Activity from './switch-case-activity'
-import { BaseClass, SwitchClass } from '../../../../../lib/control'
+import { BaseClass, ConditionsSwitchClass } from '../../../../../lib/control'
 import { CASES } from '../../../../../lib/constants'
 
-import IconVariables from '../../../../../assets/images/icons/variables.png'
+import IconVariables from '../../../../../assets/icons/variables.png'
 
 interface Props {
     control: BaseClass
@@ -41,7 +41,7 @@ const Switch: FC<Props> = ({ control }: Props): ReactElement => {
                 setFocusAddNew(true)
                 return
             }
-            (control as SwitchClass).AddNewCase(value)
+            (control as ConditionsSwitchClass).AddNewCase(value)
             resetLayout()
             setActiveCase(data.cases.length)
         }
@@ -61,7 +61,7 @@ const Switch: FC<Props> = ({ control }: Props): ReactElement => {
     }
 
     const onUpdateCaseValue = (index: number, value: string) => {
-        (control as SwitchClass).UpdateCaseValue(index, value)
+        (control as ConditionsSwitchClass).UpdateCaseValue(index, value)
     }
 
     const onAddActivity = (which: number, where: number, activity: BaseClass) => {

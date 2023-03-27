@@ -2,23 +2,64 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faAnglesUp, faAnglesDown, faTimes } from '@fortawesome/free-solid-svg-icons'
 
-import { If, Switch } from './views/conditions'
-import { TryCatch, Rethrow, Throw } from './views/error-handlings'
-import { While, DoWhile, For, ForEach, Flow, Label, GoTo, EndLoop, ContinueLoop } from './views/loops'
-import { Assign, Sequence, Wait } from './views/other'
-import { StartProcess, CloseProcess } from './views/processes'
-import { AttachWindow, GetActiveWindow, CloseWindow, HideWindow, ShowWindow, MaximizeWindow, MinimizeWindow, RestoreWindow, ResizeWindow, MoveWindow } from './views/windows'
-import { SendText } from './views/text'
-import { TakeScreenshot } from './views/image'
-import { Invoke, SetValue, GetValue, SelectionState, ExpandCollapse, SetFocus } from './views/controls'
-import { Click, DoubleClick, MouseMove, MouseKey } from './views/mouse'
+import { ConditionsIf, ConditionsSwitch } from './views/conditions'
+import {
+    ErrorHandlingTryCatch, ErrorHandlingRethrow, ErrorHandlingThrow
+} from './views/error-handlings'
+import {
+    LoopsWhile, LoopsDoWhile, LoopsFor, LoopsForEach, LoopsFlow, LoopsLabel,
+    LoopsGoTo, LoopsEndLoop, LoopsContinueLoop
+} from './views/loops'
+import { OtherAssign, OtherSequence, OtherWait } from './views/other'
+import { ProcessesStartProcess, ProcessesCloseProcess } from './views/processes'
+import {
+    WindowsAttachWindow, WindowsGetActiveWindow, WindowsCloseWindow,
+    WindowsHideWindow, WindowsShowWindow, WindowsMaximizeWindow,
+    WindowsMinimizeWindow, WindowsRestoreWindow, WindowsResizeWindow,
+    WindowsMoveWindow
+} from './views/windows'
+import { TextSendText } from './views/text'
+import { ImageTakeScreenshot } from './views/image'
+import {
+    ControlsInvoke, ControlsSetValue, ControlsGetValue, ControlsSelectionState,
+    ControlsExpandCollapse, ControlsSetFocus
+} from './views/controls'
+import { MouseClick, MouseDoubleClick, MouseMouseMove, MouseMouseKey } from './views/mouse'
+import {
+    OCRSearchTextAndClick, OCRSearchTextAndHover, OCRRecognizeAndGetText,
+    OCRWaitForText
+} from './views/ocr'
+import { VariablesSetVariable } from './views/variables'
+import { KeyboardKeyEvent, KeyboardPressKey } from './views/keyboard'
+import {
+    ClipboardSetClipboard, ClipboardGetClipboard, ClipboardClearClipboard
+} from './views/clipboard'
+import {
+    FileWriteFile, FileAppendFile, FileDeleteFile, FileCopyFile, FileMoveFile,
+    FileFileExists, FileDownloadFile, FileReadFile, FileOpenFile, FileRenameFile,
+    FileTouchFile, FileGetFiles, FileArchiveCompress, FileArchiveExtract,
+    FileWaitForFile, FileCreateShortcut, FileEmptyRecycleBin
+} from './views/file'
+import {
+    FolderCopyFolder, FolderCreateFolder, FolderDeleteFolder, FolderEmptyFolder,
+    FolderFolderExists, FolderMoveFolder, FolderOpenFolder, FolderRenameFolder,
+    FolderTouchFolder, FolderGetFolders, FolderWaitForFolder
+} from './views/folder'
+import {
+    ListCreate, ListUpdate, ListDelete, ListClear, ListSetValue, ListExists,
+    ListDuplicate, ListMerge, ListRename, ListReverse, ListShuffle, ListSort,
+    ListSubtract, ListDistinct, ListSave, ListGetInfo, ListColumnCreate,
+    ListColumnDelete, ListColumnDuplicate, ListColumnClear, ListColumnExists,
+    ListColumnMove, ListColumnRename, ListRowAdd, ListRowInsert, ListRowUpdate,
+    ListRowDelete, ListRowClear, ListRowMove
+} from './views/list-variable'
 
 import store from '../../../store'
 import { BaseClass } from '../../../lib/control'
 import { DIALOG } from '../../../lib/constants'
 import { setDragStart, setDragEnd } from '../../../lib/utils'
 
-import IconFailure from '../../../assets/images/icons/failure.png'
+import IconFailure from '../../../assets/icons/failure.png'
 
 interface Props {
     control: BaseClass,
@@ -26,17 +67,29 @@ interface Props {
 }
 
 const views = {
-    If, Switch,
-    TryCatch, Rethrow, Throw,
-    While, DoWhile, For, ForEach, Flow, Label, GoTo, EndLoop, ContinueLoop,
-    Assign, Sequence, Wait,
-    StartProcess, CloseProcess,
-    AttachWindow, GetActiveWindow, CloseWindow, HideWindow, ShowWindow,
-        MaximizeWindow, MinimizeWindow, RestoreWindow, ResizeWindow, MoveWindow,
-    SendText,
-    TakeScreenshot,
-    Invoke, SetValue, GetValue, SelectionState, ExpandCollapse, SetFocus,
-    Click, DoubleClick, MouseMove, MouseKey,
+    ConditionsIf, ConditionsSwitch, ErrorHandlingTryCatch, ErrorHandlingRethrow,
+    ErrorHandlingThrow, LoopsWhile, LoopsDoWhile, LoopsFor, LoopsForEach,
+    LoopsFlow, LoopsLabel, LoopsGoTo, LoopsEndLoop, LoopsContinueLoop, OtherAssign,
+    OtherSequence, OtherWait, ProcessesStartProcess, ProcessesCloseProcess,
+    WindowsAttachWindow, WindowsGetActiveWindow, WindowsCloseWindow, WindowsHideWindow,
+    WindowsShowWindow, WindowsMaximizeWindow, WindowsMinimizeWindow, WindowsRestoreWindow,
+    WindowsResizeWindow, WindowsMoveWindow, TextSendText, ImageTakeScreenshot,
+    ControlsInvoke, ControlsSetValue, ControlsGetValue, ControlsSelectionState,
+    ControlsExpandCollapse, ControlsSetFocus, MouseClick, MouseDoubleClick,
+    MouseMouseMove, MouseMouseKey, OCRSearchTextAndClick, OCRSearchTextAndHover,
+    OCRRecognizeAndGetText, OCRWaitForText, VariablesSetVariable, KeyboardKeyEvent,
+    KeyboardPressKey, ClipboardSetClipboard, ClipboardGetClipboard, ClipboardClearClipboard,
+    FileWriteFile, FileAppendFile, FileDeleteFile, FileCopyFile, FileMoveFile,
+    FileFileExists, FileDownloadFile, FileReadFile, FileOpenFile, FileRenameFile,
+    FileTouchFile, FileGetFiles, FileArchiveCompress, FileArchiveExtract, FileWaitForFile,
+    FileCreateShortcut, FileEmptyRecycleBin, FolderCopyFolder, FolderCreateFolder,
+    FolderDeleteFolder, FolderEmptyFolder, FolderFolderExists, FolderMoveFolder,
+    FolderOpenFolder, FolderRenameFolder, FolderTouchFolder, FolderGetFolders,
+    FolderWaitForFolder, ListCreate, ListUpdate, ListDelete, ListClear, ListSetValue,
+    ListExists, ListDuplicate, ListMerge, ListRename, ListReverse, ListShuffle, ListSort,
+    ListSubtract, ListDistinct, ListSave, ListGetInfo, ListColumnCreate, ListColumnDelete,
+    ListColumnDuplicate, ListColumnClear, ListColumnExists, ListColumnMove, ListColumnRename,
+    ListRowAdd, ListRowInsert, ListRowUpdate, ListRowDelete, ListRowClear, ListRowMove,
 }
 
 const Dialog: FC<Props> = ({ control, root = false }: Props): ReactElement => {

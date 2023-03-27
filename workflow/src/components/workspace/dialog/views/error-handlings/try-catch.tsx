@@ -1,7 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import Activity from './try-catch-activity'
-import { BaseClass, TryCatchClass } from '../../../../../lib/control'
+import { BaseClass, ErrorHandlingTryCatchClass } from '../../../../../lib/control'
 import { EXCEPTIONS } from '../../../../../lib/constants'
 
 interface Props {
@@ -42,7 +42,7 @@ const TryCatch: FC<Props> = ({ control }: Props): ReactElement => {
 
     const onAddNewCatch = (value: string) => {
         if (value && value !== 'Browse for Types...') {
-            (control as TryCatchClass).AddNewCatch(value)
+            (control as ErrorHandlingTryCatchClass).AddNewCatch(value)
             resetLayout()
             setExceptions(exceptions.filter(el => el !== value))
             setActive(data.catches.length)
@@ -51,7 +51,7 @@ const TryCatch: FC<Props> = ({ control }: Props): ReactElement => {
     }
 
     const onUpdateExceptionName = (index: number, name: string) => {
-        (control as TryCatchClass).UpdateExceptionName(index, name)
+        (control as ErrorHandlingTryCatchClass).UpdateExceptionName(index, name)
     }
 
     const onAddActivity = (which: number, where: number, activity: BaseClass) => {
