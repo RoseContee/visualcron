@@ -1,4 +1,4 @@
-import { Base } from '../index'
+import { Base } from '../base'
 import Data from './data'
 
 class File extends Base {
@@ -6,11 +6,12 @@ class File extends Base {
         super(index)
         const type = this.constructor.name,
             data = Data[type as keyof typeof Data]
-        this.icon = data.icon
-        this.title = data.title
+        this.icon = data!.icon
+        this.title = data!.title
+        this.width = 320
     }
 }
-class WriteFile extends File {
+class FileWriteFile extends File {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -19,7 +20,7 @@ class WriteFile extends File {
         }
     }
 }
-class AppendFile extends File {
+class FileAppendFile extends File {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -28,7 +29,7 @@ class AppendFile extends File {
         }
     }
 }
-class DeleteFile extends File {
+class FileDeleteFile extends File {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -36,7 +37,7 @@ class DeleteFile extends File {
         }
     }
 }
-class CopyFile extends File {
+class FileCopyFile extends File {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -45,7 +46,7 @@ class CopyFile extends File {
         }
     }
 }
-class MoveFile extends File {
+class FileMoveFile extends File {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -54,7 +55,7 @@ class MoveFile extends File {
         }
     }
 }
-class FileExists extends File {
+class FileFileExists extends File {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -62,7 +63,7 @@ class FileExists extends File {
         }
     }
 }
-class DownloadFile extends File {
+class FileDownloadFile extends File {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -71,7 +72,7 @@ class DownloadFile extends File {
         }
     }
 }
-class ReadFile extends File {
+class FileReadFile extends File {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -79,7 +80,7 @@ class ReadFile extends File {
         }
     }
 }
-class OpenFile extends File {
+class FileOpenFile extends File {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -87,7 +88,7 @@ class OpenFile extends File {
         }
     }
 }
-class RenameFile extends File {
+class FileRenameFile extends File {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -96,7 +97,7 @@ class RenameFile extends File {
         }
     }
 }
-class TouchFile extends File {
+class FileTouchFile extends File {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -104,7 +105,7 @@ class TouchFile extends File {
         }
     }
 }
-class GetFiles extends File {
+class FileGetFiles extends File {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -129,7 +130,7 @@ class GetFiles extends File {
         this.data.body?.CheckError()
     }
 }
-class ArchiveCompress extends File {
+class FileArchiveCompress extends File {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -137,7 +138,7 @@ class ArchiveCompress extends File {
         }
     }
 }
-class ArchiveExtract extends File {
+class FileArchiveExtract extends File {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -146,7 +147,7 @@ class ArchiveExtract extends File {
         }
     }
 }
-class WaitForFile extends File {
+class FileWaitForFile extends File {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -156,7 +157,7 @@ class WaitForFile extends File {
         }
     }
 }
-class CreateShortcut extends File {
+class FileCreateShortcut extends File {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -165,12 +166,15 @@ class CreateShortcut extends File {
         }
     }
 }
-class EmptyRecycleBin extends File {
+class FileEmptyRecycleBin extends File {
 }
 
 export {
-    WriteFile, AppendFile, DeleteFile, CopyFile, MoveFile, FileExists,
-    DownloadFile, ReadFile, OpenFile, RenameFile, TouchFile, GetFiles,
-    ArchiveCompress, ArchiveExtract, WaitForFile, CreateShortcut,
-    EmptyRecycleBin
+    FileWriteFile, FileAppendFile, FileDeleteFile,
+    FileCopyFile, FileMoveFile, FileFileExists,
+    FileDownloadFile, FileReadFile, FileOpenFile,
+    FileRenameFile, FileTouchFile, FileGetFiles,
+    FileArchiveCompress, FileArchiveExtract,
+    FileWaitForFile, FileCreateShortcut,
+    FileEmptyRecycleBin
 }

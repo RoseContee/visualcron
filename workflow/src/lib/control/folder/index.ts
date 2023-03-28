@@ -1,6 +1,7 @@
 export { default as Menu } from './menu'
 export {
-    CopyFolder, CreateFolder, DeleteFolder, EmptyFolder, FolderExists,
-    MoveFolder, OpenFolder, RenameFolder, TouchFolder, GetFolders,
-    WaitForFolder
+    FolderCopyFolder, FolderCreateFolder, FolderDeleteFolder,
+    FolderEmptyFolder, FolderFolderExists, FolderMoveFolder,
+    FolderOpenFolder, FolderRenameFolder, FolderTouchFolder,
+    FolderGetFolders, FolderWaitForFolder
 } from './types'

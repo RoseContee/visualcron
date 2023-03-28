@@ -1,8 +1,8 @@
 import React, { FC, ReactElement } from 'react'
 import Dialog from './dialog'
-import { OtherSequence, newControl } from '../../lib/control'
+import { OtherSequence, ControlType, newControl } from '../../lib/control'
 
-const control = newControl(OtherSequence.name)
+const control = newControl(OtherSequence.name as ControlType)
 
 interface Props {}
 

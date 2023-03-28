@@ -1,2 +1,4 @@
 export { default as Menu } from './menu'
-export { Click, DoubleClick, MouseMove, MouseKey } from './types'
+export {
+    MouseClick, MouseDoubleClick, MouseMouseMove, MouseMouseKey
+} from './types'

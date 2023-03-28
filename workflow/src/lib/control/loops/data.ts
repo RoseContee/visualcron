@@ -8,48 +8,50 @@ import IconGoTo from '../../../assets/icons/controls/loops/go-to.png'
 import IconEndLoop from '../../../assets/icons/controls/loops/end-loop.png'
 import IconContinueLoop from '../../../assets/icons/controls/loops/continue-loop.png'
 
-const Data = {
-    While: {
+import { ControlMenuType } from '../index'
+
+const Data: ControlMenuType = {
+    LoopsWhile: {
         icon: IconWhile,
         title: 'While',
         tooltip: 'Executes the body while the specified condition is true.'
     },
-    DoWhile: {
+    LoopsDoWhile: {
         icon: IconDoWhile,
         title: 'Do While',
         tooltip: 'Executes the body while the specified condition is true. The body will be executed at least once.'
     },
-    For: {
+    LoopsFor: {
         icon: IconFor,
         title: 'For',
         tooltip: 'Executes the body for the specified number of times.'
     },
-    ForEach: {
+    LoopsForEach: {
         icon: IconForEach,
         title: 'For Each',
         tooltip: 'Executes the body for each line in the specified lines of string.'
     },
-    Flow: {
+    LoopsFlow: {
         icon: IconFlow,
         title: 'Flow',
         tooltip: 'Executes the specified action sequece with support goto features.'
     },
-    Label: {
+    LoopsLabel: {
         icon: IconLabel,
         title: 'Label',
         tooltip: 'Label for Goto action.'
     },
-    GoTo: {
+    LoopsGoTo: {
         icon: IconGoTo,
         title: 'Go To',
         tooltip: 'Goto the specified label.'
     },
-    EndLoop: {
+    LoopsEndLoop: {
         icon: IconEndLoop,
         title: 'End Loop',
         tooltip: 'Break the loop.'
     },
-    ContinueLoop: {
+    LoopsContinueLoop: {
         icon: IconContinueLoop,
         title: 'Continue Loop',
         tooltip: 'Continue the loop.'

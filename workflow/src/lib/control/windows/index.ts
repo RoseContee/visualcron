@@ -1,5 +1,8 @@
 export { default as Menu } from './menu'
 export {
-    AttachWindow, GetActiveWindow, CloseWindow, HideWindow, ShowWindow,
-    MaximizeWindow, MinimizeWindow, RestoreWindow, ResizeWindow, MoveWindow
+    WindowsAttachWindow, WindowsGetActiveWindow,
+    WindowsCloseWindow, WindowsHideWindow,
+    WindowsShowWindow, WindowsMaximizeWindow,
+    WindowsMinimizeWindow, WindowsRestoreWindow,
+    WindowsResizeWindow, WindowsMoveWindow
 } from './types'

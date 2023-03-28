@@ -1,4 +1,4 @@
-import { Base } from '../index'
+import { Base } from '../base'
 import Data from './data'
 
 class Folder extends Base {
@@ -6,11 +6,12 @@ class Folder extends Base {
         super(index)
         const type = this.constructor.name,
             data = Data[type as keyof typeof Data]
-        this.icon = data.icon
-        this.title = data.title
+        this.icon = data!.icon
+        this.title = data!.title
+        this.width = 320
     }
 }
-class CopyFolder extends Folder {
+class FolderCopyFolder extends Folder {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -19,7 +20,7 @@ class CopyFolder extends Folder {
         }
     }
 }
-class CreateFolder extends Folder {
+class FolderCreateFolder extends Folder {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -27,7 +28,7 @@ class CreateFolder extends Folder {
         }
     }
 }
-class DeleteFolder extends Folder {
+class FolderDeleteFolder extends Folder {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -36,7 +37,7 @@ class DeleteFolder extends Folder {
         }
     }
 }
-class EmptyFolder extends Folder {
+class FolderEmptyFolder extends Folder {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -44,7 +45,7 @@ class EmptyFolder extends Folder {
         }
     }
 }
-class FolderExists extends Folder {
+class FolderFolderExists extends Folder {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -52,7 +53,7 @@ class FolderExists extends Folder {
         }
     }
 }
-class MoveFolder extends Folder {
+class FolderMoveFolder extends Folder {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -61,7 +62,7 @@ class MoveFolder extends Folder {
         }
     }
 }
-class OpenFolder extends Folder {
+class FolderOpenFolder extends Folder {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -69,7 +70,7 @@ class OpenFolder extends Folder {
         }
     }
 }
-class RenameFolder extends Folder {
+class FolderRenameFolder extends Folder {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -78,7 +79,7 @@ class RenameFolder extends Folder {
         }
     }
 }
-class TouchFolder extends Folder {
+class FolderTouchFolder extends Folder {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -86,7 +87,7 @@ class TouchFolder extends Folder {
         }
     }
 }
-class GetFolders extends Folder {
+class FolderGetFolders extends Folder {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -111,7 +112,7 @@ class GetFolders extends Folder {
         this.data.body?.CheckError()
     }
 }
-class WaitForFolder extends Folder {
+class FolderWaitForFolder extends Folder {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -123,7 +124,8 @@ class WaitForFolder extends Folder {
 }
 
 export {
-    CopyFolder, CreateFolder, DeleteFolder, EmptyFolder, FolderExists,
-    MoveFolder, OpenFolder, RenameFolder, TouchFolder, GetFolders,
-    WaitForFolder
+    FolderCopyFolder, FolderCreateFolder, FolderDeleteFolder,
+    FolderEmptyFolder, FolderFolderExists, FolderMoveFolder,
+    FolderOpenFolder, FolderRenameFolder, FolderTouchFolder,
+    FolderGetFolders, FolderWaitForFolder
 }

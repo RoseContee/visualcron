@@ -1,4 +1,4 @@
-import { Base } from '../index'
+import { Base } from '../base'
 import Data from './data'
 
 class Text extends Base {
@@ -6,11 +6,12 @@ class Text extends Base {
         super(index)
         const type = this.constructor.name,
             data = Data[type as keyof typeof Data]
-        this.icon = data.icon
-        this.title = data.title
+        this.icon = data!.icon
+        this.title = data!.title
+        this.width = 320
     }
 }
-class SendText extends Text {
+class TextSendText extends Text {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -19,4 +20,4 @@ class SendText extends Text {
     }
 }
 
-export { SendText }
+export { TextSendText }

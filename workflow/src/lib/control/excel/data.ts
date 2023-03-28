@@ -6,38 +6,40 @@ import IconSetExcelInteractivity from '../../../assets/icons/controls/excel/set-
 import IconSetDisplayAlerts from '../../../assets/icons/controls/excel/set-display-alerts.png'
 import IconSetFullScreenMode from '../../../assets/icons/controls/excel/set-full-screen-mode.png'
 
-const Data = {
-    NewExcel: {
+import { ControlMenuType } from '../index'
+
+const Data: ControlMenuType = {
+    ExcelNewExcel: {
         icon: IconNewExcel,
         title: 'New Excel',
         tooltip: 'Create a new Excel application.'
     },
-    AttachToExcel: {
+    ExcelAttachToExcel: {
         icon: IconAttachToExcel,
         title: 'Attach To Excel',
         tooltip: 'Attach to the Excel application.'
     },
-    QuitExcel: {
+    ExcelQuitExcel: {
         icon: IconQuitExcel,
         title: 'Quit Excel',
         tooltip: 'Quit the Excel application.'
     },
-    SetExcelVisibility: {
+    ExcelSetExcelVisibility: {
         icon: IconSetExcelVisibility,
         title: 'Set Excel Visibility',
         tooltip: 'Set the visibility property of the Excel application.'
     },
-    SetExcelInteractivity: {
+    ExcelSetExcelInteractivity: {
         icon: IconSetExcelInteractivity,
         title: 'Set Excel Interactivity',
         tooltip: 'Set the interactivity property of the Excel application. True if Microsoft Excel is in interactive mode; this property is usually True. If you se this property to False, Excel blocks all input from the keyboard and mouse (except input to dialog boxes that are displayed by your code).'
     },
-    SetDisplayAlerts: {
+    ExcelSetDisplayAlerts: {
         icon: IconSetDisplayAlerts,
         title: 'Set Display Alerts',
         tooltip: 'Set the display alerts property of the Excel application. True if Microsoft Excel displays certain alerts and messages while a macro is running.'
     },
-    SetFullScreenMode: {
+    ExcelSetFullScreenMode: {
         icon: IconSetFullScreenMode,
         title: 'Set Full Screen Mode',
         tooltip: 'Set the full screen mode property of the Excel application.'

@@ -1,2 +1,2 @@
 export { default as Menu } from './menu'
-export { If, Switch } from './types'
+export { ConditionsIf, ConditionsSwitch } from './types'

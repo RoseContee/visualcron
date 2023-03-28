@@ -12,68 +12,70 @@ import IconMergeCells from '../../../assets/icons/controls/excel-cell/merge-cell
 import IconUnmergeCells from '../../../assets/icons/controls/excel-cell/unmerge-cells.png'
 import IconPasteToCell from '../../../assets/icons/controls/excel-cell/paste-to-cell.png'
 
-const Data = {
-    ActivateCell: {
+import { ControlMenuType } from '../index'
+
+const Data: ControlMenuType = {
+    ExcelCellActivateCell: {
         icon: IconActivateCell,
         title: 'Activate Cell',
         tooltip: 'Activate the specified cell.'
     },
-    SelectAddress: {
+    ExcelCellSelectAddress: {
         icon: IconSelectAddress,
         title: 'Select Address',
         tooltip: 'Select the specified address.'
     },
-    SelectAllCells: {
+    ExcelCellSelectAllCells: {
         icon: IconSelectAllCells,
         title: 'Select All Cells',
         tooltip: 'Select all cells in the current worksheet.'
     },
-    SetCellValue: {
+    ExcelCellSetCellValue: {
         icon: IconSetCellValue,
         title: 'Set Cell Value',
         tooltip: 'Set the value to the specified address.'
     },
-    GetCellValue: {
+    ExcelCellGetCellValue: {
         icon: IconGetCellValue,
         title: 'Get Cell Value',
         tooltip: 'Get the value of the specified cell, and save to the specified variable.'
     },
-    ClearCell: {
+    ExcelCellClearCell: {
         icon: IconClearCell,
         title: 'Clear Cell',
         tooltip: 'Clear the specified cell.'
     },
-    DeleteCell: {
+    ExcelCellDeleteCell: {
         icon: IconDeleteCell,
         title: 'Delete Cell',
         tooltip: 'Delete the specified cell.'
     },
-    InsertCell: {
+    ExcelCellInsertCell: {
         icon: IconInsertCell,
         title: 'Insert Cell',
         tooltip: 'Insert cell to the specified address.'
     },
-    CopyCell: {
+    ExcelCellCopyCell: {
         icon: IconCopyCell,
         title: 'Copy Cell',
         tooltip: 'Copy the specified cell.'
     },
-    CutCell: {
+    ExcelCellCutCell: {
         icon: IconCutCell,
         title: 'Cut Cell',
         tooltip: 'Cut the specified cell.'
     },
-    MergeCells: {
+    ExcelCellMergeCells: {
         icon: IconMergeCells,
         title: 'Merge Cells',
         tooltip: 'Merge the specified cells.'
     },
-    UnmergeCells: {
+    ExcelCellUnmergeCells: {
         icon: IconUnmergeCells,
         title: 'Unmerge Cells',
         tooltip: 'Unmerge the specified cells.'
     },
-    PasteToCell: {
+    ExcelCellPasteToCell: {
         icon: IconPasteToCell,
         title: 'Paste To Cell',
         tooltip: 'Paste value from Clipboard to the specified cell.'

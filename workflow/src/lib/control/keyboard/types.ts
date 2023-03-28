@@ -1,4 +1,4 @@
-import { Base } from '../index'
+import { Base } from '../base'
 import Data from './data'
 
 class Keyboard extends Base {
@@ -6,11 +6,12 @@ class Keyboard extends Base {
         super(index)
         const type = this.constructor.name,
             data = Data[type as keyof typeof Data]
-        this.icon = data.icon
-        this.title = data.title
+        this.icon = data!.icon
+        this.title = data!.title
+        this.width = 320
     }
 }
-class KeyEvent extends Keyboard {
+class KeyboardKeyEvent extends Keyboard {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -19,7 +20,7 @@ class KeyEvent extends Keyboard {
         }
     }
 }
-class PressKey extends Keyboard {
+class KeyboardPressKey extends Keyboard {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -29,4 +30,4 @@ class PressKey extends Keyboard {
     }
 }
 
-export { KeyEvent, PressKey }
+export { KeyboardKeyEvent, KeyboardPressKey }

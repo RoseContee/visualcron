@@ -1,2 +1,2 @@
 export { default as Menu } from './menu'
-export { SetVariable } from './types'
+export { VariablesSetVariable } from './types'

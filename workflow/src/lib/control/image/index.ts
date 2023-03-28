@@ -1,2 +1,2 @@
 export { default as Menu } from './menu'
-export { TakeScreenshot } from './types'
+export { ImageTakeScreenshot } from './types'

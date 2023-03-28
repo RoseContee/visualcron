@@ -25,7 +25,9 @@ import { Menu as ExcelMacros } from './excel-macros'
 import { Menu as WebMacro } from './web-macro'
 import { Menu as WebBrowser } from './web-browser'
 
-const ControlboxMenu = [
+import { ControlboxMenuType } from './types'
+
+const ControlboxMenu: ControlboxMenuType = [
     Conditions, Errorhandling, Loops, Other, Processes, Windows,
     Text, Image, Controls, Mouse, OCR, Variables, Keyboard,
     Clipboard, File, Folder, List, Excel, ExcelCell, ExcelRow,

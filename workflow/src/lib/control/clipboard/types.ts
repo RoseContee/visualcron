@@ -1,4 +1,4 @@
-import { Base } from '../index'
+import { Base } from '../base'
 import Data from './data'
 
 class Clipboard extends Base {
@@ -6,11 +6,11 @@ class Clipboard extends Base {
         super(index)
         const type = this.constructor.name,
             data = Data[type as keyof typeof Data]
-        this.icon = data.icon
-        this.title = data.title
+        this.icon = data!.icon
+        this.title = data!.title
     }
 }
-class SetClipboard extends Clipboard {
+class ClipboardSetClipboard extends Clipboard {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -18,7 +18,7 @@ class SetClipboard extends Clipboard {
         }
     }
 }
-class GetClipboard extends Clipboard {
+class ClipboardGetClipboard extends Clipboard {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -27,7 +27,7 @@ class GetClipboard extends Clipboard {
         }
     }
 }
-class ClearClipboard extends Clipboard {
+class ClipboardClearClipboard extends Clipboard {
 }
 
-export { SetClipboard, GetClipboard, ClearClipboard }
+export { ClipboardSetClipboard, ClipboardGetClipboard, ClipboardClearClipboard }

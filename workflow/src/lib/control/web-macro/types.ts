@@ -1,4 +1,4 @@
-import { Base } from '../index'
+import { Base } from '../base'
 import Data from './data'
 
 class WebMacro extends Base {
@@ -6,113 +6,113 @@ class WebMacro extends Base {
         super(index)
         const type = this.constructor.name,
             data = Data[type as keyof typeof Data]
-        this.icon = data.icon
-        this.title = data.title
+        this.icon = data!.icon
+        this.title = data!.title
     }
 }
-class OpenBrowser extends WebMacro {
+class WebMacroOpenBrowser extends WebMacro {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class LaunchNewInstance extends WebMacro {
+class WebMacroLaunchNewInstance extends WebMacro {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class CheckedElement extends WebMacro {
+class WebMacroCheckedElement extends WebMacro {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class ClickElement extends WebMacro {
+class WebMacroClickElement extends WebMacro {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class CopyLink extends WebMacro {
+class WebMacroCopyLink extends WebMacro {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class CopyValue extends WebMacro {
+class WebMacroCopyValue extends WebMacro {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class DownloadFile extends WebMacro {
+class WebMacroDownloadFile extends WebMacro {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class ExtractData extends WebMacro {
+class WebMacroExtractData extends WebMacro {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class InjectJSScript extends WebMacro {
+class WebMacroInjectJSScript extends WebMacro {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class RespondToJSDialog extends WebMacro {
+class WebMacroRespondToJSDialog extends WebMacro {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class PopulateField extends WebMacro {
+class WebMacroPopulateField extends WebMacro {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class PrintPage extends WebMacro {
+class WebMacroPrintPage extends WebMacro {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class SavePageSource extends WebMacro {
+class WebMacroSavePageSource extends WebMacro {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class NavigateToURL extends WebMacro {
+class WebMacroNavigateToURL extends WebMacro {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class CreateTab extends WebMacro {
+class WebMacroCreateTab extends WebMacro {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class TakeScreenshot extends WebMacro {
+class WebMacroTakeScreenshot extends WebMacro {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class UploadFile extends WebMacro {
+class WebMacroUploadFile extends WebMacro {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class SetProxy extends WebMacro {
+class WebMacroSetProxy extends WebMacro {
     constructor(index: number) {
         super(index)
         this.data = {}
@@ -120,8 +120,13 @@ class SetProxy extends WebMacro {
 }
 
 export {
-    OpenBrowser, LaunchNewInstance, CheckedElement, ClickElement, CopyLink, CopyValue,
-    DownloadFile, ExtractData, InjectJSScript, RespondToJSDialog, PopulateField,
-    PrintPage, SavePageSource, NavigateToURL, CreateTab, TakeScreenshot, UploadFile,
-    SetProxy
+    WebMacroOpenBrowser, WebMacroLaunchNewInstance,
+    WebMacroCheckedElement, WebMacroClickElement,
+    WebMacroCopyLink, WebMacroCopyValue,
+    WebMacroDownloadFile, WebMacroExtractData,
+    WebMacroInjectJSScript, WebMacroRespondToJSDialog,
+    WebMacroPopulateField, WebMacroPrintPage,
+    WebMacroSavePageSource, WebMacroNavigateToURL,
+    WebMacroCreateTab, WebMacroTakeScreenshot,
+    WebMacroUploadFile, WebMacroSetProxy
 }

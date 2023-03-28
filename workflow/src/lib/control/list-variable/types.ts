@@ -1,4 +1,4 @@
-import { Base } from '../index'
+import { Base } from '../base'
 import Data from './data'
 
 class List extends Base {
@@ -6,11 +6,12 @@ class List extends Base {
         super(index)
         const type = this.constructor.name,
             data = Data[type as keyof typeof Data]
-        this.icon = data.icon
-        this.title = data.title
+        this.icon = data!.icon
+        this.title = data!.title
+        this.width = 320
     }
 }
-class Create extends List {
+class ListCreate extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Create'
@@ -20,7 +21,7 @@ class Create extends List {
         return this.GetSettingsRequireError()
     }
 }
-class Update extends List {
+class ListUpdate extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Update'
@@ -30,7 +31,7 @@ class Update extends List {
         return this.GetSettingsRequireError()
     }
 }
-class Delete extends List {
+class ListDelete extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Delete'
@@ -40,7 +41,7 @@ class Delete extends List {
         return this.GetSettingsRequireError()
     }
 }
-class Clear extends List {
+class ListClear extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Clear'
@@ -50,7 +51,7 @@ class Clear extends List {
         return this.GetSettingsRequireError()
     }
 }
-class SetValue extends List {
+class ListSetValue extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Set Value'
@@ -60,7 +61,7 @@ class SetValue extends List {
         return this.GetSettingsRequireError()
     }
 }
-class Exists extends List {
+class ListExists extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Exists'
@@ -70,7 +71,7 @@ class Exists extends List {
         return this.GetSettingsRequireError()
     }
 }
-class Duplicate extends List {
+class ListDuplicate extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Duplicate'
@@ -80,7 +81,7 @@ class Duplicate extends List {
         return this.GetSettingsRequireError()
     }
 }
-class Merge extends List {
+class ListMerge extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Merge'
@@ -90,7 +91,7 @@ class Merge extends List {
         return this.GetSettingsRequireError()
     }
 }
-class Rename extends List {
+class ListRename extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Rename'
@@ -100,7 +101,7 @@ class Rename extends List {
         return this.GetSettingsRequireError()
     }
 }
-class Reverse extends List {
+class ListReverse extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Reverse'
@@ -110,7 +111,7 @@ class Reverse extends List {
         return this.GetSettingsRequireError()
     }
 }
-class Shuffle extends List {
+class ListShuffle extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Shuffle'
@@ -120,7 +121,7 @@ class Shuffle extends List {
         return this.GetSettingsRequireError()
     }
 }
-class Sort extends List {
+class ListSort extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Sort'
@@ -130,7 +131,7 @@ class Sort extends List {
         return this.GetSettingsRequireError()
     }
 }
-class Subtract extends List {
+class ListSubtract extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Subtract'
@@ -140,7 +141,7 @@ class Subtract extends List {
         return this.GetSettingsRequireError()
     }
 }
-class Distinct extends List {
+class ListDistinct extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Distinct'
@@ -150,7 +151,7 @@ class Distinct extends List {
         return this.GetSettingsRequireError()
     }
 }
-class Save extends List {
+class ListSave extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Save'
@@ -160,7 +161,7 @@ class Save extends List {
         return this.GetSettingsRequireError()
     }
 }
-class GetInfo extends List {
+class ListGetInfo extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Get Info'
@@ -170,7 +171,7 @@ class GetInfo extends List {
         return this.GetSettingsRequireError()
     }
 }
-class ColumnCreate extends List {
+class ListColumnCreate extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Create Column'
@@ -180,7 +181,7 @@ class ColumnCreate extends List {
         return this.GetSettingsRequireError()
     }
 }
-class ColumnDelete extends List {
+class ListColumnDelete extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Delete Column'
@@ -190,7 +191,7 @@ class ColumnDelete extends List {
         return this.GetSettingsRequireError()
     }
 }
-class ColumnDuplicate extends List {
+class ListColumnDuplicate extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Duplicate Column'
@@ -200,7 +201,7 @@ class ColumnDuplicate extends List {
         return this.GetSettingsRequireError()
     }
 }
-class ColumnClear extends List {
+class ListColumnClear extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Clear Column'
@@ -210,7 +211,7 @@ class ColumnClear extends List {
         return this.GetSettingsRequireError()
     }
 }
-class ColumnExists extends List {
+class ListColumnExists extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Column Exists'
@@ -220,7 +221,7 @@ class ColumnExists extends List {
         return this.GetSettingsRequireError()
     }
 }
-class ColumnMove extends List {
+class ListColumnMove extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Move Column'
@@ -230,7 +231,7 @@ class ColumnMove extends List {
         return this.GetSettingsRequireError()
     }
 }
-class ColumnRename extends List {
+class ListColumnRename extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Rename Column'
@@ -240,7 +241,7 @@ class ColumnRename extends List {
         return this.GetSettingsRequireError()
     }
 }
-class RowAdd extends List {
+class ListRowAdd extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Add Row'
@@ -250,7 +251,7 @@ class RowAdd extends List {
         return this.GetSettingsRequireError()
     }
 }
-class RowInsert extends List {
+class ListRowInsert extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Insert Row'
@@ -260,7 +261,7 @@ class RowInsert extends List {
         return this.GetSettingsRequireError()
     }
 }
-class RowUpdate extends List {
+class ListRowUpdate extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Update Row'
@@ -270,7 +271,7 @@ class RowUpdate extends List {
         return this.GetSettingsRequireError()
     }
 }
-class RowDelete extends List {
+class ListRowDelete extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Delete Row'
@@ -280,7 +281,7 @@ class RowDelete extends List {
         return this.GetSettingsRequireError()
     }
 }
-class RowClear extends List {
+class ListRowClear extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Clear Row'
@@ -290,7 +291,7 @@ class RowClear extends List {
         return this.GetSettingsRequireError()
     }
 }
-class RowMove extends List {
+class ListRowMove extends List {
     constructor(index: number) {
         super(index)
         this.title = 'List Variable Move Row'
@@ -302,8 +303,13 @@ class RowMove extends List {
 }
 
 export {
-    Create, Update, Delete, Clear, SetValue, Exists, Duplicate, Merge, Rename,
-    Reverse, Shuffle, Sort, Subtract, Distinct, Save, GetInfo, ColumnCreate,
-    ColumnDelete, ColumnDuplicate, ColumnClear, ColumnExists, ColumnMove,
-    ColumnRename, RowAdd, RowInsert, RowUpdate, RowDelete, RowClear, RowMove
+    ListCreate, ListUpdate, ListDelete, ListClear,
+    ListSetValue, ListExists, ListDuplicate,
+    ListMerge, ListRename, ListReverse, ListShuffle,
+    ListSort, ListSubtract, ListDistinct, ListSave,
+    ListGetInfo, ListColumnCreate, ListColumnDelete,
+    ListColumnDuplicate, ListColumnClear,
+    ListColumnExists, ListColumnMove, ListColumnRename,
+    ListRowAdd, ListRowInsert, ListRowUpdate,
+    ListRowDelete, ListRowClear, ListRowMove
 }

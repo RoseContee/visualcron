@@ -1,4 +1,5 @@
-import { Base, OtherSequence, newControl } from '../index'
+import { Base } from '../base'
+import { OtherSequence, ControlType, newControl } from '../index'
 import Data from './data'
 
 class Excel extends Base {
@@ -6,14 +7,15 @@ class Excel extends Base {
         super(index)
         const type = this.constructor.name,
             data = Data[type as keyof typeof Data]
-        this.icon = data.icon
-        this.title = data.title
+        this.icon = data!.icon
+        this.title = data!.title
+        this.width = 320
     }
 }
-class NewExcel extends Excel {
+class ExcelNewExcel extends Excel {
     constructor(index: number) {
         super(index)
-        const activity = newControl(OtherSequence.name)
+        const activity = newControl(OtherSequence.name as ControlType)
         activity.title = 'Do'
         activity.parent = this
         this.data = {
@@ -37,10 +39,10 @@ class NewExcel extends Excel {
         this.data.activity?.CheckError()
     }
 }
-class AttachToExcel extends Excel {
+class ExcelAttachToExcel extends Excel {
     constructor(index: number) {
         super(index)
-        const activity = newControl(OtherSequence.name)
+        const activity = newControl(OtherSequence.name as ControlType)
         activity.title = 'Do'
         activity.parent = this
         this.data = {
@@ -64,12 +66,16 @@ class AttachToExcel extends Excel {
         this.data.activity?.CheckError()
     }
 }
-class QuitExcel extends Excel {
+class ExcelQuitExcel extends Excel {
+    constructor(index: number) {
+        super(index)
+        this.width = undefined
+    }
     GetError(): string {
         return this.GetExcelActionsError()
     }
 }
-class SetExcelVisibility extends Excel {
+class ExcelSetExcelVisibility extends Excel {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -80,7 +86,7 @@ class SetExcelVisibility extends Excel {
         return this.GetExcelActionsError()
     }
 }
-class SetExcelInteractivity extends Excel {
+class ExcelSetExcelInteractivity extends Excel {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -91,7 +97,7 @@ class SetExcelInteractivity extends Excel {
         return this.GetExcelActionsError()
     }
 }
-class SetDisplayAlerts extends Excel {
+class ExcelSetDisplayAlerts extends Excel {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -102,7 +108,7 @@ class SetDisplayAlerts extends Excel {
         return this.GetExcelActionsError()
     }
 }
-class SetFullScreenMode extends Excel {
+class ExcelSetFullScreenMode extends Excel {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -115,6 +121,7 @@ class SetFullScreenMode extends Excel {
 }
 
 export {
-    NewExcel, AttachToExcel, QuitExcel, SetExcelVisibility, SetExcelInteractivity,
-    SetDisplayAlerts, SetFullScreenMode
+    ExcelNewExcel, ExcelAttachToExcel, ExcelQuitExcel,
+    ExcelSetExcelVisibility, ExcelSetExcelInteractivity,
+    ExcelSetDisplayAlerts, ExcelSetFullScreenMode
 }

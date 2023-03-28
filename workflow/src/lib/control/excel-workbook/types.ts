@@ -1,4 +1,4 @@
-import { Base } from '../index'
+import { Base } from '../base'
 import Data from './data'
 
 class ExcelWorkbook extends Base {
@@ -6,95 +6,95 @@ class ExcelWorkbook extends Base {
         super(index)
         const type = this.constructor.name,
             data = Data[type as keyof typeof Data]
-        this.icon = data.icon
-        this.title = data.title
+        this.icon = data!.icon
+        this.title = data!.title
     }
 }
-class ActivateWorkbook extends ExcelWorkbook {
+class ExcelWorkbookActivateWorkbook extends ExcelWorkbook {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class OpenWorkbook extends ExcelWorkbook {
+class ExcelWorkbookOpenWorkbook extends ExcelWorkbook {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class CloseWorkbook extends ExcelWorkbook {
+class ExcelWorkbookCloseWorkbook extends ExcelWorkbook {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class CloseWorkbooks extends ExcelWorkbook {
+class ExcelWorkbookCloseWorkbooks extends ExcelWorkbook {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class CreateWorkbook extends ExcelWorkbook {
+class ExcelWorkbookCreateWorkbook extends ExcelWorkbook {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class SaveWorkbook extends ExcelWorkbook {
+class ExcelWorkbookSaveWorkbook extends ExcelWorkbook {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class SaveAsWorkbook extends ExcelWorkbook {
+class ExcelWorkbookSaveAsWorkbook extends ExcelWorkbook {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class SaveCopyAsWorkbook extends ExcelWorkbook {
+class ExcelWorkbookSaveCopyAsWorkbook extends ExcelWorkbook {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class ProtectWorkbook extends ExcelWorkbook {
+class ExcelWorkbookProtectWorkbook extends ExcelWorkbook {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class UnprotectWorkbook extends ExcelWorkbook {
+class ExcelWorkbookUnprotectWorkbook extends ExcelWorkbook {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class PrintWorkbook extends ExcelWorkbook {
+class ExcelWorkbookPrintWorkbook extends ExcelWorkbook {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class ZoomWorkbook extends ExcelWorkbook {
+class ExcelWorkbookZoomWorkbook extends ExcelWorkbook {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class FreezeWorkbookPanes extends ExcelWorkbook {
+class ExcelWorkbookFreezeWorkbookPanes extends ExcelWorkbook {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class UnfreezeWorkbookPanes extends ExcelWorkbook {
+class ExcelWorkbookUnfreezeWorkbookPanes extends ExcelWorkbook {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class GetInfoWorkbook extends ExcelWorkbook {
+class ExcelWorkbookGetInfoWorkbook extends ExcelWorkbook {
     constructor(index: number) {
         super(index)
         this.data = {}
@@ -102,8 +102,12 @@ class GetInfoWorkbook extends ExcelWorkbook {
 }
 
 export {
-    ActivateWorkbook, OpenWorkbook, CloseWorkbook, CloseWorkbooks, CreateWorkbook,
-    SaveWorkbook, SaveAsWorkbook, SaveCopyAsWorkbook, ProtectWorkbook, UnprotectWorkbook,
-    PrintWorkbook, ZoomWorkbook, FreezeWorkbookPanes, UnfreezeWorkbookPanes,
-    GetInfoWorkbook
+    ExcelWorkbookActivateWorkbook, ExcelWorkbookOpenWorkbook,
+    ExcelWorkbookCloseWorkbook, ExcelWorkbookCloseWorkbooks,
+    ExcelWorkbookCreateWorkbook, ExcelWorkbookSaveWorkbook,
+    ExcelWorkbookSaveAsWorkbook, ExcelWorkbookSaveCopyAsWorkbook,
+    ExcelWorkbookProtectWorkbook, ExcelWorkbookUnprotectWorkbook,
+    ExcelWorkbookPrintWorkbook, ExcelWorkbookZoomWorkbook,
+    ExcelWorkbookFreezeWorkbookPanes, ExcelWorkbookUnfreezeWorkbookPanes,
+    ExcelWorkbookGetInfoWorkbook
 }

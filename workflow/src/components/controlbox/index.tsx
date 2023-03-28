@@ -1,7 +1,9 @@
 import React, { FC, ReactElement, useState } from 'react'
 import Group from './control-group'
-import { ControlboxMenu } from '../../lib/control'
-import { ControlboxMenuType } from '../../lib/data-types'
+import {
+    ControlboxMenu, ControlboxMenuType,
+    ControlMenuType, ControlType
+} from '../../lib/control'
 
 import IconClear from '../../assets/icons/clear.png'
 
@@ -26,6 +28,18 @@ const ControlBox: FC<Props> = (): ReactElement => {
         if (!keyword) return ControlboxMenu
         const filteredMenu: ControlboxMenuType = []
         ControlboxMenu.map((group, index) => {
+            const controls: ControlMenuType = {}
+            let type: ControlType
+            for (type in group.controls) {
+                const control = group.controls[type as keyof typeof group.controls]
+                if (control?.title.toLowerCase().includes(keyword.toLowerCase())) {
+                    controls[type] = control
+                }
+            }
+            return filteredMenu.push({
+                title: group.title,
+                controls: controls
+            })
         })
         return filteredMenu
     }
@@ -45,11 +59,9 @@ const ControlBox: FC<Props> = (): ReactElement => {
                 </div>
                 <ul>
                     {
-                        menu.map((el, index) => (
+                        menu.map((group, index) => (
                             <Group key={index}
-                                title={el.title}
-                                prefix={el.prefix}
-                                controls={el.controls}
+                                group={group}
                             />
                         ))
                     }

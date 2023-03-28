@@ -1,17 +1,17 @@
-import { Base } from '../index'
-import Data from './data'
 import { forceRendering } from '../../../store'
+import { Base } from '../base'
+import Data from './data'
 
 class Processes extends Base {
     constructor(index: number) {
         super(index)
         const type = this.constructor.name,
             data = Data[type as keyof typeof Data]
-        this.icon = data.icon
-        this.title = data.title
+        this.icon = data!.icon
+        this.title = data!.title
     }
 }
-class StartProcess extends Processes {
+class ProcessesStartProcess extends Processes {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -29,7 +29,7 @@ class StartProcess extends Processes {
                 : `The 'FileName' field must be filled.`
     }
 }
-class CloseProcess extends Processes {
+class ProcessesCloseProcess extends Processes {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -42,4 +42,4 @@ class CloseProcess extends Processes {
     }
 }
 
-export { StartProcess, CloseProcess }
+export { ProcessesStartProcess, ProcessesCloseProcess }

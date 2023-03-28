@@ -28,148 +28,150 @@ import IconRowDelete from '../../../assets/icons/controls/list-variable/row-dele
 import IconRowClear from '../../../assets/icons/controls/list-variable/row-clear.png'
 import IconRowMove from '../../../assets/icons/controls/list-variable/row-move.png'
 
-const Data = {
-    Create: {
+import { ControlMenuType } from '../index'
+
+const Data: ControlMenuType = {
+    ListCreate: {
         icon: IconCreate,
         title: 'List - Create',
         tooltip: 'Create a new list variable.'
     },
-    Update: {
+    ListUpdate: {
         icon: IconUpdate,
         title: 'List - Update',
         tooltip: 'Update the list variable.'
     },
-    Delete: {
+    ListDelete: {
         icon: IconDelete,
         title: 'List - Delete',
         tooltip: 'Delete the list variable.'
     },
-    Clear: {
+    ListClear: {
         icon: IconClear,
         title: 'List - Clear',
         tooltip: 'Clear the list variable.'
     },
-    SetValue: {
+    ListSetValue: {
         icon: IconSetValue,
         title: 'List - Set Value',
         tooltip: 'Set the value to the specified cell of the list variable.'
     },
-    Exists: {
+    ListExists: {
         icon: IconExists,
         title: 'List - Exists',
         tooltip: 'Check if the list variable exists, and save the action result to the result variable.'
     },
-    Duplicate: {
+    ListDuplicate: {
         icon: IconDuplicate,
         title: 'List - Duplicate',
         tooltip: 'Duplicate the list variable.'
     },
-    Merge: {
+    ListMerge: {
         icon: IconMerge,
         title: 'List - Merge',
         tooltip: 'Merge the list variables.'
     },
-    Rename: {
+    ListRename: {
         icon: IconRename,
         title: 'List - Rename',
         tooltip: 'Rename the list variable.'
     },
-    Reverse: {
+    ListReverse: {
         icon: IconReverse,
         title: 'List - Reverse',
         tooltip: 'Reverse the list variable.'
     },
-    Shuffle: {
+    ListShuffle: {
         icon: IconShuffle,
         title: 'List - Shuffle',
         tooltip: 'Shuffle the list variable.'
     },
-    Sort: {
+    ListSort: {
         icon: IconSort,
         title: 'List - Sort',
         tooltip: 'Sort the list variable.'
     },
-    Subtract: {
+    ListSubtract: {
         icon: IconSubtract,
         title: 'List - Subtract',
         tooltip: 'Subtract the list variables.'
     },
-    Distinct: {
+    ListDistinct: {
         icon: IconDistinct,
         title: 'List - Distinct',
         tooltip: 'Distinct the list variable.'
     },
-    Save: {
+    ListSave: {
         icon: IconSave,
         title: 'List - Save',
         tooltip: 'Save the list variable to Clipboard or File.'
     },
-    GetInfo: {
+    ListGetInfo: {
         icon: IconGetInfo,
         title: 'List - Get Info',
         tooltip: 'Get the Information of the list variable.'
     },
-    ColumnCreate: {
+    ListColumnCreate: {
         icon: IconColumnCreate,
         title: 'Column - Create',
         tooltip: 'Create a new column in the list variable.'
     },
-    ColumnDelete: {
+    ListColumnDelete: {
         icon: IconColumnDelete,
         title: 'Column - Delete',
         tooltip: 'Delete the specified column of the list variable.'
     },
-    ColumnDuplicate: {
+    ListColumnDuplicate: {
         icon: IconColumnDuplicate,
         title: 'Column - Duplicate',
         tooltip: 'Duplicate the specified column of the list variable.'
     },
-    ColumnClear: {
+    ListColumnClear: {
         icon: IconColumnClear,
         title: 'Column - Clear',
         tooltip: 'Clear the specified column of the list variable.'
     },
-    ColumnExists: {
+    ListColumnExists: {
         icon: IconColumnExists,
         title: 'Column - Exists',
         tooltip: 'Check if the specified column exists in the list variable, and save the action result to the result variable.'
     },
-    ColumnMove: {
+    ListColumnMove: {
         icon: IconColumnMove,
         title: 'Column - Move',
         tooltip: 'Move the specified column to the specified position of the list variable.'
     },
-    ColumnRename: {
+    ListColumnRename: {
         icon: IconColumnRename,
         title: 'Column - Rename',
         tooltip: 'Rename the specified column of the list variable.'
     },
-    RowAdd: {
+    ListRowAdd: {
         icon: IconRowAdd,
         title: 'Row - Add',
         tooltip: 'Add a new row to the list variable.'
     },
-    RowInsert: {
+    ListRowInsert: {
         icon: IconRowInsert,
         title: 'Row - Insert',
         tooltip: 'Insert a new row to the specified position of the list variable.'
     },
-    RowUpdate: {
+    ListRowUpdate: {
         icon: IconRowUpdate,
         title: 'Row - Update',
         tooltip: 'Update the specified row of the list variable.'
     },
-    RowDelete: {
+    ListRowDelete: {
         icon: IconRowDelete,
         title: 'Row - Delete',
         tooltip: 'Delete the specified row of the list variable.'
     },
-    RowClear: {
+    ListRowClear: {
         icon: IconRowClear,
         title: 'Row - Clear',
         tooltip: 'Clear the specified row of the list variable.'
     },
-    RowMove: {
+    ListRowMove: {
         icon: IconRowMove,
         title: 'Row - Move',
         tooltip: 'Move the specified row to the specified position of the list variable.'

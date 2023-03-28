@@ -1,7 +1,8 @@
+import { ControlGroupMenuType } from '../index'
 import Data from './data'
-const Menu = {
+
+const Menu: ControlGroupMenuType = {
     title: 'Loops',
-    prefix: 'Loops',
     controls: Data
 }
 

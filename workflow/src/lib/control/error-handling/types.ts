@@ -1,4 +1,4 @@
-import { Base } from '../index'
+import { Base } from '../base'
 import Data from './data'
 
 class ErrorHandling extends Base {
@@ -6,13 +6,14 @@ class ErrorHandling extends Base {
         super(index)
         const type = this.constructor.name,
             data = Data[type as keyof typeof Data]
-        this.icon = data.icon
-        this.title = data.title
+        this.icon = data!.icon
+        this.title = data!.title
     }
 }
-class TryCatch extends ErrorHandling {
+class ErrorHandlingTryCatch extends ErrorHandling {
     constructor(index: number) {
         super(index)
+        this.width = 400
         this.data = {
             try: null,
             catches: [],
@@ -77,14 +78,14 @@ class TryCatch extends ErrorHandling {
         }
     }
 }
-class Rethrow extends ErrorHandling {
+class ErrorHandlingRethrow extends ErrorHandling {
     constructor(index: number) {
         super(index)
         this.data = false
     }
     GetError(): string {
         let node = this.parent, notError = false
-        while (node && !(node instanceof TryCatch)) {
+        while (node && !(node instanceof ErrorHandlingTryCatch)) {
             node = node.parent
         }
         if (node) {
@@ -96,7 +97,7 @@ class Rethrow extends ErrorHandling {
             : `Rethrow activity '${this.title}' must be the child of a Catch handler of a TryCatch activity.`
     }
 }
-class Throw extends ErrorHandling {
+class ErrorHandlingThrow extends ErrorHandling {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -108,4 +109,6 @@ class Throw extends ErrorHandling {
     }
 }
 
-export { TryCatch, Rethrow, Throw }
+export {
+    ErrorHandlingTryCatch, ErrorHandlingRethrow, ErrorHandlingThrow
+}

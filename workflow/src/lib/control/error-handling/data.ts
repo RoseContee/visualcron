@@ -2,18 +2,20 @@ import IconTryCatch from '../../../assets/icons/controls/error-handling/try-catc
 import IconRethrow from '../../../assets/icons/controls/error-handling/rethrow.png'
 import IconThrow from '../../../assets/icons/controls/error-handling/throw.png'
 
-const Data = {
-    TryCatch: {
+import { ControlMenuType } from '../index'
+
+const Data: ControlMenuType = {
+    ErrorHandlingTryCatch: {
         icon: IconTryCatch,
         title: 'Try Catch',
         tooltip: 'Contains activities to be executed by the workflow runtime in an execution handling block.'
     },
-    Rethrow: {
+    ErrorHandlingRethrow: {
         icon: IconRethrow,
         title: 'Rethrow',
         tooltip: 'Throws a previously thrown exception from within a System.Activities.Statements.Catch activity.'
     },
-    Throw: {
+    ErrorHandlingThrow: {
         icon: IconThrow,
         title: 'Throw',
         tooltip: 'Throws an exception.'

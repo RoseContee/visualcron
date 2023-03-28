@@ -12,68 +12,70 @@ import IconProtectSheet from '../../../assets/icons/controls/excel-sheet/protect
 import IconUnprotectSheet from '../../../assets/icons/controls/excel-sheet/unprotect-sheet.png'
 import IconSetPageOrientation from '../../../assets/icons/controls/excel-sheet/set-page-orientation.png'
 
-const Data = {
-    ActivateSheet: {
+import { ControlMenuType } from '../index'
+
+const Data: ControlMenuType = {
+    ExcelSheetActivateSheet: {
         icon: IconActivateSheet,
         title: 'Activate Sheet',
         tooltip: 'Activate the specified sheet.'
     },
-    SelectAllSheets: {
+    ExcelSheetSelectAllSheets: {
         icon: IconSelectAllSheets,
         title: 'Select All Sheets',
         tooltip: 'Selete all sheets in the current workbook.'
     },
-    SelectSheet: {
+    ExcelSheetSelectSheet: {
         icon: IconSelectSheet,
         title: 'Select Sheet',
         tooltip: 'Select the specified sheet.'
     },
-    CreateSheet: {
+    ExcelSheetCreateSheet: {
         icon: IconCreateSheet,
         title: 'Create Sheet',
         tooltip: 'Create a new sheet.'
     },
-    DeleteSheet: {
+    ExcelSheetDeleteSheet: {
         icon: IconDeleteSheet,
         title: 'Delete Sheet',
         tooltip: 'Delete the specified sheet.'
     },
-    HideSheet: {
+    ExcelSheetHideSheet: {
         icon: IconHideSheet,
         title: 'Hide Sheet',
         tooltip: 'Hide the specified sheet.'
     },
-    ShowSheet: {
+    ExcelSheetShowSheet: {
         icon: IconShowSheet,
         title: 'Show Sheet',
         tooltip: 'Show the specified sheet.'
     },
-    CopySheet: {
+    ExcelSheetCopySheet: {
         icon: IconCopySheet,
         title: 'Copy Sheet',
         tooltip: 'Copy the specified sheet.'
     },
-    MoveSheet: {
+    ExcelSheetMoveSheet: {
         icon: IconMoveSheet,
         title: 'Move Sheet',
         tooltip: 'Move the specified sheet to the specified position.'
     },
-    RenameSheet: {
+    ExcelSheetRenameSheet: {
         icon: IconRenameSheet,
         title: 'Rename Sheet',
         tooltip: 'Rename the specified sheet.'
     },
-    ProtectSheet: {
+    ExcelSheetProtectSheet: {
         icon: IconProtectSheet,
         title: 'Protect Sheet',
         tooltip: 'Protect the specified sheet with password.'
     },
-    UnprotectSheet: {
+    ExcelSheetUnprotectSheet: {
         icon: IconUnprotectSheet,
         title: 'Unprotect Sheet',
         tooltip: 'Unprotect the specified sheet with password.'
     },
-    SetPageOrientation: {
+    ExcelSheetSetPageOrientation: {
         icon: IconSetPageOrientation,
         title: 'Set Page Orientation',
         tooltip: 'Set the page orientation of the specified sheet.'

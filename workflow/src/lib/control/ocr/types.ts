@@ -1,4 +1,4 @@
-import { Base } from '../index'
+import { Base } from '../base'
 import Data from './data'
 
 class OCR extends Base {
@@ -6,11 +6,12 @@ class OCR extends Base {
         super(index)
         const type = this.constructor.name,
             data = Data[type as keyof typeof Data]
-        this.icon = data.icon
-        this.title = data.title
+        this.icon = data!.icon
+        this.title = data!.title
+        this.width = 320
     }
 }
-class SearchTextAndClick extends OCR {
+class OCRSearchTextAndClick extends OCR {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -23,7 +24,7 @@ class SearchTextAndClick extends OCR {
         return this.GetProcessNameRequireError()
     }
 }
-class SearchTextAndHover extends OCR {
+class OCRSearchTextAndHover extends OCR {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -36,7 +37,7 @@ class SearchTextAndHover extends OCR {
         return this.GetProcessNameRequireError()
     }
 }
-class RecognizeAndGetText extends OCR {
+class OCRRecognizeAndGetText extends OCR {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -49,7 +50,7 @@ class RecognizeAndGetText extends OCR {
         return this.GetProcessNameRequireError()
     }
 }
-class WaitForText extends OCR {
+class OCRWaitForText extends OCR {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -64,5 +65,6 @@ class WaitForText extends OCR {
 }
 
 export {
-    SearchTextAndClick, SearchTextAndHover, RecognizeAndGetText, WaitForText
+    OCRSearchTextAndClick, OCRSearchTextAndHover,
+    OCRRecognizeAndGetText, OCRWaitForText
 }

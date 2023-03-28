@@ -1,13 +1,15 @@
 import IconKeyEvent from '../../../assets/icons/controls/keyboard/key-event.png'
 import IconPressKey from '../../../assets/icons/controls/keyboard/press-key.png'
 
-const Data = {
-    KeyEvent: {
+import { ControlMenuType } from '../index'
+
+const Data: ControlMenuType = {
+    KeyboardKeyEvent: {
         icon: IconKeyEvent,
         title: 'Key Event',
         tooltip: 'Send a single key event.'
     },
-    PressKey: {
+    KeyboardPressKey: {
         icon: IconPressKey,
         title: 'Press Key',
         tooltip: 'Simulate a single or multiple key pressing.'

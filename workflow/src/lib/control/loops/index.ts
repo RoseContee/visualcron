@@ -1,4 +1,6 @@
 export { default as Menu } from './menu'
 export {
-    While, DoWhile, For, ForEach, Flow, Label, GoTo, EndLoop, ContinueLoop
+    LoopsWhile, LoopsDoWhile, LoopsFor, LoopsForEach,
+    LoopsFlow, LoopsLabel, LoopsGoTo, LoopsEndLoop,
+    LoopsContinueLoop
 } from './types'

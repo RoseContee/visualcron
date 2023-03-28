@@ -1,7 +1,10 @@
 export { default as Menu } from './menu'
 export {
-    WriteFile, AppendFile, DeleteFile, CopyFile, MoveFile, FileExists,
-    DownloadFile, ReadFile, OpenFile, RenameFile, TouchFile, GetFiles,
-    ArchiveCompress, ArchiveExtract, WaitForFile, CreateShortcut,
-    EmptyRecycleBin
+    FileWriteFile, FileAppendFile, FileDeleteFile,
+    FileCopyFile, FileMoveFile, FileFileExists,
+    FileDownloadFile, FileReadFile, FileOpenFile,
+    FileRenameFile, FileTouchFile, FileGetFiles,
+    FileArchiveCompress, FileArchiveExtract,
+    FileWaitForFile, FileCreateShortcut,
+    FileEmptyRecycleBin
 } from './types'

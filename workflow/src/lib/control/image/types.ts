@@ -1,4 +1,4 @@
-import { Base } from '../index'
+import { Base } from '../base'
 import Data from './data'
 
 class Image extends Base {
@@ -6,11 +6,11 @@ class Image extends Base {
         super(index)
         const type = this.constructor.name,
             data = Data[type as keyof typeof Data]
-        this.icon = data.icon
-        this.title = data.title
+        this.icon = data!.icon
+        this.title = data!.title
     }
 }
-class TakeScreenshot extends Image {
+class ImageTakeScreenshot extends Image {
     constructor(index: number) {
         super(index)
         this.data = {}
@@ -20,4 +20,4 @@ class TakeScreenshot extends Image {
     }
 }
 
-export { TakeScreenshot }
+export { ImageTakeScreenshot }

@@ -1,4 +1,4 @@
-import { Base } from '../index'
+import { Base } from '../base'
 import Data from './data'
 
 class Variables extends Base {
@@ -6,11 +6,12 @@ class Variables extends Base {
         super(index)
         const type = this.constructor.name,
             data = Data[type as keyof typeof Data]
-        this.icon = data.icon
-        this.title = data.title
+        this.icon = data!.icon
+        this.title = data!.title
+        this.width = 320
     }
 }
-class SetVariable extends Variables {
+class VariablesSetVariable extends Variables {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -20,4 +21,4 @@ class SetVariable extends Variables {
     }
 }
 
-export { SetVariable }
+export { VariablesSetVariable }

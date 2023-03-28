@@ -1,4 +1,5 @@
 export { default as Menu } from './menu'
 export {
-    SearchTextAndClick, SearchTextAndHover, RecognizeAndGetText, WaitForText
+    OCRSearchTextAndClick, OCRSearchTextAndHover,
+    OCRRecognizeAndGetText, OCRWaitForText
 } from './types'

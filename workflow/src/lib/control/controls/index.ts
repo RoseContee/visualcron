@@ -1,4 +1,5 @@
 export { default as Menu } from './menu'
 export {
-    Invoke, SetValue, GetValue, SelectionState, ExpandCollapse, SetFocus
+    ControlsInvoke, ControlsSetValue, ControlsGetValue,
+    ControlsSelectionState, ControlsExpandCollapse, ControlsSetFocus
 } from './types'

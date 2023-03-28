@@ -1,4 +1,4 @@
-import { Base } from '../index'
+import { Base } from '../base'
 import Data from './data'
 
 class Mouse extends Base {
@@ -6,11 +6,12 @@ class Mouse extends Base {
         super(index)
         const type = this.constructor.name,
             data = Data[type as keyof typeof Data]
-        this.icon = data.icon
-        this.title = data.title
+        this.icon = data!.icon
+        this.title = data!.title
+        this.width = 320
     }
 }
-class Click extends Mouse {
+class MouseClick extends Mouse {
     constructor(index: number) {
         super(index)
         this.data = {}
@@ -19,7 +20,7 @@ class Click extends Mouse {
         return this.GetProcessNameRequireError()
     }
 }
-class DoubleClick extends Mouse {
+class MouseDoubleClick extends Mouse {
     constructor(index: number) {
         super(index)
         this.data = {}
@@ -28,7 +29,7 @@ class DoubleClick extends Mouse {
         return this.GetProcessNameRequireError()
     }
 }
-class MouseMove extends Mouse {
+class MouseMouseMove extends Mouse {
     constructor(index: number) {
         super(index)
         this.data = {}
@@ -37,7 +38,7 @@ class MouseMove extends Mouse {
         return this.GetProcessNameRequireError()
     }
 }
-class MouseKey extends Mouse {
+class MouseMouseKey extends Mouse {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -50,4 +51,6 @@ class MouseKey extends Mouse {
     }
 }
 
-export { Click, DoubleClick, MouseMove, MouseKey }
+export {
+    MouseClick, MouseDoubleClick, MouseMouseMove, MouseMouseKey
+}

@@ -8,48 +8,50 @@ import IconCutColumn from '../../../assets/icons/controls/excel-column/cut-colum
 import IconMergeColumns from '../../../assets/icons/controls/excel-column/merge-columns.png'
 import IconUnmergeColumns from '../../../assets/icons/controls/excel-column/unmerge-columns.png'
 
-const Data = {
-    SelectColumn: {
+import { ControlMenuType } from '../index'
+
+const Data: ControlMenuType = {
+    ExcelColumnSelectColumn: {
         icon: IconSelectColumn,
         title: 'Select Column',
         tooltip: 'Select the specified column.'
     },
-    SetColumnValue: {
+    ExcelColumnSetColumnValue: {
         icon: IconSetColumnValue,
         title: 'Set Column Value',
         tooltip: 'Set the value to the specified column.'
     },
-    ClearColumn: {
+    ExcelColumnClearColumn: {
         icon: IconClearColumn,
         title: 'Clear Column',
         tooltip: 'Clear the specified column.'
     },
-    DeleteColumn: {
+    ExcelColumnDeleteColumn: {
         icon: IconDeleteColumn,
         title: 'Delete Column',
         tooltip: 'Delete the specified column.'
     },
-    InsertColumn: {
+    ExcelColumnInsertColumn: {
         icon: IconInsertColumn,
         title: 'Insert Column',
         tooltip: 'Insert column to specified address'
     },
-    CopyColumn: {
+    ExcelColumnCopyColumn: {
         icon: IconCopyColumn,
         title: 'Copy Column',
         tooltip: 'Copy the specified column.'
     },
-    CutColumn: {
+    ExcelColumnCutColumn: {
         icon: IconCutColumn,
         title: 'Cut Column',
         tooltip: 'Cut the specified column.'
     },
-    MergeColumns: {
+    ExcelColumnMergeColumns: {
         icon: IconMergeColumns,
         title: 'Merge Columns',
         tooltip: 'Merge the specified columns.'
     },
-    UnmergeColumns: {
+    ExcelColumnUnmergeColumns: {
         icon: IconUnmergeColumns,
         title: 'Unmerge Columns',
         tooltip: 'Unmerge the specified columns.'

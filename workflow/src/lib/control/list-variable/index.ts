@@ -1,7 +1,12 @@
 export { default as Menu } from './menu'
 export {
-    Create, Update, Delete, Clear, SetValue, Exists, Duplicate, Merge, Rename,
-    Reverse, Shuffle, Sort, Subtract, Distinct, Save, GetInfo, ColumnCreate,
-    ColumnDelete, ColumnDuplicate, ColumnClear, ColumnExists, ColumnMove,
-    ColumnRename, RowAdd, RowInsert, RowUpdate, RowDelete, RowClear, RowMove
+    ListCreate, ListUpdate, ListDelete, ListClear,
+    ListSetValue, ListExists, ListDuplicate,
+    ListMerge, ListRename, ListReverse, ListShuffle,
+    ListSort, ListSubtract, ListDistinct, ListSave,
+    ListGetInfo, ListColumnCreate, ListColumnDelete,
+    ListColumnDuplicate, ListColumnClear,
+    ListColumnExists, ListColumnMove, ListColumnRename,
+    ListRowAdd, ListRowInsert, ListRowUpdate,
+    ListRowDelete, ListRowClear, ListRowMove
 } from './types'

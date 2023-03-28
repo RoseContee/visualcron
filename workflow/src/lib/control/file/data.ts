@@ -16,88 +16,90 @@ import IconWaitForFile from '../../../assets/icons/controls/file/wait-for-file.p
 import IconCreateShortcut from '../../../assets/icons/controls/file/create-shortcut.png'
 import IconEmptyRecycleBin from '../../../assets/icons/controls/file/empty-recycle-bin.png'
 
-const Data = {
-    WriteFile: {
+import { ControlMenuType } from '../index'
+
+const Data: ControlMenuType = {
+    FileWriteFile: {
         icon: IconWriteFile,
         title: 'Write File',
         tooltip: 'Creates a new file, writes the specified string to the file, and then closes the file. If the target file already exists, it is overwritten.'
     },
-    AppendFile: {
+    FileAppendFile: {
         icon: IconAppendFile,
         title: 'Append File',
         tooltip: 'Opens a file, appends the specified string to the file, and then close the file. If the file does not exists, this method creates a file, writes the specified string to the file, then closes the file.'
     },
-    DeleteFile: {
+    FileDeleteFile: {
         icon: IconDeleteFile,
         title: 'Delete File',
         tooltip: 'Permanently deletes a file.'
     },
-    CopyFile: {
+    FileCopyFile: {
         icon: IconCopyFile,
         title: 'Copy File',
         tooltip: 'Copies an existing file to a new file, disallowing the overwriting of an existing file.'
     },
-    MoveFile: {
+    FileMoveFile: {
         icon: IconMoveFile,
         title: 'Move File',
         tooltip: 'Moves a specified file to a new location, providing the option to specify a new file name.'
     },
-    FileExists: {
+    FileFileExists: {
         icon: IconFileExists,
         title: 'File Exists',
         tooltip: 'Gets a value indicating whether a file exists, and save the action result to result variable. True if the file exists; False if the file does not exist or if the file is a directory.'
     },
-    DownloadFile: {
+    FileDownloadFile: {
         icon: IconDownloadFile,
         title: 'Download File',
         tooltip: 'Downloads a file from the specified URL.'
     },
-    ReadFile: {
+    FileReadFile: {
         icon: IconReadFile,
         title: 'Read File',
         tooltip: 'Opens a text file, reads all lines of the file, then closes the file, and save to result variable.'
     },
-    OpenFile: {
+    FileOpenFile: {
         icon: IconOpenFile,
         title: 'Open File',
         tooltip: 'Starts a process resource by specifying the name of a document or application file and associates the resource with an new System.Diagnostics.Process component.'
     },
-    RenameFile: {
+    FileRenameFile: {
         icon: IconRenameFile,
         title: 'Rename File',
         tooltip: 'Renames a file in the specified path.'
     },
-    TouchFile: {
+    FileTouchFile: {
         icon: IconTouchFile,
         title: 'Touch File',
         tooltip: 'Creates a new file, or updates the last write time of an existing file.'
     },
-    GetFiles: {
+    FileGetFiles: {
         icon: IconGetFiles,
         title: 'Get Files',
         tooltip: 'Gets the full names of files that match the file filter and execute the body of action for each one, providing the full file name.'
     },
-    ArchiveCompress: {
+    FileArchiveCompress: {
         icon: IconArchiveCompress,
         title: 'Archive - Compress',
         tooltip: 'Creates a compressed archive from the files that match the file filter.'
     },
-    ArchiveExtract: {
+    FileArchiveExtract: {
         icon: IconArchiveExtract,
         title: 'Archive - Extract',
         tooltip: 'Extract all files from the specified archive.'
     },
-    WaitForFile: {
+    FileWaitForFile: {
         icon: IconWaitForFile,
         title: 'WaitForFile',
         tooltip: 'Waits for the specified file to exist, and save the action result to result variable. True if the file is appears and timout is not expired; False if the file does not appear and timeout expired.'
     },
-    CreateShortcut: {
+    FileCreateShortcut: {
         icon: IconCreateShortcut,
         title: 'Create Shortcut',
         tooltip: 'Creates a shortcut (.lnk) file on the specified location.'
     },
-    EmptyRecycleBin: {
+    FileEmptyRecycleBin: {
         icon: IconEmptyRecycleBin,
         title: 'Empty Recycle Bin',
         tooltip: 'Empties the recycle bin.'

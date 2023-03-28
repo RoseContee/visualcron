@@ -1,17 +1,18 @@
-import { Base } from '../index'
-import Data from './data'
 import { forceRendering } from '../../../store'
+import { Base } from '../base'
+import Data from './data'
 
 class ExcelCell extends Base {
     constructor(index: number) {
         super(index)
         const type = this.constructor.name,
             data = Data[type as keyof typeof Data]
-        this.icon = data.icon
-        this.title = data.title
+        this.icon = data!.icon
+        this.title = data!.title
+        this.width = 320
     }
 }
-class ActivateCell extends ExcelCell {
+class ExcelCellActivateCell extends ExcelCell {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -29,73 +30,73 @@ class ActivateCell extends ExcelCell {
         return `${error}\n${this.GetExcelActionsError()}`
     }
 }
-class SelectAddress extends ExcelCell {
+class ExcelCellSelectAddress extends ExcelCell {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class SelectAllCells extends ExcelCell {
+class ExcelCellSelectAllCells extends ExcelCell {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class SetCellValue extends ExcelCell {
+class ExcelCellSetCellValue extends ExcelCell {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class GetCellValue extends ExcelCell {
+class ExcelCellGetCellValue extends ExcelCell {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class ClearCell extends ExcelCell {
+class ExcelCellClearCell extends ExcelCell {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class DeleteCell extends ExcelCell {
+class ExcelCellDeleteCell extends ExcelCell {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class InsertCell extends ExcelCell {
+class ExcelCellInsertCell extends ExcelCell {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class CopyCell extends ExcelCell {
+class ExcelCellCopyCell extends ExcelCell {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class CutCell extends ExcelCell {
+class ExcelCellCutCell extends ExcelCell {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class MergeCells extends ExcelCell {
+class ExcelCellMergeCells extends ExcelCell {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class UnmergeCells extends ExcelCell {
+class ExcelCellUnmergeCells extends ExcelCell {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class PasteToCell extends ExcelCell {
+class ExcelCellPasteToCell extends ExcelCell {
     constructor(index: number) {
         super(index)
         this.data = {}
@@ -103,6 +104,10 @@ class PasteToCell extends ExcelCell {
 }
 
 export {
-    ActivateCell, SelectAddress, SelectAllCells, SetCellValue, GetCellValue, ClearCell,
-    DeleteCell, InsertCell, CopyCell, CutCell, MergeCells, UnmergeCells, PasteToCell
+    ExcelCellActivateCell, ExcelCellSelectAddress,
+    ExcelCellSelectAllCells, ExcelCellSetCellValue,
+    ExcelCellGetCellValue, ExcelCellClearCell,
+    ExcelCellDeleteCell, ExcelCellInsertCell, ExcelCellCopyCell,
+    ExcelCellCutCell, ExcelCellMergeCells, ExcelCellUnmergeCells,
+    ExcelCellPasteToCell
 }

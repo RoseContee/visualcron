@@ -5,33 +5,35 @@ import IconSelectionSate from '../../../assets/icons/controls/controls/selection
 import IconExpandCollapse from '../../../assets/icons/controls/controls/expand-collapse.png'
 import IconSetFocus from '../../../assets/icons/controls/controls/set-focus.png'
 
-const Data = {
-    Invoke: {
+import { ControlMenuType } from '../index'
+
+const Data: ControlMenuType = {
+    ControlsInvoke: {
         icon: IconInvoke,
         title: 'Invoke',
         tooltip: `Find the specified element, and do Invoke action. If the specified element is not found or don't support Invoke patter, the action will throw an exception.`
     },
-    SetValue: {
+    ControlsSetValue: {
         icon: IconSetValue,
         title: 'Set Value',
         tooltip: `Find the specified element, and set the value to the element. If the specified element is not found or don't support Value pattern or element value is ReadOnly, the action will throw an exception.`
     },
-    GetValue: {
+    ControlsGetValue: {
         icon: IconGetValue,
         title: 'Get Value',
         tooltip: `Find the specified element, get the value of the element, and save to the specified variable. If the specified element is not found or don't support Value pattern, the action will throw an exception.`
     },
-    SelectionState: {
+    ControlsSelectionState: {
         icon: IconSelectionSate,
         title: 'Selection State',
         tooltip: `Find the specified element, and set the selection to the element. If the specified element is not found, or don't support SelectionItem pattern, the action will throw an exception.`
     },
-    ExpandCollapse: {
+    ControlsExpandCollapse: {
         icon: IconExpandCollapse,
         title: 'Expand/Collapse',
         tooltip: `Find the specified element, and do Expand or Collapse action. If the specified element is not found or don't support Expand/Collapse pattern, the action will throw an exception.`
     },
-    SetFocus: {
+    ControlsSetFocus: {
         icon: IconSetFocus,
         title: 'Set Focus',
         tooltip: 'Get the element, window provided by parent, and set focus to it.'

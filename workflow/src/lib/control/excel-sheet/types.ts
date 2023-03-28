@@ -1,4 +1,4 @@
-import { Base } from '../index'
+import { Base } from '../base'
 import Data from './data'
 
 class ExcelSheet extends Base {
@@ -6,83 +6,83 @@ class ExcelSheet extends Base {
         super(index)
         const type = this.constructor.name,
             data = Data[type as keyof typeof Data]
-        this.icon = data.icon
-        this.title = data.title
+        this.icon = data!.icon
+        this.title = data!.title
     }
 }
-class ActivateSheet extends ExcelSheet {
+class ExcelSheetActivateSheet extends ExcelSheet {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class SelectAllSheets extends ExcelSheet {
+class ExcelSheetSelectAllSheets extends ExcelSheet {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class SelectSheet extends ExcelSheet {
+class ExcelSheetSelectSheet extends ExcelSheet {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class CreateSheet extends ExcelSheet {
+class ExcelSheetCreateSheet extends ExcelSheet {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class DeleteSheet extends ExcelSheet {
+class ExcelSheetDeleteSheet extends ExcelSheet {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class HideSheet extends ExcelSheet {
+class ExcelSheetHideSheet extends ExcelSheet {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class ShowSheet extends ExcelSheet {
+class ExcelSheetShowSheet extends ExcelSheet {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class CopySheet extends ExcelSheet {
+class ExcelSheetCopySheet extends ExcelSheet {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class MoveSheet extends ExcelSheet {
+class ExcelSheetMoveSheet extends ExcelSheet {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class RenameSheet extends ExcelSheet {
+class ExcelSheetRenameSheet extends ExcelSheet {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class ProtectSheet extends ExcelSheet {
+class ExcelSheetProtectSheet extends ExcelSheet {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class UnprotectSheet extends ExcelSheet {
+class ExcelSheetUnprotectSheet extends ExcelSheet {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class SetPageOrientation extends ExcelSheet {
+class ExcelSheetSetPageOrientation extends ExcelSheet {
     constructor(index: number) {
         super(index)
         this.data = {}
@@ -90,7 +90,11 @@ class SetPageOrientation extends ExcelSheet {
 }
 
 export {
-    ActivateSheet, SelectAllSheets, SelectSheet, CreateSheet, DeleteSheet, HideSheet,
-    ShowSheet, CopySheet, MoveSheet, RenameSheet, ProtectSheet, UnprotectSheet,
-    SetPageOrientation
+    ExcelSheetActivateSheet, ExcelSheetSelectAllSheets,
+    ExcelSheetSelectSheet, ExcelSheetCreateSheet,
+    ExcelSheetDeleteSheet, ExcelSheetHideSheet,
+    ExcelSheetShowSheet, ExcelSheetCopySheet,
+    ExcelSheetMoveSheet, ExcelSheetRenameSheet,
+    ExcelSheetProtectSheet, ExcelSheetUnprotectSheet,
+    ExcelSheetSetPageOrientation
 }

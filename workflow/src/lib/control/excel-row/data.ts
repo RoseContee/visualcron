@@ -8,48 +8,50 @@ import IconCutRow from '../../../assets/icons/controls/excel-row/cut-row.png'
 import IconMergeRows from '../../../assets/icons/controls/excel-row/merge-rows.png'
 import IconUnmergeRows from '../../../assets/icons/controls/excel-row/unmerge-rows.png'
 
-const Data = {
-    SelectRow: {
+import { ControlMenuType } from '../index'
+
+const Data: ControlMenuType = {
+    ExcelRowSelectRow: {
         icon: IconSelectRow,
         title: 'Select Row',
         tooltip: 'Select the specified row.'
     },
-    SetRowValue: {
+    ExcelRowSetRowValue: {
         icon: IconSetRowValue,
         title: 'Set Row Value',
         tooltip: 'Set the value to the specified row.'
     },
-    ClearRow: {
+    ExcelRowClearRow: {
         icon: IconClearRow,
         title: 'Clear Row',
         tooltip: 'Clear the specified row.'
     },
-    DeleteRow: {
+    ExcelRowDeleteRow: {
         icon: IconDeleteRow,
         title: 'Delete Row',
         tooltip: 'Delete the specified row.'
     },
-    InsertRow: {
+    ExcelRowInsertRow: {
         icon: IconInsertRow,
         title: 'Insert Row',
         tooltip: 'Insert row to specified address'
     },
-    CopyRow: {
+    ExcelRowCopyRow: {
         icon: IconCopyRow,
         title: 'Copy Row',
         tooltip: 'Copy the specified row.'
     },
-    CutRow: {
+    ExcelRowCutRow: {
         icon: IconCutRow,
         title: 'Cut Row',
         tooltip: 'Cut the specified row.'
     },
-    MergeRows: {
+    ExcelRowMergeRows: {
         icon: IconMergeRows,
         title: 'Merge Rows',
         tooltip: 'Merge the specified rows.'
     },
-    UnmergeRows: {
+    ExcelRowUnmergeRows: {
         icon: IconUnmergeRows,
         title: 'Unmerge Rows',
         tooltip: 'Unmerge the specified rows.'

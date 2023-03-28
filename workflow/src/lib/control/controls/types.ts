@@ -1,4 +1,4 @@
-import { Base } from '../index'
+import { Base } from '../base'
 import Data from './data'
 
 class Controls extends Base {
@@ -6,11 +6,12 @@ class Controls extends Base {
         super(index)
         const type = this.constructor.name,
             data = Data[type as keyof typeof Data]
-        this.icon = data.icon
-        this.title = data.title
+        this.icon = data!.icon
+        this.title = data!.title
+        this.width = 320
     }
 }
-class Invoke extends Controls {
+class ControlsInvoke extends Controls {
     constructor(index: number) {
         super(index)
         this.data = {}
@@ -19,7 +20,7 @@ class Invoke extends Controls {
         return this.GetProcessNameRequireError()
     }
 }
-class SetValue extends Controls {
+class ControlsSetValue extends Controls {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -30,7 +31,7 @@ class SetValue extends Controls {
         return this.GetProcessNameRequireError()
     }
 }
-class GetValue extends Controls {
+class ControlsGetValue extends Controls {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -42,7 +43,7 @@ class GetValue extends Controls {
         return this.GetProcessNameRequireError()
     }
 }
-class SelectionState extends Controls {
+class ControlsSelectionState extends Controls {
     constructor(index: number) {
         super(index)
         this.data = {}
@@ -51,7 +52,7 @@ class SelectionState extends Controls {
         return this.GetProcessNameRequireError()
     }
 }
-class ExpandCollapse extends Controls {
+class ControlsExpandCollapse extends Controls {
     constructor(index: number) {
         super(index)
         this.title = 'Set Expand or Collpase'
@@ -61,9 +62,13 @@ class ExpandCollapse extends Controls {
         return this.GetProcessNameRequireError()
     }
 }
-class SetFocus extends Controls {
+class ControlsSetFocus extends Controls {
+    constructor(index: number) {
+        super(index)
+        this.width = undefined
+    }
 }
 
 export {
-    Invoke, SetValue, GetValue, SelectionState, ExpandCollapse, SetFocus
+    ControlsInvoke, ControlsSetValue, ControlsGetValue, ControlsSelectionState, ControlsExpandCollapse, ControlsSetFocus
 }

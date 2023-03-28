@@ -25,133 +25,135 @@ import IconCopy from '../../../assets/icons/controls/web-browser/copy.png'
 import IconCut from '../../../assets/icons/controls/web-browser/cut.png'
 import IconPaste from '../../../assets/icons/controls/web-browser/paste.png'
 
-const Data = {
-    NewTab: {
+import { ControlMenuType } from '../index'
+
+const Data: ControlMenuType = {
+    WebBrowserNewTab: {
         icon: IconNewTab,
         title: 'New Tab',
         tooltip: 'Create a new tab.'
     },
-    ChangeTab: {
+    WebBrowserChangeTab: {
         icon: IconChangeTab,
         title: 'Change Tab',
         tooltip: 'Change to the specified tab.'
     },
-    CloseTab: {
+    WebBrowserCloseTab: {
         icon: IconCloseTab,
         title: 'Close Tab',
         tooltip: 'Close the specified tab.'
     },
-    NavigateToURL: {
+    WebBrowserNavigateToURL: {
         icon: IconNavigateToURL,
         title: 'Navigate To URL',
         tooltip: 'Navigate to the specified URL address.'
     },
-    ClickElement: {
+    WebBrowserClickElement: {
         icon: IconClickElement,
         title: 'Click Element',
         tooltip: 'Click to the specified web element.'
     },
-    CheckElement: {
+    WebBrowserCheckElement: {
         icon: IconCheckElement,
         title: 'Check Element',
         tooltip: 'Check or Uncheck the specified web element.'
     },
-    PopulateField: {
+    WebBrowserPopulateField: {
         icon: IconPopulateField,
         title: 'Populate Field',
         tooltip: 'Populate the specified web element with the specified value.'
     },
-    DownloadFile: {
+    WebBrowserDownloadFile: {
         icon: IconDownloadFile,
         title: 'Download File',
         tooltip: 'Force download at the specified URL address or click on the specified web element to start downloading.'
     },
-    ExtractData: {
+    WebBrowserExtractData: {
         icon: IconExtractData,
         title: 'Extract Data',
         tooltip: 'Extract data from the specified web element.'
     },
-    TakeScreenshot: {
+    WebBrowserTakeScreenshot: {
         icon: IconTakeScreenshot,
         title: 'Take Screenshot',
         tooltip: 'Take a screenshot of a web page and save it to a specified file.'
     },
-    FocusElement: {
+    WebBrowserFocusElement: {
         icon: IconFocusElement,
         title: 'Focus Element',
         tooltip: 'Set focus to the specified web element.'
     },
-    ElementExists: {
+    WebBrowserElementExists: {
         icon: IconElementExists,
         title: 'Element Exists',
         tooltip: 'Check if the specified web element exists, and save the action result.'
     },
-    ExtractTable: {
+    WebBrowserExtractTable: {
         icon: IconExtractTable,
         title: 'Extract Table',
         tooltip: 'Extract table from the specified web element.'
     },
-    SelectElement: {
+    WebBrowserSelectElement: {
         icon: IconSelectElement,
         title: 'Select Element',
         tooltip: 'Select with rectangle the specified web element.'
     },
-    SavePageSource: {
+    WebBrowserSavePageSource: {
         icon: IconSavePageSource,
         title: 'Save Page Source',
         tooltip: 'Save the source code of the web page.'
     },
-    PrintPage: {
+    WebBrowserPrintPage: {
         icon: IconPrintPage,
         title: 'Print Page',
         tooltip: 'Print the web page.'
     },
-    SetProxy: {
+    WebBrowserSetProxy: {
         icon: IconSetProxy,
         title: 'Set Proxy',
         tooltip: 'Clear or Use the specified proxy server to access the web page.'
     },
-    WaitElement: {
+    WebBrowserWaitElement: {
         icon: IconWaitElement,
         title: 'Wait Element',
         tooltip: 'Wait for the specified web element to appear.'
     },
-    WaitAttributeChange: {
+    WebBrowserWaitAttributeChange: {
         icon: IconWaitAttributeChange,
         title: 'Wait Attribute Change',
         tooltip: `Wait for the specified web element's attribute change`
     },
-    GoBack: {
+    WebBrowserGoBack: {
         icon: IconGoBack,
         title: 'Go Back',
         tooltip: 'Unknown description'
     },
-    GoForward: {
+    WebBrowserGoForward: {
         icon: IconGoForward,
         title: 'Go Forward',
         tooltip: 'Unknown description'
     },
-    ReloadPage: {
+    WebBrowserReloadPage: {
         icon: IconReloadPage,
         title: 'Reload Page',
         tooltip: 'Unknown description'
     },
-    SelectText: {
+    WebBrowserSelectText: {
         icon: IconSelectText,
         title: 'Select Text',
         tooltip: 'Unknown description'
     },
-    Copy: {
+    WebBrowserCopy: {
         icon: IconCopy,
         title: 'Copy',
         tooltip: 'Unknown description'
     },
-    Cut: {
+    WebBrowserCut: {
         icon: IconCut,
         title: 'Cut',
         tooltip: 'Unknown description'
     },
-    Paste: {
+    WebBrowserPaste: {
         icon: IconPaste,
         title: 'Paste',
         tooltip: 'Unknown description'

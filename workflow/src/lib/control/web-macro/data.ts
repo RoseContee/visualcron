@@ -17,93 +17,95 @@ import IconTakeScreenshot from '../../../assets/icons/controls/web-macro/take-sc
 import IconUploadFile from '../../../assets/icons/controls/web-macro/upload-file.png'
 import IconSetProxy from '../../../assets/icons/controls/web-macro/set-proxy.png'
 
-const Data = {
-    OpenBrowser: {
+import { ControlMenuType } from '../index'
+
+const Data: ControlMenuType = {
+    WebMacroOpenBrowser: {
         icon: IconOpenBrowser,
         title: 'Open Browser',
         tooltip: 'Open the browser window.'
     },
-    LaunchNewInstance: {
+    WebMacroLaunchNewInstance: {
         icon: IconLaunchNewInstance,
         title: 'Launch New Instance',
         tooltip: 'Launch new web instance.'
     },
-    CheckedElement: {
+    WebMacroCheckedElement: {
         icon: IconCheckedElement,
         title: 'Checked Element',
         tooltip: 'Check or Uncheck the specified web element.'
     },
-    ClickElement: {
+    WebMacroClickElement: {
         icon: IconClickElement,
         title: 'Click Element',
         tooltip: 'Click to the specified web element.'
     },
-    CopyLink: {
+    WebMacroCopyLink: {
         icon: IconCopyLink,
         title: 'Copy Link',
         tooltip: 'Copy the link of specified web element to the clipboard.'
     },
-    CopyValue: {
+    WebMacroCopyValue: {
         icon: IconCopyValue,
         title: 'Copy Value',
         tooltip: 'Copy the value of specified web element to the clipboard.'
     },
-    DownloadFile: {
+    WebMacroDownloadFile: {
         icon: IconDownloadFile,
         title: 'Download File',
         tooltip: 'Force download at the specified URL address or click on the specified web element to start downloading.'
     },
-    ExtractData: {
+    WebMacroExtractData: {
         icon: IconExtractData,
         title: 'Extract Data',
         tooltip: 'Extract data from the specified web element.'
     },
-    InjectJSScript: {
+    WebMacroInjectJSScript: {
         icon: IconInjectJSScript,
         title: 'Inject JS Script',
         tooltip: 'Inject and execute Javascript code.'
     },
-    RespondToJSDialog: {
+    WebMacroRespondToJSDialog: {
         icon: IconRespondToJSDialog,
         title: 'Respond To JS Dialog',
         tooltip: 'Response to Javascript dialog box.'
     },
-    PopulateField: {
+    WebMacroPopulateField: {
         icon: IconPopulateField,
         title: 'Populate Field',
         tooltip: 'Populate the specified web element with the specified value.'
     },
-    PrintPage: {
+    WebMacroPrintPage: {
         icon: IconPrintPage,
         title: 'Print Page',
         tooltip: 'Print the web page.'
     },
-    SavePageSource: {
+    WebMacroSavePageSource: {
         icon: IconSavePageSource,
         title: 'Save Page Source',
         tooltip: 'Save the source code of the web page.'
     },
-    NavigateToURL: {
+    WebMacroNavigateToURL: {
         icon: IconNavigateToURL,
         title: 'Navigate To URL',
         tooltip: 'Navigate to the specified URL address.'
     },
-    CreateTab: {
+    WebMacroCreateTab: {
         icon: IconCreateTab,
         title: 'Create Tab',
         tooltip: 'Create a new Tab'
     },
-    TakeScreenshot: {
+    WebMacroTakeScreenshot: {
         icon: IconTakeScreenshot,
         title: 'Take Screenshot',
         tooltip: 'Take a screenshot of a web page and save it to a specified file.'
     },
-    UploadFile: {
+    WebMacroUploadFile: {
         icon: IconUploadFile,
         title: 'Upload File',
         tooltip: 'Click to the specified web element, and upload a file.'
     },
-    SetProxy: {
+    WebMacroSetProxy: {
         icon: IconSetProxy,
         title: 'Set Proxy',
         tooltip: 'Clear or Use the specified proxy server to access the web page.'

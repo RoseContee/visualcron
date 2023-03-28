@@ -1,14 +1,12 @@
 import React, { FC, ReactElement, useState } from 'react'
 import Control from './control'
-import { ControlMenuGroup } from '../../lib/data-types'
+import { ControlGroupMenuType, ControlType, ControlItemDataType } from '../../lib/control'
 
 interface Props {
-    title: string,
-    prefix: string,
-    controls: ControlMenuGroup
+    group: ControlGroupMenuType
 }
 
-const ControlGroup: FC<Props> = ({ title, prefix, controls}: Props): ReactElement => {
+const ControlGroup: FC<Props> = ({ group }: Props): ReactElement => {
     const [active, setActive] = useState(true)
 
     return (
@@ -16,14 +14,14 @@ const ControlGroup: FC<Props> = ({ title, prefix, controls}: Props): ReactElemen
             <p className="controls-group-title"
                 onClick={() => setActive(active => !active)}
             >
-                { title }
+                { group.title }
             </p>
             <ul className="controls-list">
                 {
-                    Object.keys(controls).map((type, index) => (
+                    Object.keys(group.controls).map((type, index) => (
                         <Control key={index}
-                            type={prefix + type}
-                            control={controls[type]}
+                            type={type as ControlType}
+                            control={group.controls[type as ControlType] as ControlItemDataType}
                         />
                     ))
                 }

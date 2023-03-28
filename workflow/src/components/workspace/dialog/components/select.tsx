@@ -1,8 +1,8 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
-import { SelectOption } from '../../../../lib/data-types'
 
+type SelectOption = {text: string, value: string} | string
 interface Props {
     className?: string, autoFocus?: boolean, value?: string, options: Array<SelectOption>,
     onChange?: Function, onBlur?: Function

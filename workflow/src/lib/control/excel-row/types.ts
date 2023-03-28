@@ -1,4 +1,4 @@
-import { Base } from '../index'
+import { Base } from '../base'
 import Data from './data'
 
 class ExcelRow extends Base {
@@ -6,59 +6,59 @@ class ExcelRow extends Base {
         super(index)
         const type = this.constructor.name,
             data = Data[type as keyof typeof Data]
-        this.icon = data.icon
-        this.title = data.title
+        this.icon = data!.icon
+        this.title = data!.title
     }
 }
-class SelectRow extends ExcelRow {
+class ExcelRowSelectRow extends ExcelRow {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class SetRowValue extends ExcelRow {
+class ExcelRowSetRowValue extends ExcelRow {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class ClearRow extends ExcelRow {
+class ExcelRowClearRow extends ExcelRow {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class DeleteRow extends ExcelRow {
+class ExcelRowDeleteRow extends ExcelRow {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class InsertRow extends ExcelRow {
+class ExcelRowInsertRow extends ExcelRow {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class CopyRow extends ExcelRow {
+class ExcelRowCopyRow extends ExcelRow {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class CutRow extends ExcelRow {
+class ExcelRowCutRow extends ExcelRow {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class MergeRows extends ExcelRow {
+class ExcelRowMergeRows extends ExcelRow {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class UnmergeRows extends ExcelRow {
+class ExcelRowUnmergeRows extends ExcelRow {
     constructor(index: number) {
         super(index)
         this.data = {}
@@ -66,6 +66,7 @@ class UnmergeRows extends ExcelRow {
 }
 
 export {
-    SelectRow, SetRowValue, ClearRow, DeleteRow, InsertRow, CopyRow, CutRow,
-    MergeRows, UnmergeRows
+    ExcelRowSelectRow, ExcelRowSetRowValue, ExcelRowClearRow,
+    ExcelRowDeleteRow, ExcelRowInsertRow, ExcelRowCopyRow,
+    ExcelRowCutRow, ExcelRowMergeRows, ExcelRowUnmergeRows
 }

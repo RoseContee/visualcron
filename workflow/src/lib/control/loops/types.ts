@@ -1,4 +1,5 @@
-import { Base, FileGetFiles, FolderGetFolders } from '../index'
+import { Base } from '../base'
+import { FileGetFiles, FolderGetFolders } from '../index'
 import Data from './data'
 
 class Loops extends Base {
@@ -6,12 +7,12 @@ class Loops extends Base {
         super(index)
         const type = this.constructor.name,
             data = Data[type as keyof typeof Data]
-        this.icon = data.icon
-        this.title = data.title
+        this.icon = data!.icon
+        this.title = data!.title
     }
     GetGotoLabelError(which: string): string {
         let node = this.parent
-        while (node && !(node instanceof Flow)) {
+        while (node && !(node instanceof LoopsFlow)) {
             node = node.parent
         }
         return node ? ''
@@ -19,8 +20,8 @@ class Loops extends Base {
     }
     GetEndContinueLoopError(which: string): string {
         let node = this.parent
-        while (node && !(node instanceof While) && !(node instanceof DoWhile)
-            && !(node instanceof For) && !(node instanceof ForEach)
+        while (node && !(node instanceof LoopsWhile) && !(node instanceof LoopsDoWhile)
+            && !(node instanceof LoopsFor) && !(node instanceof LoopsForEach)
             && !(node instanceof FileGetFiles) && !(node instanceof FolderGetFolders)
         ) {
             node = node.parent
@@ -29,7 +30,7 @@ class Loops extends Base {
             : `${which} has to be inside a Loop (While, Do While, For, For Each, Get Files, Get Folders) action.`
     }
 }
-class While extends Loops {
+class LoopsWhile extends Loops {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -57,7 +58,7 @@ class While extends Loops {
         this.data.body?.CheckError()
     }
 }
-class DoWhile extends Loops {
+class LoopsDoWhile extends Loops {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -85,7 +86,7 @@ class DoWhile extends Loops {
         this.data.body?.CheckError()
     }
 }
-class For extends Loops {
+class LoopsFor extends Loops {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -112,7 +113,7 @@ class For extends Loops {
         this.data.body?.CheckError()
     }
 }
-class ForEach extends Loops {
+class LoopsForEach extends Loops {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -142,7 +143,7 @@ class ForEach extends Loops {
         this.data.body?.CheckError()
     }
 }
-class Flow extends Loops {
+class LoopsFlow extends Loops {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -179,12 +180,12 @@ class Flow extends Loops {
         }
     }
 }
-class Label extends Loops {
+class LoopsLabel extends Loops {
     GetError(): string {
         return this.GetGotoLabelError('GotoLabel')
     }
 }
-class GoTo extends Loops {
+class LoopsGoTo extends Loops {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -195,15 +196,19 @@ class GoTo extends Loops {
         return this.GetGotoLabelError('GoTo')
     }
 }
-class EndLoop extends Loops {
+class LoopsEndLoop extends Loops {
     GetError(): string {
         return this.GetEndContinueLoopError('EndLoop')
     }
 }
-class ContinueLoop extends Loops {
+class LoopsContinueLoop extends Loops {
     GetError(): string {
         return this.GetEndContinueLoopError('ContinueLoop')
     }
 }
 
-export { While, DoWhile, For, ForEach, Flow, Label, GoTo, EndLoop, ContinueLoop }
+export {
+    LoopsWhile, LoopsDoWhile, LoopsFor, LoopsForEach,
+    LoopsFlow, LoopsLabel, LoopsGoTo, LoopsEndLoop,
+    LoopsContinueLoop
+}

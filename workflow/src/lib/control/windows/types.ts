@@ -1,4 +1,5 @@
-import { Base, OtherSequence, newControl } from '../index'
+import { Base } from '../base'
+import { OtherSequence, ControlType, newControl } from '../index'
 import Data from './data'
 
 class Windows extends Base {
@@ -6,14 +7,15 @@ class Windows extends Base {
         super(index)
         const type = this.constructor.name,
             data = Data[type as keyof typeof Data]
-        this.icon = data.icon
-        this.title = data.title
+        this.icon = data!.icon
+        this.title = data!.title
+        this.width = 320
     }
 }
-class AttachWindow extends Windows {
+class WindowsAttachWindow extends Windows {
     constructor(index: number) {
         super(index)
-        const activity = newControl(OtherSequence.name)
+        const activity = newControl(OtherSequence.name as ControlType)
         activity.title = 'Do'
         activity.parent = this
         this.data = {
@@ -37,11 +39,11 @@ class AttachWindow extends Windows {
         this.data.activity?.CheckError()
     }
 }
-class GetActiveWindow extends Windows {
+class WindowsGetActiveWindow extends Windows {
     constructor(index: number) {
         super(index)
 
-        const activity = newControl(OtherSequence.name)
+        const activity = newControl(OtherSequence.name as ControlType)
         activity.title = 'Do'
         activity.parent = this
         this.data = {
@@ -65,43 +67,43 @@ class GetActiveWindow extends Windows {
         this.data.activity?.CheckError()
     }
 }
-class CloseWindow extends Windows {
+class WindowsCloseWindow extends Windows {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class HideWindow extends Windows {
+class WindowsHideWindow extends Windows {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class ShowWindow extends Windows {
+class WindowsShowWindow extends Windows {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class MaximizeWindow extends Windows {
+class WindowsMaximizeWindow extends Windows {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class MinimizeWindow extends Windows {
+class WindowsMinimizeWindow extends Windows {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class RestoreWindow extends Windows {
+class WindowsRestoreWindow extends Windows {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class ResizeWindow extends Windows {
+class WindowsResizeWindow extends Windows {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -110,7 +112,7 @@ class ResizeWindow extends Windows {
         }
     }
 }
-class MoveWindow extends Windows {
+class WindowsMoveWindow extends Windows {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -121,6 +123,9 @@ class MoveWindow extends Windows {
 }
 
 export {
-    AttachWindow, GetActiveWindow, CloseWindow, HideWindow, ShowWindow,
-    MaximizeWindow, MinimizeWindow, RestoreWindow, ResizeWindow, MoveWindow
+    WindowsAttachWindow, WindowsGetActiveWindow,
+    WindowsCloseWindow, WindowsHideWindow,
+    WindowsShowWindow, WindowsMaximizeWindow,
+    WindowsMinimizeWindow, WindowsRestoreWindow,
+    WindowsResizeWindow, WindowsMoveWindow
 }

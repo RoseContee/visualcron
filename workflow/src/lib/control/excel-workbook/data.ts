@@ -14,78 +14,80 @@ import IconFreezeWorkbookPanes from '../../../assets/icons/controls/excel-workbo
 import IconUnfreezeWorkbookPanes from '../../../assets/icons/controls/excel-workbook/unfreeze-workbook-panes.png'
 import IconGetInfoWorkbook from '../../../assets/icons/controls/excel-workbook/get-info-workbook.png'
 
-const Data = {
-    ActivateWorkbook: {
+import { ControlMenuType } from '../index'
+
+const Data: ControlMenuType = {
+    ExcelWorkbookActivateWorkbook: {
         icon: IconActivateWorkbook,
         title: 'Activate Workbook',
         tooltip: 'Activate the specified workbook'
     },
-    OpenWorkbook: {
+    ExcelWorkbookOpenWorkbook: {
         icon: IconOpenWorkbook,
         title: 'Open Workbook',
         tooltip: 'Open the specified workbook'
     },
-    CloseWorkbook: {
+    ExcelWorkbookCloseWorkbook: {
         icon: IconCloseWorkbook,
         title: 'Close Workbook',
         tooltip: 'Close the specified workbook'
     },
-    CloseWorkbooks: {
+    ExcelWorkbookCloseWorkbooks: {
         icon: IconCloseWorkbooks,
         title: 'Close Workbooks',
         tooltip: 'Close all workbooks in the Excel application.'
     },
-    CreateWorkbook: {
+    ExcelWorkbookCreateWorkbook: {
         icon: IconCreateWorkbook,
         title: 'Create Workbook',
         tooltip: 'Create a new workbook.'
     },
-    SaveWorkbook: {
+    ExcelWorkbookSaveWorkbook: {
         icon: IconSaveWorkbook,
         title: 'Save Workbook',
         tooltip: 'Save the specified workbook'
     },
-    SaveAsWorkbook: {
+    ExcelWorkbookSaveAsWorkbook: {
         icon: IconSaveAsWorkbook,
         title: 'Save As Workbook',
         tooltip: 'Save as the specified workbook'
     },
-    SaveCopyAsWorkbook: {
+    ExcelWorkbookSaveCopyAsWorkbook: {
         icon: IconSaveCopyAsWorkbook,
         title: 'Save Copy As Workbook',
         tooltip: 'Save as a copy of the specified workbook'
     },
-    ProtectWorkbook: {
+    ExcelWorkbookProtectWorkbook: {
         icon: IconProtectWorkbook,
         title: 'Protect Workbook',
         tooltip: 'Protect the specified workbook with password.'
     },
-    UnprotectWorkbook: {
+    ExcelWorkbookUnprotectWorkbook: {
         icon: IconUnprotectWorkbook,
         title: 'Unprotect Workbook',
         tooltip: 'Unprotect the specified workbook with password.'
     },
-    PrintWorkbook: {
+    ExcelWorkbookPrintWorkbook: {
         icon: IconPrintWorkbook,
         title: 'Print Workbook',
         tooltip: 'Print the specified workbook'
     },
-    ZoomWorkbook: {
+    ExcelWorkbookZoomWorkbook: {
         icon: IconZoomWorkbook,
         title: 'Zoom Workbook',
         tooltip: 'Zoom the specified workbook'
     },
-    FreezeWorkbookPanes: {
+    ExcelWorkbookFreezeWorkbookPanes: {
         icon: IconFreezeWorkbookPanes,
         title: 'Freeze Workbook Panes',
         tooltip: 'Freeze panes on the specified workbook.'
     },
-    UnfreezeWorkbookPanes: {
+    ExcelWorkbookUnfreezeWorkbookPanes: {
         icon: IconUnfreezeWorkbookPanes,
         title: 'Unfreeze Workbook Panes',
         tooltip: 'Unfreeze panes on the specified workbook.'
     },
-    GetInfoWorkbook: {
+    ExcelWorkbookGetInfoWorkbook: {
         icon: IconGetInfoWorkbook,
         title: 'Get Info Workbook',
         tooltip: 'Get the information of the specified workbook.'

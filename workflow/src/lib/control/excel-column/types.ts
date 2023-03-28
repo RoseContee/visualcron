@@ -1,4 +1,4 @@
-import { Base } from '../index'
+import { Base } from '../base'
 import Data from './data'
 
 class ExcelColumn extends Base {
@@ -6,59 +6,59 @@ class ExcelColumn extends Base {
         super(index)
         const type = this.constructor.name,
             data = Data[type as keyof typeof Data]
-        this.icon = data.icon
-        this.title = data.title
+        this.icon = data!.icon
+        this.title = data!.title
     }
 }
-class SelectColumn extends ExcelColumn {
+class ExcelColumnSelectColumn extends ExcelColumn {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class SetColumnValue extends ExcelColumn {
+class ExcelColumnSetColumnValue extends ExcelColumn {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class ClearColumn extends ExcelColumn {
+class ExcelColumnClearColumn extends ExcelColumn {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class DeleteColumn extends ExcelColumn {
+class ExcelColumnDeleteColumn extends ExcelColumn {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class InsertColumn extends ExcelColumn {
+class ExcelColumnInsertColumn extends ExcelColumn {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class CopyColumn extends ExcelColumn {
+class ExcelColumnCopyColumn extends ExcelColumn {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class CutColumn extends ExcelColumn {
+class ExcelColumnCutColumn extends ExcelColumn {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class MergeColumns extends ExcelColumn {
+class ExcelColumnMergeColumns extends ExcelColumn {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class UnmergeColumns extends ExcelColumn {
+class ExcelColumnUnmergeColumns extends ExcelColumn {
     constructor(index: number) {
         super(index)
         this.data = {}
@@ -66,6 +66,9 @@ class UnmergeColumns extends ExcelColumn {
 }
 
 export {
-    SelectColumn, SetColumnValue, ClearColumn, DeleteColumn, InsertColumn, CopyColumn,
-    CutColumn, MergeColumns, UnmergeColumns
+    ExcelColumnSelectColumn, ExcelColumnSetColumnValue,
+    ExcelColumnClearColumn, ExcelColumnDeleteColumn,
+    ExcelColumnInsertColumn, ExcelColumnCopyColumn,
+    ExcelColumnCutColumn, ExcelColumnMergeColumns,
+    ExcelColumnUnmergeColumns
 }

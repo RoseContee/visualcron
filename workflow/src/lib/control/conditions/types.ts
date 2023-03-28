@@ -1,16 +1,16 @@
-import { Base } from '../index'
+import { Base } from '../base'
 import Data from './data'
 
-class Condtions extends Base {
+class Conditions extends Base {
     constructor(index: number) {
         super(index)
         const type = this.constructor.name,
             data = Data[type as keyof typeof Data]
-        this.icon = data.icon
-        this.title = data.title
+        this.icon = data!.icon
+        this.title = data!.title
     }
 }
-class If extends Condtions {
+class ConditionsIf extends Conditions {
     constructor(index: number) {
         super(index)
         this.data = {
@@ -42,9 +42,10 @@ class If extends Condtions {
         this.data.else?.CheckError()
     }
 }
-class Switch extends Condtions {
+class ConditionsSwitch extends Conditions {
     constructor(index: number) {
         super(index)
+        this.width = 400
         this.data = {
             expression: '"value"',
             default: null,
@@ -102,4 +103,4 @@ class Switch extends Condtions {
     }
 }
 
-export { If, Switch }
+export { ConditionsIf, ConditionsSwitch }

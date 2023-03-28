@@ -2,7 +2,7 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 import store from '../../../../store'
-import { Base, newControl } from '../../../../lib/control'
+import { Base, ControlType, newControl } from '../../../../lib/control'
 import { CONTROLBOX, DIALOG, DRAG_DATA_FORMAT } from '../../../../lib/constants'
 import { setDragEnd } from '../../../../lib/utils'
 
@@ -41,7 +41,7 @@ const DropActivity: FC<Props> = (
             const type = e.dataTransfer.getData(DRAG_DATA_FORMAT)
             let activity
             if (source === CONTROLBOX) {
-                activity = newControl(type)
+                activity = newControl(type as ControlType)
             } else if (source === DIALOG) {
                 const index = parseInt(type),
                     root = control.Root()

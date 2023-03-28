@@ -1,4 +1,4 @@
-import { Base } from '../index'
+import { Base } from '../base'
 import Data from './data'
 
 class WebBrowser extends Base {
@@ -6,161 +6,161 @@ class WebBrowser extends Base {
         super(index)
         const type = this.constructor.name,
             data = Data[type as keyof typeof Data]
-        this.icon = data.icon
-        this.title = data.title
+        this.icon = data!.icon
+        this.title = data!.title
     }
 }
-class NewTab extends WebBrowser {
+class WebBrowserNewTab extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class ChangeTab extends WebBrowser {
+class WebBrowserChangeTab extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class CloseTab extends WebBrowser {
+class WebBrowserCloseTab extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class NavigateToURL extends WebBrowser {
+class WebBrowserNavigateToURL extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class ClickElement extends WebBrowser {
+class WebBrowserClickElement extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class CheckElement extends WebBrowser {
+class WebBrowserCheckElement extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class PopulateField extends WebBrowser {
+class WebBrowserPopulateField extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class DownloadFile extends WebBrowser {
+class WebBrowserDownloadFile extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class ExtractData extends WebBrowser {
+class WebBrowserExtractData extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class TakeScreenshot extends WebBrowser {
+class WebBrowserTakeScreenshot extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class FocusElement extends WebBrowser {
+class WebBrowserFocusElement extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class ElementExists extends WebBrowser {
+class WebBrowserElementExists extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class ExtractTable extends WebBrowser {
+class WebBrowserExtractTable extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class SelectElement extends WebBrowser {
+class WebBrowserSelectElement extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class SavePageSource extends WebBrowser {
+class WebBrowserSavePageSource extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class PrintPage extends WebBrowser {
+class WebBrowserPrintPage extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class SetProxy extends WebBrowser {
+class WebBrowserSetProxy extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class WaitElement extends WebBrowser {
+class WebBrowserWaitElement extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class WaitAttributeChange extends WebBrowser {
+class WebBrowserWaitAttributeChange extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class GoBack extends WebBrowser {
+class WebBrowserGoBack extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class GoForward extends WebBrowser {
+class WebBrowserGoForward extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class ReloadPage extends WebBrowser {
+class WebBrowserReloadPage extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class SelectText extends WebBrowser {
+class WebBrowserSelectText extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class Copy extends WebBrowser {
+class WebBrowserCopy extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class Cut extends WebBrowser {
+class WebBrowserCut extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
     }
 }
-class Paste extends WebBrowser {
+class WebBrowserPaste extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
@@ -168,9 +168,16 @@ class Paste extends WebBrowser {
 }
 
 export {
-    NewTab, ChangeTab, CloseTab, NavigateToURL, ClickElement, CheckElement,
-    PopulateField, DownloadFile, ExtractData, TakeScreenshot, FocusElement,
-    ElementExists, ExtractTable, SelectElement, SavePageSource, PrintPage,
-    SetProxy, WaitElement, WaitAttributeChange, GoBack, GoForward, ReloadPage,
-    SelectText, Copy, Cut, Paste
+    WebBrowserNewTab, WebBrowserChangeTab, WebBrowserCloseTab,
+    WebBrowserNavigateToURL, WebBrowserClickElement,
+    WebBrowserCheckElement, WebBrowserPopulateField,
+    WebBrowserDownloadFile, WebBrowserExtractData,
+    WebBrowserTakeScreenshot, WebBrowserFocusElement,
+    WebBrowserElementExists, WebBrowserExtractTable,
+    WebBrowserSelectElement, WebBrowserSavePageSource,
+    WebBrowserPrintPage, WebBrowserSetProxy,
+    WebBrowserWaitElement, WebBrowserWaitAttributeChange,
+    WebBrowserGoBack, WebBrowserGoForward, WebBrowserReloadPage,
+    WebBrowserSelectText, WebBrowserCopy, WebBrowserCut,
+    WebBrowserPaste
 }
