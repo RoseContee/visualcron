@@ -1,10 +1,10 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { BaseClass } from '../../../../../lib/control'
+import { Base } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 interface Props {
-    control: BaseClass
+    control: Base
 }
 
 const WaitForFile: FC<Props> = ({ control }: Props): ReactElement => {
@@ -50,11 +50,11 @@ const WaitForFile: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text ms-1">ms</span>
             </div>
             <label className="form-check">
-                <input type="checkbox" className="form-check-input me-1"
+                <input type="checkbox" className="form-check-input"
                     checked={throwException}
                     onChange={e => onValueChange('throwException', e.target.checked)}
                 />
-                <span className="form-check-label">Throw Exception</span>
+                <span className="form-check-label ms-1">Throw Exception</span>
             </label>
         </>
     )

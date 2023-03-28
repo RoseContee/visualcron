@@ -1,111 +1,36 @@
-const ControlboxMenu = [{
-    title: 'Conditions',
-    controls: ['ConditionsIf', 'ConditionsSwitch']
-}, {
-    title: 'Error handling',
-    controls: ['ErrorHandlingTryCatch', 'ErrorHandlingRethrow', 'ErrorHandlingThrow']
-}, {
-    title: 'Loops',
-    controls: [
-        'LoopsWhile', 'LoopsDoWhile', 'LoopsFor', 'LoopsForEach', 'LoopsFlow',
-        'LoopsLabel', 'LoopsGoTo', 'LoopsEndLoop', 'LoopsContinueLoop'
-    ]
-}, {
-    title: 'Other',
-    controls: ['OtherAssign', 'OtherSequence', 'OtherWait']
-}, {
-    title: 'Processes',
-    controls: ['ProcessesStartProcess', 'ProcessesCloseProcess']
-}, {
-    title: 'Windows',
-    controls: [
-        'WindowsAttachWindow', 'WindowsGetActiveWindow', 'WindowsCloseWindow',
-        'WindowsHideWindow', 'WindowsShowWindow', 'WindowsMaximizeWindow',
-        'WindowsMinimizeWindow', 'WindowsRestoreWindow', 'WindowsResizeWindow',
-        'WindowsMoveWindow'
-    ]
-}, {
-    title: 'Text',
-    controls: ['TextSendText']
-}, {
-    title: 'Image',
-    controls: ['ImageTakeScreenshot']
-}, {
-    title: 'Controls',
-    controls: [
-        'ControlsInvoke', 'ControlsSetValue', 'ControlsGetValue', 'ControlsSelectionState',
-        'ControlsExpandCollapse', 'ControlsSetFocus'
-    ]
-}, {
-    title: 'Mouse',
-    controls: ['MouseClick', 'MouseDoubleClick', 'MouseMouseMove', 'MouseMouseKey']
-}, {
-    title: 'OCR',
-    controls: [
-        'OCRSearchTextAndClick', 'OCRSearchTextAndHover', 'OCRRecognizeAndGetText', 'OCRWaitForText'
-    ]
-}, {
-    title: 'Variables',
-    controls: ['VariablesSetVariable']
-}, {
-    title: 'Keyboard',
-    controls: ['KeyboardKeyEvent', 'KeyboardPressKey']
-}, {
-    title: 'Clipboard',
-    controls: ['ClipboardSetClipboard', 'ClipboardGetClipboard', 'ClipboardClearClipboard']
-}, {
-    title: 'File',
-    controls: [
-        'FileWriteFile', 'FileAppendFile', 'FileDeleteFile', 'FileCopyFile', 'FileMoveFile',
-        'FileFileExists', 'FileDownloadFile', 'FileReadFile', 'FileOpenFile', 'FileRenameFile',
-        'FileTouchFile', 'FileGetFiles', 'FileArchiveCompress', 'FileArchiveExtract',
-        'FileWaitForFile', 'FileCreateShortcut', 'FileEmptyRecycleBin'
-    ]
-}, {
-    title: 'Folder',
-    controls: [
-        'FolderCopyFolder', 'FolderCreateFolder', 'FolderDeleteFolder', 'FolderEmptyFolder',
-        'FolderFolderExists', 'FolderMoveFolder', 'FolderOpenFolder', 'FolderRenameFolder',
-        'FolderTouchFolder', 'FolderGetFolders', 'FolderWaitForFolder'
-    ]
-}, {
-    title: 'List Variable',
-    controls: [
-        'ListCreate', 'ListUpdate', 'ListDelete', 'ListClear', 'ListSetValue', 'ListExists',
-        'ListDuplicate', 'ListMerge', 'ListRename', 'ListReverse', 'ListShuffle', 'ListSort',
-        'ListSubtract', 'ListDistinct', 'ListSave', 'ListGetInfo', 'ListColumnCreate',
-        'ListColumnDelete', 'ListColumnDuplicate', 'ListColumnClear', 'ListColumnExists',
-        'ListColumnMove', 'ListColumnRename', 'ListRowAdd', 'ListRowInsert', 'ListRowUpdate',
-        'ListRowDelete', 'ListRowClear', 'ListRowMove'
-    ]
-}, {
-    title: 'Excel',
-    controls: [
-        'ExcelNewExcel', 'ExcelAttachToExcel', 'ExcelQuitExcel', 'ExcelSetExcelVisibility',
-        'ExcelSetExcelInteractivity', 'ExcelSetDisplayAlerts', 'ExcelSetFullScreenMode'
-    ]
-}, {
-    title: 'Excel Cell',
-    controls: [
-        'ExcelCellActivateCell', 'ExcelCellSelectAddress', 'ExcelCellSelectAllCells',
-        'ExcelCellSetCellValue', 'ExcelCellGetCellValue', 'ExcelCellClearCell',
-        'ExcelCellDeleteCell', 'ExcelCellInsertCell', 'ExcelCellCopyCell',
-        'ExcelCellCutCell', 'ExcelCellMergeCells', 'ExcelCellUnmergeCells',
-        'ExcelCellPasteToCell'
-    ]
-}, {
-    title: 'Excel Row',
-    controls: [
-        'ExcelRowSelectRow', 'ExcelRowSetRowValue', 'ExcelRowClearRow', 'ExcelRowDeleteRow',
-        'ExcelRowInsertRow', 'ExcelRowCopyRow', 'ExcelRowCutRow', 'ExcelRowMergeRows',
-        'ExcelRowUnmergeRows'
-    ]
-}, {
-    title: 'Excel Column',
-    controls: [
-        'ExcelColumnSelectColumn', 'ExcelColumnSetColumnValue', 'ExcelColumnClearColumn',
-        'ExcelColumnDeleteColumn', 'ExcelColumnInsertColumn', 'ExcelColumnCopyColumn',
-        'ExcelColumnCutColumn', 'ExcelColumnMergeColumns', 'ExcelColumnUnmergeColumns'
-    ]
-}]
+import { Menu as Conditions } from './conditions'
+import { Menu as Errorhandling } from './error-handling'
+import { Menu as Loops } from './loops'
+import { Menu as Other } from './other'
+import { Menu as Processes } from './processes'
+import { Menu as Windows } from './windows'
+import { Menu as Text } from './text'
+import { Menu as Image } from './image'
+import { Menu as Controls } from './controls'
+import { Menu as Mouse } from './mouse'
+import { Menu as OCR } from './ocr'
+import { Menu as Variables } from './variables'
+import { Menu as Keyboard } from './keyboard'
+import { Menu as Clipboard } from './clipboard'
+import { Menu as File } from './file'
+import { Menu as Folder } from './folder'
+import { Menu as List } from './list-variable'
+import { Menu as Excel } from './excel'
+import { Menu as ExcelCell } from './excel-cell'
+import { Menu as ExcelRow } from './excel-row'
+import { Menu as ExcelColumn } from './excel-column'
+import { Menu as ExcelSheet } from './excel-sheet'
+import { Menu as ExcelWorkbook } from './excel-workbook'
+import { Menu as ExcelMacros } from './excel-macros'
+import { Menu as WebMacro } from './web-macro'
+import { Menu as WebBrowser } from './web-browser'
+
+const ControlboxMenu = [
+    Conditions, Errorhandling, Loops, Other, Processes, Windows,
+    Text, Image, Controls, Mouse, OCR, Variables, Keyboard,
+    Clipboard, File, Folder, List, Excel, ExcelCell, ExcelRow,
+    ExcelColumn, ExcelSheet, ExcelWorkbook, ExcelMacros, WebMacro,
+    WebBrowser
+]
+
 export default ControlboxMenu

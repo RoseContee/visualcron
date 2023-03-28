@@ -1,11 +1,11 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import ComboBox from '../../components/combo-box'
 import BlockArea from '../../components/block-area'
-import { BaseClass } from '../../../../../lib/control'
+import { Base } from '../../../../../lib/control'
 import { CASES } from '../../../../../lib/constants'
 
 interface Props {
-    control: BaseClass, value?: string, active?: boolean, activity: BaseClass | null,
+    control: Base, value?: string, active?: boolean, activity: Base | null,
     onActivate?: Function, onUpdateCaseValue?: Function, onAddActivity?: Function, existsCaseValue?: Function
 }
 

@@ -18,7 +18,7 @@ function App() {
 	return (
 		<div className="main-container">
 			<ControlBox />
-			<Workspace />
+			{/* <Workspace /> */}
 		</div>
 	)
 }

@@ -1,10 +1,10 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { BaseClass } from '../../../../../lib/control'
+import { Base } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 interface Props {
-    control: BaseClass
+    control: Base
 }
 
 const TouchFolder: FC<Props> = ({ control }: Props): ReactElement => {
@@ -20,8 +20,8 @@ const TouchFolder: FC<Props> = ({ control }: Props): ReactElement => {
         setPath(data.path)
     }
 
-    const onPathChange = (value: string) => {
-        control.UpdateValue('path', value)
+    const onValueChange = (which: string, value: string) => {
+        control.UpdateValue(which, value)
         resetLayout()
     }
 
@@ -30,7 +30,7 @@ const TouchFolder: FC<Props> = ({ control }: Props): ReactElement => {
             <span className="input-group-text me-1">Folder path:</span>
             <input className="form-control"
                 value={path}
-                onChange={e => onPathChange(e.target.value)}
+                onChange={e => onValueChange('path', e.target.value)}
             />
             <div className="input-group-text form-button ms-1">
                 <img src={IconVariables} className="icon" alt="Variables" />

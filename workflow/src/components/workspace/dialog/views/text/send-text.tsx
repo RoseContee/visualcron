@@ -1,10 +1,10 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { BaseClass } from '../../../../../lib/control'
+import { Base } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 interface Props {
-    control: BaseClass
+    control: Base
 }
 
 const SendText: FC<Props> = ({ control }: Props): ReactElement => {
@@ -20,8 +20,8 @@ const SendText: FC<Props> = ({ control }: Props): ReactElement => {
         setText(data.text)
     }
 
-    const onTextChange = (name: string) => {
-        control.UpdateValue('text', name, true)
+    const onValueChange = (which: string, value: string) => {
+        control.UpdateValue(which, value)
         resetLayout()
     }
 
@@ -34,7 +34,7 @@ const SendText: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text w-15">Text:</span>
                 <input type="text" className="form-control"
                     value={text}
-                    onChange={e => onTextChange(e.target.value)}
+                    onChange={e => onValueChange('text', e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

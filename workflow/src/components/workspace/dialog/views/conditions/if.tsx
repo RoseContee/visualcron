@@ -1,13 +1,13 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import BlockArea from '../../components/block-area'
-import { BaseClass } from '../../../../../lib/control'
+import { Base } from '../../../../../lib/control'
 import { OPERATORS, TYPES } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 interface Props {
-    control: BaseClass
+    control: Base
 }
 
 const If: FC<Props> = ({ control }: Props): ReactElement => {
@@ -40,7 +40,7 @@ const If: FC<Props> = ({ control }: Props): ReactElement => {
         resetLayout()
     }
 
-    const onAddActivity = (which: string, where: number, activity: BaseClass) => {
+    const onAddActivity = (which: string, where: number, activity: Base) => {
         control.AddActivity(which, where, activity)
     }
 
@@ -89,14 +89,14 @@ const If: FC<Props> = ({ control }: Props): ReactElement => {
                     <p className="text-center m-0">Then:</p>
                     <BlockArea control={control}
                         activity={thenActivity}
-                        onAdd={(where: number, activity: BaseClass) => onAddActivity('then', where, activity)}
+                        onAdd={(where: number, activity: Base) => onAddActivity('then', where, activity)}
                     />
                 </div>
                 <div className={hasChild ? '' : 'col'}>
                     <p className="text-center m-0">Else:</p>
                     <BlockArea control={control}
                         activity={elseActivity}
-                        onAdd={(where: number, activity: BaseClass) => onAddActivity('else', where, activity)}
+                        onAdd={(where: number, activity: Base) => onAddActivity('else', where, activity)}
                     />
                 </div>
             </div>

@@ -1,10 +1,10 @@
 import React, { FC, ReactElement, useState } from 'react'
 import Dialog from '../index'
 import DropActivity from './drop-activity'
-import { BaseClass } from '../../../../lib/control'
+import { Base } from '../../../../lib/control'
 
 interface Props {
-    control: BaseClass, className?: string, placeholder?: string, activity: BaseClass | null,
+    control: Base, className?: string, placeholder?: string, activity: Base | null,
     onAdd?: Function
 }
 
@@ -23,7 +23,7 @@ const BlockArea: FC<Props> = (
                             className="py-1"
                             hover={true}
                             bar={true}
-                            onAdd={(activity: BaseClass) => onAdd && onAdd(0, activity)}
+                            onAdd={(activity: Base) => onAdd && onAdd(0, activity)}
                             onHover={setHovered}
                         />
                         <Dialog control={activity} />
@@ -31,7 +31,7 @@ const BlockArea: FC<Props> = (
                             className="py-1"
                             hover={true}
                             bar={true}
-                            onAdd={(activity: BaseClass) => onAdd && onAdd(1, activity)}
+                            onAdd={(activity: Base) => onAdd && onAdd(1, activity)}
                             onHover={setHovered}
                         />
                     </div>
@@ -42,7 +42,7 @@ const BlockArea: FC<Props> = (
                     hover={false}
                     label={true}
                     placeholder={placeholder}
-                    onAdd={(activity: BaseClass) => onAdd && onAdd(0, activity)}
+                    onAdd={(activity: Base) => onAdd && onAdd(0, activity)}
                     onHover={setHovered}
                 />
             }

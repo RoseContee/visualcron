@@ -1,20 +1,180 @@
+import { If as ConditionsIf, Switch as ConditionsSwitch } from './conditions'
+import {
+    TryCatch as ErrorHandlingTryCatch, Rethrow as ErrorHandlingRethrow,
+    Throw as ErrorHandlingThrow
+} from './error-handling'
+import {
+    While as LoopsWhile, DoWhile as LoopsDoWhile, For as LoopsFor,
+    ForEach as LoopsForEach, Flow as LoopsFlow, Label as LoopsLabel,
+    GoTo as LoopsGoTo, EndLoop as LoopsEndLoop, ContinueLoop as LoopsContinueLoop
+} from './loops'
+import {
+    Assign as OtherAssign, Sequence as OtherSequence, Wait as OtherWait
+} from './other'
+import {
+    StartProcess as ProcessesStartProcess, CloseProcess as ProcessesCloseProcess
+} from './processes'
+import {
+    AttachWindow as WindowsAttachWindow, GetActiveWindow as WindowsGetActiveWindow,
+    CloseWindow as WindowsCloseWindow, HideWindow as WindowsHideWindow,
+    ShowWindow as WindowsShowWindow, MaximizeWindow as WindowsMaximizeWindow,
+    MinimizeWindow as WindowsMinimizeWindow, RestoreWindow as WindowsRestoreWindow,
+    ResizeWindow as WindowsResizeWindow, MoveWindow as WindowsMoveWindow
+} from './windows'
+import { SendText as TextSendText } from './text'
+import { TakeScreenshot as ImageTakeScreenshot } from './image'
+import {
+    Invoke as ControlsInvoke, SetValue as ControlsSetValue,
+    GetValue as ControlsGetValue, SelectionState as ControlsSelectionState,
+    ExpandCollapse as ControlsExpandCollapse, SetFocus as ControlsSetFocus
+} from './controls'
+import {
+    Click as MouseClick, DoubleClick as MouseDoubleClick,
+    MouseMove as MouseMouseMove, MouseKey as MouseMouseKey
+} from './mouse'
+import {
+    SearchTextAndClick as OCRSearchTextAndClick,
+    SearchTextAndHover as OCRSearchTextAndHover,
+    RecognizeAndGetText as OCRRecognizeAndGetText, WaitForText as OCRWaitForText
+} from './ocr'
+import { SetVariable as VariablesSetVariable } from './variables'
+import {
+    KeyEvent as KeyboardKeyEvent, PressKey as KeyboardPressKey
+} from './keyboard'
+import {
+    SetClipboard as ClipboardSetClipboard, GetClipboard as ClipboardGetClipboard,
+    ClearClipboard as ClipboardClearClipboard
+} from './clipboard'
+import {
+    WriteFile as FileWriteFile, AppendFile as FileAppendFile,
+    DeleteFile as FileDeleteFile, CopyFile as FileCopyFile,
+    MoveFile as FileMoveFile, FileExists as FileFileExists,
+    DownloadFile as FileDownloadFile, ReadFile as FileReadFile,
+    OpenFile as FileOpenFile, RenameFile as FileRenameFile,
+    TouchFile as FileTouchFile, GetFiles as FileGetFiles,
+    ArchiveCompress as FileArchiveCompress, ArchiveExtract as FileArchiveExtract,
+    WaitForFile as FileWaitForFile, CreateShortcut as FileCreateShortcut,
+    EmptyRecycleBin as FileEmptyRecycleBin
+} from './file'
+import {
+    CopyFolder as FolderCopyFolder, CreateFolder as FolderCreateFolder,
+    DeleteFolder as FolderDeleteFolder, EmptyFolder as FolderEmptyFolder,
+    FolderExists as FolderFolderExists, MoveFolder as FolderMoveFolder,
+    OpenFolder as FolderOpenFolder, RenameFolder as FolderRenameFolder,
+    TouchFolder as FolderTouchFolder, GetFolders as FolderGetFolders,
+    WaitForFolder as FolderWaitForFolder
+} from './folder'
+import {
+    Create as ListCreate, Update as ListUpdate, Delete as ListDelete,
+    Clear as ListClear, SetValue as ListSetValue, Exists as ListExists,
+    Duplicate as ListDuplicate, Merge as ListMerge, Rename as ListRename,
+    Reverse as ListReverse, Shuffle as ListShuffle, Sort as ListSort,
+    Subtract as ListSubtract, Distinct as ListDistinct, Save as ListSave,
+    GetInfo as ListGetInfo, ColumnCreate as ListColumnCreate,
+    ColumnDelete as ListColumnDelete, ColumnDuplicate as ListColumnDuplicate,
+    ColumnClear as ListColumnClear, ColumnExists as ListColumnExists,
+    ColumnMove as ListColumnMove, ColumnRename as ListColumnRename,
+    RowAdd as ListRowAdd, RowInsert as ListRowInsert, RowUpdate as ListRowUpdate,
+    RowDelete as ListRowDelete, RowClear as ListRowClear, RowMove as ListRowMove
+} from './list-variable'
+import {
+    NewExcel as ExcelNewExcel, AttachToExcel as ExcelAttachToExcel,
+    QuitExcel as ExcelQuitExcel, SetExcelVisibility as ExcelSetExcelVisibility,
+    SetExcelInteractivity as ExcelSetExcelInteractivity,
+    SetDisplayAlerts as ExcelSetDisplayAlerts,
+    SetFullScreenMode as ExcelSetFullScreenMode
+} from './excel'
+import {
+    ActivateCell as ExcelCellActivateCell, SelectAddress as ExcelCellSelectAddress,
+    SelectAllCells as ExcelCellSelectAllCells, SetCellValue as ExcelCellSetCellValue,
+    GetCellValue as ExcelCellGetCellValue, ClearCell as ExcelCellClearCell,
+    DeleteCell as ExcelCellDeleteCell, InsertCell as ExcelCellInsertCell,
+    CopyCell as ExcelCellCopyCell, CutCell as ExcelCellCutCell,
+    MergeCells as ExcelCellMergeCells, UnmergeCells as ExcelCellUnmergeCells,
+    PasteToCell as ExcelCellPasteToCell
+} from './excel-cell'
+import {
+    SelectRow as ExcelRowSelectRow, SetRowValue as ExcelRowSetRowValue,
+    ClearRow as ExcelRowClearRow, DeleteRow as ExcelRowDeleteRow,
+    InsertRow as ExcelRowInsertRow, CopyRow as ExcelRowCopyRow,
+    CutRow as ExcelRowCutRow, MergeRows as ExcelRowMergeRows,
+    UnmergeRows as ExcelRowUnmergeRows
+} from './excel-row'
+import {
+    SelectColumn as ExcelColumnSelectColumn, SetColumnValue as ExcelColumnSetColumnValue,
+    ClearColumn as ExcelColumnClearColumn, DeleteColumn as ExcelColumnDeleteColumn,
+    InsertColumn as ExcelColumnInsertColumn, CopyColumn as ExcelColumnCopyColumn,
+    CutColumn as ExcelColumnCutColumn, MergeColumns as ExcelColumnMergeColumns,
+    UnmergeColumns as ExcelColumnUnmergeColumns
+} from './excel-column'
+import {
+    ActivateSheet as ExcelSheetActivateSheet,
+    SelectAllSheets as ExcelSheetSelectAllSheets,
+    SelectSheet as ExcelSheetSelectSheet, CreateSheet as ExcelSheetCreateSheet,
+    DeleteSheet as ExcelSheetDeleteSheet, HideSheet as ExcelSheetHideSheet,
+    ShowSheet as ExcelSheetShowSheet, CopySheet as ExcelSheetCopySheet,
+    MoveSheet as ExcelSheetMoveSheet, RenameSheet as ExcelSheetRenameSheet,
+    ProtectSheet as ExcelSheetProtectSheet, UnprotectSheet as ExcelSheetUnprotectSheet,
+    SetPageOrientation as ExcelSheetSetPageOrientation
+} from './excel-sheet'
+import {
+    ActivateWorkbook as ExcelWorkbookActivateWorkbook,
+    OpenWorkbook as ExcelWorkbookOpenWorkbook,
+    CloseWorkbook as ExcelWorkbookCloseWorkbook,
+    CloseWorkbooks as ExcelWorkbookCloseWorkbooks,
+    CreateWorkbook as ExcelWorkbookCreateWorkbook,
+    SaveWorkbook as ExcelWorkbookSaveWorkbook,
+    SaveAsWorkbook as ExcelWorkbookSaveAsWorkbook,
+    SaveCopyAsWorkbook as ExcelWorkbookSaveCopyAsWorkbook,
+    ProtectWorkbook as ExcelWorkbookProtectWorkbook,
+    UnprotectWorkbook as ExcelWorkbookUnprotectWorkbook,
+    PrintWorkbook as ExcelWorkbookPrintWorkbook,
+    ZoomWorkbook as ExcelWorkbookZoomWorkbook,
+    FreezeWorkbookPanes as ExcelWorkbookFreezeWorkbookPanes,
+    UnfreezeWorkbookPanes as ExcelWorkbookUnfreezeWorkbookPanes,
+    GetInfoWorkbook as ExcelWorkbookGetInfoWorkbook
+} from './excel-workbook'
+import { RunMacro as ExcelMacrosRunMacro } from './excel-macros'
+import {
+    OpenBrowser as WebMacroOpenBrowser, LaunchNewInstance as WebMacroLaunchNewInstance,
+    CheckedElement as WebMacroCheckedElement, ClickElement as WebMacroClickElement,
+    CopyLink as WebMacroCopyLink, CopyValue as WebMacroCopyValue,
+    DownloadFile as WebMacroDownloadFile, ExtractData as WebMacroExtractData,
+    InjectJSScript as WebMacroInjectJSScript,
+    RespondToJSDialog as WebMacroRespondToJSDialog,
+    PopulateField as WebMacroPopulateField, PrintPage as WebMacroPrintPage,
+    SavePageSource as WebMacroSavePageSource, NavigateToURL as WebMacroNavigateToURL,
+    CreateTab as WebMacroCreateTab, TakeScreenshot as WebMacroTakeScreenshot,
+    UploadFile as WebMacroUploadFile, SetProxy as WebMacroSetProxy
+} from './web-macro'
+import {
+    NewTab as WebBrowserNewTab, ChangeTab as WebBrowserChangeTab,
+    CloseTab as WebBrowserCloseTab, NavigateToURL as WebBrowserNavigateToURL,
+    ClickElement as WebBrowserClickElement, CheckElement as WebBrowserCheckElement,
+    PopulateField as WebBrowserPopulateField, DownloadFile as WebBrowserDownloadFile,
+    ExtractData as WebBrowserExtractData, TakeScreenshot as WebBrowserTakeScreenshot,
+    FocusElement as WebBrowserFocusElement, ElementExists as WebBrowserElementExists,
+    ExtractTable as WebBrowserExtractTable, SelectElement as WebBrowserSelectElement,
+    SavePageSource as WebBrowserSavePageSource, PrintPage as WebBrowserPrintPage,
+    SetProxy as WebBrowserSetProxy, WaitElement as WebBrowserWaitElement,
+    WaitAttributeChange as WebBrowserWaitAttributeChange, GoBack as WebBrowserGoBack,
+    GoForward as WebBrowserGoForward, ReloadPage as WebBrowserReloadPage,
+    SelectText as WebBrowserSelectText, Copy as WebBrowserCopy, Cut as WebBrowserCut,
+    Paste as WebBrowserPaste
+} from './web-browser'
 import store, { forceRendering, generateControlIndex } from '../../store'
-import { BaseClass, ControlData as Controls } from './index'
 
-export class Base {
+class Base {
     icon: string
     title: string
-    parent: BaseClass | null
+    parent: Base | null
     index: number
     collapsed: boolean
     error: string
     errorChild: number
     data: any
     constructor(index: number) {
-        const type = this.constructor.name,
-            control = Controls[type as keyof typeof Controls]
-        this.icon = control.icon
-        this.title = control.title
+        this.icon =  this.title = ''
         this.parent = null
         this.index = index
         this.collapsed = false
@@ -22,20 +182,13 @@ export class Base {
         this.errorChild = 0
         this.data = null
     }
-    GetRoot(): BaseClass {
-        return this.parent ? this.parent.GetRoot() : this
+    Root(): Base {
+        return this.parent ? this.parent.Root() : this
     }
-    GetError(): string {
-        return this.error
-    }
-    UpdateValue(which: string, value: string | number | boolean, needCheck?: boolean): void {
+    UpdateValue(which: string, value: string | number | boolean): void {
         this.data[which] = value
-        if (needCheck) {
-            this.CheckError()
-            forceRendering()
-        }
     }
-    AddActivity(which: string | number | null, where: number | null, control: BaseClass, oldActivity?: BaseClass | null): void {
+    AddActivity(which: string | number | null, where: number | null, control: Base, oldActivity?: Base | null): void {
         //Old Parent
         control.Remove(false)
         //Old Parent
@@ -45,49 +198,72 @@ export class Base {
             newActivity = newControl(OtherSequence.name)
             if (where) newActivity.data.activities.push(oldActivity, control)
             else newActivity.data.activities.push(control, oldActivity)
-            newActivity.errorChild = oldActivity.errorChild + (oldActivity.error ? 1 : 0)
             control.parent = oldActivity.parent = newActivity
-        } else if (this instanceof OtherSequence && (control instanceof LoopsLabel || control instanceof LoopsGoTo)) {
-            newActivity = newControl(LoopsFlow.name)
-            newActivity.data.activities.push(control)
-            control.parent = newActivity
+        } else if (this instanceof OtherSequence) {
+            if (control instanceof LoopsLabel || control instanceof LoopsGoTo) {
+                newActivity = newControl(LoopsFlow.name)
+                newActivity.data.activities.push(control)
+                control.parent = newActivity
+            } else if (control instanceof ExcelQuitExcel
+                || control instanceof ExcelSetExcelVisibility
+                || control instanceof ExcelSetExcelInteractivity
+                || control instanceof ExcelSetDisplayAlerts
+                || control instanceof ExcelSetFullScreenMode
+                || control instanceof ExcelCellActivateCell
+            ) {
+                newActivity = newControl(ExcelAttachToExcel.name)
+                const sequence = newActivity.data.activity
+                sequence.data.activities.push(control)
+                control.parent = newActivity.data.activity
+            }
         }
         newActivity.parent = this;
         (this as unknown as ControlParentClass).AddNewActivity(which, newActivity)
 
-        //New Parent
-        control.AdjustParentError(control.errorChild + (control.error ? 1 : 0))
-        control.parent?.CheckError()
-        control.CheckError()
-        //New Parent
-
+        this.Root().CheckError()
         forceRendering()
     }
     Remove(needRendering: boolean = true): void {
         if (!this.parent) return
         (this.parent as ControlParentClass).RemoveChild(this.index)
-
-        this.AdjustParentError(-(this.errorChild + (this.error ? 1 : 0)))
-        this.parent.CheckError()
-
-        if (needRendering) forceRendering()
+        if (needRendering) {
+            this.Root().CheckError()
+            forceRendering()
+        }
     }
-    Search(index: number): BaseClass | null {
+    Search(index: number): Base | null {
         if (this.index === index) return this
         return null
     }
     CheckError(): void {
-        const oldError = this.error
-        this.error = this.GetError()
-        this.AdjustParentError(this.error && !oldError ? 1 : (!this.error && oldError ? -1 : 0))
+        this.errorChild = 0
+        if ((this.error = this.GetError())) {
+            let node = this.parent
+            while (node) {
+                node.errorChild++
+                node = node.parent
+            }
+        }
     }
-    AdjustParentError(number: number): void {
-        if (!number) return
+    GetError(): string {
+        return this.error
+    }
+    GetExcelActionsError(): string {
         let node = this.parent
-        while (node) {
-            node.errorChild += number
+        while (node
+            && !(node instanceof ExcelNewExcel)
+            && !(node instanceof ExcelAttachToExcel)
+        ) {
             node = node.parent
         }
+        return node && (node instanceof ExcelNewExcel || node instanceof ExcelAttachToExcel) ? ''
+            : `Excel actions has to be inside a NewExcel or AttachToExcel action.`
+    }
+    GetProcessNameRequireError(): string {
+        return `The 'ProcessName' field must be filled.\nThe 'Name' or 'ClassName' or 'AutomationId', one of the field must be filled.`
+    }
+    GetSettingsRequireError(): string {
+        return `The 'Settings' property must be filled.`
     }
     GetMinWidth(): number | undefined {
         return this instanceof ConditionsSwitch || this instanceof ErrorHandlingTryCatch ? 400
@@ -133,1354 +309,201 @@ export class Base {
                 || this instanceof ListRowAdd || this instanceof ListRowInsert
                 || this instanceof ListRowUpdate || this instanceof ListRowDelete
                 || this instanceof ListRowClear || this instanceof ListRowMove
+                || this instanceof ExcelNewExcel || this instanceof ExcelAttachToExcel
+                || this instanceof ExcelSetExcelVisibility || this instanceof ExcelSetExcelInteractivity
+                || this instanceof ExcelSetDisplayAlerts || this instanceof ExcelSetFullScreenMode
+                || this instanceof ExcelCellActivateCell
                 ? 320
             : undefined
     }
 }
-export class ConditionsIf extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            leftOp: 'Value 1',
-            operator: 'Equal',
-            rightOp: 'Value 2',
-            type: 'String',
-            then: null,
-            else: null
-        }
-    }
-    AddActivity(which: string, where: number, control: BaseClass) {
-        super.AddActivity(which, where, control, this.data[which])
-    }
-    AddNewActivity(which: string | number | null, activity: BaseClass) {
-        this.data[which as string] = activity
-    }
-    RemoveChild(index: number): void {
-        if (this.data.then?.index === index) this.data.then = null
-        else if (this.data.else?.index === index) this.data.else = null
-    }
-    Search(index: number): BaseClass | null {
-        return super.Search(index) ?? this.data.then?.Search(index)
-            ?? this.data.else?.Search(index)
-    }
-}
-export class ConditionsSwitch extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            expression: '"value"',
-            default: null,
-            cases: []
-        }
-    }
-    AddNewCase(value: string) {
-        this.data.cases.push({value: value, activity: null})
-        this.data.cases = Array.from(this.data.cases)
-    }
-    UpdateCaseValue(index: number, value: string) {
-        this.data.cases[index].value = value
-    }
-    AddActivity(which: number, where: number, control: BaseClass) {
-        const activity = !which ? this.data.default
-                    : this.data.cases[which - 1].activity
-        super.AddActivity(which, where, control, activity)
-    }
-    AddNewActivity(which: string | number | null, activity: BaseClass) {
-        if (!which) this.data.default = activity
-        else {
-            this.data.cases = this.data.cases.map((el: {value: string, activity: BaseClass | null}, index: number) => {
-                if (index === which as number - 1) el.activity = activity
-                return el
-            })
-        }
-    }
-    RemoveChild(index: number): void {
-        if (this.data.default?.index === index) this.data.default = null
-        else this.RemoveChildFromCases(index)
-    }
-    RemoveChildFromCases(index: number): void {
-        this.data.cases = this.data.cases.map((el: {value: string, activity: BaseClass | null}) => {
-            el.activity && el.activity.index === index && (el.activity = null)
-            return el
-        })
-    }
-    Search(index: number): BaseClass | null {
-        return super.Search(index) ?? this.data.default?.Search(index)
-            ?? this.SearchFromCases(index)
-    }
-    SearchFromCases(index: number) {
-        for (let i = 0; i < this.data.cases.length; i++) {
-            let control = this.data.cases[i].activity
-            if (control && (control = control.Search(index))) return control
-        }
-        return null
-    }
-}
-export class ErrorHandlingTryCatch extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            try: null,
-            catches: [],
-            finally: null
-        }
-    }
-    GetError(): string {
-        return this.data.finally || this.data.catches.length ? ''
-            : `Catch or Finally excepted for TryCatch activity '${this.title}'.`
-    }
-    AddNewCatch(exception: string) {
-        this.data.catches.push({exception: exception, name: 'exception', activity: null})
-        this.data.catches = Array.from(this.data.catches)
-    }
-    UpdateExceptionName(index: number, name: string) {
-        this.data.catches[index].name = name
-    }
-    AddActivity(which: number, where: number, control: BaseClass) {
-        const activity = !which ? this.data.try
-                    : which === this.data.catches.length + 1 ? this.data.finally
-                    : this.data.catches[which - 1].activity
-        super.AddActivity(which, where, control, activity)
-    }
-    AddNewActivity(which: string | number | null, activity: BaseClass) {
-        if (!which) this.data.try = activity
-        else if (which === this.data.catches.length + 1) this.data.finally = activity
-        else {
-            this.data.catches = this.data.catches.map((el: {exception: string, name: string, activity: BaseClass | null}, index: number) => {
-                if (index === which as number - 1) el.activity = activity
-                return el
-            })
-        }
-    }
-    RemoveChild(index: number): void {
-        if (this.data.try?.index === index) this.data.try = null
-        else if (this.data.finally?.index === index) this.data.finally = null
-        else this.RemoveChildFromCatches(index)
-    }
-    RemoveChildFromCatches(index: number): void {
-        this.data.catches = this.data.catches.map((el: {exception: string, name: string, activity: BaseClass | null}) => {
-            el.activity && el.activity.index === index && (el.activity = null)
-            return el
-        })
-    }
-    Search(index: number): BaseClass | null {
-        return super.Search(index) ?? this.data.try?.Search(index)
-            ?? this.data.finally?.Search(index) ?? this.SearchFromCatches(index)
-    }
-    SearchFromCatches(index: number) {
-        for (let i = 0; i < this.data.catches.length; i++) {
-            let control = this.data.catches[i].activity
-            if (control && (control = control.Search(index))) return control
-        }
-        return null
-    }
-}
-export class ErrorHandlingRethrow extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = false
-    }
-    GetError(): string {
-        let node = this.parent, error = true
-        while (node && !(node instanceof ErrorHandlingTryCatch)) {
-            node = node.parent
-        }
-        if (node) {
-            for (let i = 0; i < node.data.catches.length; i++) {
-                if (node.data.catches[i].activity?.Search(this.index)) {
-                    error = false
-                    break
-                }
-            }
-        }
-        return !error ? ''
-            : `Rethrow activity '${this.title}' must be the child of a Catch handler of a TryCatch activity.`
-    }
-}
-export class ErrorHandlingThrow extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            exception: ''
-        }
-    }
-    GetError(): string {
-        return `Value for a required activity argument 'Exception' was not supplied.`
-    }
-}
-export class LoopsWhile extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            leftOp: 'Value 1',
-            operator: 'Equal',
-            rightOp: 'Value 2',
-            type: 'String',
-            body: null
-        }
-    }
-    AddActivity(which: null, where: number, control: BaseClass) {
-        super.AddActivity(which, where, control, this.data.body)
-    }
-    AddNewActivity(which: string | number | null, activity: BaseClass) {
-        this.data.body = activity
-    }
-    RemoveChild(index: number): void {
-        if (this.data.body?.index === index) this.data.body = null
-    }
-    Search(index: number): BaseClass | null {
-        return super.Search(index) ?? this.data.body?.Search(index)
-    }
-}
-export class LoopsDoWhile extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            body: null,
-            leftOp: 'Value 1',
-            operator: 'Equal',
-            rightOp: 'Value 2',
-            type: 'String'
-        }
-    }
-    AddActivity(which: null, where: number, control: BaseClass) {
-        super.AddActivity(which, where, control, this.data.body)
-    }
-    AddNewActivity(which: string | number | null, activity: BaseClass) {
-        this.data.body = activity
-    }
-    RemoveChild(index: number): void {
-        if (this.data.body?.index === index) this.data.body = null
-    }
-    Search(index: number): BaseClass | null {
-        return super.Search(index) ?? this.data.body?.Search(index)
-    }
-}
-export class LoopsFor extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            x: 1,
-            y: 3,
-            step: 1,
-            body: null
-        }
-    }
-    AddActivity(which: null, where: number, control: BaseClass) {
-        super.AddActivity(which, where, control, this.data.body)
-    }
-    AddNewActivity(which: string | number | null, activity: BaseClass) {
-        this.data.body = activity
-    }
-    RemoveChild(index: number): void {
-        if (this.data.body?.index === index) this.data.body = null
-    }
-    Search(index: number): BaseClass | null {
-        return super.Search(index) ?? this.data.body?.Search(index)
-    }
-}
-export class LoopsForEach extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            x: '',
-            column: 0,
-            fieldSeparator: 'Tab',
-            textQualifier: '',
-            lineBreak: 'CrLf',
-            startRow: 1,
-            body: null
-        }
-    }
-    AddActivity(which: null, where: number, control: BaseClass) {
-        super.AddActivity(which, where, control, this.data.body)
-    }
-    AddNewActivity(which: string | number | null, activity: BaseClass) {
-        this.data.body = activity
-    }
-    RemoveChild(index: number): void {
-        if (this.data.body?.index === index) this.data.body = null
-    }
-    Search(index: number): BaseClass | null {
-        return super.Search(index) ?? this.data.body?.Search(index)
-    }
-}
-export class LoopsFlow extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            activities: []
-        }
-    }
-    AddActivity(which: number, where: null, control: BaseClass) {
-        super.AddActivity(which, where, control)
-    }
-    AddNewActivity(which: string | number | null, activity: BaseClass) {
-        this.data.activities.splice(which, 0, activity)
-        this.data.activities = Array.from(this.data.activities)
-    }
-    RemoveChild(index: number): void {
-        this.data.activities = this.data.activities.filter((el: BaseClass) => {
-            return el.index !== index
-        })
-    }
-    Search(index: number): BaseClass | null {
-        return super.Search(index) ?? this.SearchFromActivities(index)
-    }
-    SearchFromActivities(index: number): BaseClass | null {
-        for (let i = 0; i < this.data.activities.length; i++) {
-            let control = this.data.activities[i]
-            if ((control = control.Search(index))) return control
-        }
-        return null
-    }
-}
-export class LoopsLabel extends Base {
-    GetError(): string {
-        let node = this.parent
-        while (node && !(node instanceof LoopsFlow)) {
-            node = node.parent
-        }
-        return node ? ''
-            : `GotoLabel has to be inside a Flow action.`
-    }
-}
-export class LoopsGoTo extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            label: null
-        }
-    }
-    GetError(): string {
-        let node = this.parent
-        while (node && !(node instanceof LoopsFlow)) {
-            node = node.parent
-        }
-        return node ? ''
-            : `GoTo has to be inside a Flow action.`
-    }
-}
-export class LoopsEndLoop extends Base {
-    GetError(): string {
-        let node = this.parent
-        while (node && !(node instanceof LoopsWhile) && !(node instanceof LoopsDoWhile)
-            && !(node instanceof LoopsFor) && !(node instanceof LoopsForEach)
-            && !(node instanceof FileGetFiles)
-        ) {
-            node = node.parent
-        }
-        return node ? ''
-            : `EndLoop has to be inside a Loop (While, DoWhile, For, ForEach, GetFiles) action.`
-    }
-}
-export class LoopsContinueLoop extends Base {
-    GetError(): string {
-        let node = this.parent
-        while (node && !(node instanceof LoopsWhile) && !(node instanceof LoopsDoWhile)
-            && !(node instanceof LoopsFor) && !(node instanceof LoopsForEach)
-            && !(node instanceof FileGetFiles)
-        ) {
-            node = node.parent
-        }
-        return node ? ''
-            : `ContinueLoop has to be inside a Loop (While, DoWhile, For, ForEach, GetFiles) action.`
-    }
-}
-export class OtherAssign extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            to: '',
-            expression: ''
-        }
-    }
-}
-export class OtherSequence extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            activities: []
-        }
-    }
-    AddActivity(which: number, where: null, control: BaseClass) {
-        super.AddActivity(which, where, control)
-    }
-    AddNewActivity(which: string | number | null, activity: BaseClass) {
-        this.data.activities.splice(which, 0, activity)
-        this.data.activities = Array.from(this.data.activities)
-    }
-    RemoveChild(index: number): void {
-        this.data.activities = this.data.activities.filter((el: BaseClass) => {
-            return el.index !== index
-        })
-    }
-    Search(index: number): BaseClass | null {
-        return super.Search(index) ?? this.SearchFromActivities(index)
-    }
-    SearchFromActivities(index: number): BaseClass | null {
-        for (let i = 0; i < this.data.activities.length; i++) {
-            let control = this.data.activities[i]
-            if ((control = control.Search(index))) return control
-        }
-        return null
-    }
-}
-export class OtherWait extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            hours: 0,
-            minutes: 0,
-            seconds: 0,
-            milliseconds: 0
-        }
-    }
-}
-export class ProcessesStartProcess extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            filename: '',
-            argument: ''
-        }
-    }
-    GetError(): string {
-        return this.data.filename ? ''
-                : `The 'FileName' field must be filled.`
-    }
-}
-export class ProcessesCloseProcess extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            processName: ''
-        }
-    }
-    GetError(): string {
-        return this.data.processName ? ''
-            : `The 'ProcessName' field must be filled.`
-    }
-}
-export class WindowsAttachWindow extends Base {
-    constructor(index: number) {
-        super(index)
 
-        const activity = newControl(OtherSequence.name)
-        activity.title = 'Do'
-        activity.parent = this
-        this.data = {
-            activity: activity
-        }
-    }
-    AddActivity(which: null, where: null, control: BaseClass) {
-        super.AddActivity(which, where, control)
-    }
-    AddNewActivity(which: string | number | null, activity: BaseClass) {
-        this.data.activity = activity
-    }
-    RemoveChild(index: number): void {
-        if (this.data.activity?.index === index) this.data.activity = null
-    }
-    Search(index: number): BaseClass | null {
-        return super.Search(index) ?? this.data.activity?.Search(index)
-    }
-}
-export class WindowsGetActiveWindow extends Base {
-    constructor(index: number) {
-        super(index)
-
-        const activity = newControl(OtherSequence.name)
-        activity.title = 'Do'
-        activity.parent = this
-        this.data = {
-            activity: activity
-        }
-    }
-    AddActivity(which: null, where: null, control: BaseClass) {
-        super.AddActivity(which, where, control)
-    }
-    AddNewActivity(which: string | number | null, activity: BaseClass) {
-        this.data.activity = activity
-    }
-    RemoveChild(index: number): void {
-        if (this.data.activity?.index === index) this.data.activity = null
-    }
-    Search(index: number): BaseClass | null {
-        return super.Search(index) ?? this.data.activity?.Search(index)
-    }
-}
-export class WindowsCloseWindow extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {}
-    }
-}
-export class WindowsHideWindow extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {}
-    }
-}
-export class WindowsShowWindow extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {}
-    }
-}
-export class WindowsMaximizeWindow extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {}
-    }
-}
-export class WindowsMinimizeWindow extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {}
-    }
-}
-export class WindowsRestoreWindow extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {}
-    }
-}
-export class WindowsResizeWindow extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            width: 0,
-            height: 0
-        }
-    }
-}
-export class WindowsMoveWindow extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            x: 0,
-            y: 0
-        }
-    }
-}
-export class TextSendText extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            text: ''
-        }
-    }
-}
-export class ImageTakeScreenshot extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'FilePath' property must be filled.`
-    }
-}
-export class ControlsInvoke extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'ProcessName' field must be filled.\nThe 'Name' or 'ClassName' or 'AutomationId', one of the field must be filled.`
-    }
-}
-export class ControlsSetValue extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            value: ''
-        }
-    }
-    GetError(): string {
-        return `The 'ProcessName' field must be filled.\nThe 'Name' or 'ClassName' or 'AutomationId', one of the field must be filled.`
-    }
-}
-export class ControlsGetValue extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            variableType: 'User',
-            variable: ''
-        }
-    }
-    GetError(): string {
-        return `The 'ProcessName' field must be filled.\nThe 'Name' or 'ClassName' or 'AutomationId', one of the field must be filled.`
-    }
-}
-export class ControlsSelectionState extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'ProcessName' field must be filled.\nThe 'Name' or 'ClassName' or 'AutomationId', one of the field must be filled.`
-    }
-}
-export class ControlsExpandCollapse extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'Set Expand or Collpase'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'ProcessName' field must be filled.\nThe 'Name' or 'ClassName' or 'AutomationId', one of the field must be filled.`
-    }
-}
-export class ControlsSetFocus extends Base {
-}
-export class MouseClick extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'ProcessName' field must be filled.\nThe 'Name' or 'ClassName' or 'AutomationId', one of the field must be filled.`
-    }
-}
-export class MouseDoubleClick extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'ProcessName' field must be filled.\nThe 'Name' or 'ClassName' or 'AutomationId', one of the field must be filled.`
-    }
-}
-export class MouseMouseMove extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'ProcessName' field must be filled.\nThe 'Name' or 'ClassName' or 'AutomationId', one of the field must be filled.`
-    }
-}
-export class MouseMouseKey extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            key: 'Left',
-            status: 'Down'
-        }
-    }
-    GetError(): string {
-        return `The 'ProcessName' field must be filled.\nThe 'Name' or 'ClassName' or 'AutomationId', one of the field must be filled.`
-    }
-}
-export class OCRSearchTextAndClick extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            text: '',
-            language: 'eng',
-            caseSensitive: false
-        }
-    }
-    GetError(): string {
-        return `The 'ProcessName' field must be filled.\nThe 'Name' or 'ClassName' or 'AutomationId', one of the field must be filled.`
-    }
-}
-export class OCRSearchTextAndHover extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            text: '',
-            language: 'eng',
-            caseSensitive: false
-        }
-    }
-    GetError(): string {
-        return `The 'ProcessName' field must be filled.\nThe 'Name' or 'ClassName' or 'AutomationId', one of the field must be filled.`
-    }
-}
-export class OCRRecognizeAndGetText extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            text: '',
-            language: 'eng',
-            caseSensitive: false
-        }
-    }
-    GetError(): string {
-        return `The 'ProcessName' field must be filled.\nThe 'Name' or 'ClassName' or 'AutomationId', one of the field must be filled.`
-    }
-}
-export class OCRWaitForText extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            text: '',
-            language: 'eng',
-            caseSensitive: false
-        }
-    }
-    GetError(): string {
-        return `The 'ProcessName' field must be filled.\nThe 'Name' or 'ClassName' or 'AutomationId', one of the field must be filled.`
-    }
-}
-export class VariablesSetVariable extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            variable: '',
-            value: ''
-        }
-    }
-}
-export class KeyboardKeyEvent extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            key: 'None',
-            status: 'Down'
-        }
-    }
-}
-export class KeyboardPressKey extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            keys: '',
-            conbination: false
-        }
-    }
-}
-export class ClipboardSetClipboard extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            value: ''
-        }
-    }
-}
-export class ClipboardGetClipboard extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            variableType: 'User',
-            variable: ''
-        }
-    }
-}
-export class ClipboardClearClipboard extends Base {
-}
-export class FileWriteFile extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            path: '',
-            text: ''
-        }
-    }
-}
-export class FileAppendFile extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            path: '',
-            text: ''
-        }
-    }
-}
-export class FileDeleteFile extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            path: ''
-        }
-    }
-}
-export class FileCopyFile extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            source: '',
-            destination: ''
-        }
-    }
-}
-export class FileMoveFile extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            source: '',
-            destination: ''
-        }
-    }
-}
-export class FileFileExists extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            path: ''
-        }
-    }
-}
-export class FileDownloadFile extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            url: '',
-            path: ''
-        }
-    }
-}
-export class FileReadFile extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            path: ''
-        }
-    }
-}
-export class FileOpenFile extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            path: ''
-        }
-    }
-}
-export class FileRenameFile extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            path: '',
-            newName: '',
-        }
-    }
-}
-export class FileTouchFile extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            path: ''
-        }
-    }
-}
-export class FileGetFiles extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            name: '',
-            body: null
-        }
-    }
-    AddActivity(which: null, where: number, control: BaseClass) {
-        super.AddActivity(which, where, control, this.data.body)
-    }
-    AddNewActivity(which: string | number | null, activity: BaseClass) {
-        this.data.body = activity
-    }
-    RemoveChild(index: number): void {
-        if (this.data.body?.index === index) this.data.body = null
-    }
-    Search(index: number): BaseClass | null {
-        return super.Search(index) ?? this.data.body?.Search(index)
-    }
-}
-export class FileArchiveCompress extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            path: ''
-        }
-    }
-}
-export class FileArchiveExtract extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            source: '',
-            destination: ''
-        }
-    }
-}
-export class FileWaitForFile extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            path: '',
-            wait: 10000,
-            throwException: true
-        }
-    }
-}
-export class FileCreateShortcut extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            source: '',
-            destination: ''
-        }
-    }
-}
-export class FileEmptyRecycleBin extends Base {
-}
-export class FolderCopyFolder extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            source: '',
-            destination: ''
-        }
-    }
-}
-export class FolderCreateFolder extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            path: ''
-        }
-    }
-}
-export class FolderDeleteFolder extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            path: '',
-            recursive: true
-        }
-    }
-}
-export class FolderEmptyFolder extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            path: ''
-        }
-    }
-}
-export class FolderFolderExists extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            path: ''
-        }
-    }
-}
-export class FolderMoveFolder extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            source: '',
-            destination: ''
-        }
-    }
-}
-export class FolderOpenFolder extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            path: ''
-        }
-    }
-}
-export class FolderRenameFolder extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            path: '',
-            newName: '',
-        }
-    }
-}
-export class FolderTouchFolder extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            path: ''
-        }
-    }
-}
-export class FolderGetFolders extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            name: '',
-            body: null
-        }
-    }
-    AddActivity(which: null, where: number, control: BaseClass) {
-        super.AddActivity(which, where, control, this.data.body)
-    }
-    AddNewActivity(which: string | number | null, activity: BaseClass) {
-        this.data.body = activity
-    }
-    RemoveChild(index: number): void {
-        if (this.data.body?.index === index) this.data.body = null
-    }
-    Search(index: number): BaseClass | null {
-        return super.Search(index) ?? this.data.body?.Search(index)
-    }
-}
-export class FolderWaitForFolder extends Base {
-    constructor(index: number) {
-        super(index)
-        this.data = {
-            path: '',
-            wait: 10000,
-            throwException: true
-        }
-    }
-}
-export class ListCreate extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Create'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListUpdate extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Update'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListDelete extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Delete'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListClear extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Clear'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListSetValue extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Set Value'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListExists extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Exists'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListDuplicate extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Duplicate'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListMerge extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Merge'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListRename extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Rename'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListReverse extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Reverse'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListShuffle extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Shuffle'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListSort extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Sort'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListSubtract extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Subtract'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListDistinct extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Distinct'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListSave extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Save'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListGetInfo extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Get Info'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListColumnCreate extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Create Column'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListColumnDelete extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Delete Column'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListColumnDuplicate extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Duplicate Column'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListColumnClear extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Clear Column'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListColumnExists extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Column Exists'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListColumnMove extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Move Column'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListColumnRename extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Rename Column'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListRowAdd extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Add Row'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListRowInsert extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Insert Row'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListRowUpdate extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Update Row'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListRowDelete extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Delete Row'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListRowClear extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Clear Row'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-export class ListRowMove extends Base {
-    constructor(index: number) {
-        super(index)
-        this.title = 'List Variable Move Row'
-        this.data = {}
-    }
-    GetError(): string {
-        return `The 'Settings' property must be filled.`
-    }
-}
-
-const ControlTypes = {
-    ConditionsIf, ConditionsSwitch, ErrorHandlingTryCatch, ErrorHandlingRethrow,
-    ErrorHandlingThrow, LoopsWhile, LoopsDoWhile, LoopsFor, LoopsForEach, LoopsFlow,
-    LoopsLabel, LoopsGoTo, LoopsEndLoop, LoopsContinueLoop, OtherAssign,OtherSequence,
-    OtherWait, ProcessesStartProcess, ProcessesCloseProcess, WindowsAttachWindow,
-    WindowsGetActiveWindow, WindowsCloseWindow, WindowsHideWindow, WindowsShowWindow,
-    WindowsMaximizeWindow, WindowsMinimizeWindow, WindowsRestoreWindow, WindowsResizeWindow,
-    WindowsMoveWindow, TextSendText, ImageTakeScreenshot, ControlsInvoke, ControlsSetValue,
-    ControlsGetValue, ControlsSelectionState, ControlsExpandCollapse, ControlsSetFocus,
-    MouseClick, MouseDoubleClick, MouseMouseMove, MouseMouseKey, OCRSearchTextAndClick,
-    OCRSearchTextAndHover, OCRRecognizeAndGetText, OCRWaitForText, VariablesSetVariable,
-    KeyboardKeyEvent, KeyboardPressKey, ClipboardSetClipboard, ClipboardGetClipboard,
-    ClipboardClearClipboard, FileWriteFile, FileAppendFile, FileDeleteFile, FileCopyFile,
-    FileMoveFile, FileFileExists, FileDownloadFile, FileReadFile, FileOpenFile, FileRenameFile,
-    FileTouchFile, FileGetFiles, FileArchiveCompress, FileArchiveExtract, FileWaitForFile,
-    FileCreateShortcut, FileEmptyRecycleBin, FolderCopyFolder, FolderCreateFolder,
-    FolderDeleteFolder, FolderEmptyFolder, FolderFolderExists, FolderMoveFolder, FolderOpenFolder,
-    FolderRenameFolder, FolderTouchFolder, FolderGetFolders, FolderWaitForFolder, ListCreate,
-    ListUpdate, ListDelete, ListClear, ListSetValue, ListExists, ListDuplicate, ListMerge,
-    ListRename, ListReverse, ListShuffle, ListSort, ListSubtract, ListDistinct, ListSave,
-    ListGetInfo, ListColumnCreate, ListColumnDelete, ListColumnDuplicate, ListColumnClear,
-    ListColumnExists, ListColumnMove, ListColumnRename, ListRowAdd, ListRowInsert, ListRowUpdate,
-    ListRowDelete, ListRowClear, ListRowMove,
-}
-
-export type ControlClass = ConditionsIf | ConditionsSwitch | ErrorHandlingTryCatch
-        | ErrorHandlingRethrow | ErrorHandlingThrow | LoopsWhile | LoopsDoWhile
-        | LoopsFor | LoopsForEach | LoopsFlow | LoopsLabel | LoopsGoTo | LoopsEndLoop
-        | LoopsContinueLoop | OtherAssign | OtherSequence | OtherWait | ProcessesStartProcess
-        | ProcessesCloseProcess | WindowsAttachWindow | WindowsGetActiveWindow
-        | WindowsCloseWindow | WindowsHideWindow | WindowsShowWindow | WindowsMaximizeWindow
-        | WindowsMinimizeWindow | WindowsRestoreWindow | WindowsResizeWindow | WindowsMoveWindow
-        | TextSendText | ImageTakeScreenshot | ControlsInvoke | ControlsSetValue | ControlsGetValue
-        | ControlsSelectionState | ControlsExpandCollapse | ControlsSetFocus | MouseClick
-        | MouseDoubleClick | MouseMouseMove | MouseMouseKey | OCRSearchTextAndClick
-        | OCRSearchTextAndHover | OCRRecognizeAndGetText | OCRWaitForText | VariablesSetVariable
-        | KeyboardKeyEvent | KeyboardPressKey | ClipboardSetClipboard | ClipboardGetClipboard
-        | ClipboardClearClipboard | FileWriteFile | FileAppendFile | FileDeleteFile | FileCopyFile
-        | FileMoveFile | FileFileExists | FileDownloadFile | FileReadFile | FileOpenFile
-        | FileRenameFile | FileTouchFile | FileGetFiles | FileArchiveCompress | FileArchiveExtract
-        | FileWaitForFile | FileCreateShortcut | FileEmptyRecycleBin | FolderCopyFolder
-        | FolderCreateFolder | FolderDeleteFolder | FolderEmptyFolder | FolderFolderExists
-        | FolderMoveFolder | FolderOpenFolder | FolderRenameFolder | FolderTouchFolder
-        | FolderGetFolders | FolderWaitForFolder | ListCreate | ListUpdate | ListDelete | ListClear
-        | ListSetValue | ListExists | ListDuplicate | ListMerge | ListRename | ListReverse | ListShuffle
-        | ListSort | ListSubtract | ListDistinct | ListSave | ListGetInfo | ListColumnCreate
-        | ListColumnDelete | ListColumnDuplicate | ListColumnClear | ListColumnExists | ListColumnMove
-        | ListColumnRename | ListRowAdd | ListRowInsert | ListRowUpdate | ListRowDelete | ListRowClear
-        | ListRowMove
-
-export type ControlParentClass = ConditionsIf | ConditionsSwitch | ErrorHandlingTryCatch | LoopsWhile
-        | LoopsDoWhile | LoopsFor | LoopsForEach | LoopsFlow | OtherSequence | WindowsAttachWindow
-        | WindowsGetActiveWindow | FileGetFiles | FolderGetFolders
-
-export const newControl = (type: string): BaseClass => {
+const newControl = (type: string): Base => {
     generateControlIndex()
     const index = store.getState().control.index,
         control = new ControlTypes[type as keyof typeof ControlTypes](index)
     return control
 }
 
-export default ControlTypes
+const ControlTypes = {
+    ConditionsIf, ConditionsSwitch,
+    ErrorHandlingTryCatch, ErrorHandlingRethrow, ErrorHandlingThrow,
+    LoopsWhile, LoopsDoWhile, LoopsFor, LoopsForEach, LoopsFlow, LoopsLabel,
+        LoopsGoTo, LoopsEndLoop, LoopsContinueLoop,
+    OtherAssign, OtherSequence, OtherWait,
+    ProcessesStartProcess, ProcessesCloseProcess,
+    WindowsAttachWindow, WindowsGetActiveWindow, WindowsCloseWindow,
+        WindowsHideWindow, WindowsShowWindow, WindowsMaximizeWindow,
+        WindowsMinimizeWindow, WindowsRestoreWindow, WindowsResizeWindow,
+        WindowsMoveWindow,
+    TextSendText,
+    ImageTakeScreenshot,
+    ControlsInvoke, ControlsSetValue, ControlsGetValue, ControlsSelectionState,
+        ControlsExpandCollapse, ControlsSetFocus,
+    MouseClick, MouseDoubleClick, MouseMouseMove, MouseMouseKey,
+    OCRSearchTextAndClick, OCRSearchTextAndHover, OCRRecognizeAndGetText,
+        OCRWaitForText,
+    VariablesSetVariable,
+    KeyboardKeyEvent, KeyboardPressKey,
+    ClipboardSetClipboard, ClipboardGetClipboard, ClipboardClearClipboard,
+    FileWriteFile, FileAppendFile, FileDeleteFile, FileCopyFile, FileMoveFile,
+        FileFileExists, FileDownloadFile, FileReadFile, FileOpenFile,
+        FileRenameFile, FileTouchFile, FileGetFiles, FileArchiveCompress,
+        FileArchiveExtract, FileWaitForFile, FileCreateShortcut,
+        FileEmptyRecycleBin,
+    FolderCopyFolder, FolderCreateFolder, FolderDeleteFolder, FolderEmptyFolder,
+        FolderFolderExists, FolderMoveFolder, FolderOpenFolder,
+        FolderRenameFolder, FolderTouchFolder, FolderGetFolders,
+        FolderWaitForFolder,
+    ListCreate, ListUpdate, ListDelete, ListClear, ListSetValue, ListExists,
+        ListDuplicate, ListMerge, ListRename, ListReverse, ListShuffle,
+        ListSort, ListSubtract, ListDistinct, ListSave, ListGetInfo,
+        ListColumnCreate, ListColumnDelete, ListColumnDuplicate, ListColumnClear,
+        ListColumnExists, ListColumnMove, ListColumnRename, ListRowAdd,
+        ListRowInsert, ListRowUpdate, ListRowDelete, ListRowClear, ListRowMove,
+    ExcelNewExcel, ExcelAttachToExcel, ExcelQuitExcel, ExcelSetExcelVisibility,
+        ExcelSetExcelInteractivity, ExcelSetDisplayAlerts,
+        ExcelSetFullScreenMode,
+    ExcelCellActivateCell, ExcelCellSelectAddress, ExcelCellSelectAllCells,
+        ExcelCellSetCellValue, ExcelCellGetCellValue, ExcelCellClearCell,
+        ExcelCellDeleteCell, ExcelCellInsertCell, ExcelCellCopyCell,
+        ExcelCellCutCell, ExcelCellMergeCells, ExcelCellUnmergeCells,
+        ExcelCellPasteToCell,
+    ExcelRowSelectRow, ExcelRowSetRowValue, ExcelRowClearRow, ExcelRowDeleteRow,
+        ExcelRowInsertRow, ExcelRowCopyRow, ExcelRowCutRow, ExcelRowMergeRows,
+        ExcelRowUnmergeRows,
+    ExcelColumnSelectColumn, ExcelColumnSetColumnValue, ExcelColumnClearColumn,
+        ExcelColumnDeleteColumn, ExcelColumnInsertColumn, ExcelColumnCopyColumn,
+        ExcelColumnCutColumn, ExcelColumnMergeColumns, ExcelColumnUnmergeColumns,
+    ExcelSheetActivateSheet, ExcelSheetSelectAllSheets, ExcelSheetSelectSheet,
+        ExcelSheetCreateSheet, ExcelSheetDeleteSheet, ExcelSheetHideSheet,
+        ExcelSheetShowSheet, ExcelSheetCopySheet, ExcelSheetMoveSheet,
+        ExcelSheetRenameSheet, ExcelSheetProtectSheet, ExcelSheetUnprotectSheet,
+        ExcelSheetSetPageOrientation,
+    ExcelWorkbookActivateWorkbook, ExcelWorkbookOpenWorkbook,
+        ExcelWorkbookCloseWorkbook, ExcelWorkbookCloseWorkbooks,
+        ExcelWorkbookCreateWorkbook, ExcelWorkbookSaveWorkbook,
+        ExcelWorkbookSaveAsWorkbook, ExcelWorkbookSaveCopyAsWorkbook,
+        ExcelWorkbookProtectWorkbook, ExcelWorkbookUnprotectWorkbook,
+        ExcelWorkbookPrintWorkbook, ExcelWorkbookZoomWorkbook,
+        ExcelWorkbookFreezeWorkbookPanes, ExcelWorkbookUnfreezeWorkbookPanes,
+        ExcelWorkbookGetInfoWorkbook,
+    ExcelMacrosRunMacro,
+    WebMacroOpenBrowser, WebMacroLaunchNewInstance, WebMacroCheckedElement,
+        WebMacroClickElement, WebMacroCopyLink, WebMacroCopyValue,
+        WebMacroDownloadFile, WebMacroExtractData, WebMacroInjectJSScript,
+        WebMacroRespondToJSDialog, WebMacroPopulateField, WebMacroPrintPage,
+        WebMacroSavePageSource, WebMacroNavigateToURL, WebMacroCreateTab,
+        WebMacroTakeScreenshot, WebMacroUploadFile, WebMacroSetProxy,
+    WebBrowserNewTab, WebBrowserChangeTab, WebBrowserCloseTab,
+        WebBrowserNavigateToURL, WebBrowserClickElement, WebBrowserCheckElement,
+        WebBrowserPopulateField, WebBrowserDownloadFile, WebBrowserExtractData,
+        WebBrowserTakeScreenshot, WebBrowserFocusElement,
+        WebBrowserElementExists, WebBrowserExtractTable, WebBrowserSelectElement,
+        WebBrowserSavePageSource, WebBrowserPrintPage, WebBrowserSetProxy,
+        WebBrowserWaitElement, WebBrowserWaitAttributeChange, WebBrowserGoBack,
+        WebBrowserGoForward, WebBrowserReloadPage, WebBrowserSelectText,
+        WebBrowserCopy, WebBrowserCut, WebBrowserPaste
+}
+
+type ControlClass = ConditionsIf | ConditionsSwitch
+    | ErrorHandlingTryCatch | ErrorHandlingRethrow | ErrorHandlingThrow
+    | LoopsWhile | LoopsDoWhile | LoopsFor | LoopsForEach | LoopsFlow
+        | LoopsLabel | LoopsGoTo | LoopsEndLoop | LoopsContinueLoop
+    | OtherAssign | OtherSequence | OtherWait
+    | ProcessesStartProcess | ProcessesCloseProcess
+    | WindowsAttachWindow | WindowsGetActiveWindow | WindowsCloseWindow
+        | WindowsHideWindow | WindowsShowWindow | WindowsMaximizeWindow
+        | WindowsMinimizeWindow | WindowsRestoreWindow
+        | WindowsResizeWindow | WindowsMoveWindow
+    | TextSendText
+    | ImageTakeScreenshot
+    | ControlsInvoke | ControlsSetValue | ControlsGetValue
+        | ControlsSelectionState | ControlsExpandCollapse
+        | ControlsSetFocus
+    | MouseClick | MouseDoubleClick | MouseMouseMove | MouseMouseKey
+    | OCRSearchTextAndClick | OCRSearchTextAndHover
+        | OCRRecognizeAndGetText | OCRWaitForText
+    | VariablesSetVariable
+    | KeyboardKeyEvent | KeyboardPressKey
+    | ClipboardSetClipboard | ClipboardGetClipboard
+        | ClipboardClearClipboard
+    | FileWriteFile | FileAppendFile | FileDeleteFile | FileCopyFile
+        | FileMoveFile | FileFileExists | FileDownloadFile | FileReadFile
+        | FileOpenFile | FileRenameFile | FileTouchFile | FileGetFiles
+        | FileArchiveCompress | FileArchiveExtract | FileWaitForFile
+        | FileCreateShortcut | FileEmptyRecycleBin
+    | FolderCopyFolder | FolderCreateFolder | FolderDeleteFolder
+        | FolderEmptyFolder | FolderFolderExists | FolderMoveFolder
+        | FolderOpenFolder | FolderRenameFolder | FolderTouchFolder
+        | FolderGetFolders | FolderWaitForFolder
+    | ListCreate | ListUpdate | ListDelete | ListClear | ListSetValue
+        | ListExists | ListDuplicate | ListMerge | ListRename | ListReverse
+        | ListShuffle | ListSort | ListSubtract | ListDistinct | ListSave
+        | ListGetInfo | ListColumnCreate | ListColumnDelete
+        | ListColumnDuplicate | ListColumnClear | ListColumnExists
+        | ListColumnMove | ListColumnRename | ListRowAdd | ListRowInsert
+        | ListRowUpdate | ListRowDelete | ListRowClear | ListRowMove
+    | ExcelNewExcel | ExcelAttachToExcel | ExcelQuitExcel
+        | ExcelSetExcelVisibility | ExcelSetExcelInteractivity
+        | ExcelSetDisplayAlerts | ExcelSetFullScreenMode
+    | ExcelCellActivateCell | ExcelCellSelectAddress
+        | ExcelCellSelectAllCells | ExcelCellSetCellValue
+        | ExcelCellGetCellValue | ExcelCellClearCell | ExcelCellDeleteCell
+        | ExcelCellInsertCell | ExcelCellCopyCell | ExcelCellCutCell
+        | ExcelCellMergeCells | ExcelCellUnmergeCells | ExcelCellPasteToCell
+    | ExcelRowSelectRow | ExcelRowSetRowValue | ExcelRowClearRow
+        | ExcelRowDeleteRow | ExcelRowInsertRow | ExcelRowCopyRow
+        | ExcelRowCutRow | ExcelRowMergeRows | ExcelRowUnmergeRows
+    | ExcelColumnSelectColumn | ExcelColumnSetColumnValue
+        | ExcelColumnClearColumn | ExcelColumnDeleteColumn
+        | ExcelColumnInsertColumn | ExcelColumnCopyColumn
+        | ExcelColumnCutColumn | ExcelColumnMergeColumns
+        | ExcelColumnUnmergeColumns
+    | ExcelSheetActivateSheet | ExcelSheetSelectAllSheets
+        | ExcelSheetSelectSheet | ExcelSheetCreateSheet
+        | ExcelSheetDeleteSheet | ExcelSheetHideSheet | ExcelSheetShowSheet
+        | ExcelSheetCopySheet | ExcelSheetMoveSheet | ExcelSheetRenameSheet
+        | ExcelSheetProtectSheet | ExcelSheetUnprotectSheet
+        | ExcelSheetSetPageOrientation
+    | ExcelWorkbookActivateWorkbook | ExcelWorkbookOpenWorkbook
+        | ExcelWorkbookCloseWorkbook | ExcelWorkbookCloseWorkbooks
+        | ExcelWorkbookCreateWorkbook | ExcelWorkbookSaveWorkbook
+        | ExcelWorkbookSaveAsWorkbook | ExcelWorkbookSaveCopyAsWorkbook
+        | ExcelWorkbookProtectWorkbook | ExcelWorkbookUnprotectWorkbook
+        | ExcelWorkbookPrintWorkbook | ExcelWorkbookZoomWorkbook
+        | ExcelWorkbookFreezeWorkbookPanes
+        | ExcelWorkbookUnfreezeWorkbookPanes | ExcelWorkbookGetInfoWorkbook
+    | ExcelMacrosRunMacro
+    | WebMacroOpenBrowser | WebMacroLaunchNewInstance
+        | WebMacroCheckedElement | WebMacroClickElement | WebMacroCopyLink
+        | WebMacroCopyValue | WebMacroDownloadFile | WebMacroExtractData
+        | WebMacroInjectJSScript | WebMacroRespondToJSDialog
+        | WebMacroPopulateField | WebMacroPrintPage | WebMacroSavePageSource
+        | WebMacroNavigateToURL | WebMacroCreateTab | WebMacroTakeScreenshot
+        | WebMacroUploadFile | WebMacroSetProxy
+    | WebBrowserNewTab | WebBrowserChangeTab | WebBrowserCloseTab
+        | WebBrowserNavigateToURL | WebBrowserClickElement
+        | WebBrowserCheckElement | WebBrowserPopulateField
+        | WebBrowserDownloadFile | WebBrowserExtractData
+        | WebBrowserTakeScreenshot | WebBrowserFocusElement
+        | WebBrowserElementExists | WebBrowserExtractTable
+        | WebBrowserSelectElement | WebBrowserSavePageSource
+        | WebBrowserPrintPage | WebBrowserSetProxy | WebBrowserWaitElement
+        | WebBrowserWaitAttributeChange | WebBrowserGoBack
+        | WebBrowserGoForward | WebBrowserReloadPage | WebBrowserSelectText
+        | WebBrowserCopy | WebBrowserCut | WebBrowserPaste
+
+type ControlParentClass = ConditionsIf | ConditionsSwitch
+    | ErrorHandlingTryCatch
+    | LoopsWhile | LoopsDoWhile | LoopsFor | LoopsForEach | LoopsFlow
+    | OtherSequence
+    | WindowsAttachWindow | WindowsGetActiveWindow
+    | FileGetFiles
+    | FolderGetFolders
+    | ExcelNewExcel | ExcelAttachToExcel
+
+export {
+    Base, newControl, ControlTypes,
+    type ControlClass, type ControlParentClass
+}

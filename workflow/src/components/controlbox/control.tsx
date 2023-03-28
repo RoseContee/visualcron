@@ -1,15 +1,14 @@
 import React, { FC, ReactElement } from 'react'
-import { ControlData } from '../../lib/control'
+import { ControlMenuItem } from '../../lib/data-types'
 import { CONTROLBOX } from '../../lib/constants'
 import { setDragStart, setDragEnd } from '../../lib/utils'
 
 interface Props {
-    type: string
+    type: string,
+    control: ControlMenuItem
 }
 
-const Control: FC<Props> = ({ type }: Props): ReactElement => {
-    const control = ControlData[type as keyof typeof ControlData]
-
+const Control: FC<Props> = ({ type, control }: Props): ReactElement => {
     const onDragStart = (e: React.DragEvent<HTMLParagraphElement>) => {
         setDragStart(e, CONTROLBOX, type)
     }

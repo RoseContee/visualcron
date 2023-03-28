@@ -1,9 +1,9 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import BlockArea from '../../components/block-area'
-import { BaseClass } from '../../../../../lib/control'
+import { Base } from '../../../../../lib/control'
 
 interface Props {
-    control: BaseClass
+    control: Base
 }
 
 const GetFolders: FC<Props> = ({ control }: Props): ReactElement => {
@@ -21,12 +21,12 @@ const GetFolders: FC<Props> = ({ control }: Props): ReactElement => {
         setBody(data.body)
     }
 
-    const onNameChange = (value: string) => {
-        control.UpdateValue('name', value)
+    const onValueChange = (which: string, value: string) => {
+        control.UpdateValue(which, value)
         resetLayout()
     }
 
-    const onAddActivity = (where: number, activity: BaseClass) => {
+    const onAddActivity = (where: number, activity: Base) => {
         control.AddActivity(null, where, activity)
     }
 
@@ -36,7 +36,7 @@ const GetFolders: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text me-1">Folder path variable name:</span>
                 <input className="form-control"
                     value={name}
-                    onChange={e => onNameChange(e.target.value)}
+                    onChange={e => onValueChange('name', e.target.value)}
                 />
                 <div className="input-group-text form-button px-1 ms-1">
                     Folder filter

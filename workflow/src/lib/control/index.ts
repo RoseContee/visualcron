@@ -1,55 +1,169 @@
-export { default as ControlData } from './data'
-export { default as ControlMenu } from './menu'
+export { default as ControlboxMenu } from './menu'
+export { If as ConditionsIf, Switch as ConditionsSwitch } from './conditions'
 export {
-    default as ControlTypes,
-    Base as BaseClass,
-    ConditionsIf as ConditionsIfClass, ConditionsSwitch as ConditionsSwitchClass,
-    ErrorHandlingTryCatch as ErrorHandlingTryCatchClass, ErrorHandlingRethrow as ErrorHandlingRethrowClass,
-    ErrorHandlingThrow as ErrorHandlingThrowClass, LoopsWhile as LoopsWhileClass,
-    LoopsDoWhile as LoopsDoWhileClass, LoopsFor as LoopsForClass, LoopsForEach as LoopsForEachClass,
-    LoopsFlow as LoopsFlowClass, LoopsLabel as LoopsLabelClass, LoopsGoTo as LoopsGoToClass,
-    LoopsEndLoop as LoopsEndLoopClass, LoopsContinueLoop as LoopsContinueLoopClass,
-    OtherAssign as OtherAssignClass, OtherSequence as OtherSequenceClass, OtherWait as OtherWaitClass,
-    ProcessesStartProcess as ProcessesStartProcessClass, ProcessesCloseProcess as ProcessesCloseProcessClass,
-    WindowsAttachWindow as WindowsAttachWindowClass, WindowsGetActiveWindow as WindowsGetActiveWindowClass,
-    WindowsCloseWindow as WindowsCloseWindowClass, WindowsHideWindow as WindowsHideWindowClass,
-    WindowsShowWindow as WindowsShowWindowClass, WindowsMaximizeWindow as WindowsMaximizeWindowClass,
-    WindowsMinimizeWindow as WindowsMinimizeWindowClass, WindowsRestoreWindow as WindowsRestoreWindowClass,
-    WindowsResizeWindow as WindowsResizeWindowClass, WindowsMoveWindow as WindowsMoveWindowClass,
-    TextSendText as TextSendTextClass, ImageTakeScreenshot as ImageTakeScreenshotClass,
-    ControlsInvoke as ControlsInvokeClass, ControlsSetValue as ControlsSetValueClass,
-    ControlsGetValue as ControlsGetValueClass, ControlsSelectionState as ControlsSelectionStateClass,
-    ControlsExpandCollapse as ControlsExpandCollapseClass, ControlsSetFocus as ControlsSetFocusClass,
-    MouseClick as MouseClickClass, MouseDoubleClick as MouseDoubleClickClass,
-    MouseMouseMove as MouseMouseMoveClass, MouseMouseKey as MouseMouseKeyClass,
-    OCRSearchTextAndClick as OCRSearchTextAndClickClass, OCRSearchTextAndHover as OCRSearchTextAndHoverClass,
-    OCRRecognizeAndGetText as OCRRecognizeAndGetTextClass, OCRWaitForText as OCRWaitForTextClass,
-    VariablesSetVariable as VariablesSetVariableClass, KeyboardKeyEvent as KeyboardKeyEventClass,
-    KeyboardPressKey as KeyboardPressKeyClass, ClipboardGetClipboard as ClipboardGetClipboardClass,
-    ClipboardSetClipboard as ClipboardSetClipboardClass, ClipboardClearClipboard as ClipboardClearClipboardClass,
-    FileWriteFile as FileWriteFileClass, FileAppendFile as FileAppendFileClass, FileDeleteFile as FileDeleteFileClass,
-    FileMoveFile as FileMoveFileClass, FileFileExists as FileFileExistsClass, FileDownloadFile as FileDownloadFileClass,
-    FileReadFile as FileReadFileClass, FileOpenFile as FileOpenFileClass, FileRenameFile as FileRenameFileClass,
-    FileTouchFile as FileTouchFileClass, FileGetFiles as FileGetFilesClass, FileArchiveCompress as FileArchiveCompressClass,
-    FileArchiveExtract as FileArchiveExtractClass, FileWaitForFile as FileWaitForFileClass,
-    FileCreateShortcut as FileCreateShortcutClass, FileEmptyRecycleBin as FileEmptyRecycleBinClass,
-    FolderCopyFolder as FolderCopyFolderClass, FolderCreateFolder as FolderCreateFolderClass,
-    FolderDeleteFolder as FolderDeleteFolderClass, FolderEmptyFolder as FolderEmptyFolderClass,
-    FolderFolderExists as FolderFolderExistsClass, FolderMoveFolder as FolderMoveFolderClass,
-    FolderOpenFolder as FolderOpenFolderClass, FolderRenameFolder as FolderRenameFolderClass,
-    FolderTouchFolder as FolderTouchFolderClass, FolderGetFolders as FolderGetFoldersClass,
-    FolderWaitForFolder as FolderWaitForFolderClass, ListCreate as ListCreateClass, ListUpdate as ListUpdateClass,
-    ListDelete as ListDeleteClass, ListClear as ListClearClass, ListSetValue as ListSetValueClass,
-    ListExists as ListExistsClass, ListDuplicate as ListDuplicateClass, ListMerge as ListMergeClass,
-    ListRename as ListRenameClass, ListReverse as ListReverseClass, ListShuffle as ListShuffleClass,
-    ListSort as ListSortClass, ListSubtract as ListSubtractClass, ListDistinct as ListDistinctClass,
-    ListSave as ListSaveClass, ListGetInfo as ListGetInfoClass, ListColumnCreate as ListColumnCreateClass,
-    ListColumnDelete as ListColumnDeleteClass, ListColumnDuplicate as ListColumnDuplicateClass,
-    ListColumnClear as ListColumnClearClass, ListColumnExists as ListColumnExistsClass,
-    ListColumnMove as ListColumnMoveClass, ListColumnRename as ListColumnRenameClass, ListRowAdd as ListRowAddClass,
-    ListRowInsert as ListRowInsertClass, ListRowUpdate as ListRowUpdateClass, ListRowDelete as ListRowDeleteClass,
-    ListRowClear as ListRowClearClass, ListRowMove as ListRowMoveClass,
-
-    type ControlClass, type ControlParentClass,
-    newControl
+    TryCatch as ErrorHandlingTryCatch, Rethrow as ErrorHandlingRethrow,
+    Throw as ErrorHandlingThrow
+} from './error-handling'
+export {
+    While as LoopsWhile, DoWhile as LoopsDoWhile, For as LoopsFor,
+    ForEach as LoopsForEach, Flow as LoopsFlow, Label as LoopsLabel,
+    GoTo as LoopsGoTo, EndLoop as LoopsEndLoop, ContinueLoop as LoopsContinueLoop
+} from './loops'
+export {
+    Assign as OtherAssign, Sequence as OtherSequence, Wait as OtherWait
+} from './other'
+export {
+    StartProcess as ProcessesStartProcess, CloseProcess as ProcessesCloseProcess
+} from './processes'
+export {
+    AttachWindow as WindowsAttachWindow, GetActiveWindow as WindowsGetActiveWindow,
+    CloseWindow as WindowsCloseWindow, HideWindow as WindowsHideWindow,
+    ShowWindow as WindowsShowWindow, MaximizeWindow as WindowsMaximizeWindow,
+    MinimizeWindow as WindowsMinimizeWindow, RestoreWindow as WindowsRestoreWindow,
+    ResizeWindow as WindowsResizeWindow, MoveWindow as WindowsMoveWindow
+} from './windows'
+export { SendText as TextSendText } from './text'
+export { TakeScreenshot as ImageTakeScreenshot } from './image'
+export {
+    Invoke as ControlsInvoke, SetValue as ControlsSetValue,
+    GetValue as ControlsGetValue, SelectionState as ControlsSelectionState,
+    ExpandCollapse as ControlsExpandCollapse, SetFocus as ControlsSetFocus
+} from './controls'
+export {
+    Click as MouseClick, DoubleClick as MouseDoubleClick,
+    MouseMove as MouseMouseMove, MouseKey as MouseMouseKey
+} from './mouse'
+export {
+    SearchTextAndClick as OCRSearchTextAndClick,
+    SearchTextAndHover as OCRSearchTextAndHover,
+    RecognizeAndGetText as OCRRecognizeAndGetText, WaitForText as OCRWaitForText
+} from './ocr'
+export { SetVariable as VariablesSetVariable } from './variables'
+export {
+    KeyEvent as KeyboardKeyEvent, PressKey as KeyboardPressKey
+} from './keyboard'
+export {
+    SetClipboard as ClipboardSetClipboard, GetClipboard as ClipboardGetClipboard,
+    ClearClipboard as ClipboardClearClipboard
+} from './clipboard'
+export {
+    WriteFile as FileWriteFile, AppendFile as FileAppendFile,
+    DeleteFile as FileDeleteFile, CopyFile as FileCopyFile,
+    MoveFile as FileMoveFile, FileExists as FileFileExists,
+    DownloadFile as FileDownloadFile, ReadFile as FileReadFile,
+    OpenFile as FileOpenFile, RenameFile as FileRenameFile,
+    TouchFile as FileTouchFile, GetFiles as FileGetFiles,
+    ArchiveCompress as FileArchiveCompress, ArchiveExtract as FileArchiveExtract,
+    WaitForFile as FileWaitForFile, CreateShortcut as FileCreateShortcut,
+    EmptyRecycleBin as FileEmptyRecycleBin
+} from './file'
+export {
+    CopyFolder as FolderCopyFolder, CreateFolder as FolderCreateFolder,
+    DeleteFolder as FolderDeleteFolder, EmptyFolder as FolderEmptyFolder,
+    FolderExists as FolderFolderExists, MoveFolder as FolderMoveFolder,
+    OpenFolder as FolderOpenFolder, RenameFolder as FolderRenameFolder,
+    TouchFolder as FolderTouchFolder, GetFolders as FolderGetFolders,
+    WaitForFolder as FolderWaitForFolder
+} from './folder'
+export {
+    Create as ListCreate, Update as ListUpdate, Delete as ListDelete,
+    Clear as ListClear, SetValue as ListSetValue, Exists as ListExists,
+    Duplicate as ListDuplicate, Merge as ListMerge, Rename as ListRename,
+    Reverse as ListReverse, Shuffle as ListShuffle, Sort as ListSort,
+    Subtract as ListSubtract, Distinct as ListDistinct, Save as ListSave,
+    GetInfo as ListGetInfo, ColumnCreate as ListColumnCreate,
+    ColumnDelete as ListColumnDelete, ColumnDuplicate as ListColumnDuplicate,
+    ColumnClear as ListColumnClear, ColumnExists as ListColumnExists,
+    ColumnMove as ListColumnMove, ColumnRename as ListColumnRename,
+    RowAdd as ListRowAdd, RowInsert as ListRowInsert, RowUpdate as ListRowUpdate,
+    RowDelete as ListRowDelete, RowClear as ListRowClear, RowMove as ListRowMove
+} from './list-variable'
+export {
+    NewExcel as ExcelNewExcel, AttachToExcel as ExcelAttachToExcel,
+    QuitExcel as ExcelQuitExcel, SetExcelVisibility as ExcelSetExcelVisibility,
+    SetExcelInteractivity as ExcelSetExcelInteractivity,
+    SetDisplayAlerts as ExcelSetDisplayAlerts,
+    SetFullScreenMode as ExcelSetFullScreenMode
+} from './excel'
+export {
+    ActivateCell as ExcelCellActivateCell, SelectAddress as ExcelCellSelectAddress,
+    SelectAllCells as ExcelCellSelectAllCells, SetCellValue as ExcelCellSetCellValue,
+    GetCellValue as ExcelCellGetCellValue, ClearCell as ExcelCellClearCell,
+    DeleteCell as ExcelCellDeleteCell, InsertCell as ExcelCellInsertCell,
+    CopyCell as ExcelCellCopyCell, CutCell as ExcelCellCutCell,
+    MergeCells as ExcelCellMergeCells, UnmergeCells as ExcelCellUnmergeCells,
+    PasteToCell as ExcelCellPasteToCell
+} from './excel-cell'
+export {
+    SelectRow as ExcelRowSelectRow, SetRowValue as ExcelRowSetRowValue,
+    ClearRow as ExcelRowClearRow, DeleteRow as ExcelRowDeleteRow,
+    InsertRow as ExcelRowInsertRow, CopyRow as ExcelRowCopyRow,
+    CutRow as ExcelRowCutRow, MergeRows as ExcelRowMergeRows,
+    UnmergeRows as ExcelRowUnmergeRows
+} from './excel-row'
+export {
+    SelectColumn as ExcelColumnSelectColumn, SetColumnValue as ExcelColumnSetColumnValue,
+    ClearColumn as ExcelColumnClearColumn, DeleteColumn as ExcelColumnDeleteColumn,
+    InsertColumn as ExcelColumnInsertColumn, CopyColumn as ExcelColumnCopyColumn,
+    CutColumn as ExcelColumnCutColumn, MergeColumns as ExcelColumnMergeColumns,
+    UnmergeColumns as ExcelColumnUnmergeColumns
+} from './excel-column'
+export {
+    ActivateSheet as ExcelSheetActivateSheet,
+    SelectAllSheets as ExcelSheetSelectAllSheets,
+    SelectSheet as ExcelSheetSelectSheet, CreateSheet as ExcelSheetCreateSheet,
+    DeleteSheet as ExcelSheetDeleteSheet, HideSheet as ExcelSheetHideSheet,
+    ShowSheet as ExcelSheetShowSheet, CopySheet as ExcelSheetCopySheet,
+    MoveSheet as ExcelSheetMoveSheet, RenameSheet as ExcelSheetRenameSheet,
+    ProtectSheet as ExcelSheetProtectSheet, UnprotectSheet as ExcelSheetUnprotectSheet,
+    SetPageOrientation as ExcelSheetSetPageOrientation
+} from './excel-sheet'
+export {
+    ActivateWorkbook as ExcelWorkbookActivateWorkbook,
+    OpenWorkbook as ExcelWorkbookOpenWorkbook,
+    CloseWorkbook as ExcelWorkbookCloseWorkbook,
+    CloseWorkbooks as ExcelWorkbookCloseWorkbooks,
+    CreateWorkbook as ExcelWorkbookCreateWorkbook,
+    SaveWorkbook as ExcelWorkbookSaveWorkbook,
+    SaveAsWorkbook as ExcelWorkbookSaveAsWorkbook,
+    SaveCopyAsWorkbook as ExcelWorkbookSaveCopyAsWorkbook,
+    ProtectWorkbook as ExcelWorkbookProtectWorkbook,
+    UnprotectWorkbook as ExcelWorkbookUnprotectWorkbook,
+    PrintWorkbook as ExcelWorkbookPrintWorkbook,
+    ZoomWorkbook as ExcelWorkbookZoomWorkbook,
+    FreezeWorkbookPanes as ExcelWorkbookFreezeWorkbookPanes,
+    UnfreezeWorkbookPanes as ExcelWorkbookUnfreezeWorkbookPanes,
+    GetInfoWorkbook as ExcelWorkbookGetInfoWorkbook
+} from './excel-workbook'
+export { RunMacro as ExcelMacrosRunMacro } from './excel-macros'
+export {
+    OpenBrowser as WebMacroOpenBrowser, LaunchNewInstance as WebMacroLaunchNewInstance,
+    CheckedElement as WebMacroCheckedElement, ClickElement as WebMacroClickElement,
+    CopyLink as WebMacroCopyLink, CopyValue as WebMacroCopyValue,
+    DownloadFile as WebMacroDownloadFile, ExtractData as WebMacroExtractData,
+    InjectJSScript as WebMacroInjectJSScript,
+    RespondToJSDialog as WebMacroRespondToJSDialog,
+    PopulateField as WebMacroPopulateField, PrintPage as WebMacroPrintPage,
+    SavePageSource as WebMacroSavePageSource, NavigateToURL as WebMacroNavigateToURL,
+    CreateTab as WebMacroCreateTab, TakeScreenshot as WebMacroTakeScreenshot,
+    UploadFile as WebMacroUploadFile, SetProxy as WebMacroSetProxy
+} from './web-macro'
+export {
+    NewTab as WebBrowserNewTab, ChangeTab as WebBrowserChangeTab,
+    CloseTab as WebBrowserCloseTab, NavigateToURL as WebBrowserNavigateToURL,
+    ClickElement as WebBrowserClickElement, CheckElement as WebBrowserCheckElement,
+    PopulateField as WebBrowserPopulateField, DownloadFile as WebBrowserDownloadFile,
+    ExtractData as WebBrowserExtractData, TakeScreenshot as WebBrowserTakeScreenshot,
+    FocusElement as WebBrowserFocusElement, ElementExists as WebBrowserElementExists,
+    ExtractTable as WebBrowserExtractTable, SelectElement as WebBrowserSelectElement,
+    SavePageSource as WebBrowserSavePageSource, PrintPage as WebBrowserPrintPage,
+    SetProxy as WebBrowserSetProxy, WaitElement as WebBrowserWaitElement,
+    WaitAttributeChange as WebBrowserWaitAttributeChange, GoBack as WebBrowserGoBack,
+    GoForward as WebBrowserGoForward, ReloadPage as WebBrowserReloadPage,
+    SelectText as WebBrowserSelectText, Copy as WebBrowserCopy, Cut as WebBrowserCut,
+    Paste as WebBrowserPaste
+} from './web-browser'
+export {
+    Base, newControl, ControlTypes,
+    type ControlClass, type ControlParentClass
 } from './types'

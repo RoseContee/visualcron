@@ -2,13 +2,12 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 import store from '../../../../store'
-import { BaseClass } from '../../../../lib/control'
+import { Base, newControl } from '../../../../lib/control'
 import { CONTROLBOX, DIALOG, DRAG_DATA_FORMAT } from '../../../../lib/constants'
-import { newControl } from '../../../../lib/control'
 import { setDragEnd } from '../../../../lib/utils'
 
 interface Props {
-    control: BaseClass, className?: string, style?: React.CSSProperties, hover?: boolean,
+    control: Base, className?: string, style?: React.CSSProperties, hover?: boolean,
     label?: boolean, placeholder?: string, bar?: boolean,
     onAdd?: Function, onHover?: Function
 }
@@ -45,7 +44,7 @@ const DropActivity: FC<Props> = (
                 activity = newControl(type)
             } else if (source === DIALOG) {
                 const index = parseInt(type),
-                    root = control.GetRoot()
+                    root = control.Root()
                 activity = root.Search(index)
             }
             if (activity) onAdd(activity)

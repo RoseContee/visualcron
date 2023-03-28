@@ -1,10 +1,10 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
-import { BaseClass } from '../../../../../lib/control'
+import { Base } from '../../../../../lib/control'
 
 interface Props {
-    control: BaseClass
+    control: Base
 }
 
 const Sequence: FC<Props> = ({ control }: Props): ReactElement => {
@@ -20,7 +20,7 @@ const Sequence: FC<Props> = ({ control }: Props): ReactElement => {
         setActivites(data.activities)
     }
 
-    const onAddActivity = (index: number, activity: BaseClass) => {
+    const onAddActivity = (index: number, activity: Base) => {
         control.AddActivity(index, null, activity)
     }
 
@@ -29,17 +29,17 @@ const Sequence: FC<Props> = ({ control }: Props): ReactElement => {
             <DropActivity control={control}
                 hover={true}
                 label={!activities.length}
-                onAdd={(activity: BaseClass) => onAddActivity(0, activity)}
+                onAdd={(activity: Base) => onAddActivity(0, activity)}
             />
             {
-                activities.map((el: BaseClass, index: number) => (
+                activities.map((el: Base, index: number) => (
                     <React.Fragment key={index}>
                         <div className="d-flex align-items-center justify-content-center">
                             <Dialog control={el} />
                         </div>
                         <DropActivity control={control}
                             hover={true}
-                            onAdd={(activity: BaseClass) => onAddActivity(index + 1, activity)}
+                            onAdd={(activity: Base) => onAddActivity(index + 1, activity)}
                         />
                     </React.Fragment>
                 ))

@@ -1,12 +1,14 @@
 import React, { FC, ReactElement, useState } from 'react'
 import Control from './control'
+import { ControlMenuGroup } from '../../lib/data-types'
 
 interface Props {
     title: string,
-    controls: Array<string>
+    prefix: string,
+    controls: ControlMenuGroup
 }
 
-const ControlGroup: FC<Props> = ({ title, controls}: Props): ReactElement => {
+const ControlGroup: FC<Props> = ({ title, prefix, controls}: Props): ReactElement => {
     const [active, setActive] = useState(true)
 
     return (
@@ -18,8 +20,11 @@ const ControlGroup: FC<Props> = ({ title, controls}: Props): ReactElement => {
             </p>
             <ul className="controls-list">
                 {
-                    controls.map((el, index) => (
-                        <Control key={index} type={el} />
+                    Object.keys(controls).map((type, index) => (
+                        <Control key={index}
+                            type={prefix + type}
+                            control={controls[type]}
+                        />
                     ))
                 }
             </ul>

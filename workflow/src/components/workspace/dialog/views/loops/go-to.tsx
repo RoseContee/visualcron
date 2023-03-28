@@ -1,9 +1,9 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
-import { BaseClass } from '../../../../../lib/control'
+import { Base } from '../../../../../lib/control'
 
 interface Props {
-    control: BaseClass
+    control: Base
 }
 
 const GoTo: FC<Props> = ({ control }: Props): ReactElement => {
@@ -19,8 +19,8 @@ const GoTo: FC<Props> = ({ control }: Props): ReactElement => {
         setLabel(data.label)
     }
 
-    const onLabelChange = (value: string) => {
-        control.UpdateValue('label', value)
+    const onValueChange = (which: string, value: string) => {
+        control.UpdateValue(which, value)
         resetLayout()
     }
 
@@ -30,7 +30,7 @@ const GoTo: FC<Props> = ({ control }: Props): ReactElement => {
             <Select className="form-control border-0 p-0"
                 options={[]}
                 value={label}
-                onChange={(value: string) => onLabelChange(value)}
+                onChange={(value: string) => onValueChange('label', value)}
             />
         </div>
     )

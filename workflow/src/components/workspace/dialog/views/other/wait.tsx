@@ -1,8 +1,8 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { BaseClass } from '../../../../../lib/control'
+import { Base } from '../../../../../lib/control'
 
 interface Props {
-    control: BaseClass
+    control: Base
 }
 
 const Wait: FC<Props> = ({ control }: Props): ReactElement => {

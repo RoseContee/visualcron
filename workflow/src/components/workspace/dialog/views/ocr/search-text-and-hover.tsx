@@ -1,8 +1,8 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { BaseClass } from '../../../../../lib/control'
+import { Base } from '../../../../../lib/control'
 
 interface Props {
-    control: BaseClass
+    control: Base
 }
 
 const SearchTextAndHover: FC<Props> = ({ control }: Props): ReactElement => {
@@ -47,11 +47,11 @@ const SearchTextAndHover: FC<Props> = ({ control }: Props): ReactElement => {
                 />
             </div>
             <label className="form-check">
-                <input type="checkbox" className="form-check-input me-1"
+                <input type="checkbox" className="form-check-input"
                     checked={caseSensitive}
                     onChange={e => onValueChange('caseSensitive', e.target.checked)}
                 />
-                <span className="form-check-label">Is Case Sensitive</span>
+                <span className="form-check-label ms-1">Is Case Sensitive</span>
             </label>
         </>
     )

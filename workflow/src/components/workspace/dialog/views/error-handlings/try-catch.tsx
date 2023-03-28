@@ -1,11 +1,11 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import Activity from './try-catch-activity'
-import { BaseClass, ErrorHandlingTryCatchClass } from '../../../../../lib/control'
+import { Base, ErrorHandlingTryCatch } from '../../../../../lib/control'
 import { EXCEPTIONS } from '../../../../../lib/constants'
 
 interface Props {
-    control: BaseClass
+    control: Base
 }
 
 const TryCatch: FC<Props> = ({ control }: Props): ReactElement => {
@@ -20,7 +20,7 @@ const TryCatch: FC<Props> = ({ control }: Props): ReactElement => {
     useEffect(() => {
         const init = () => {
             let exceptions = Array.from(EXCEPTIONS)
-            data.catches.map((el: {exception: string, name: string, activity: BaseClass | null}) => {
+            data.catches.map((el: {exception: string, name: string, activity: Base | null}) => {
                 return exceptions = exceptions.filter(e => e !== el.exception)
             })
             setExceptions(exceptions)
@@ -42,7 +42,7 @@ const TryCatch: FC<Props> = ({ control }: Props): ReactElement => {
 
     const onAddNewCatch = (value: string) => {
         if (value && value !== 'Browse for Types...') {
-            (control as ErrorHandlingTryCatchClass).AddNewCatch(value)
+            (control as ErrorHandlingTryCatch).AddNewCatch(value)
             resetLayout()
             setExceptions(exceptions.filter(el => el !== value))
             setActive(data.catches.length)
@@ -51,10 +51,10 @@ const TryCatch: FC<Props> = ({ control }: Props): ReactElement => {
     }
 
     const onUpdateExceptionName = (index: number, name: string) => {
-        (control as ErrorHandlingTryCatchClass).UpdateExceptionName(index, name)
+        (control as ErrorHandlingTryCatch).UpdateExceptionName(index, name)
     }
 
-    const onAddActivity = (which: number, where: number, activity: BaseClass) => {
+    const onAddActivity = (which: number, where: number, activity: Base) => {
         control.AddActivity(which, where, activity)
     }
 
@@ -65,11 +65,11 @@ const TryCatch: FC<Props> = ({ control }: Props): ReactElement => {
                 active={active === 0}
                 activity={tryActivity}
                 onActivate={() => setActive(0)}
-                onAddActivity={(where: number, activity: BaseClass) => onAddActivity(0, where, activity)}
+                onAddActivity={(where: number, activity: Base) => onAddActivity(0, where, activity)}
             />
             <p className="fw-bold border-bottom m-0 mt-2">Catch</p>
             {
-                catches.map((el: {exception: string, name: string, activity: BaseClass | null}, index: number) => (
+                catches.map((el: {exception: string, name: string, activity: Base | null}, index: number) => (
                     <Activity key={index}
                         control={control}
                         type={el.exception}
@@ -78,7 +78,7 @@ const TryCatch: FC<Props> = ({ control }: Props): ReactElement => {
                         activity={el.activity}
                         onActivate={() => setActive(index + 1)}
                         onUpdateName={(name: string) => onUpdateExceptionName(index, name)}
-                        onAddActivity={(where: number, activity: BaseClass) => onAddActivity(index + 1, where, activity)}
+                        onAddActivity={(where: number, activity: Base) => onAddActivity(index + 1, where, activity)}
                     />
                 ))
             }
@@ -105,7 +105,7 @@ const TryCatch: FC<Props> = ({ control }: Props): ReactElement => {
                 type="Finally"
                 active={true}
                 activity={finallyActivity}
-                onAddActivity={(where: number, activity: BaseClass) => onAddActivity(catches.length + 1, where, activity)}
+                onAddActivity={(where: number, activity: Base) => onAddActivity(catches.length + 1, where, activity)}
             />
         </>
     )

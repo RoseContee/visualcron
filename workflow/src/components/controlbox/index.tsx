@@ -1,6 +1,7 @@
 import React, { FC, ReactElement, useState } from 'react'
 import Group from './control-group'
-import { ControlMenu as treeMenu } from '../../lib/control'
+import { ControlboxMenu } from '../../lib/control'
+import { ControlboxMenuType } from '../../lib/data-types'
 
 import IconClear from '../../assets/icons/clear.png'
 
@@ -8,7 +9,7 @@ interface Props {}
 
 const ControlBox: FC<Props> = (): ReactElement => {
     const [keyword, setKeyword] = useState(''),
-        [menu, setMenu] = useState(treeMenu)
+        [menu, setMenu] = useState(ControlboxMenu)
 
     const onSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
         const search = e.target.value
@@ -17,19 +18,15 @@ const ControlBox: FC<Props> = (): ReactElement => {
     }
 
     const onClearFilter = () => {
-        setMenu(treeMenu)
+        setMenu(ControlboxMenu)
         setKeyword('')
     }
 
     const filterMenu = (keyword: string) => {
-        if (!keyword) return treeMenu
-        const filteredMenu: Array<{title: string, controls: Array<string>}> = []
-        treeMenu.map((group, index) => (
-            filteredMenu.push({
-                title: group.title,
-                controls: group.controls.filter(el => el.toLowerCase().includes(keyword.toLowerCase()))
-            })
-        ))
+        if (!keyword) return ControlboxMenu
+        const filteredMenu: ControlboxMenuType = []
+        ControlboxMenu.map((group, index) => {
+        })
         return filteredMenu
     }
 
@@ -49,7 +46,11 @@ const ControlBox: FC<Props> = (): ReactElement => {
                 <ul>
                     {
                         menu.map((el, index) => (
-                            <Group key={index} title={el.title} controls={el.controls} />
+                            <Group key={index}
+                                title={el.title}
+                                prefix={el.prefix}
+                                controls={el.controls}
+                            />
                         ))
                     }
                 </ul>

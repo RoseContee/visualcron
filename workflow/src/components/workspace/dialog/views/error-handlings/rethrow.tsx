@@ -1,8 +1,8 @@
 import React, { FC, ReactElement } from 'react'
-import { BaseClass } from '../../../../../lib/control'
+import { Base } from '../../../../../lib/control'
 
 interface Props {
-    control: BaseClass
+    control: Base
 }
 
 const Rethrow: FC<Props> = ({ control }: Props): ReactElement => {

@@ -1,13 +1,13 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import ComboBox from '../../components/combo-box'
 import Activity from './switch-case-activity'
-import { BaseClass, ConditionsSwitchClass } from '../../../../../lib/control'
+import { Base, ConditionsSwitch } from '../../../../../lib/control'
 import { CASES } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 interface Props {
-    control: BaseClass
+    control: Base
 }
 
 const Switch: FC<Props> = ({ control }: Props): ReactElement => {
@@ -30,8 +30,8 @@ const Switch: FC<Props> = ({ control }: Props): ReactElement => {
         setCases(data.cases)
     }
 
-    const onExpressionChange = (value: string) => {
-        control.UpdateValue('expression', value)
+    const onValueChange = (which: string, value: string) => {
+        control.UpdateValue(which, value)
         resetLayout()
     }
 
@@ -41,7 +41,7 @@ const Switch: FC<Props> = ({ control }: Props): ReactElement => {
                 setFocusAddNew(true)
                 return
             }
-            (control as ConditionsSwitchClass).AddNewCase(value)
+            (control as ConditionsSwitch).AddNewCase(value)
             resetLayout()
             setActiveCase(data.cases.length)
         }
@@ -61,10 +61,10 @@ const Switch: FC<Props> = ({ control }: Props): ReactElement => {
     }
 
     const onUpdateCaseValue = (index: number, value: string) => {
-        (control as ConditionsSwitchClass).UpdateCaseValue(index, value)
+        (control as ConditionsSwitch).UpdateCaseValue(index, value)
     }
 
-    const onAddActivity = (which: number, where: number, activity: BaseClass) => {
+    const onAddActivity = (which: number, where: number, activity: Base) => {
         control.AddActivity(which, where, activity)
     }
 
@@ -74,7 +74,7 @@ const Switch: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text pe-1">Expression:</span>
                 <input type="text" className="form-control" placeholder="Enter a VB expression"
                     value={expression}
-                    onChange={e => onExpressionChange(e.target.value)}
+                    onChange={e => onValueChange('expression', e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -84,10 +84,10 @@ const Switch: FC<Props> = ({ control }: Props): ReactElement => {
                 active={activeCase === 0}
                 activity={defaultActivity}
                 onActivate={() => setActiveCase(0)}
-                onAddActivity={(where: number, activity: BaseClass) => onAddActivity(0, where, activity)}
+                onAddActivity={(where: number, activity: Base) => onAddActivity(0, where, activity)}
             />
             {
-                cases.map((el: {value: string, activity: BaseClass | null}, index: number) => (
+                cases.map((el: {value: string, activity: Base | null}, index: number) => (
                     <Activity key={index}
                         control={control}
                         value={el.value}
@@ -95,7 +95,7 @@ const Switch: FC<Props> = ({ control }: Props): ReactElement => {
                         activity={el.activity}
                         onActivate={() => setActiveCase(index + 1)}
                         onUpdateCaseValue={(value: string) => onUpdateCaseValue(index, value)}
-                        onAddActivity={(where: number, activity: BaseClass) => onAddActivity(index + 1, where, activity)}
+                        onAddActivity={(where: number, activity: Base) => onAddActivity(index + 1, where, activity)}
                         existsCaseValue={(value: string) => existsCaseValue(value, index + 1)}
                     />
                 ))

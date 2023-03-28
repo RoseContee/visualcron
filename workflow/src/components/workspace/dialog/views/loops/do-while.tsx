@@ -1,13 +1,13 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import BlockArea from '../../components/block-area'
-import { BaseClass } from '../../../../../lib/control'
+import { Base } from '../../../../../lib/control'
 import { OPERATORS, TYPES } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 interface Props {
-    control: BaseClass
+    control: Base
 }
 
 const DoWhile: FC<Props> = ({ control }: Props): ReactElement => {
@@ -31,7 +31,7 @@ const DoWhile: FC<Props> = ({ control }: Props): ReactElement => {
         setType(data.type)
     }
 
-    const onAddActivity = (where: number, activity: BaseClass) => {
+    const onAddActivity = (where: number, activity: Base) => {
         control.AddActivity(where, null, activity)
     }
 

@@ -1,10 +1,10 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { BaseClass } from '../../../../../lib/control'
+import { Base } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 interface Props {
-    control: BaseClass
+    control: Base
 }
 
 const Throw: FC<Props> = ({ control }: Props): ReactElement => {
@@ -20,8 +20,8 @@ const Throw: FC<Props> = ({ control }: Props): ReactElement => {
         setException(data.exception)
     }
 
-    const onExceptionChange = (value: string) => {
-        control.UpdateValue('exception', value)
+    const onValueChange = (which: string, value: string) => {
+        control.UpdateValue(which, value)
         resetLayout()
     }
 
@@ -30,7 +30,7 @@ const Throw: FC<Props> = ({ control }: Props): ReactElement => {
             <span className="input-group-text pe-1">Exception:</span>
             <input type="text" className="form-control"
                 value={exception}
-                onChange={e => onExceptionChange(e.target.value)}
+                onChange={e => onValueChange('exception', e.target.value)}
             />
             <div className="input-group-text form-button ms-1">
                 <img src={IconVariables} className="icon" alt="Variables" />

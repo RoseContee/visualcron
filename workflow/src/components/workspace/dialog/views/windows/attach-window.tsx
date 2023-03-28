@@ -1,10 +1,10 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
-import { BaseClass } from '../../../../../lib/control'
+import { Base } from '../../../../../lib/control'
 
 interface Props {
-    control: BaseClass
+    control: Base
 }
 
 const AttachWindow: FC<Props> = ({ control }: Props): ReactElement => {
@@ -20,7 +20,7 @@ const AttachWindow: FC<Props> = ({ control }: Props): ReactElement => {
         setActivity(data.activity)
     }
 
-    const onAddActivity = (activity: BaseClass) => {
+    const onAddActivity = (activity: Base) => {
         control.AddActivity(null, null, activity)
     }
 
@@ -39,7 +39,7 @@ const AttachWindow: FC<Props> = ({ control }: Props): ReactElement => {
                     hover={false}
                     label={true}
                     placeholder="Drop Sequence Here"
-                    onAdd={(activity: BaseClass) => onAddActivity(activity)}
+                    onAdd={(activity: Base) => onAddActivity(activity)}
                 />
             }
         </>

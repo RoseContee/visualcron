@@ -1,10 +1,10 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
-import { BaseClass } from '../../../../../lib/control'
+import { Base } from '../../../../../lib/control'
 import { MOUSE_KEYS, KEY_STATUS } from '../../../../../lib/constants'
 
 interface Props {
-    control: BaseClass
+    control: Base
 }
 
 const MouseKey: FC<Props> = ({ control }: Props): ReactElement => {

@@ -1,10 +1,10 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { BaseClass } from '../../../../../lib/control'
+import { Base } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 interface Props {
-    control: BaseClass
+    control: Base
 }
 
 const PressKey: FC<Props> = ({ control }: Props): ReactElement => {
@@ -41,7 +41,7 @@ const PressKey: FC<Props> = ({ control }: Props): ReactElement => {
             </div>
             <label className="form-check">
                 <span className="form-check-label me-1">Is conbination:</span>
-                <input type="checkbox" className="form-check-input me-1"
+                <input type="checkbox" className="form-check-input"
                     checked={conbination}
                     onChange={e => onValueChange('conbination', e.target.checked)}
                 />

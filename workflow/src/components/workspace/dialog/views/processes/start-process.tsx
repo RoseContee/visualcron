@@ -1,10 +1,10 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { BaseClass } from '../../../../../lib/control'
+import { Base } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 interface Props {
-    control: BaseClass
+    control: Base
 }
 
 const StartProcess: FC<Props> = ({ control }: Props): ReactElement => {
@@ -23,7 +23,7 @@ const StartProcess: FC<Props> = ({ control }: Props): ReactElement => {
     }
 
     const onValueChange = (which: string, value: string) => {
-        control.UpdateValue(which, value, true)
+        control.UpdateValue(which, value)
         resetLayout()
     }
 

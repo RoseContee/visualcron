@@ -1,0 +1,71 @@
+import { Base } from '../index'
+import Data from './data'
+
+class Other extends Base {
+    constructor(index: number) {
+        super(index)
+        const type = this.constructor.name,
+            data = Data[type as keyof typeof Data]
+        this.icon = data.icon
+        this.title = data.title
+    }
+}
+class Assign extends Other {
+    constructor(index: number) {
+        super(index)
+        this.data = {
+            to: '',
+            expression: ''
+        }
+    }
+}
+class Sequence extends Other {
+    constructor(index: number) {
+        super(index)
+        this.data = {
+            activities: []
+        }
+    }
+    AddActivity(which: number, where: null, control: Base) {
+        if (this.data.activities.find((el: Base) => el.index === control.index)) return
+        super.AddActivity(which, where, control)
+    }
+    AddNewActivity(which: string | number | null, activity: Base) {
+        this.data.activities.splice(which, 0, activity)
+        this.data.activities = Array.from(this.data.activities)
+    }
+    RemoveChild(index: number): void {
+        this.data.activities = this.data.activities.filter((el: Base) => {
+            return el.index !== index
+        })
+    }
+    Search(index: number): Base | null {
+        return super.Search(index) ?? this.SearchFromActivities(index)
+    }
+    SearchFromActivities(index: number): Base | null {
+        for (let i = 0; i < this.data.activities.length; i++) {
+            let control = this.data.activities[i]
+            if ((control = control.Search(index))) return control
+        }
+        return null
+    }
+    CheckError(): void {
+        super.CheckError()
+        for (let i = 0; i < this.data.activities.length; i++) {
+            this.data.activities[i].CheckError()
+        }
+    }
+}
+class Wait extends Other {
+    constructor(index: number) {
+        super(index)
+        this.data = {
+            hours: 0,
+            minutes: 0,
+            seconds: 0,
+            milliseconds: 0
+        }
+    }
+}
+
+export { Assign, Sequence, Wait }

@@ -53,43 +53,156 @@ import {
     ListColumnMove, ListColumnRename, ListRowAdd, ListRowInsert, ListRowUpdate,
     ListRowDelete, ListRowClear, ListRowMove
 } from './views/list-variable'
+import {
+    ExcelNewExcel, ExcelAttachToExcel, ExcelQuitExcel, ExcelSetExcelVisibility,
+    ExcelSetExcelInteractivity, ExcelSetDisplayAlerts, ExcelSetFullScreenMode
+} from './views/excel'
+import {
+    ExcelCellActivateCell, //ExcelCellSelectAddress, ExcelCellSelectAllCells,
+    // ExcelCellSetCellValue, ExcelCellGetCellValue, ExcelCellClearCell,
+    // ExcelCellDeleteCell, ExcelCellInsertCell, ExcelCellCopyCell,
+    // ExcelCellCutCell, ExcelCellMergeCells, ExcelCellUnmergeCells,
+    // ExcelCellPasteToCell
+} from './views/excel-cell'
+// import {
+//     ExcelRowSelectRow, ExcelRowSetRowValue, ExcelRowClearRow, ExcelRowDeleteRow,
+//     ExcelRowInsertRow, ExcelRowCopyRow, ExcelRowCutRow, ExcelRowMergeRows,
+//     ExcelRowUnmergeRows
+// } from './views/excel-row'
+// import {
+//     ExcelColumnSelectColumn, ExcelColumnSetColumnValue, ExcelColumnClearColumn,
+//     ExcelColumnDeleteColumn, ExcelColumnInsertColumn, ExcelColumnCopyColumn,
+//     ExcelColumnCutColumn, ExcelColumnMergeColumns, ExcelColumnUnmergeColumns
+// } from './views/excel-column'
+// import {
+//     ExcelSheetActivateSheet, ExcelSheetSelectAllSheets, ExcelSheetSelectSheet,
+//     ExcelSheetCreateSheet, ExcelSheetDeleteSheet, ExcelSheetHideSheet,
+//     ExcelSheetShowSheet, ExcelSheetCopySheet, ExcelSheetMoveSheet,
+//     ExcelSheetRenameSheet, ExcelSheetProtectSheet, ExcelSheetUnprotectSheet,
+//     ExcelSheetSetPageOrientation
+// } from './views/excel-sheet'
+// import {
+//     ExcelWorkbookActivateWorkbook, ExcelWorkbookOpenWorkbook,
+//     ExcelWorkbookCloseWorkbook, ExcelWorkbookCloseWorkbooks,
+//     ExcelWorkbookCreateWorkbook, ExcelWorkbookSaveWorkbook,
+//     ExcelWorkbookSaveAsWorkbook, ExcelWorkbookSaveCopyAsWorkbook,
+//     ExcelWorkbookProtectWorkbook, ExcelWorkbookUnprotectWorkbook,
+//     ExcelWorkbookPrintWorkbook, ExcelWorkbookZoomWorkbook,
+//     ExcelWorkbookFreezeWorkbookPanes, ExcelWorkbookUnfreezeWorkbookPanes,
+//     ExcelWorkbookGetInfoWorkbook
+// } from './views/excel-workbook'
+// import { ExcelMacrosRunMacro } from './views/excel-macros'
+// import {
+//     WebMacroOpenBrowser, WebMacroLaunchNewInstance, WebMacroCheckedElement,
+//     WebMacroClickElement, WebMacroCopyLink, WebMacroCopyValue,
+//     WebMacroDownloadFile, WebMacroExtractData, WebMacroInjectJSScript,
+//     WebMacroRespondToJSDialog, WebMacroPopulateField, WebMacroPrintPage,
+//     WebMacroSavePageSource, WebMacroNavigateToURL, WebMacroCreateTab,
+//     WebMacroTakeScreenshot, WebMacroUploadFile, WebMacroSetProxy
+// } from './views/web-macro'
+// import {
+//     WebBrowserNewTab, WebBrowserChangeTab, WebBrowserCloseTab,
+//     WebBrowserNavigateToURL, WebBrowserClickElement, WebBrowserCheckElement,
+//     WebBrowserPopulateField, WebBrowserDownloadFile, WebBrowserExtractData,
+//     WebBrowserTakeScreenshot, WebBrowserFocusElement,
+//     WebBrowserElementExists, WebBrowserExtractTable, WebBrowserSelectElement,
+//     WebBrowserSavePageSource, WebBrowserPrintPage, WebBrowserSetProxy,
+//     WebBrowserWaitElement, WebBrowserWaitAttributeChange, WebBrowserGoBack,
+//     WebBrowserGoForward, WebBrowserReloadPage, WebBrowserSelectText,
+//     WebBrowserCopy, WebBrowserCut, WebBrowserPaste
+// } from './views/web-browser'
 
 import store from '../../../store'
-import { BaseClass } from '../../../lib/control'
+import { Base } from '../../../lib/control'
 import { DIALOG } from '../../../lib/constants'
 import { setDragStart, setDragEnd } from '../../../lib/utils'
 
 import IconFailure from '../../../assets/icons/failure.png'
 
 interface Props {
-    control: BaseClass,
+    control: Base,
     root?: boolean
 }
 
 const views = {
-    ConditionsIf, ConditionsSwitch, ErrorHandlingTryCatch, ErrorHandlingRethrow,
-    ErrorHandlingThrow, LoopsWhile, LoopsDoWhile, LoopsFor, LoopsForEach,
-    LoopsFlow, LoopsLabel, LoopsGoTo, LoopsEndLoop, LoopsContinueLoop, OtherAssign,
-    OtherSequence, OtherWait, ProcessesStartProcess, ProcessesCloseProcess,
-    WindowsAttachWindow, WindowsGetActiveWindow, WindowsCloseWindow, WindowsHideWindow,
-    WindowsShowWindow, WindowsMaximizeWindow, WindowsMinimizeWindow, WindowsRestoreWindow,
-    WindowsResizeWindow, WindowsMoveWindow, TextSendText, ImageTakeScreenshot,
+    ConditionsIf, ConditionsSwitch,
+    ErrorHandlingTryCatch, ErrorHandlingRethrow, ErrorHandlingThrow,
+    LoopsWhile, LoopsDoWhile, LoopsFor, LoopsForEach, LoopsFlow, LoopsLabel,
+        LoopsGoTo, LoopsEndLoop, LoopsContinueLoop,
+    OtherAssign,OtherSequence, OtherWait,
+    ProcessesStartProcess, ProcessesCloseProcess,
+    WindowsAttachWindow, WindowsGetActiveWindow, WindowsCloseWindow,
+        WindowsHideWindow, WindowsShowWindow, WindowsMaximizeWindow,
+        WindowsMinimizeWindow, WindowsRestoreWindow, WindowsResizeWindow,
+        WindowsMoveWindow,
+    TextSendText,
+    ImageTakeScreenshot,
     ControlsInvoke, ControlsSetValue, ControlsGetValue, ControlsSelectionState,
-    ControlsExpandCollapse, ControlsSetFocus, MouseClick, MouseDoubleClick,
-    MouseMouseMove, MouseMouseKey, OCRSearchTextAndClick, OCRSearchTextAndHover,
-    OCRRecognizeAndGetText, OCRWaitForText, VariablesSetVariable, KeyboardKeyEvent,
-    KeyboardPressKey, ClipboardSetClipboard, ClipboardGetClipboard, ClipboardClearClipboard,
+        ControlsExpandCollapse, ControlsSetFocus,
+    MouseClick, MouseDoubleClick, MouseMouseMove, MouseMouseKey,
+    OCRSearchTextAndClick, OCRSearchTextAndHover, OCRRecognizeAndGetText,
+        OCRWaitForText,
+    VariablesSetVariable,
+    KeyboardKeyEvent, KeyboardPressKey,
+    ClipboardSetClipboard, ClipboardGetClipboard, ClipboardClearClipboard,
     FileWriteFile, FileAppendFile, FileDeleteFile, FileCopyFile, FileMoveFile,
-    FileFileExists, FileDownloadFile, FileReadFile, FileOpenFile, FileRenameFile,
-    FileTouchFile, FileGetFiles, FileArchiveCompress, FileArchiveExtract, FileWaitForFile,
-    FileCreateShortcut, FileEmptyRecycleBin, FolderCopyFolder, FolderCreateFolder,
-    FolderDeleteFolder, FolderEmptyFolder, FolderFolderExists, FolderMoveFolder,
-    FolderOpenFolder, FolderRenameFolder, FolderTouchFolder, FolderGetFolders,
-    FolderWaitForFolder, ListCreate, ListUpdate, ListDelete, ListClear, ListSetValue,
-    ListExists, ListDuplicate, ListMerge, ListRename, ListReverse, ListShuffle, ListSort,
-    ListSubtract, ListDistinct, ListSave, ListGetInfo, ListColumnCreate, ListColumnDelete,
-    ListColumnDuplicate, ListColumnClear, ListColumnExists, ListColumnMove, ListColumnRename,
-    ListRowAdd, ListRowInsert, ListRowUpdate, ListRowDelete, ListRowClear, ListRowMove,
+        FileFileExists, FileDownloadFile, FileReadFile, FileOpenFile,
+        FileRenameFile, FileTouchFile, FileGetFiles, FileArchiveCompress,
+        FileArchiveExtract, FileWaitForFile, FileCreateShortcut,
+        FileEmptyRecycleBin,
+    FolderCopyFolder, FolderCreateFolder, FolderDeleteFolder, FolderEmptyFolder,
+        FolderFolderExists, FolderMoveFolder, FolderOpenFolder,
+        FolderRenameFolder, FolderTouchFolder, FolderGetFolders,
+        FolderWaitForFolder,
+    ListCreate, ListUpdate, ListDelete, ListClear, ListSetValue, ListExists,
+        ListDuplicate, ListMerge, ListRename, ListReverse, ListShuffle,
+        ListSort, ListSubtract, ListDistinct, ListSave, ListGetInfo,
+        ListColumnCreate, ListColumnDelete, ListColumnDuplicate, ListColumnClear,
+        ListColumnExists, ListColumnMove, ListColumnRename, ListRowAdd,
+        ListRowInsert, ListRowUpdate, ListRowDelete, ListRowClear, ListRowMove,
+    ExcelNewExcel, ExcelAttachToExcel, ExcelQuitExcel, ExcelSetExcelVisibility,
+        ExcelSetExcelInteractivity, ExcelSetDisplayAlerts,
+        ExcelSetFullScreenMode,
+    ExcelCellActivateCell, //ExcelCellSelectAddress, ExcelCellSelectAllCells,
+    //     ExcelCellSetCellValue, ExcelCellGetCellValue, ExcelCellClearCell,
+    //     ExcelCellDeleteCell, ExcelCellInsertCell, ExcelCellCopyCell,
+    //     ExcelCellCutCell, ExcelCellMergeCells, ExcelCellUnmergeCells,
+    //     ExcelCellPasteToCell,
+    // ExcelRowSelectRow, ExcelRowSetRowValue, ExcelRowClearRow, ExcelRowDeleteRow,
+    //     ExcelRowInsertRow, ExcelRowCopyRow, ExcelRowCutRow, ExcelRowMergeRows,
+    //     ExcelRowUnmergeRows,
+    // ExcelColumnSelectColumn, ExcelColumnSetColumnValue, ExcelColumnClearColumn,
+    //     ExcelColumnDeleteColumn, ExcelColumnInsertColumn, ExcelColumnCopyColumn,
+    //     ExcelColumnCutColumn, ExcelColumnMergeColumns, ExcelColumnUnmergeColumns,
+    // ExcelSheetActivateSheet, ExcelSheetSelectAllSheets, ExcelSheetSelectSheet,
+    //     ExcelSheetCreateSheet, ExcelSheetDeleteSheet, ExcelSheetHideSheet,
+    //     ExcelSheetShowSheet, ExcelSheetCopySheet, ExcelSheetMoveSheet,
+    //     ExcelSheetRenameSheet, ExcelSheetProtectSheet, ExcelSheetUnprotectSheet,
+    //     ExcelSheetSetPageOrientation,
+    // ExcelWorkbookActivateWorkbook, ExcelWorkbookOpenWorkbook,
+    //     ExcelWorkbookCloseWorkbook, ExcelWorkbookCloseWorkbooks,
+    //     ExcelWorkbookCreateWorkbook, ExcelWorkbookSaveWorkbook,
+    //     ExcelWorkbookSaveAsWorkbook, ExcelWorkbookSaveCopyAsWorkbook,
+    //     ExcelWorkbookProtectWorkbook, ExcelWorkbookUnprotectWorkbook,
+    //     ExcelWorkbookPrintWorkbook, ExcelWorkbookZoomWorkbook,
+    //     ExcelWorkbookFreezeWorkbookPanes, ExcelWorkbookUnfreezeWorkbookPanes,
+    //     ExcelWorkbookGetInfoWorkbook,
+    // ExcelMacrosRunMacro,
+    // WebMacroOpenBrowser, WebMacroLaunchNewInstance, WebMacroCheckedElement,
+    //     WebMacroClickElement, WebMacroCopyLink, WebMacroCopyValue,
+    //     WebMacroDownloadFile, WebMacroExtractData, WebMacroInjectJSScript,
+    //     WebMacroRespondToJSDialog, WebMacroPopulateField, WebMacroPrintPage,
+    //     WebMacroSavePageSource, WebMacroNavigateToURL, WebMacroCreateTab,
+    //     WebMacroTakeScreenshot, WebMacroUploadFile, WebMacroSetProxy,
+    // WebBrowserNewTab, WebBrowserChangeTab, WebBrowserCloseTab,
+    //     WebBrowserNavigateToURL, WebBrowserClickElement, WebBrowserCheckElement,
+    //     WebBrowserPopulateField, WebBrowserDownloadFile, WebBrowserExtractData,
+    //     WebBrowserTakeScreenshot, WebBrowserFocusElement,
+    //     WebBrowserElementExists, WebBrowserExtractTable, WebBrowserSelectElement,
+    //     WebBrowserSavePageSource, WebBrowserPrintPage, WebBrowserSetProxy,
+    //     WebBrowserWaitElement, WebBrowserWaitAttributeChange, WebBrowserGoBack,
+    //     WebBrowserGoForward, WebBrowserReloadPage, WebBrowserSelectText,
+    //     WebBrowserCopy, WebBrowserCut, WebBrowserPaste
 }
 
 const Dialog: FC<Props> = ({ control, root = false }: Props): ReactElement => {

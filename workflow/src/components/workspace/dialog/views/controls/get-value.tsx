@@ -1,10 +1,10 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
-import { BaseClass } from '../../../../../lib/control'
+import { Base } from '../../../../../lib/control'
 import { VARIABLE_TYPE } from '../../../../../lib/constants'
 
 interface Props {
-    control: BaseClass
+    control: Base
 }
 
 const GetValue: FC<Props> = ({ control }: Props): ReactElement => {

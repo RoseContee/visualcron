@@ -1,13 +1,13 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import BlockArea from '../../components/block-area'
-import { BaseClass } from '../../../../../lib/control'
+import { Base } from '../../../../../lib/control'
 import { FIELD_SEPARATORS, LINE_BREAKS } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 interface Props {
-    control: BaseClass
+    control: Base
 }
 
 const ForEach: FC<Props> = ({ control }: Props): ReactElement => {
@@ -40,7 +40,7 @@ const ForEach: FC<Props> = ({ control }: Props): ReactElement => {
         resetLayout()
     }
 
-    const onAddActivity = (where: number, activity: BaseClass) => {
+    const onAddActivity = (where: number, activity: Base) => {
         control.AddActivity(null, where, activity)
     }
     
