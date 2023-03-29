@@ -14,9 +14,9 @@ import IconFreezeWorkbookPanes from '../../../assets/icons/controls/excel-workbo
 import IconUnfreezeWorkbookPanes from '../../../assets/icons/controls/excel-workbook/unfreeze-workbook-panes.png'
 import IconGetInfoWorkbook from '../../../assets/icons/controls/excel-workbook/get-info-workbook.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     ExcelWorkbookActivateWorkbook: {
         icon: IconActivateWorkbook,
         title: 'Activate Workbook',

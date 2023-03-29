@@ -1,5 +1,5 @@
 import { Base } from '../base'
-import { OtherSequence, ControlType, newControl } from '../index'
+import { OtherSequence, IControlType, newControl } from '../index'
 import Data from './data'
 
 class Excel extends Base {
@@ -12,12 +12,17 @@ class Excel extends Base {
         this.width = 320
     }
 }
+
+interface IExcelNewExcelData {
+    activity: Base | null
+}
 class ExcelNewExcel extends Excel {
+    data: IExcelNewExcelData
     constructor(index: number) {
         super(index)
-        const activity = newControl(OtherSequence.name as ControlType)
+        const activity = newControl(OtherSequence.name as IControlType)
         activity.title = 'Do'
-        activity.parent = this
+        activity.parent = this as Base
         this.data = {
             activity: activity
         }
@@ -31,18 +36,23 @@ class ExcelNewExcel extends Excel {
     RemoveChild(index: number): void {
         if (this.data.activity?.index === index) this.data.activity = null
     }
-    Search(index: number): Base | null {
+    Search(index: number): Base | undefined {
         return super.Search(index) ?? this.data.activity?.Search(index)
     }
     CheckError(): void {
         super.CheckError()
         this.data.activity?.CheckError()
     }
+}
+
+interface IExcelAttachToExcelData {
+    activity: Base | null
 }
 class ExcelAttachToExcel extends Excel {
+    data: IExcelAttachToExcelData
     constructor(index: number) {
         super(index)
-        const activity = newControl(OtherSequence.name as ControlType)
+        const activity = newControl(OtherSequence.name as IControlType)
         activity.title = 'Do'
         activity.parent = this
         this.data = {
@@ -58,7 +68,7 @@ class ExcelAttachToExcel extends Excel {
     RemoveChild(index: number): void {
         if (this.data.activity?.index === index) this.data.activity = null
     }
-    Search(index: number): Base | null {
+    Search(index: number): Base | undefined {
         return super.Search(index) ?? this.data.activity?.Search(index)
     }
     CheckError(): void {
@@ -66,16 +76,25 @@ class ExcelAttachToExcel extends Excel {
         this.data.activity?.CheckError()
     }
 }
+
+type IExcelQuitExcelData = null
 class ExcelQuitExcel extends Excel {
+    data: IExcelQuitExcelData
     constructor(index: number) {
         super(index)
         this.width = undefined
+        this.data = null
     }
     GetError(): string {
         return this.GetExcelActionsError()
     }
 }
+
+interface IExcelSetExcelVisibilityData {
+    visible: boolean
+}
 class ExcelSetExcelVisibility extends Excel {
+    data: IExcelSetExcelVisibilityData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -86,7 +105,12 @@ class ExcelSetExcelVisibility extends Excel {
         return this.GetExcelActionsError()
     }
 }
+
+interface IExcelSetExcelInteractivityData {
+    interactive: boolean
+}
 class ExcelSetExcelInteractivity extends Excel {
+    data: IExcelSetExcelInteractivityData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -97,7 +121,12 @@ class ExcelSetExcelInteractivity extends Excel {
         return this.GetExcelActionsError()
     }
 }
+
+interface IExcelSetDisplayAlertsData {
+    displayAlerts: boolean
+}
 class ExcelSetDisplayAlerts extends Excel {
+    data: IExcelSetDisplayAlertsData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -108,7 +137,12 @@ class ExcelSetDisplayAlerts extends Excel {
         return this.GetExcelActionsError()
     }
 }
+
+interface IExcelSetFullScreenModeData {
+    fullscreen: boolean
+}
 class ExcelSetFullScreenMode extends Excel {
+    data: IExcelSetFullScreenModeData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -124,4 +158,10 @@ export {
     ExcelNewExcel, ExcelAttachToExcel, ExcelQuitExcel,
     ExcelSetExcelVisibility, ExcelSetExcelInteractivity,
     ExcelSetDisplayAlerts, ExcelSetFullScreenMode
+}
+export {
+    type IExcelNewExcelData, type IExcelAttachToExcelData,
+    type IExcelQuitExcelData, type IExcelSetExcelVisibilityData,
+    type IExcelSetExcelInteractivityData, type IExcelSetDisplayAlertsData,
+    type IExcelSetFullScreenModeData
 }

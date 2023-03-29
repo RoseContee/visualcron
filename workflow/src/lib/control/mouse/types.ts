@@ -11,7 +11,10 @@ class Mouse extends Base {
         this.width = 320
     }
 }
+
+interface IMouseClickData {}
 class MouseClick extends Mouse {
+    data: IMouseClickData
     constructor(index: number) {
         super(index)
         this.data = {}
@@ -20,7 +23,10 @@ class MouseClick extends Mouse {
         return this.GetProcessNameRequireError()
     }
 }
+
+interface IMouseDoubleClickData {}
 class MouseDoubleClick extends Mouse {
+    data: IMouseDoubleClickData
     constructor(index: number) {
         super(index)
         this.data = {}
@@ -29,7 +35,10 @@ class MouseDoubleClick extends Mouse {
         return this.GetProcessNameRequireError()
     }
 }
+
+interface IMouseMouseMoveData {}
 class MouseMouseMove extends Mouse {
+    data: IMouseMouseMoveData
     constructor(index: number) {
         super(index)
         this.data = {}
@@ -37,8 +46,14 @@ class MouseMouseMove extends Mouse {
     GetError(): string {
         return this.GetProcessNameRequireError()
     }
+}
+
+interface IMouseMouseKeyData {
+    key: string,
+    status: string
 }
 class MouseMouseKey extends Mouse {
+    data: IMouseMouseKeyData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -53,4 +68,8 @@ class MouseMouseKey extends Mouse {
 
 export {
     MouseClick, MouseDoubleClick, MouseMouseMove, MouseMouseKey
+}
+export {
+    type IMouseClickData, type IMouseDoubleClickData, type IMouseMouseMoveData,
+    type IMouseMouseKeyData
 }

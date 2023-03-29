@@ -1,11 +1,11 @@
 import React, { FC, ReactElement } from 'react'
-import { ControlType, ControlItemDataType } from '../../lib/control'
+import { IControlType, IControlItem } from '../../lib/control'
 import { CONTROLBOX } from '../../lib/constants'
 import { setDragStart, setDragEnd } from '../../lib/utils'
 
 interface Props {
-    type: ControlType,
-    control: ControlItemDataType
+    type: IControlType,
+    control: IControlItem
 }
 
 const Control: FC<Props> = ({ type, control }: Props): ReactElement => {

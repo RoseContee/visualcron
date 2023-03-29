@@ -11,7 +11,13 @@ class File extends Base {
         this.width = 320
     }
 }
+
+interface IFileWriteFileData {
+    path: string,
+    text: string
+}
 class FileWriteFile extends File {
+    data: IFileWriteFileData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -19,8 +25,14 @@ class FileWriteFile extends File {
             text: ''
         }
     }
+}
+
+interface IFileAppendFileData {
+    path: string,
+    text: string
 }
 class FileAppendFile extends File {
+    data: IFileAppendFileData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -29,15 +41,26 @@ class FileAppendFile extends File {
         }
     }
 }
+
+interface IFileDeleteFileData {
+    path: string
+}
 class FileDeleteFile extends File {
+    data: IFileDeleteFileData
     constructor(index: number) {
         super(index)
         this.data = {
             path: ''
         }
     }
+}
+
+interface IFileCopyFileData {
+    source: string,
+    destination: string
 }
 class FileCopyFile extends File {
+    data: IFileCopyFileData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -45,8 +68,14 @@ class FileCopyFile extends File {
             destination: ''
         }
     }
+}
+
+interface IFileMoveFileData {
+    source: string,
+    destination: string
 }
 class FileMoveFile extends File {
+    data: IFileMoveFileData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -55,7 +84,12 @@ class FileMoveFile extends File {
         }
     }
 }
+
+interface IFileFileExistsData {
+    path: string
+}
 class FileFileExists extends File {
+    data: IFileFileExistsData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -63,7 +97,13 @@ class FileFileExists extends File {
         }
     }
 }
+
+interface IFileDownloadFileData {
+    url: string,
+    path: string
+}
 class FileDownloadFile extends File {
+    data: IFileDownloadFileData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -72,15 +112,25 @@ class FileDownloadFile extends File {
         }
     }
 }
+
+interface IFileReadFileData {
+    path: string
+}
 class FileReadFile extends File {
+    data: IFileReadFileData
     constructor(index: number) {
         super(index)
         this.data = {
             path: ''
         }
     }
+}
+
+interface IFileOpenFileData {
+    path: string
 }
 class FileOpenFile extends File {
+    data: IFileOpenFileData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -88,7 +138,13 @@ class FileOpenFile extends File {
         }
     }
 }
+
+interface IFileRenameFileData {
+    path: string,
+    newName: string
+}
 class FileRenameFile extends File {
+    data: IFileRenameFileData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -97,7 +153,12 @@ class FileRenameFile extends File {
         }
     }
 }
+
+interface IFileTouchFileData {
+    path: string
+}
 class FileTouchFile extends File {
+    data: IFileTouchFileData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -105,7 +166,13 @@ class FileTouchFile extends File {
         }
     }
 }
+
+interface IFileGetFilesData {
+    name: string,
+    body: Base | null
+}
 class FileGetFiles extends File {
+    data: IFileGetFilesData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -122,7 +189,7 @@ class FileGetFiles extends File {
     RemoveChild(index: number): void {
         if (this.data.body?.index === index) this.data.body = null
     }
-    Search(index: number): Base | null {
+    Search(index: number): Base | undefined {
         return super.Search(index) ?? this.data.body?.Search(index)
     }
     CheckError(): void {
@@ -130,7 +197,12 @@ class FileGetFiles extends File {
         this.data.body?.CheckError()
     }
 }
+
+interface IFileArchiveCompressData {
+    path: string
+}
 class FileArchiveCompress extends File {
+    data: IFileArchiveCompressData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -138,7 +210,13 @@ class FileArchiveCompress extends File {
         }
     }
 }
+
+interface IFileArchiveExtractData {
+    source: string,
+    destination: string
+}
 class FileArchiveExtract extends File {
+    data: IFileArchiveExtractData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -147,7 +225,14 @@ class FileArchiveExtract extends File {
         }
     }
 }
+
+interface IFileWaitForFileData {
+    path: string,
+    wait: number,
+    throwException: boolean
+}
 class FileWaitForFile extends File {
+    data: IFileWaitForFileData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -157,7 +242,13 @@ class FileWaitForFile extends File {
         }
     }
 }
+
+interface IFileCreateShortcutData {
+    source: string,
+    destination: string
+}
 class FileCreateShortcut extends File {
+    data: IFileCreateShortcutData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -166,7 +257,14 @@ class FileCreateShortcut extends File {
         }
     }
 }
+
+type IFileEmptyRecycleBinData = null
 class FileEmptyRecycleBin extends File {
+    data: IFileEmptyRecycleBinData
+    constructor(index: number) {
+        super(index)
+        this.data = null
+    }
 }
 
 export {
@@ -177,4 +275,13 @@ export {
     FileArchiveCompress, FileArchiveExtract,
     FileWaitForFile, FileCreateShortcut,
     FileEmptyRecycleBin
+}
+export {
+    type IFileWriteFileData, type IFileAppendFileData, type IFileDeleteFileData,
+    type IFileCopyFileData, type IFileMoveFileData, type IFileFileExistsData,
+    type IFileDownloadFileData, type IFileReadFileData, type IFileOpenFileData,
+    type IFileRenameFileData, type IFileTouchFileData, type IFileGetFilesData,
+    type IFileArchiveCompressData, type IFileArchiveExtractData,
+    type IFileWaitForFileData, type IFileCreateShortcutData,
+    type IFileEmptyRecycleBinData
 }

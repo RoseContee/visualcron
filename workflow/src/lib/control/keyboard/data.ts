@@ -1,9 +1,9 @@
 import IconKeyEvent from '../../../assets/icons/controls/keyboard/key-event.png'
 import IconPressKey from '../../../assets/icons/controls/keyboard/press-key.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     KeyboardKeyEvent: {
         icon: IconKeyEvent,
         title: 'Key Event',

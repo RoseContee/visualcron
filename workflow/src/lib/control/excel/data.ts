@@ -6,9 +6,9 @@ import IconSetExcelInteractivity from '../../../assets/icons/controls/excel/set-
 import IconSetDisplayAlerts from '../../../assets/icons/controls/excel/set-display-alerts.png'
 import IconSetFullScreenMode from '../../../assets/icons/controls/excel/set-full-screen-mode.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     ExcelNewExcel: {
         icon: IconNewExcel,
         title: 'New Excel',

@@ -16,9 +16,9 @@ import IconWaitForFile from '../../../assets/icons/controls/file/wait-for-file.p
 import IconCreateShortcut from '../../../assets/icons/controls/file/create-shortcut.png'
 import IconEmptyRecycleBin from '../../../assets/icons/controls/file/empty-recycle-bin.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     FileWriteFile: {
         icon: IconWriteFile,
         title: 'Write File',

@@ -1,8 +1,8 @@
 import IconTakeScreenshot from '../../../assets/icons/controls/image/take-screenshot.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     ImageTakeScreenshot: {
         icon: IconTakeScreenshot,
         title: 'Take Screenshot',

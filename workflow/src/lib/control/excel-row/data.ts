@@ -8,9 +8,9 @@ import IconCutRow from '../../../assets/icons/controls/excel-row/cut-row.png'
 import IconMergeRows from '../../../assets/icons/controls/excel-row/merge-rows.png'
 import IconUnmergeRows from '../../../assets/icons/controls/excel-row/unmerge-rows.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     ExcelRowSelectRow: {
         icon: IconSelectRow,
         title: 'Select Row',

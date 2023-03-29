@@ -8,9 +8,9 @@ import IconCutColumn from '../../../assets/icons/controls/excel-column/cut-colum
 import IconMergeColumns from '../../../assets/icons/controls/excel-column/merge-columns.png'
 import IconUnmergeColumns from '../../../assets/icons/controls/excel-column/unmerge-columns.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     ExcelColumnSelectColumn: {
         icon: IconSelectColumn,
         title: 'Select Column',

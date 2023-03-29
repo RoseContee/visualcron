@@ -3,9 +3,9 @@ import IconSearchTextAndHover from '../../../assets/icons/controls/ocr/search-te
 import IconRecognizeAndGetText from '../../../assets/icons/controls/ocr/recognize-and-get-text.png'
 import IconWaitForText from '../../../assets/icons/controls/ocr/wait-for-text.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     OCRSearchTextAndClick: {
         icon: IconSearchTextAndClick,
         title: 'Search Text and Click',

@@ -12,9 +12,9 @@ import IconMergeCells from '../../../assets/icons/controls/excel-cell/merge-cell
 import IconUnmergeCells from '../../../assets/icons/controls/excel-cell/unmerge-cells.png'
 import IconPasteToCell from '../../../assets/icons/controls/excel-cell/paste-to-cell.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     ExcelCellActivateCell: {
         icon: IconActivateCell,
         title: 'Activate Cell',

@@ -10,7 +10,12 @@ class Clipboard extends Base {
         this.title = data!.title
     }
 }
+
+interface IClipboardSetClipboardData {
+    value: string
+}
 class ClipboardSetClipboard extends Clipboard {
+    data: IClipboardSetClipboardData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -18,7 +23,13 @@ class ClipboardSetClipboard extends Clipboard {
         }
     }
 }
+
+interface IClipboardGetClipboardData {
+    variableType: string,
+    variable: string
+}
 class ClipboardGetClipboard extends Clipboard {
+    data: IClipboardGetClipboardData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -27,7 +38,18 @@ class ClipboardGetClipboard extends Clipboard {
         }
     }
 }
+
+type IClipboardClearClipboardData = null
 class ClipboardClearClipboard extends Clipboard {
+    data: IClipboardClearClipboardData
+    constructor(index: number) {
+        super(index)
+        this.data = null
+    }
 }
 
 export { ClipboardSetClipboard, ClipboardGetClipboard, ClipboardClearClipboard }
+export {
+    type IClipboardSetClipboardData, type IClipboardGetClipboardData,
+    type IClipboardClearClipboardData
+}

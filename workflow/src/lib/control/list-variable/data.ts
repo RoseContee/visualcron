@@ -28,9 +28,9 @@ import IconRowDelete from '../../../assets/icons/controls/list-variable/row-dele
 import IconRowClear from '../../../assets/icons/controls/list-variable/row-clear.png'
 import IconRowMove from '../../../assets/icons/controls/list-variable/row-move.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     ListCreate: {
         icon: IconCreate,
         title: 'List - Create',

@@ -10,7 +10,10 @@ class Image extends Base {
         this.title = data!.title
     }
 }
+
+interface IImageTakeScreenshotData {}
 class ImageTakeScreenshot extends Image {
+    data: IImageTakeScreenshotData
     constructor(index: number) {
         super(index)
         this.data = {}
@@ -21,3 +24,4 @@ class ImageTakeScreenshot extends Image {
 }
 
 export { ImageTakeScreenshot }
+export { type IImageTakeScreenshotData }

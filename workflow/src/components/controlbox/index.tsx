@@ -1,8 +1,8 @@
 import React, { FC, ReactElement, useState } from 'react'
 import Group from './control-group'
 import {
-    ControlboxMenu, ControlboxMenuType,
-    ControlMenuType, ControlType
+    ControlboxMenu, IControlboxMenu,
+    IControlMenu, IControlType
 } from '../../lib/control'
 
 import IconClear from '../../assets/icons/clear.png'
@@ -26,10 +26,10 @@ const ControlBox: FC<Props> = (): ReactElement => {
 
     const filterMenu = (keyword: string) => {
         if (!keyword) return ControlboxMenu
-        const filteredMenu: ControlboxMenuType = []
+        const filteredMenu: IControlboxMenu = []
         ControlboxMenu.map((group, index) => {
-            const controls: ControlMenuType = {}
-            let type: ControlType
+            const controls: IControlMenu = {}
+            let type: IControlType
             for (type in group.controls) {
                 const control = group.controls[type as keyof typeof group.controls]
                 if (control?.title.toLowerCase().includes(keyword.toLowerCase())) {

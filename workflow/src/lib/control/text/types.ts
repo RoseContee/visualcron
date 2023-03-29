@@ -11,7 +11,12 @@ class Text extends Base {
         this.width = 320
     }
 }
+
+interface ITextSendTextData {
+    text: string
+}
 class TextSendText extends Text {
+    data: ITextSendTextData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -21,3 +26,4 @@ class TextSendText extends Text {
 }
 
 export { TextSendText }
+export { type ITextSendTextData }

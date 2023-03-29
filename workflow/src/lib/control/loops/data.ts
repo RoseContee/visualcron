@@ -8,9 +8,9 @@ import IconGoTo from '../../../assets/icons/controls/loops/go-to.png'
 import IconEndLoop from '../../../assets/icons/controls/loops/end-loop.png'
 import IconContinueLoop from '../../../assets/icons/controls/loops/continue-loop.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     LoopsWhile: {
         icon: IconWhile,
         title: 'While',

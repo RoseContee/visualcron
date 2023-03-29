@@ -10,7 +10,19 @@ class ErrorHandling extends Base {
         this.title = data!.title
     }
 }
+
+interface IErrorHandlingTryCatchItem {
+    exception: string,
+    name: string,
+    activity: Base | null
+}
+interface IErrorHandlingTryCatchData {
+    try: Base | null,
+    catches: Array<IErrorHandlingTryCatchItem>,
+    finally: Base | null
+}
 class ErrorHandlingTryCatch extends ErrorHandling {
+    data: IErrorHandlingTryCatchData
     constructor(index: number) {
         super(index)
         this.width = 400
@@ -58,7 +70,7 @@ class ErrorHandlingTryCatch extends ErrorHandling {
             return el
         })
     }
-    Search(index: number): Base | null {
+    Search(index: number): Base | undefined {
         return super.Search(index) ?? this.data.try?.Search(index)
             ?? this.data.finally?.Search(index) ?? this.SearchFromCatches(index)
     }
@@ -67,7 +79,7 @@ class ErrorHandlingTryCatch extends ErrorHandling {
         for (let i = 0; i < this.data.catches.length; i++) {
             if ((control = this.data.catches[i].activity?.Search(index))) return control
         }
-        return null
+        return undefined
     }
     CheckError(): void {
         super.CheckError()
@@ -78,10 +90,13 @@ class ErrorHandlingTryCatch extends ErrorHandling {
         }
     }
 }
+
+type IErrorHandlingRethrowData = null
 class ErrorHandlingRethrow extends ErrorHandling {
+    data: IErrorHandlingRethrowData
     constructor(index: number) {
         super(index)
-        this.data = false
+        this.data = null
     }
     GetError(): string {
         let node = this.parent, notError = false
@@ -97,7 +112,12 @@ class ErrorHandlingRethrow extends ErrorHandling {
             : `Rethrow activity '${this.title}' must be the child of a Catch handler of a TryCatch activity.`
     }
 }
+
+interface IErrorHandlingThrowData {
+    exception: string
+}
 class ErrorHandlingThrow extends ErrorHandling {
+    data: IErrorHandlingThrowData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -111,4 +131,9 @@ class ErrorHandlingThrow extends ErrorHandling {
 
 export {
     ErrorHandlingTryCatch, ErrorHandlingRethrow, ErrorHandlingThrow
+}
+export {
+    type IErrorHandlingTryCatchData, type IErrorHandlingRethrowData,
+    type IErrorHandlingThrowData,
+    type IErrorHandlingTryCatchItem
 }

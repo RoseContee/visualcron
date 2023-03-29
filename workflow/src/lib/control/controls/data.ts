@@ -5,9 +5,9 @@ import IconSelectionSate from '../../../assets/icons/controls/controls/selection
 import IconExpandCollapse from '../../../assets/icons/controls/controls/expand-collapse.png'
 import IconSetFocus from '../../../assets/icons/controls/controls/set-focus.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     ControlsInvoke: {
         icon: IconInvoke,
         title: 'Invoke',

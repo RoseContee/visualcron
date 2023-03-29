@@ -1,8 +1,8 @@
 import IconSendText from '../../../assets/icons/controls/text/send-text.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     TextSendText: {
         icon: IconSendText,
         title: 'Send Text',

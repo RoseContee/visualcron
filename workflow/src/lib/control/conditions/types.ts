@@ -10,7 +10,18 @@ class Conditions extends Base {
         this.title = data!.title
     }
 }
+
+interface IConditionsIfData {
+    leftOp: string,
+    operator: string,
+    rightOp: string,
+    type: string,
+    then: Base | null
+    else: Base | null
+}
+type IConditionsIfActivityString = 'then' | 'else'
 class ConditionsIf extends Conditions {
+    data: IConditionsIfData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -22,17 +33,17 @@ class ConditionsIf extends Conditions {
             else: null
         }
     }
-    AddActivity(which: string, where: number, control: Base) {
+    AddActivity(which: IConditionsIfActivityString, where: number, control: Base) {
         super.AddActivity(which, where, control, this.data[which])
     }
-    AddNewActivity(which: string | number | null, activity: Base) {
-        this.data[which as string] = activity
+    AddNewActivity(which: IConditionsIfActivityString, activity: Base) {
+        this.data[which] = activity
     }
     RemoveChild(index: number): void {
         if (this.data.then?.index === index) this.data.then = null
         else if (this.data.else?.index === index) this.data.else = null
     }
-    Search(index: number): Base | null {
+    Search(index: number): Base | undefined {
         return super.Search(index) ?? this.data.then?.Search(index)
             ?? this.data.else?.Search(index)
     }
@@ -42,7 +53,17 @@ class ConditionsIf extends Conditions {
         this.data.else?.CheckError()
     }
 }
+
+interface IConditionsSwitchCaseItem {
+    value: string, activity: Base | null
+}
+interface IConditionsSwitchData {
+    expression: string,
+    default: Base | null
+    cases: Array<IConditionsSwitchCaseItem>
+}
 class ConditionsSwitch extends Conditions {
+    data: IConditionsSwitchData
     constructor(index: number) {
         super(index)
         this.width = 400
@@ -83,7 +104,7 @@ class ConditionsSwitch extends Conditions {
             return el
         })
     }
-    Search(index: number): Base | null {
+    Search(index: number): Base | undefined {
         return super.Search(index) ?? this.data.default?.Search(index)
             ?? this.SearchFromCases(index)
     }
@@ -92,7 +113,7 @@ class ConditionsSwitch extends Conditions {
         for (let i = 0; i < this.data.cases.length; i++) {
             if ((control = this.data.cases[i].activity?.Search(index))) return control
         }
-        return null
+        return undefined
     }
     CheckError(): void {
         super.CheckError()
@@ -104,3 +125,9 @@ class ConditionsSwitch extends Conditions {
 }
 
 export { ConditionsIf, ConditionsSwitch }
+export {
+    type IConditionsIfData, type IConditionsSwitchData
+}
+export {
+    type IConditionsIfActivityString, type IConditionsSwitchCaseItem
+}

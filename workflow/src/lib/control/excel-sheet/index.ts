@@ -8,3 +8,12 @@ export {
     ExcelSheetProtectSheet, ExcelSheetUnprotectSheet,
     ExcelSheetSetPageOrientation
 } from './types'
+export {
+    type IExcelSheetActivateSheetData, type IExcelSheetSelectAllSheetsData,
+    type IExcelSheetSelectSheet, type IExcelSheetCreateSheetData,
+    type IExcelSheetDeleteSheetData, type IExcelSheetHideSheetData,
+    type IExcelSheetShowSheetData, type IExcelSheetCopySheetData,
+    type IExcelSheetMoveSheetData, type IExcelSheetRenameSheetData,
+    type IExcelSheetProtectSheetData, type IExcelSheetUnprotectSheetData,
+    type IExcelSheetSetPageOrientationData
+} from './types'

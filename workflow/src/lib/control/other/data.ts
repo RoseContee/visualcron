@@ -2,9 +2,9 @@ import IconAssign from '../../../assets/icons/controls/other/assign.png'
 import IconSequence from '../../../assets/icons/controls/other/sequence.png'
 import IconWait from '../../../assets/icons/controls/other/wait.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     OtherAssign: {
         icon: IconAssign,
         title: 'Assign',

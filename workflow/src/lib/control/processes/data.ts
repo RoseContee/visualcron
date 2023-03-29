@@ -1,9 +1,9 @@
 import IconStartProcess from '../../../assets/icons/controls/processes/start-process.png'
 import IconCloseProcess from '../../../assets/icons/controls/processes/close-process.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     ProcessesStartProcess: {
         icon: IconStartProcess,
         title: 'Start Process',

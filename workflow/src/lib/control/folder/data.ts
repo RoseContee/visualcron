@@ -10,9 +10,9 @@ import IconTouchFolder from '../../../assets/icons/controls/folder/touch-folder.
 import IconGetFolders from '../../../assets/icons/controls/folder/get-folders.png'
 import IconWaitForFolder from '../../../assets/icons/controls/folder/wait-for-folder.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     FolderCopyFolder: {
         icon: IconCopyFolder,
         title: 'Copy Folder',

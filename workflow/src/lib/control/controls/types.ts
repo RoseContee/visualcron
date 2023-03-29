@@ -11,7 +11,10 @@ class Controls extends Base {
         this.width = 320
     }
 }
+
+interface IControlsInvokeData {}
 class ControlsInvoke extends Controls {
+    data: IControlsInvokeData
     constructor(index: number) {
         super(index)
         this.data = {}
@@ -20,7 +23,12 @@ class ControlsInvoke extends Controls {
         return this.GetProcessNameRequireError()
     }
 }
+
+interface IControlsSetValueData {
+    value: string
+}
 class ControlsSetValue extends Controls {
+    data: IControlsSetValueData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -31,7 +39,13 @@ class ControlsSetValue extends Controls {
         return this.GetProcessNameRequireError()
     }
 }
+
+interface IControlsGetValueData {
+    variableType: string,
+    variable: string
+}
 class ControlsGetValue extends Controls {
+    data: IControlsGetValueData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -43,7 +57,10 @@ class ControlsGetValue extends Controls {
         return this.GetProcessNameRequireError()
     }
 }
+
+interface IControlsSelectionStateData {}
 class ControlsSelectionState extends Controls {
+    data: IControlsSelectionStateData
     constructor(index: number) {
         super(index)
         this.data = {}
@@ -52,7 +69,10 @@ class ControlsSelectionState extends Controls {
         return this.GetProcessNameRequireError()
     }
 }
+
+interface IControlsExpandCollapseData {}
 class ControlsExpandCollapse extends Controls {
+    data: IControlsExpandCollapseData
     constructor(index: number) {
         super(index)
         this.title = 'Set Expand or Collpase'
@@ -62,13 +82,24 @@ class ControlsExpandCollapse extends Controls {
         return this.GetProcessNameRequireError()
     }
 }
+
+type IControlsSetFocusData = null
 class ControlsSetFocus extends Controls {
+    data: IControlsSetFocusData
     constructor(index: number) {
         super(index)
         this.width = undefined
+        this.data = null
     }
 }
 
 export {
-    ControlsInvoke, ControlsSetValue, ControlsGetValue, ControlsSelectionState, ControlsExpandCollapse, ControlsSetFocus
+    ControlsInvoke, ControlsSetValue, ControlsGetValue,
+    ControlsSelectionState, ControlsExpandCollapse,
+    ControlsSetFocus
+}
+export {
+    type IControlsInvokeData, type IControlsSetValueData,
+    type IControlsGetValueData, type IControlsSelectionStateData,
+    type IControlsExpandCollapseData, type IControlsSetFocusData
 }

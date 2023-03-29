@@ -11,7 +11,13 @@ class Variables extends Base {
         this.width = 320
     }
 }
+
+interface IVariablesSetVariableData {
+    variable: string,
+    value: string
+}
 class VariablesSetVariable extends Variables {
+    data: IVariablesSetVariableData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -22,3 +28,4 @@ class VariablesSetVariable extends Variables {
 }
 
 export { VariablesSetVariable }
+export { type IVariablesSetVariableData }

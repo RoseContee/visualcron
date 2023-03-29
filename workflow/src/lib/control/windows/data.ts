@@ -9,9 +9,9 @@ import IconRestoreWindow from '../../../assets/icons/controls/windows/restore-wi
 import IconResizeWindow from '../../../assets/icons/controls/windows/resize-window.png'
 import IconMoveWindow from '../../../assets/icons/controls/windows/move-window.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     WindowsAttachWindow: {
         icon: IconAttachWindow,
         title: 'Attach Window',

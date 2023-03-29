@@ -30,7 +30,16 @@ class Loops extends Base {
             : `${which} has to be inside a Loop (While, Do While, For, For Each, Get Files, Get Folders) action.`
     }
 }
+
+interface ILoopsWhileData {
+    leftOp: string,
+    operator: string,
+    rightOp: string,
+    type: string,
+    body: Base | null
+}
 class LoopsWhile extends Loops {
+    data: ILoopsWhileData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -50,7 +59,7 @@ class LoopsWhile extends Loops {
     RemoveChild(index: number): void {
         if (this.data.body?.index === index) this.data.body = null
     }
-    Search(index: number): Base | null {
+    Search(index: number): Base | undefined {
         return super.Search(index) ?? this.data.body?.Search(index)
     }
     CheckError(): void {
@@ -58,7 +67,16 @@ class LoopsWhile extends Loops {
         this.data.body?.CheckError()
     }
 }
+
+interface ILoopsDoWhileData {
+    body: Base | null,
+    leftOp: string,
+    operator: string,
+    rightOp: string,
+    type: string
+}
 class LoopsDoWhile extends Loops {
+    data: ILoopsDoWhileData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -78,7 +96,7 @@ class LoopsDoWhile extends Loops {
     RemoveChild(index: number): void {
         if (this.data.body?.index === index) this.data.body = null
     }
-    Search(index: number): Base | null {
+    Search(index: number): Base | undefined {
         return super.Search(index) ?? this.data.body?.Search(index)
     }
     CheckError(): void {
@@ -86,7 +104,15 @@ class LoopsDoWhile extends Loops {
         this.data.body?.CheckError()
     }
 }
+
+interface ILoopsForData {
+    x: number,
+    y: number,
+    step: number,
+    body: Base | null
+}
 class LoopsFor extends Loops {
+    data: ILoopsForData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -105,7 +131,7 @@ class LoopsFor extends Loops {
     RemoveChild(index: number): void {
         if (this.data.body?.index === index) this.data.body = null
     }
-    Search(index: number): Base | null {
+    Search(index: number): Base | undefined {
         return super.Search(index) ?? this.data.body?.Search(index)
     }
     CheckError(): void {
@@ -113,7 +139,18 @@ class LoopsFor extends Loops {
         this.data.body?.CheckError()
     }
 }
+
+interface ILoopsForEachData {
+    x: string,
+    column: number,
+    fieldSeparator: string,
+    textQualifier: string,
+    lineBreak: string,
+    startRow: number,
+    body: Base | null
+}
 class LoopsForEach extends Loops {
+    data: ILoopsForEachData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -135,7 +172,7 @@ class LoopsForEach extends Loops {
     RemoveChild(index: number): void {
         if (this.data.body?.index === index) this.data.body = null
     }
-    Search(index: number): Base | null {
+    Search(index: number): Base | undefined {
         return super.Search(index) ?? this.data.body?.Search(index)
     }
     CheckError(): void {
@@ -143,7 +180,12 @@ class LoopsForEach extends Loops {
         this.data.body?.CheckError()
     }
 }
+
+interface ILoopsFlowData {
+    activities: Array<Base>
+}
 class LoopsFlow extends Loops {
+    data: ILoopsFlowData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -163,15 +205,16 @@ class LoopsFlow extends Loops {
             return el.index !== index
         })
     }
-    Search(index: number): Base | null {
+    Search(index: number): Base | undefined {
         return super.Search(index) ?? this.SearchFromActivities(index)
     }
-    SearchFromActivities(index: number): Base | null {
+    SearchFromActivities(index: number): Base | undefined {
+        let control: Base | undefined
         for (let i = 0; i < this.data.activities.length; i++) {
-            let control = this.data.activities[i]
+            control = this.data.activities[i]
             if ((control = control.Search(index))) return control
         }
-        return null
+        return undefined
     }
     CheckError(): void {
         super.CheckError()
@@ -180,12 +223,24 @@ class LoopsFlow extends Loops {
         }
     }
 }
+
+type ILoopsLabelData = null
 class LoopsLabel extends Loops {
+    data: ILoopsLabelData
+    constructor(index: number) {
+        super(index)
+        this.data = null
+    }
     GetError(): string {
         return this.GetGotoLabelError('GotoLabel')
     }
 }
+
+interface ILoopsGoToData {
+    label: string | null
+}
 class LoopsGoTo extends Loops {
+    data: ILoopsGoToData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -196,19 +251,37 @@ class LoopsGoTo extends Loops {
         return this.GetGotoLabelError('GoTo')
     }
 }
+
+type ILoopsEndLoopData = null
 class LoopsEndLoop extends Loops {
+    data: ILoopsEndLoopData
+    constructor(index: number) {
+        super(index)
+        this.data = null
+    }
     GetError(): string {
         return this.GetEndContinueLoopError('EndLoop')
     }
 }
+
+type ILoopsContinueLoopData = null
 class LoopsContinueLoop extends Loops {
+    data: ILoopsContinueLoopData
+    constructor(index: number) {
+        super(index)
+        this.data = null
+    }
     GetError(): string {
         return this.GetEndContinueLoopError('ContinueLoop')
     }
 }
 
 export {
-    LoopsWhile, LoopsDoWhile, LoopsFor, LoopsForEach,
-    LoopsFlow, LoopsLabel, LoopsGoTo, LoopsEndLoop,
-    LoopsContinueLoop
+    LoopsWhile, LoopsDoWhile, LoopsFor, LoopsForEach, LoopsFlow,
+    LoopsLabel, LoopsGoTo, LoopsEndLoop, LoopsContinueLoop
+}
+export {
+    type ILoopsWhileData, type ILoopsDoWhileData, type ILoopsForData,
+    type ILoopsForEachData, type ILoopsFlowData, type ILoopsLabelData,
+    type ILoopsGoToData, type ILoopsEndLoopData, type ILoopsContinueLoopData
 }

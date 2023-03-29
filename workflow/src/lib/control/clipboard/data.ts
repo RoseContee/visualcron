@@ -2,9 +2,9 @@ import IconSetClipboard from '../../../assets/icons/controls/clipboard/set-clipb
 import IconGetClipboard from '../../../assets/icons/controls/clipboard/get-clipboard.png'
 import IconClearClipboard from '../../../assets/icons/controls/clipboard/clear-clipboard.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     ClipboardSetClipboard: {
         icon: IconSetClipboard,
         title: 'Set Clipboard',

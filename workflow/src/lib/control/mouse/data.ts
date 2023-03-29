@@ -3,9 +3,9 @@ import IconDoubleClick from '../../../assets/icons/controls/mouse/double-click.p
 import IconMouseMove from '../../../assets/icons/controls/mouse/mouse-move.png'
 import IconMouseKey from '../../../assets/icons/controls/mouse/mouse-key.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     MouseClick: {
         icon: IconClick,
         title: 'Click',

@@ -17,9 +17,9 @@ import IconTakeScreenshot from '../../../assets/icons/controls/web-macro/take-sc
 import IconUploadFile from '../../../assets/icons/controls/web-macro/upload-file.png'
 import IconSetProxy from '../../../assets/icons/controls/web-macro/set-proxy.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     WebMacroOpenBrowser: {
         icon: IconOpenBrowser,
         title: 'Open Browser',

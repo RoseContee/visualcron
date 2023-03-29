@@ -25,9 +25,9 @@ import IconCopy from '../../../assets/icons/controls/web-browser/copy.png'
 import IconCut from '../../../assets/icons/controls/web-browser/cut.png'
 import IconPaste from '../../../assets/icons/controls/web-browser/paste.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     WebBrowserNewTab: {
         icon: IconNewTab,
         title: 'New Tab',

@@ -10,7 +10,13 @@ class Other extends Base {
         this.title = data!.title
     }
 }
+
+interface IOtherAssignData {
+    to: string,
+    expression: string
+}
 class OtherAssign extends Other {
+    data: IOtherAssignData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -19,7 +25,12 @@ class OtherAssign extends Other {
         }
     }
 }
+
+interface IOtherSequenceData {
+    activities: Array<Base>
+}
 class OtherSequence extends Other {
+    data: IOtherSequenceData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -39,15 +50,16 @@ class OtherSequence extends Other {
             return el.index !== index
         })
     }
-    Search(index: number): Base | null {
+    Search(index: number): Base | undefined {
         return super.Search(index) ?? this.SearchFromActivities(index)
     }
-    SearchFromActivities(index: number): Base | null {
+    SearchFromActivities(index: number): Base | undefined {
+        let control: Base | undefined
         for (let i = 0; i < this.data.activities.length; i++) {
-            let control = this.data.activities[i]
+            control = this.data.activities[i]
             if ((control = control.Search(index))) return control
         }
-        return null
+        return undefined
     }
     CheckError(): void {
         super.CheckError()
@@ -56,7 +68,15 @@ class OtherSequence extends Other {
         }
     }
 }
+
+interface IOtherWaitData {
+    hours: number,
+    minutes: number,
+    seconds: number,
+    milliseconds: number
+}
 class OtherWait extends Other {
+    data: IOtherWaitData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -69,3 +89,6 @@ class OtherWait extends Other {
 }
 
 export { OtherAssign, OtherSequence, OtherWait }
+export {
+    type IOtherAssignData, type IOtherSequenceData, type IOtherWaitData
+}

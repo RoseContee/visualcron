@@ -12,9 +12,9 @@ import IconProtectSheet from '../../../assets/icons/controls/excel-sheet/protect
 import IconUnprotectSheet from '../../../assets/icons/controls/excel-sheet/unprotect-sheet.png'
 import IconSetPageOrientation from '../../../assets/icons/controls/excel-sheet/set-page-orientation.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     ExcelSheetActivateSheet: {
         icon: IconActivateSheet,
         title: 'Activate Sheet',

@@ -10,7 +10,10 @@ class ExcelMacros extends Base {
         this.title = data!.title
     }
 }
+
+interface IExcelMacrosRunMacroData {}
 class ExcelMacrosRunMacro extends ExcelMacros {
+    data: IExcelMacrosRunMacroData
     constructor(index: number) {
         super(index)
         this.data = {}
@@ -18,3 +21,4 @@ class ExcelMacrosRunMacro extends ExcelMacros {
 }
 
 export { ExcelMacrosRunMacro }
+export { type IExcelMacrosRunMacroData }

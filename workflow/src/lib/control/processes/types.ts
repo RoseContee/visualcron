@@ -11,7 +11,13 @@ class Processes extends Base {
         this.title = data!.title
     }
 }
+
+interface IProcessesStartProcessData {
+    filename: string,
+    argument: string
+}
 class ProcessesStartProcess extends Processes {
+    data: IProcessesStartProcessData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -29,7 +35,12 @@ class ProcessesStartProcess extends Processes {
                 : `The 'FileName' field must be filled.`
     }
 }
+
+interface IProcessesCloseProcessData {
+    processName: string
+}
 class ProcessesCloseProcess extends Processes {
+    data: IProcessesCloseProcessData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -43,3 +54,6 @@ class ProcessesCloseProcess extends Processes {
 }
 
 export { ProcessesStartProcess, ProcessesCloseProcess }
+export {
+    type IProcessesStartProcessData, type IProcessesCloseProcessData
+}

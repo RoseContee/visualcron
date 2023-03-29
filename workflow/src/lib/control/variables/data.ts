@@ -1,8 +1,8 @@
 import IconSetVariable from '../../../assets/icons/controls/variables/set-variable.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     VariablesSetVariable: {
         icon: IconSetVariable,
         title: 'Set Variable',

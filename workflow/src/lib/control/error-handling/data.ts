@@ -2,9 +2,9 @@ import IconTryCatch from '../../../assets/icons/controls/error-handling/try-catc
 import IconRethrow from '../../../assets/icons/controls/error-handling/rethrow.png'
 import IconThrow from '../../../assets/icons/controls/error-handling/throw.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     ErrorHandlingTryCatch: {
         icon: IconTryCatch,
         title: 'Try Catch',

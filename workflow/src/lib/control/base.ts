@@ -4,7 +4,8 @@ import {
     ExcelSetExcelInteractivity, ExcelSetDisplayAlerts,
     ExcelSetFullScreenMode, ExcelCellActivateCell,
     ExcelAttachToExcel,
-    ControlParentClass, ControlType, newControl
+    newControl,
+    IControlType, IControlParent, IControlData
 } from './index'
 import { forceRendering } from '../../store'
 
@@ -17,7 +18,7 @@ class Base {
     collapsed: boolean
     error: string
     errorChild: number
-    data: any
+    data: IControlData
     constructor(index: number) {
         this.icon =  this.title = ''
         this.parent = null
@@ -25,7 +26,7 @@ class Base {
         this.collapsed = false
         this.error = ''
         this.errorChild = 0
-        this.data = null
+        //this.data = null
     }
     Root(): Base {
         return this.parent ? this.parent.Root() : this
@@ -40,13 +41,13 @@ class Base {
 
         let newActivity = control
         if (oldActivity) {
-            newActivity = newControl(OtherSequence.name as ControlType)
+            newActivity = newControl(OtherSequence.name as IControlType)
             if (where) newActivity.data.activities.push(oldActivity, control)
             else newActivity.data.activities.push(control, oldActivity)
             control.parent = oldActivity.parent = newActivity
         } else if (this instanceof OtherSequence) {
             if (control instanceof LoopsLabel || control instanceof LoopsGoTo) {
-                newActivity = newControl(LoopsFlow.name as ControlType)
+                newActivity = newControl(LoopsFlow.name as IControlType)
                 newActivity.data.activities.push(control)
                 control.parent = newActivity
             } else if (control instanceof ExcelQuitExcel
@@ -56,14 +57,14 @@ class Base {
                 || control instanceof ExcelSetFullScreenMode
                 || control instanceof ExcelCellActivateCell
             ) {
-                newActivity = newControl(ExcelAttachToExcel.name as ControlType)
+                newActivity = newControl(ExcelAttachToExcel.name as IControlType)
                 const sequence = newActivity.data.activity
                 sequence.data.activities.push(control)
                 control.parent = newActivity.data.activity
             }
         }
         newActivity.parent = this
-        const that: ControlParentClass = this as unknown as ControlParentClass
+        const that: IControlParent = this as unknown as IControlParent
         that.AddNewActivity(which, newActivity)
 
         this.Root().CheckError()
@@ -71,15 +72,15 @@ class Base {
     }
     Remove(needRendering: boolean = true): void {
         if (!this.parent) return
-        (this.parent as ControlParentClass).RemoveChild(this.index)
+        (this.parent as IControlParent).RemoveChild(this.index)
         if (needRendering) {
             this.Root().CheckError()
             forceRendering()
         }
     }
-    Search(index: number): Base | null {
+    Search(index: number): Base | undefined {
         if (this.index === index) return this
-        return null
+        return undefined
     }
     CheckError(): void {
         this.errorChild = 0

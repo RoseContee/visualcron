@@ -6,3 +6,10 @@ export {
     WindowsMinimizeWindow, WindowsRestoreWindow,
     WindowsResizeWindow, WindowsMoveWindow
 } from './types'
+export {
+    type IWindowsAttachWindowData, type IWindowsGetActiveWindowData,
+    type IWindowsCloseWindowData, type IWindowsHideWindowData,
+    type IWindowsShowWindowData, type IWindowsMaximizeWindowData,
+    type IWindowsMinimizeWindowData, type IWindowsRestoreWindowData,
+    type IWindowsResizeWindowData, type IWindowsMoveWindowData
+} from './types'

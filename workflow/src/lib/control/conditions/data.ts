@@ -1,9 +1,9 @@
 import IconIf from '../../../assets/icons/controls/conditions/if.png'
 import IconSwitch from '../../../assets/icons/controls/conditions/switch.png'
 
-import { ControlMenuType } from '../index'
+import { IControlMenu } from '../index'
 
-const Data: ControlMenuType = {
+const Data: IControlMenu = {
     ConditionsIf: {
         icon: IconIf,
         title: 'If (simple)',

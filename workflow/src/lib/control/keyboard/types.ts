@@ -11,7 +11,13 @@ class Keyboard extends Base {
         this.width = 320
     }
 }
+
+interface IKeyboardKeyEventData {
+    key: string,
+    status: string
+}
 class KeyboardKeyEvent extends Keyboard {
+    data: IKeyboardKeyEventData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -20,7 +26,13 @@ class KeyboardKeyEvent extends Keyboard {
         }
     }
 }
+
+interface IKeyboardPressKeyData {
+    keys: string,
+    conbination: boolean
+}
 class KeyboardPressKey extends Keyboard {
+    data: IKeyboardPressKeyData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -31,3 +43,6 @@ class KeyboardPressKey extends Keyboard {
 }
 
 export { KeyboardKeyEvent, KeyboardPressKey }
+export {
+    type IKeyboardKeyEventData, type IKeyboardPressKeyData
+}

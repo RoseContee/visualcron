@@ -11,7 +11,13 @@ class Folder extends Base {
         this.width = 320
     }
 }
+
+interface IFolderCopyFolderData {
+    source: string,
+    destination: string
+}
 class FolderCopyFolder extends Folder {
+    data: IFolderCopyFolderData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -20,7 +26,12 @@ class FolderCopyFolder extends Folder {
         }
     }
 }
+
+interface IFolderCreateFolderData {
+    path: string
+}
 class FolderCreateFolder extends Folder {
+    data: IFolderCreateFolderData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -28,7 +39,13 @@ class FolderCreateFolder extends Folder {
         }
     }
 }
+
+interface IFolderDeleteFolderData {
+    path: string,
+    recursive: boolean
+}
 class FolderDeleteFolder extends Folder {
+    data: IFolderDeleteFolderData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -37,15 +54,25 @@ class FolderDeleteFolder extends Folder {
         }
     }
 }
+
+interface IFolderEmptyFolderData {
+    path: string
+}
 class FolderEmptyFolder extends Folder {
+    data: IFolderEmptyFolderData
     constructor(index: number) {
         super(index)
         this.data = {
             path: ''
         }
     }
+}
+
+interface IFolderFolderExistsData {
+    path: string
 }
 class FolderFolderExists extends Folder {
+    data: IFolderFolderExistsData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -53,7 +80,13 @@ class FolderFolderExists extends Folder {
         }
     }
 }
+
+interface IFolderMoveFolderData {
+    source: string,
+    destination: string
+}
 class FolderMoveFolder extends Folder {
+    data: IFolderMoveFolderData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -62,7 +95,12 @@ class FolderMoveFolder extends Folder {
         }
     }
 }
+
+interface IFolderOpenFolderData {
+    path: string
+}
 class FolderOpenFolder extends Folder {
+    data: IFolderOpenFolderData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -70,7 +108,13 @@ class FolderOpenFolder extends Folder {
         }
     }
 }
+
+interface IFolderRenameFolderData {
+    path: string,
+    newName: string
+}
 class FolderRenameFolder extends Folder {
+    data: IFolderRenameFolderData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -79,7 +123,12 @@ class FolderRenameFolder extends Folder {
         }
     }
 }
+
+interface IFolderTouchFolderData {
+    path: string
+}
 class FolderTouchFolder extends Folder {
+    data: IFolderTouchFolderData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -87,7 +136,13 @@ class FolderTouchFolder extends Folder {
         }
     }
 }
+
+interface IFolderGetFoldersData {
+    name: string,
+    body: Base | null
+}
 class FolderGetFolders extends Folder {
+    data: IFolderGetFoldersData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -104,7 +159,7 @@ class FolderGetFolders extends Folder {
     RemoveChild(index: number): void {
         if (this.data.body?.index === index) this.data.body = null
     }
-    Search(index: number): Base | null {
+    Search(index: number): Base | undefined {
         return super.Search(index) ?? this.data.body?.Search(index)
     }
     CheckError(): void {
@@ -112,7 +167,14 @@ class FolderGetFolders extends Folder {
         this.data.body?.CheckError()
     }
 }
+
+interface IFolderWaitForFolderData {
+    path: string,
+    wait: number,
+    throwException: boolean
+}
 class FolderWaitForFolder extends Folder {
+    data: IFolderWaitForFolderData
     constructor(index: number) {
         super(index)
         this.data = {
@@ -128,4 +190,12 @@ export {
     FolderEmptyFolder, FolderFolderExists, FolderMoveFolder,
     FolderOpenFolder, FolderRenameFolder, FolderTouchFolder,
     FolderGetFolders, FolderWaitForFolder
+}
+export {
+    type IFolderCopyFolderData, type IFolderCreateFolderData,
+    type IFolderDeleteFolderData, type IFolderEmptyFolderData,
+    type IFolderFolderExistsData, type IFolderMoveFolderData,
+    type IFolderOpenFolderData, type IFolderRenameFolderData,
+    type IFolderTouchFolderData, type IFolderGetFoldersData,
+    type IFolderWaitForFolderData
 }

@@ -1,9 +1,9 @@
 import React, { FC, ReactElement, useState } from 'react'
 import Control from './control'
-import { ControlGroupMenuType, ControlType, ControlItemDataType } from '../../lib/control'
+import { IControlGroup, IControlType, IControlItem } from '../../lib/control'
 
 interface Props {
-    group: ControlGroupMenuType
+    group: IControlGroup
 }
 
 const ControlGroup: FC<Props> = ({ group }: Props): ReactElement => {
@@ -20,8 +20,8 @@ const ControlGroup: FC<Props> = ({ group }: Props): ReactElement => {
                 {
                     Object.keys(group.controls).map((type, index) => (
                         <Control key={index}
-                            type={type as ControlType}
-                            control={group.controls[type as ControlType] as ControlItemDataType}
+                            type={type as IControlType}
+                            control={group.controls[type as IControlType] as IControlItem}
                         />
                     ))
                 }
