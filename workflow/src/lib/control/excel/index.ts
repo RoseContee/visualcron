@@ -10,3 +10,7 @@ export {
     type IExcelSetExcelInteractivityData, type IExcelSetDisplayAlertsData,
     type IExcelSetFullScreenModeData
 } from './types'
+export {
+    type IExcelSetExcelVisibilityValueField, type IExcelSetExcelInteractivityValueField,
+    type IExcelSetDisplayAlertsValueField, type IExcelSetFullScreenModeValueField
+} from './types'

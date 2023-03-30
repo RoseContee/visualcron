@@ -1,14 +1,17 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, LoopsFlow
+} from '../../../../../lib/control'
 
 interface Props {
     control: Base
 }
 
 const Flow: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as LoopsFlow,
+        data = ctrl.data,
         [activities, setActivites] = useState(data.activities)
 
     useEffect(() => {
@@ -21,12 +24,12 @@ const Flow: FC<Props> = ({ control }: Props): ReactElement => {
     }
 
     const onAddActivity = (index: number, activity: Base) => {
-        control.AddActivity(index, null, activity)
+        ctrl.AddActivity(index, null, activity)
     }
 
     return (
         <>
-            <DropActivity control={control}
+            <DropActivity control={ctrl}
                 hover={true}
                 label={!activities.length}
                 onAdd={(activity: Base) => onAddActivity(0, activity)}
@@ -37,7 +40,7 @@ const Flow: FC<Props> = ({ control }: Props): ReactElement => {
                         <div className="d-flex align-items-center justify-content-center">
                             <Dialog control={el} />
                         </div>
-                        <DropActivity control={control}
+                        <DropActivity control={ctrl}
                             hover={true}
                             onAdd={(activity: Base) => onAddActivity(index + 1, activity)}
                         />

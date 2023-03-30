@@ -12,7 +12,9 @@ class Controls extends Base {
     }
 }
 
+
 interface IControlsInvokeData {}
+
 class ControlsInvoke extends Controls {
     data: IControlsInvokeData
     constructor(index: number) {
@@ -24,9 +26,12 @@ class ControlsInvoke extends Controls {
     }
 }
 
+
 interface IControlsSetValueData {
     value: string
 }
+type IControlsSetValueValueField = 'value'
+
 class ControlsSetValue extends Controls {
     data: IControlsSetValueData
     constructor(index: number) {
@@ -40,10 +45,13 @@ class ControlsSetValue extends Controls {
     }
 }
 
+
 interface IControlsGetValueData {
     variableType: string,
     variable: string
 }
+type IControlsGetValueValueField = 'variableType' | 'variable'
+
 class ControlsGetValue extends Controls {
     data: IControlsGetValueData
     constructor(index: number) {
@@ -58,7 +66,9 @@ class ControlsGetValue extends Controls {
     }
 }
 
+
 interface IControlsSelectionStateData {}
+
 class ControlsSelectionState extends Controls {
     data: IControlsSelectionStateData
     constructor(index: number) {
@@ -70,7 +80,9 @@ class ControlsSelectionState extends Controls {
     }
 }
 
+
 interface IControlsExpandCollapseData {}
+
 class ControlsExpandCollapse extends Controls {
     data: IControlsExpandCollapseData
     constructor(index: number) {
@@ -83,7 +95,9 @@ class ControlsExpandCollapse extends Controls {
     }
 }
 
+
 type IControlsSetFocusData = null
+
 class ControlsSetFocus extends Controls {
     data: IControlsSetFocusData
     constructor(index: number) {
@@ -92,6 +106,7 @@ class ControlsSetFocus extends Controls {
         this.data = null
     }
 }
+
 
 export {
     ControlsInvoke, ControlsSetValue, ControlsGetValue,
@@ -102,4 +117,7 @@ export {
     type IControlsInvokeData, type IControlsSetValueData,
     type IControlsGetValueData, type IControlsSelectionStateData,
     type IControlsExpandCollapseData, type IControlsSetFocusData
+}
+export {
+    type IControlsSetValueValueField, type IControlsGetValueValueField
 }

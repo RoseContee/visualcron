@@ -11,7 +11,9 @@ class ExcelRow extends Base {
     }
 }
 
+
 interface IExcelRowSelectRowData {}
+
 class ExcelRowSelectRow extends ExcelRow {
     data: IExcelRowSelectRowData
     constructor(index: number) {
@@ -20,7 +22,9 @@ class ExcelRowSelectRow extends ExcelRow {
     }
 }
 
+
 interface IExcelRowSetRowValueData {}
+
 class ExcelRowSetRowValue extends ExcelRow {
     data: IExcelRowSetRowValueData
     constructor(index: number) {
@@ -29,7 +33,9 @@ class ExcelRowSetRowValue extends ExcelRow {
     }
 }
 
+
 interface IExcelRowClearRowData {}
+
 class ExcelRowClearRow extends ExcelRow {
     data: IExcelRowClearRowData
     constructor(index: number) {
@@ -38,7 +44,9 @@ class ExcelRowClearRow extends ExcelRow {
     }
 }
 
+
 interface IExcelRowDeleteRowData {}
+
 class ExcelRowDeleteRow extends ExcelRow {
     data: IExcelRowDeleteRowData
     constructor(index: number) {
@@ -47,7 +55,9 @@ class ExcelRowDeleteRow extends ExcelRow {
     }
 }
 
+
 interface IExcelRowInsertRowData {}
+
 class ExcelRowInsertRow extends ExcelRow {
     data: IExcelRowInsertRowData
     constructor(index: number) {
@@ -56,7 +66,9 @@ class ExcelRowInsertRow extends ExcelRow {
     }
 }
 
+
 interface IExcelRowCopyRowData {}
+
 class ExcelRowCopyRow extends ExcelRow {
     data: IExcelRowCopyRowData
     constructor(index: number) {
@@ -65,7 +77,9 @@ class ExcelRowCopyRow extends ExcelRow {
     }
 }
 
+
 interface IExcelRowCutRowData {}
+
 class ExcelRowCutRow extends ExcelRow {
     data: IExcelRowCutRowData
     constructor(index: number) {
@@ -74,7 +88,9 @@ class ExcelRowCutRow extends ExcelRow {
     }
 }
 
+
 interface IExcelRowMergeRowsData {}
+
 class ExcelRowMergeRows extends ExcelRow {
     data: IExcelRowMergeRowsData
     constructor(index: number) {
@@ -83,7 +99,9 @@ class ExcelRowMergeRows extends ExcelRow {
     }
 }
 
+
 interface IExcelRowUnmergeRowsData {}
+
 class ExcelRowUnmergeRows extends ExcelRow {
     data: IExcelRowUnmergeRowsData
     constructor(index: number) {
@@ -91,6 +109,7 @@ class ExcelRowUnmergeRows extends ExcelRow {
         this.data = {}
     }
 }
+
 
 export {
     ExcelRowSelectRow, ExcelRowSetRowValue, ExcelRowClearRow,

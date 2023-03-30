@@ -1,12 +1,15 @@
 import React, { FC, ReactElement, useEffect } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, ListRowClear
+} from '../../../../../lib/control'
 
 interface Props {
     control: Base
 }
 
 const RowClear: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data
+    const ctrl = control as ListRowClear,
+        data = ctrl.data
 
     useEffect(() => {
         resetLayout()

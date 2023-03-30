@@ -1,5 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, OtherAssign, IOtherAssignValueField
+} from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -8,7 +10,8 @@ interface Props {
 }
 
 const Assign: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as OtherAssign,
+        data = ctrl.data,
         [to, setTo] = useState(data.to),
         [expression, setExpression] = useState(data.expression)
 
@@ -22,8 +25,8 @@ const Assign: FC<Props> = ({ control }: Props): ReactElement => {
         setExpression(data.expression)
     }
 
-    const onValueChange = (which: string, value: string) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IOtherAssignValueField, value: string) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

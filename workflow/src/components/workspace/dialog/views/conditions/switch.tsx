@@ -1,7 +1,9 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import ComboBox from '../../components/combo-box'
 import Activity from './switch-case-activity'
-import { Base, ConditionsSwitch } from '../../../../../lib/control'
+import {
+    Base, ConditionsSwitch, IConditionsSwitchValueField
+} from '../../../../../lib/control'
 import { CASES } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
@@ -11,7 +13,8 @@ interface Props {
 }
 
 const Switch: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as ConditionsSwitch,
+        data = ctrl.data,
         [expression, setExpression] = useState(data.expression),
         [defaultActivity, setDefaultActivity] = useState(data.default),
         [cases, setCases] = useState(data.cases),
@@ -30,8 +33,8 @@ const Switch: FC<Props> = ({ control }: Props): ReactElement => {
         setCases(data.cases)
     }
 
-    const onValueChange = (which: string, value: string) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IConditionsSwitchValueField, value: string) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 
@@ -41,7 +44,7 @@ const Switch: FC<Props> = ({ control }: Props): ReactElement => {
                 setFocusAddNew(true)
                 return
             }
-            (control as ConditionsSwitch).AddNewCase(value)
+            ctrl.AddNewCase(value)
             resetLayout()
             setActiveCase(data.cases.length)
         }
@@ -61,11 +64,11 @@ const Switch: FC<Props> = ({ control }: Props): ReactElement => {
     }
 
     const onUpdateCaseValue = (index: number, value: string) => {
-        (control as ConditionsSwitch).UpdateCaseValue(index, value)
+        ctrl.UpdateCaseValue(index, value)
     }
 
     const onAddActivity = (which: number, where: number, activity: Base) => {
-        control.AddActivity(which, where, activity)
+        ctrl.AddActivity(which, where, activity)
     }
 
     return (
@@ -80,7 +83,7 @@ const Switch: FC<Props> = ({ control }: Props): ReactElement => {
                     <img src={IconVariables} className="icon" alt="Variables" />
                 </div>
             </div>
-            <Activity control={control}
+            <Activity control={ctrl}
                 active={activeCase === 0}
                 activity={defaultActivity}
                 onActivate={() => setActiveCase(0)}
@@ -89,7 +92,7 @@ const Switch: FC<Props> = ({ control }: Props): ReactElement => {
             {
                 cases.map((el: {value: string, activity: Base | null}, index: number) => (
                     <Activity key={index}
-                        control={control}
+                        control={ctrl}
                         value={el.value}
                         active={activeCase === index + 1}
                         activity={el.activity}

@@ -1,12 +1,15 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, ExcelSetExcelVisibility, IExcelSetExcelVisibilityValueField
+} from '../../../../../lib/control'
 
 interface Props {
     control: Base
 }
 
 const SetExcelVisibility: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as ExcelSetExcelVisibility,
+        data = ctrl.data,
         [visible, setVisible] = useState(data.visible)
 
     useEffect(() => {
@@ -18,8 +21,8 @@ const SetExcelVisibility: FC<Props> = ({ control }: Props): ReactElement => {
         setVisible(data.visible)
     }
 
-    const onValueChange = (which: string, value: boolean) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IExcelSetExcelVisibilityValueField, value: boolean) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

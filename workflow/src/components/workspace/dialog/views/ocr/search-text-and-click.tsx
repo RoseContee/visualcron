@@ -1,12 +1,15 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, OCRSearchTextAndClick, IOCRSearchTextAndClickValueField
+} from '../../../../../lib/control'
 
 interface Props {
     control: Base
 }
 
 const SearchTextAndClick: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as OCRSearchTextAndClick,
+        data = ctrl.data,
         [text, setText] = useState(data.text),
         [language, setLanguage] = useState(data.language),
         [caseSensitive, setCaseSensitive] = useState(data.caseSensitive)
@@ -22,8 +25,8 @@ const SearchTextAndClick: FC<Props> = ({ control }: Props): ReactElement => {
         setCaseSensitive(data.caseSensitive)
     }
 
-    const onValueChange = (which: string, value: string | boolean) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IOCRSearchTextAndClickValueField, value: string | boolean) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

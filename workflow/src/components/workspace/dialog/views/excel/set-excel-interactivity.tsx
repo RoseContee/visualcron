@@ -1,12 +1,15 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, ExcelSetExcelInteractivity, IExcelSetExcelInteractivityValueField
+} from '../../../../../lib/control'
 
 interface Props {
     control: Base
 }
 
 const SetExcelInteractivity: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as ExcelSetExcelInteractivity,
+        data = ctrl.data,
         [interactive, setInteractive] = useState(data.interactive)
 
     useEffect(() => {
@@ -18,8 +21,8 @@ const SetExcelInteractivity: FC<Props> = ({ control }: Props): ReactElement => {
         setInteractive(data.interactive)
     }
 
-    const onValueChange = (which: string, value: boolean) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IExcelSetExcelInteractivityValueField, value: boolean) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

@@ -11,7 +11,9 @@ class ExcelSheet extends Base {
     }
 }
 
+
 interface IExcelSheetActivateSheetData {}
+
 class ExcelSheetActivateSheet extends ExcelSheet {
     data: IExcelSheetActivateSheetData
     constructor(index: number) {
@@ -20,7 +22,9 @@ class ExcelSheetActivateSheet extends ExcelSheet {
     }
 }
 
+
 interface IExcelSheetSelectAllSheetsData {}
+
 class ExcelSheetSelectAllSheets extends ExcelSheet {
     data: IExcelSheetSelectAllSheetsData
     constructor(index: number) {
@@ -29,7 +33,9 @@ class ExcelSheetSelectAllSheets extends ExcelSheet {
     }
 }
 
+
 interface IExcelSheetSelectSheet {}
+
 class ExcelSheetSelectSheet extends ExcelSheet {
     data: IExcelSheetSelectAllSheetsData
     constructor(index: number) {
@@ -38,7 +44,9 @@ class ExcelSheetSelectSheet extends ExcelSheet {
     }
 }
 
+
 interface IExcelSheetCreateSheetData {}
+
 class ExcelSheetCreateSheet extends ExcelSheet {
     data: IExcelSheetCreateSheetData
     constructor(index: number) {
@@ -47,7 +55,9 @@ class ExcelSheetCreateSheet extends ExcelSheet {
     }
 }
 
+
 interface IExcelSheetDeleteSheetData {}
+
 class ExcelSheetDeleteSheet extends ExcelSheet {
     data: IExcelSheetDeleteSheetData
     constructor(index: number) {
@@ -56,7 +66,9 @@ class ExcelSheetDeleteSheet extends ExcelSheet {
     }
 }
 
+
 interface IExcelSheetHideSheetData {}
+
 class ExcelSheetHideSheet extends ExcelSheet {
     data: IExcelSheetHideSheetData
     constructor(index: number) {
@@ -65,7 +77,9 @@ class ExcelSheetHideSheet extends ExcelSheet {
     }
 }
 
+
 interface IExcelSheetShowSheetData {}
+
 class ExcelSheetShowSheet extends ExcelSheet {
     data: IExcelSheetShowSheetData
     constructor(index: number) {
@@ -74,7 +88,9 @@ class ExcelSheetShowSheet extends ExcelSheet {
     }
 }
 
+
 interface IExcelSheetCopySheetData {}
+
 class ExcelSheetCopySheet extends ExcelSheet {
     data: IExcelSheetCopySheetData
     constructor(index: number) {
@@ -83,7 +99,9 @@ class ExcelSheetCopySheet extends ExcelSheet {
     }
 }
 
+
 interface IExcelSheetMoveSheetData {}
+
 class ExcelSheetMoveSheet extends ExcelSheet {
     data: IExcelSheetMoveSheetData
     constructor(index: number) {
@@ -92,7 +110,9 @@ class ExcelSheetMoveSheet extends ExcelSheet {
     }
 }
 
+
 interface IExcelSheetRenameSheetData {}
+
 class ExcelSheetRenameSheet extends ExcelSheet {
     data: IExcelSheetRenameSheetData
     constructor(index: number) {
@@ -101,7 +121,9 @@ class ExcelSheetRenameSheet extends ExcelSheet {
     }
 }
 
+
 interface IExcelSheetProtectSheetData {}
+
 class ExcelSheetProtectSheet extends ExcelSheet {
     data: IExcelSheetProtectSheetData
     constructor(index: number) {
@@ -110,7 +132,9 @@ class ExcelSheetProtectSheet extends ExcelSheet {
     }
 }
 
+
 interface IExcelSheetUnprotectSheetData {}
+
 class ExcelSheetUnprotectSheet extends ExcelSheet {
     data: IExcelSheetUnprotectSheetData
     constructor(index: number) {
@@ -119,7 +143,9 @@ class ExcelSheetUnprotectSheet extends ExcelSheet {
     }
 }
 
+
 interface IExcelSheetSetPageOrientationData {}
+
 class ExcelSheetSetPageOrientation extends ExcelSheet {
     data: IExcelSheetSetPageOrientationData
     constructor(index: number) {
@@ -127,6 +153,7 @@ class ExcelSheetSetPageOrientation extends ExcelSheet {
         this.data = {}
     }
 }
+
 
 export {
     ExcelSheetActivateSheet, ExcelSheetSelectAllSheets,

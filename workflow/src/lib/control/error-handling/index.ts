@@ -9,3 +9,6 @@ export {
 export {
     type IErrorHandlingTryCatchItem
 } from './types'
+export {
+    type IErrorHandlingThrowValueField
+} from './types'

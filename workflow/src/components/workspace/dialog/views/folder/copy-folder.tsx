@@ -1,5 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, FolderCopyFolder, IFolderCopyFolderValueField
+} from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -8,7 +10,8 @@ interface Props {
 }
 
 const CopyFolder: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as FolderCopyFolder,
+        data = ctrl.data,
         [source, setSource] = useState(data.source),
         [destination, setDestination] = useState(data.destination)
 
@@ -22,8 +25,8 @@ const CopyFolder: FC<Props> = ({ control }: Props): ReactElement => {
         setDestination(data.destination)
     }
 
-    const onValueChange = (which: string, value: string) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IFolderCopyFolderValueField, value: string) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

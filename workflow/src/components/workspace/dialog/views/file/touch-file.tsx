@@ -1,5 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, FileTouchFile, IFileTouchFileValueField
+} from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -8,7 +10,8 @@ interface Props {
 }
 
 const TouchFile: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as FileTouchFile,
+        data = ctrl.data,
         [path, setPath] = useState(data.path)
 
     useEffect(() => {
@@ -20,8 +23,8 @@ const TouchFile: FC<Props> = ({ control }: Props): ReactElement => {
         setPath(data.path)
     }
 
-    const onValueChange = (which: string, value: string) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IFileTouchFileValueField, value: string) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

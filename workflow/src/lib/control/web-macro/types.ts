@@ -11,7 +11,9 @@ class WebMacro extends Base {
     }
 }
 
+
 interface IWebMacroOpenBrowserData {}
+
 class WebMacroOpenBrowser extends WebMacro {
     data: IWebMacroOpenBrowserData
     constructor(index: number) {
@@ -20,7 +22,9 @@ class WebMacroOpenBrowser extends WebMacro {
     }
 }
 
+
 interface IWebMacroLaunchNewInstanceData {}
+
 class WebMacroLaunchNewInstance extends WebMacro {
     data: IWebMacroLaunchNewInstanceData
     constructor(index: number) {
@@ -29,7 +33,9 @@ class WebMacroLaunchNewInstance extends WebMacro {
     }
 }
 
+
 interface IWebMacroCheckedElementData {}
+
 class WebMacroCheckedElement extends WebMacro {
     data: IWebMacroCheckedElementData
     constructor(index: number) {
@@ -38,7 +44,9 @@ class WebMacroCheckedElement extends WebMacro {
     }
 }
 
+
 interface IWebMacroClickElementData {}
+
 class WebMacroClickElement extends WebMacro {
     data: IWebMacroClickElementData
     constructor(index: number) {
@@ -47,7 +55,9 @@ class WebMacroClickElement extends WebMacro {
     }
 }
 
+
 interface IWebMacroCopyLinkData {}
+
 class WebMacroCopyLink extends WebMacro {
     data: IWebMacroCopyLinkData
     constructor(index: number) {
@@ -56,7 +66,9 @@ class WebMacroCopyLink extends WebMacro {
     }
 }
 
+
 interface IWebMacroCopyValueData {}
+
 class WebMacroCopyValue extends WebMacro {
     data: IWebMacroCopyValueData
     constructor(index: number) {
@@ -65,7 +77,9 @@ class WebMacroCopyValue extends WebMacro {
     }
 }
 
+
 interface IWebMacroDownloadFileData {}
+
 class WebMacroDownloadFile extends WebMacro {
     data: IWebMacroDownloadFileData
     constructor(index: number) {
@@ -74,7 +88,9 @@ class WebMacroDownloadFile extends WebMacro {
     }
 }
 
+
 interface IWebMacroExtractDataData {}
+
 class WebMacroExtractData extends WebMacro {
     data: IWebMacroExtractDataData
     constructor(index: number) {
@@ -83,7 +99,9 @@ class WebMacroExtractData extends WebMacro {
     }
 }
 
+
 interface IWebMacroInjectJSScriptData {}
+
 class WebMacroInjectJSScript extends WebMacro {
     data: IWebMacroInjectJSScriptData
     constructor(index: number) {
@@ -92,7 +110,9 @@ class WebMacroInjectJSScript extends WebMacro {
     }
 }
 
+
 interface IWebMacroRespondToJSDialogData {}
+
 class WebMacroRespondToJSDialog extends WebMacro {
     data: IWebMacroRespondToJSDialogData
     constructor(index: number) {
@@ -101,7 +121,9 @@ class WebMacroRespondToJSDialog extends WebMacro {
     }
 }
 
+
 interface IWebMacroPopulateFieldData {}
+
 class WebMacroPopulateField extends WebMacro {
     data: IWebMacroPopulateFieldData
     constructor(index: number) {
@@ -110,7 +132,9 @@ class WebMacroPopulateField extends WebMacro {
     }
 }
 
+
 interface IWebMacroPrintPageData {}
+
 class WebMacroPrintPage extends WebMacro {
     data: IWebMacroPrintPageData
     constructor(index: number) {
@@ -119,7 +143,9 @@ class WebMacroPrintPage extends WebMacro {
     }
 }
 
+
 interface IWebMacroSavePageSourceData {}
+
 class WebMacroSavePageSource extends WebMacro {
     data: IWebMacroSavePageSourceData
     constructor(index: number) {
@@ -128,7 +154,9 @@ class WebMacroSavePageSource extends WebMacro {
     }
 }
 
+
 interface IWebMacroNavigateToURLData {}
+
 class WebMacroNavigateToURL extends WebMacro {
     data: IWebMacroNavigateToURLData
     constructor(index: number) {
@@ -137,7 +165,9 @@ class WebMacroNavigateToURL extends WebMacro {
     }
 }
 
+
 interface IWebMacroCreateTabData {}
+
 class WebMacroCreateTab extends WebMacro {
     data: IWebMacroCreateTabData
     constructor(index: number) {
@@ -146,7 +176,9 @@ class WebMacroCreateTab extends WebMacro {
     }
 }
 
+
 interface IWebMacroTakeScreenshotData {}
+
 class WebMacroTakeScreenshot extends WebMacro {
     data: IWebMacroTakeScreenshotData
     constructor(index: number) {
@@ -155,7 +187,9 @@ class WebMacroTakeScreenshot extends WebMacro {
     }
 }
 
+
 interface IWebMacroUploadFileData {}
+
 class WebMacroUploadFile extends WebMacro {
     data: IWebMacroUploadFileData
     constructor(index: number) {
@@ -164,7 +198,9 @@ class WebMacroUploadFile extends WebMacro {
     }
 }
 
+
 interface IWebMacroSetProxyData {}
+
 class WebMacroSetProxy extends WebMacro {
     data: IWebMacroSetProxyData
     constructor(index: number) {
@@ -172,6 +208,7 @@ class WebMacroSetProxy extends WebMacro {
         this.data = {}
     }
 }
+
 
 export {
     WebMacroOpenBrowser, WebMacroLaunchNewInstance,

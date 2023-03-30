@@ -11,7 +11,9 @@ class WebBrowser extends Base {
     }
 }
 
+
 interface IWebBrowserNewTabData {}
+
 class WebBrowserNewTab extends WebBrowser {
     data: IWebBrowserNewTabData
     constructor(index: number) {
@@ -20,7 +22,9 @@ class WebBrowserNewTab extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserChangeTabData {}
+
 class WebBrowserChangeTab extends WebBrowser {
     data: IWebBrowserChangeTabData
     constructor(index: number) {
@@ -29,7 +33,9 @@ class WebBrowserChangeTab extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserCloseTabData {}
+
 class WebBrowserCloseTab extends WebBrowser {
     data: IWebBrowserCloseTabData
     constructor(index: number) {
@@ -38,7 +44,9 @@ class WebBrowserCloseTab extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserNavigateToURLData {}
+
 class WebBrowserNavigateToURL extends WebBrowser {
     data: IWebBrowserNavigateToURLData
     constructor(index: number) {
@@ -47,7 +55,9 @@ class WebBrowserNavigateToURL extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserClickElementData {}
+
 class WebBrowserClickElement extends WebBrowser {
     data: IWebBrowserClickElementData
     constructor(index: number) {
@@ -56,7 +66,9 @@ class WebBrowserClickElement extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserCheckElementData {}
+
 class WebBrowserCheckElement extends WebBrowser {
     data: IWebBrowserCheckElementData
     constructor(index: number) {
@@ -65,7 +77,9 @@ class WebBrowserCheckElement extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserPopulateFieldData {}
+
 class WebBrowserPopulateField extends WebBrowser {
     data: IWebBrowserPopulateFieldData
     constructor(index: number) {
@@ -74,7 +88,9 @@ class WebBrowserPopulateField extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserDownloadFileData {}
+
 class WebBrowserDownloadFile extends WebBrowser {
     data: IWebBrowserDownloadFileData
     constructor(index: number) {
@@ -83,7 +99,9 @@ class WebBrowserDownloadFile extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserExtractDataData {}
+
 class WebBrowserExtractData extends WebBrowser {
     data: IWebBrowserExtractDataData
     constructor(index: number) {
@@ -92,7 +110,9 @@ class WebBrowserExtractData extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserTakeScreenshotData {}
+
 class WebBrowserTakeScreenshot extends WebBrowser {
     data: IWebBrowserTakeScreenshotData
     constructor(index: number) {
@@ -101,7 +121,9 @@ class WebBrowserTakeScreenshot extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserFocusElementData {}
+
 class WebBrowserFocusElement extends WebBrowser {
     data: IWebBrowserFocusElementData
     constructor(index: number) {
@@ -110,7 +132,9 @@ class WebBrowserFocusElement extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserElementExistsData {}
+
 class WebBrowserElementExists extends WebBrowser {
     data: IWebBrowserElementExistsData
     constructor(index: number) {
@@ -119,7 +143,9 @@ class WebBrowserElementExists extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserExtractTableData {}
+
 class WebBrowserExtractTable extends WebBrowser {
     data: IWebBrowserExtractTableData
     constructor(index: number) {
@@ -128,7 +154,9 @@ class WebBrowserExtractTable extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserSelectElementData {}
+
 class WebBrowserSelectElement extends WebBrowser {
     data: IWebBrowserSelectElementData
     constructor(index: number) {
@@ -137,7 +165,9 @@ class WebBrowserSelectElement extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserSavePageSourceData {}
+
 class WebBrowserSavePageSource extends WebBrowser {
     data: IWebBrowserSavePageSourceData
     constructor(index: number) {
@@ -146,7 +176,9 @@ class WebBrowserSavePageSource extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserPrintPageData {}
+
 class WebBrowserPrintPage extends WebBrowser {
     data: IWebBrowserPrintPageData
     constructor(index: number) {
@@ -155,7 +187,9 @@ class WebBrowserPrintPage extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserSetProxyData {}
+
 class WebBrowserSetProxy extends WebBrowser {
     data: IWebBrowserSetProxyData
     constructor(index: number) {
@@ -164,7 +198,9 @@ class WebBrowserSetProxy extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserWaitElementData {}
+
 class WebBrowserWaitElement extends WebBrowser {
     data: IWebBrowserWaitElementData
     constructor(index: number) {
@@ -173,7 +209,9 @@ class WebBrowserWaitElement extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserWaitAttributeChangeData {}
+
 class WebBrowserWaitAttributeChange extends WebBrowser {
     data: IWebBrowserWaitAttributeChangeData
     constructor(index: number) {
@@ -182,7 +220,9 @@ class WebBrowserWaitAttributeChange extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserGoBackData {}
+
 class WebBrowserGoBack extends WebBrowser {
     data: IWebBrowserGoBackData
     constructor(index: number) {
@@ -191,7 +231,9 @@ class WebBrowserGoBack extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserGoForwardData {}
+
 class WebBrowserGoForward extends WebBrowser {
     data: IWebBrowserGoForwardData
     constructor(index: number) {
@@ -200,7 +242,9 @@ class WebBrowserGoForward extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserReloadPageData {}
+
 class WebBrowserReloadPage extends WebBrowser {
     data: IWebBrowserReloadPageData
     constructor(index: number) {
@@ -209,7 +253,9 @@ class WebBrowserReloadPage extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserSelectTextData {}
+
 class WebBrowserSelectText extends WebBrowser {
     data: IWebBrowserSelectTextData
     constructor(index: number) {
@@ -218,7 +264,9 @@ class WebBrowserSelectText extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserCopyData {}
+
 class WebBrowserCopy extends WebBrowser {
     data: IWebBrowserCopyData
     constructor(index: number) {
@@ -227,7 +275,9 @@ class WebBrowserCopy extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserCutData {}
+
 class WebBrowserCut extends WebBrowser {
     data: IWebBrowserCutData
     constructor(index: number) {
@@ -236,7 +286,9 @@ class WebBrowserCut extends WebBrowser {
     }
 }
 
+
 interface IWebBrowserPasteData {}
+
 class WebBrowserPaste extends WebBrowser {
     data: IWebBrowserPasteData
     constructor(index: number) {
@@ -244,6 +296,7 @@ class WebBrowserPaste extends WebBrowser {
         this.data = {}
     }
 }
+
 
 export {
     WebBrowserNewTab, WebBrowserChangeTab, WebBrowserCloseTab,

@@ -1,6 +1,8 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, KeyboardKeyEvent, IKeyboardKeyEventValueField
+} from '../../../../../lib/control'
 import { KEYBOARD_KEYS, KEY_STATUS } from '../../../../../lib/constants'
 
 interface Props {
@@ -8,7 +10,8 @@ interface Props {
 }
 
 const KeyEvent: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as KeyboardKeyEvent,
+        data = ctrl.data,
         [key, setKey] = useState(data.key),
         [status, setStatus] = useState(data.status)
 
@@ -22,8 +25,8 @@ const KeyEvent: FC<Props> = ({ control }: Props): ReactElement => {
         setStatus(data.status)
     }
 
-    const onValueChange = (which: string, value: string) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IKeyboardKeyEventValueField, value: string) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

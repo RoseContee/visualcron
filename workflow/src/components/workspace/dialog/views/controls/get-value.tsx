@@ -1,6 +1,8 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, ControlsGetValue, IControlsGetValueValueField
+} from '../../../../../lib/control'
 import { VARIABLE_TYPE } from '../../../../../lib/constants'
 
 interface Props {
@@ -8,7 +10,8 @@ interface Props {
 }
 
 const GetValue: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as ControlsGetValue,
+        data = ctrl.data,
         [variableType, setVariableType] = useState(data.variableType),
         [variable, setVariable] = useState(data.variable)
 
@@ -22,8 +25,8 @@ const GetValue: FC<Props> = ({ control }: Props): ReactElement => {
         setVariable(data.variable)
     }
 
-    const onValueChange = (which: string, value: string) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IControlsGetValueValueField, value: string) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

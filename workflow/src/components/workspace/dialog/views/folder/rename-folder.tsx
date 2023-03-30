@@ -1,5 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, FolderRenameFolder, IFolderRenameFolderValueField
+} from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -8,7 +10,8 @@ interface Props {
 }
 
 const RenameFolder: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as FolderRenameFolder,
+        data = ctrl.data,
         [path, setPath] = useState(data.path),
         [newName, setNewName] = useState(data.newName)
 
@@ -22,8 +25,8 @@ const RenameFolder: FC<Props> = ({ control }: Props): ReactElement => {
         setNewName(data.newName)
     }
 
-    const onValueChange = (which: string, value: string) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IFolderRenameFolderValueField, value: string) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

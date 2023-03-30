@@ -4,3 +4,6 @@ export {
     type IClipboardSetClipboardData, type IClipboardGetClipboardData,
     type IClipboardClearClipboardData
 } from './types'
+export {
+    type IClipboardSetClipboardValueField, type IClipboardGetClipboardValueField
+} from './types'

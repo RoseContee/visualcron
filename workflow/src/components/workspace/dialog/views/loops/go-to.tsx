@@ -1,13 +1,16 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, LoopsGoTo, ILoopsGoToValueField
+} from '../../../../../lib/control'
 
 interface Props {
     control: Base
 }
 
 const GoTo: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as LoopsGoTo,
+        data = ctrl.data,
         [label, setLabel] = useState(data.label)
 
     useEffect(() => {
@@ -19,8 +22,8 @@ const GoTo: FC<Props> = ({ control }: Props): ReactElement => {
         setLabel(data.label)
     }
 
-    const onValueChange = (which: string, value: string) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: ILoopsGoToValueField, value: string) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

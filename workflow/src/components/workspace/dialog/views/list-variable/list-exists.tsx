@@ -1,12 +1,15 @@
 import React, { FC, ReactElement, useEffect } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, ListExists as LListExists
+} from '../../../../../lib/control'
 
 interface Props {
     control: Base
 }
 
 const ListExists: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data
+    const ctrl = control as LListExists,
+        data = ctrl.data
 
     useEffect(() => {
         resetLayout()

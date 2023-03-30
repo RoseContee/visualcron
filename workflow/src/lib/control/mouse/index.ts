@@ -6,3 +6,6 @@ export {
     type IMouseClickData, type IMouseDoubleClickData, type IMouseMouseMoveData,
     type IMouseMouseKeyData
 } from './types'
+export {
+    type IMouseMouseKeyValueField
+} from './types'

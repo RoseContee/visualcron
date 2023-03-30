@@ -13,9 +13,12 @@ class ExcelCell extends Base {
     }
 }
 
+
 interface IExcelCellActivateCellData {
     address: string
 }
+type IExcelCellActivateCellValueField = 'address'
+
 class ExcelCellActivateCell extends ExcelCell {
     data: IExcelCellActivateCellData
     constructor(index: number) {
@@ -36,7 +39,9 @@ class ExcelCellActivateCell extends ExcelCell {
     }
 }
 
+
 interface IExcelCellSelectAddressData {}
+
 class ExcelCellSelectAddress extends ExcelCell {
     data: IExcelCellSelectAddressData
     constructor(index: number) {
@@ -45,7 +50,9 @@ class ExcelCellSelectAddress extends ExcelCell {
     }
 }
 
+
 interface IExcelCellSelectAllCellsData {}
+
 class ExcelCellSelectAllCells extends ExcelCell {
     data: IExcelCellSelectAllCellsData
     constructor(index: number) {
@@ -54,7 +61,9 @@ class ExcelCellSelectAllCells extends ExcelCell {
     }
 }
 
+
 interface IExcelCellSetCellValueData {}
+
 class ExcelCellSetCellValue extends ExcelCell {
     data: IExcelCellSetCellValueData
     constructor(index: number) {
@@ -63,7 +72,9 @@ class ExcelCellSetCellValue extends ExcelCell {
     }
 }
 
+
 interface IExcelCellGetCellValueData {}
+
 class ExcelCellGetCellValue extends ExcelCell {
     data: IExcelCellGetCellValueData
     constructor(index: number) {
@@ -72,7 +83,9 @@ class ExcelCellGetCellValue extends ExcelCell {
     }
 }
 
+
 interface IExcelCellClearCellData {}
+
 class ExcelCellClearCell extends ExcelCell {
     data: IExcelCellClearCellData
     constructor(index: number) {
@@ -81,7 +94,9 @@ class ExcelCellClearCell extends ExcelCell {
     }
 }
 
+
 interface IExcelCellDeleteCellData {}
+
 class ExcelCellDeleteCell extends ExcelCell {
     data: IExcelCellDeleteCellData
     constructor(index: number) {
@@ -90,7 +105,9 @@ class ExcelCellDeleteCell extends ExcelCell {
     }
 }
 
+
 interface IExcelCellInsertCellData {}
+
 class ExcelCellInsertCell extends ExcelCell {
     data: IExcelCellInsertCellData
     constructor(index: number) {
@@ -99,7 +116,9 @@ class ExcelCellInsertCell extends ExcelCell {
     }
 }
 
+
 interface IExcelCellCopyCellData {}
+
 class ExcelCellCopyCell extends ExcelCell {
     data: IExcelCellCopyCellData
     constructor(index: number) {
@@ -108,7 +127,9 @@ class ExcelCellCopyCell extends ExcelCell {
     }
 }
 
+
 interface IExcelCellCutCellData {}
+
 class ExcelCellCutCell extends ExcelCell {
     data: IExcelCellCutCellData
     constructor(index: number) {
@@ -117,7 +138,9 @@ class ExcelCellCutCell extends ExcelCell {
     }
 }
 
+
 interface IExcelCellMergeCellsData {}
+
 class ExcelCellMergeCells extends ExcelCell {
     data: IExcelCellMergeCellsData
     constructor(index: number) {
@@ -126,7 +149,9 @@ class ExcelCellMergeCells extends ExcelCell {
     }
 }
 
+
 interface IExcelCellUnmergeCellsData {}
+
 class ExcelCellUnmergeCells extends ExcelCell {
     data: IExcelCellUnmergeCellsData
     constructor(index: number) {
@@ -135,7 +160,9 @@ class ExcelCellUnmergeCells extends ExcelCell {
     }
 }
 
+
 interface IExcelCellPasteToCellData {}
+
 class ExcelCellPasteToCell extends ExcelCell {
     data: IExcelCellPasteToCellData
     constructor(index: number) {
@@ -143,6 +170,7 @@ class ExcelCellPasteToCell extends ExcelCell {
         this.data = {}
     }
 }
+
 
 export {
     ExcelCellActivateCell, ExcelCellSelectAddress,
@@ -160,4 +188,7 @@ export {
     type IExcelCellCopyCellData, type IExcelCellCutCellData,
     type IExcelCellMergeCellsData, type IExcelCellUnmergeCellsData,
     type IExcelCellPasteToCellData
+}
+export {
+    type IExcelCellActivateCellValueField
 }

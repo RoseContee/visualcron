@@ -11,7 +11,9 @@ class ExcelColumn extends Base {
     }
 }
 
+
 interface IExcelColumnSelectColumnData {}
+
 class ExcelColumnSelectColumn extends ExcelColumn {
     data: IExcelColumnSelectColumnData
     constructor(index: number) {
@@ -20,7 +22,9 @@ class ExcelColumnSelectColumn extends ExcelColumn {
     }
 }
 
+
 interface IExcelColumnSetColumnValueData {}
+
 class ExcelColumnSetColumnValue extends ExcelColumn {
     data: IExcelColumnSetColumnValueData
     constructor(index: number) {
@@ -29,7 +33,9 @@ class ExcelColumnSetColumnValue extends ExcelColumn {
     }
 }
 
+
 interface IExcelColumnClearColumnData {}
+
 class ExcelColumnClearColumn extends ExcelColumn {
     data: IExcelColumnClearColumnData
     constructor(index: number) {
@@ -38,7 +44,9 @@ class ExcelColumnClearColumn extends ExcelColumn {
     }
 }
 
+
 interface IExcelColumnDeleteColumnData {}
+
 class ExcelColumnDeleteColumn extends ExcelColumn {
     data: IExcelColumnDeleteColumnData
     constructor(index: number) {
@@ -47,7 +55,9 @@ class ExcelColumnDeleteColumn extends ExcelColumn {
     }
 }
 
+
 interface IExcelColumnInsertColumnData {}
+
 class ExcelColumnInsertColumn extends ExcelColumn {
     data: IExcelColumnInsertColumnData
     constructor(index: number) {
@@ -56,7 +66,9 @@ class ExcelColumnInsertColumn extends ExcelColumn {
     }
 }
 
+
 interface IExcelColumnCopyColumnData {}
+
 class ExcelColumnCopyColumn extends ExcelColumn {
     data: IExcelColumnCopyColumnData
     constructor(index: number) {
@@ -65,7 +77,9 @@ class ExcelColumnCopyColumn extends ExcelColumn {
     }
 }
 
+
 interface IExcelColumnCutColumnData {}
+
 class ExcelColumnCutColumn extends ExcelColumn {
     data: IExcelColumnCutColumnData
     constructor(index: number) {
@@ -74,7 +88,9 @@ class ExcelColumnCutColumn extends ExcelColumn {
     }
 }
 
+
 interface IExcelColumnMergeColumnsData {}
+
 class ExcelColumnMergeColumns extends ExcelColumn {
     data: IExcelColumnMergeColumnsData
     constructor(index: number) {
@@ -83,7 +99,9 @@ class ExcelColumnMergeColumns extends ExcelColumn {
     }
 }
 
+
 interface IExcelColumnUnmergeColumnsData {}
+
 class ExcelColumnUnmergeColumns extends ExcelColumn {
     data: IExcelColumnUnmergeColumnsData
     constructor(index: number) {
@@ -91,6 +109,7 @@ class ExcelColumnUnmergeColumns extends ExcelColumn {
         this.data = {}
     }
 }
+
 
 export {
     ExcelColumnSelectColumn, ExcelColumnSetColumnValue,

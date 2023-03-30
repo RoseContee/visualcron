@@ -1,12 +1,15 @@
 import React, { FC, ReactElement, useEffect } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, ListDuplicate as LListDuplicate
+} from '../../../../../lib/control'
 
 interface Props {
     control: Base
 }
 
 const ListDuplicate: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data
+    const ctrl = control as LListDuplicate,
+        data = ctrl.data
 
     useEffect(() => {
         resetLayout()

@@ -1,12 +1,15 @@
 import React, { FC, ReactElement, useEffect } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, ListMerge as LListMerge
+} from '../../../../../lib/control'
 
 interface Props {
     control: Base
 }
 
 const ListMerge: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data
+    const ctrl = control as LListMerge,
+        data = ctrl.data
 
     useEffect(() => {
         resetLayout()

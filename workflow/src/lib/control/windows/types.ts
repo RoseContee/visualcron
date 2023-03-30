@@ -13,9 +13,11 @@ class Windows extends Base {
     }
 }
 
+
 interface IWindowsAttachWindowData {
     activity: Base | null
 }
+
 class WindowsAttachWindow extends Windows {
     data: IWindowsAttachWindowData
     constructor(index: number) {
@@ -45,9 +47,11 @@ class WindowsAttachWindow extends Windows {
     }
 }
 
+
 interface IWindowsGetActiveWindowData {
     activity: Base | null
 }
+
 class WindowsGetActiveWindow extends Windows {
     data: IWindowsGetActiveWindowData
     constructor(index: number) {
@@ -77,7 +81,9 @@ class WindowsGetActiveWindow extends Windows {
     }
 }
 
+
 interface IWindowsCloseWindowData {}
+
 class WindowsCloseWindow extends Windows {
     data: IWindowsCloseWindowData
     constructor(index: number) {
@@ -86,7 +92,9 @@ class WindowsCloseWindow extends Windows {
     }
 }
 
+
 interface IWindowsHideWindowData {}
+
 class WindowsHideWindow extends Windows {
     data: IWindowsHideWindowData
     constructor(index: number) {
@@ -95,7 +103,9 @@ class WindowsHideWindow extends Windows {
     }
 }
 
+
 interface IWindowsShowWindowData {}
+
 class WindowsShowWindow extends Windows {
     data: IWindowsShowWindowData
     constructor(index: number) {
@@ -104,7 +114,9 @@ class WindowsShowWindow extends Windows {
     }
 }
 
+
 interface IWindowsMaximizeWindowData {}
+
 class WindowsMaximizeWindow extends Windows {
     data: IWindowsMaximizeWindowData
     constructor(index: number) {
@@ -113,7 +125,9 @@ class WindowsMaximizeWindow extends Windows {
     }
 }
 
+
 interface IWindowsMinimizeWindowData {}
+
 class WindowsMinimizeWindow extends Windows {
     data: IWindowsMinimizeWindowData
     constructor(index: number) {
@@ -122,7 +136,9 @@ class WindowsMinimizeWindow extends Windows {
     }
 }
 
+
 interface IWindowsRestoreWindowData {}
+
 class WindowsRestoreWindow extends Windows {
     data: IWindowsRestoreWindowData
     constructor(index: number) {
@@ -131,7 +147,13 @@ class WindowsRestoreWindow extends Windows {
     }
 }
 
-interface IWindowsResizeWindowData {}
+
+interface IWindowsResizeWindowData {
+    width: number,
+    height: number
+}
+type IWindowsResizeWindowValueField = 'width' | 'height'
+
 class WindowsResizeWindow extends Windows {
     data: IWindowsResizeWindowData
     constructor(index: number) {
@@ -143,7 +165,13 @@ class WindowsResizeWindow extends Windows {
     }
 }
 
-interface IWindowsMoveWindowData {}
+
+interface IWindowsMoveWindowData {
+    x: number,
+    y: number
+}
+type IWindowsMoveWindowValueField = 'x' | 'y'
+
 class WindowsMoveWindow extends Windows {
     data: IWindowsMoveWindowData
     constructor(index: number) {
@@ -154,6 +182,7 @@ class WindowsMoveWindow extends Windows {
         }
     }
 }
+
 
 export {
     WindowsAttachWindow, WindowsGetActiveWindow,
@@ -168,4 +197,7 @@ export {
     type IWindowsShowWindowData, type IWindowsMaximizeWindowData,
     type IWindowsMinimizeWindowData, type IWindowsRestoreWindowData,
     type IWindowsResizeWindowData, type IWindowsMoveWindowData
+}
+export {
+    type IWindowsResizeWindowValueField, type IWindowsMoveWindowValueField
 }

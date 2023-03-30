@@ -11,10 +11,13 @@ class Other extends Base {
     }
 }
 
+
 interface IOtherAssignData {
     to: string,
     expression: string
 }
+type IOtherAssignValueField = 'to' | 'expression'
+
 class OtherAssign extends Other {
     data: IOtherAssignData
     constructor(index: number) {
@@ -26,9 +29,11 @@ class OtherAssign extends Other {
     }
 }
 
+
 interface IOtherSequenceData {
     activities: Array<Base>
 }
+
 class OtherSequence extends Other {
     data: IOtherSequenceData
     constructor(index: number) {
@@ -69,12 +74,15 @@ class OtherSequence extends Other {
     }
 }
 
+
 interface IOtherWaitData {
     hours: number,
     minutes: number,
     seconds: number,
     milliseconds: number
 }
+type IOtherWaitValueField = 'hours' | 'minutes' | 'seconds' | 'millisenconds'
+
 class OtherWait extends Other {
     data: IOtherWaitData
     constructor(index: number) {
@@ -88,7 +96,11 @@ class OtherWait extends Other {
     }
 }
 
+
 export { OtherAssign, OtherSequence, OtherWait }
 export {
     type IOtherAssignData, type IOtherSequenceData, type IOtherWaitData
+}
+export {
+    type IOtherAssignValueField, type IOtherWaitValueField
 }

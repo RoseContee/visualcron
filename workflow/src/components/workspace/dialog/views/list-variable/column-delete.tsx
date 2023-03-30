@@ -1,12 +1,15 @@
 import React, { FC, ReactElement, useEffect } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, ListColumnDelete
+} from '../../../../../lib/control'
 
 interface Props {
     control: Base
 }
 
 const ColumnDelete: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data
+    const ctrl = control as ListColumnDelete,
+        data = ctrl.data
 
     useEffect(() => {
         resetLayout()

@@ -1,12 +1,15 @@
 import React, { FC, ReactElement, useEffect } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, ListRowUpdate
+} from '../../../../../lib/control'
 
 interface Props {
     control: Base
 }
 
 const RowUpdate: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data
+    const ctrl = control as ListRowUpdate,
+        data = ctrl.data
 
     useEffect(() => {
         resetLayout()

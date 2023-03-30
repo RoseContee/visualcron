@@ -12,10 +12,13 @@ class Keyboard extends Base {
     }
 }
 
+
 interface IKeyboardKeyEventData {
     key: string,
     status: string
 }
+type IKeyboardKeyEventValueField = 'key' | 'status'
+
 class KeyboardKeyEvent extends Keyboard {
     data: IKeyboardKeyEventData
     constructor(index: number) {
@@ -27,10 +30,13 @@ class KeyboardKeyEvent extends Keyboard {
     }
 }
 
+
 interface IKeyboardPressKeyData {
     keys: string,
     conbination: boolean
 }
+type IKeyboardPressKeyValueField = 'keys' | 'conbination'
+
 class KeyboardPressKey extends Keyboard {
     data: IKeyboardPressKeyData
     constructor(index: number) {
@@ -42,7 +48,11 @@ class KeyboardPressKey extends Keyboard {
     }
 }
 
+
 export { KeyboardKeyEvent, KeyboardPressKey }
 export {
     type IKeyboardKeyEventData, type IKeyboardPressKeyData
+}
+export {
+    type IKeyboardKeyEventValueField, type IKeyboardPressKeyValueField
 }

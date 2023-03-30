@@ -4,7 +4,7 @@ import { faAnglesUp, faAnglesDown, faTimes } from '@fortawesome/free-solid-svg-i
 import DialogComponents from './views'
 
 import store from '../../../store'
-import { Base } from '../../../lib/control'
+import { Base, IControlType, IOtherSequenceData } from '../../../lib/control'
 import { DIALOG } from '../../../lib/constants'
 import { setDragStart, setDragEnd } from '../../../lib/utils'
 
@@ -15,17 +15,17 @@ interface Props {
     root?: boolean
 }
 
-const Dialog: FC<Props> = ({ control, root = false }: Props): ReactElement => {
-    const type = control.constructor.name, View = DialogComponents[type as keyof typeof DialogComponents],
-        {icon, index, data, width: w} = control,
+const Dialog: FC<Props> = ({ control, root }: Props): ReactElement => {
+    const type: IControlType = control.constructor.name as IControlType,
+        View = DialogComponents[type as keyof typeof DialogComponents],
+        {icon, index, width: w, data} = control,
         parentErrorMsg = 'One or more children have validation errors or warnings.',
         [collapsed, setCollapsed] = useState(control.collapsed),
-        [width, setWidth] = useState(!control.collapsed ? w : undefined),
         [title, setTitle] = useState(control.title),
         [error, setError] = useState(control.error || (control.errorChild ? parentErrorMsg : null)),
-        [editTitle, setEditTitle] = useState(false)
+        [editTitle, setEditTitle] = useState(false),
+        [rendering, setRendering] = useState(0)
 
-    const [rendering, setRendering] = useState(0)
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
             setRendering(store.getState().control.rendering)
@@ -42,17 +42,17 @@ const Dialog: FC<Props> = ({ control, root = false }: Props): ReactElement => {
 
     const resetLayout = () => {
         setCollapsed(control.collapsed)
-        setWidth(!control.collapsed ? w : undefined)
         setTitle(control.title)
         setError(control.error || (control.errorChild ? parentErrorMsg : null))
     }
 
     const onDragStart = (e: React.DragEvent<HTMLDivElement>) => {
-        if (store.getState().drag.source) return
-        setDragStart(e, DIALOG, index.toString())
+        if (root || store.getState().drag.source) return
+        setDragStart(e, DIALOG, index)
     }
 
     const onDragEnd = (e: React.DragEvent<HTMLDivElement>) => {
+        if (root) return
         setDragEnd(e)
     }
 
@@ -71,23 +71,31 @@ const Dialog: FC<Props> = ({ control, root = false }: Props): ReactElement => {
     }
 
     return (
-        <div className={`dialog ${collapsed ? 'collapsed' : ''} ${data === false ? 'empty' : ''}`}
-            data-dialog={index}
-            draggable={!root}
-            style={{minWidth: root && data.activities.length ? 'auto' : width}}
-            onDragStart={e => !root && onDragStart(e)}
-            onDragEnd={e => !root && onDragEnd(e)}
+        <div className={`dialog ${collapsed ? 'collapsed' : ''}`}
+            style={{
+                minWidth: root && (data as IOtherSequenceData).activities.length ? 'auto'
+                            : collapsed ? undefined : w
+            }}
+            data-dialog={index} draggable={!root}
+            onDragStart={onDragStart} onDragEnd={onDragEnd}
         >
             <div className="dialog-header">
-                <div className="dialog-title" title={`Type:   ${type}\nName: ${title}`}>
+                <div className="dialog-title"
+                    title={
+                        `Type:   ${type}\n` +
+                        `Name: ${title}`
+                    }
+                >
                     <div className="dialog-icon">
                         <img src={icon} className="icon" alt="Dialog" />
                     </div>
                     {
                         editTitle ?
-                        <input type="text" className="form-control px-0"
+                        <input type="text"
+                            className="form-control px-0"
                             autoFocus={true}
-                            value={title} onChange={onTitleChange}
+                            value={title}
+                            onChange={onTitleChange}
                             onBlur={() => setEditTitle(false)}
                         />
                         :
@@ -102,7 +110,7 @@ const Dialog: FC<Props> = ({ control, root = false }: Props): ReactElement => {
                         </span>
                     }
                     {
-                        data !== false && !root &&
+                        data && !root &&
                         <span className="dialog-button" title={collapsed ? 'Expand' : 'Collapse'}
                             onClick={onToggleCollapse}
                         >

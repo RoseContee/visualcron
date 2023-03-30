@@ -1,3 +1,5 @@
+import React, { FC } from 'react'
+import { Base, IControlType } from '../../../../lib/control'
 import { ConditionsIf, ConditionsSwitch } from './conditions'
 import {
     ErrorHandlingTryCatch, ErrorHandlingRethrow, ErrorHandlingThrow
@@ -54,61 +56,67 @@ import {
     ExcelSetExcelInteractivity, ExcelSetDisplayAlerts, ExcelSetFullScreenMode
 } from './excel'
 import {
-    ExcelCellActivateCell, //ExcelCellSelectAddress, ExcelCellSelectAllCells,
-    // ExcelCellSetCellValue, ExcelCellGetCellValue, ExcelCellClearCell,
-    // ExcelCellDeleteCell, ExcelCellInsertCell, ExcelCellCopyCell,
-    // ExcelCellCutCell, ExcelCellMergeCells, ExcelCellUnmergeCells,
-    // ExcelCellPasteToCell
+    ExcelCellActivateCell, ExcelCellSelectAddress, ExcelCellSelectAllCells,
+    ExcelCellSetCellValue, ExcelCellGetCellValue, ExcelCellClearCell,
+    ExcelCellDeleteCell, ExcelCellInsertCell, ExcelCellCopyCell,
+    ExcelCellCutCell, ExcelCellMergeCells, ExcelCellUnmergeCells,
+    ExcelCellPasteToCell
 } from './excel-cell'
-// import {
-//     ExcelRowSelectRow, ExcelRowSetRowValue, ExcelRowClearRow, ExcelRowDeleteRow,
-//     ExcelRowInsertRow, ExcelRowCopyRow, ExcelRowCutRow, ExcelRowMergeRows,
-//     ExcelRowUnmergeRows
-// } from './excel-row'
-// import {
-//     ExcelColumnSelectColumn, ExcelColumnSetColumnValue, ExcelColumnClearColumn,
-//     ExcelColumnDeleteColumn, ExcelColumnInsertColumn, ExcelColumnCopyColumn,
-//     ExcelColumnCutColumn, ExcelColumnMergeColumns, ExcelColumnUnmergeColumns
-// } from './excel-column'
-// import {
-//     ExcelSheetActivateSheet, ExcelSheetSelectAllSheets, ExcelSheetSelectSheet,
-//     ExcelSheetCreateSheet, ExcelSheetDeleteSheet, ExcelSheetHideSheet,
-//     ExcelSheetShowSheet, ExcelSheetCopySheet, ExcelSheetMoveSheet,
-//     ExcelSheetRenameSheet, ExcelSheetProtectSheet, ExcelSheetUnprotectSheet,
-//     ExcelSheetSetPageOrientation
-// } from './excel-sheet'
-// import {
-//     ExcelWorkbookActivateWorkbook, ExcelWorkbookOpenWorkbook,
-//     ExcelWorkbookCloseWorkbook, ExcelWorkbookCloseWorkbooks,
-//     ExcelWorkbookCreateWorkbook, ExcelWorkbookSaveWorkbook,
-//     ExcelWorkbookSaveAsWorkbook, ExcelWorkbookSaveCopyAsWorkbook,
-//     ExcelWorkbookProtectWorkbook, ExcelWorkbookUnprotectWorkbook,
-//     ExcelWorkbookPrintWorkbook, ExcelWorkbookZoomWorkbook,
-//     ExcelWorkbookFreezeWorkbookPanes, ExcelWorkbookUnfreezeWorkbookPanes,
-//     ExcelWorkbookGetInfoWorkbook
-// } from './excel-workbook'
-// import { ExcelMacrosRunMacro } from './excel-macros'
-// import {
-//     WebMacroOpenBrowser, WebMacroLaunchNewInstance, WebMacroCheckedElement,
-//     WebMacroClickElement, WebMacroCopyLink, WebMacroCopyValue,
-//     WebMacroDownloadFile, WebMacroExtractData, WebMacroInjectJSScript,
-//     WebMacroRespondToJSDialog, WebMacroPopulateField, WebMacroPrintPage,
-//     WebMacroSavePageSource, WebMacroNavigateToURL, WebMacroCreateTab,
-//     WebMacroTakeScreenshot, WebMacroUploadFile, WebMacroSetProxy
-// } from './web-macro'
-// import {
-//     WebBrowserNewTab, WebBrowserChangeTab, WebBrowserCloseTab,
-//     WebBrowserNavigateToURL, WebBrowserClickElement, WebBrowserCheckElement,
-//     WebBrowserPopulateField, WebBrowserDownloadFile, WebBrowserExtractData,
-//     WebBrowserTakeScreenshot, WebBrowserFocusElement,
-//     WebBrowserElementExists, WebBrowserExtractTable, WebBrowserSelectElement,
-//     WebBrowserSavePageSource, WebBrowserPrintPage, WebBrowserSetProxy,
-//     WebBrowserWaitElement, WebBrowserWaitAttributeChange, WebBrowserGoBack,
-//     WebBrowserGoForward, WebBrowserReloadPage, WebBrowserSelectText,
-//     WebBrowserCopy, WebBrowserCut, WebBrowserPaste
-// } from './web-browser'
+import {
+    ExcelRowSelectRow, ExcelRowSetRowValue, ExcelRowClearRow, ExcelRowDeleteRow,
+    ExcelRowInsertRow, ExcelRowCopyRow, ExcelRowCutRow, ExcelRowMergeRows,
+    ExcelRowUnmergeRows
+} from './excel-row'
+import {
+    ExcelColumnSelectColumn, ExcelColumnSetColumnValue, ExcelColumnClearColumn,
+    ExcelColumnDeleteColumn, ExcelColumnInsertColumn, ExcelColumnCopyColumn,
+    ExcelColumnCutColumn, ExcelColumnMergeColumns, ExcelColumnUnmergeColumns
+} from './excel-column'
+import {
+    ExcelSheetActivateSheet, ExcelSheetSelectAllSheets, ExcelSheetSelectSheet,
+    ExcelSheetCreateSheet, ExcelSheetDeleteSheet, ExcelSheetHideSheet,
+    ExcelSheetShowSheet, ExcelSheetCopySheet, ExcelSheetMoveSheet,
+    ExcelSheetRenameSheet, ExcelSheetProtectSheet, ExcelSheetUnprotectSheet,
+    ExcelSheetSetPageOrientation
+} from './excel-sheet'
+import {
+    ExcelWorkbookActivateWorkbook, ExcelWorkbookOpenWorkbook,
+    ExcelWorkbookCloseWorkbook, ExcelWorkbookCloseWorkbooks,
+    ExcelWorkbookCreateWorkbook, ExcelWorkbookSaveWorkbook,
+    ExcelWorkbookSaveAsWorkbook, ExcelWorkbookSaveCopyAsWorkbook,
+    ExcelWorkbookProtectWorkbook, ExcelWorkbookUnprotectWorkbook,
+    ExcelWorkbookPrintWorkbook, ExcelWorkbookZoomWorkbook,
+    ExcelWorkbookFreezeWorkbookPanes, ExcelWorkbookUnfreezeWorkbookPanes,
+    ExcelWorkbookGetInfoWorkbook
+} from './excel-workbook'
+import { ExcelMacrosRunMacro } from './excel-macros'
+import {
+    WebMacroOpenBrowser, WebMacroLaunchNewInstance, WebMacroCheckedElement,
+    WebMacroClickElement, WebMacroCopyLink, WebMacroCopyValue,
+    WebMacroDownloadFile, WebMacroExtractData, WebMacroInjectJSScript,
+    WebMacroRespondToJSDialog, WebMacroPopulateField, WebMacroPrintPage,
+    WebMacroSavePageSource, WebMacroNavigateToURL, WebMacroCreateTab,
+    WebMacroTakeScreenshot, WebMacroUploadFile, WebMacroSetProxy
+} from './web-macro'
+import {
+    WebBrowserNewTab, WebBrowserChangeTab, WebBrowserCloseTab,
+    WebBrowserNavigateToURL, WebBrowserClickElement, WebBrowserCheckElement,
+    WebBrowserPopulateField, WebBrowserDownloadFile, WebBrowserExtractData,
+    WebBrowserTakeScreenshot, WebBrowserFocusElement,
+    WebBrowserElementExists, WebBrowserExtractTable, WebBrowserSelectElement,
+    WebBrowserSavePageSource, WebBrowserPrintPage, WebBrowserSetProxy,
+    WebBrowserWaitElement, WebBrowserWaitAttributeChange, WebBrowserGoBack,
+    WebBrowserGoForward, WebBrowserReloadPage, WebBrowserSelectText,
+    WebBrowserCopy, WebBrowserCut, WebBrowserPaste
+} from './web-browser'
 
-const DialogComponents = {
+interface Props {
+    control: Base
+}
+type IDialogComponents = {
+    [type in IControlType]: FC<Props>
+}
+const DialogComponents: IDialogComponents = {
     ConditionsIf, ConditionsSwitch,
     ErrorHandlingTryCatch, ErrorHandlingRethrow, ErrorHandlingThrow,
     LoopsWhile, LoopsDoWhile, LoopsFor, LoopsForEach, LoopsFlow, LoopsLabel,
@@ -147,46 +155,46 @@ const DialogComponents = {
     ExcelNewExcel, ExcelAttachToExcel, ExcelQuitExcel, ExcelSetExcelVisibility,
         ExcelSetExcelInteractivity, ExcelSetDisplayAlerts,
         ExcelSetFullScreenMode,
-    ExcelCellActivateCell, //ExcelCellSelectAddress, ExcelCellSelectAllCells,
-    //     ExcelCellSetCellValue, ExcelCellGetCellValue, ExcelCellClearCell,
-    //     ExcelCellDeleteCell, ExcelCellInsertCell, ExcelCellCopyCell,
-    //     ExcelCellCutCell, ExcelCellMergeCells, ExcelCellUnmergeCells,
-    //     ExcelCellPasteToCell,
-    // ExcelRowSelectRow, ExcelRowSetRowValue, ExcelRowClearRow, ExcelRowDeleteRow,
-    //     ExcelRowInsertRow, ExcelRowCopyRow, ExcelRowCutRow, ExcelRowMergeRows,
-    //     ExcelRowUnmergeRows,
-    // ExcelColumnSelectColumn, ExcelColumnSetColumnValue, ExcelColumnClearColumn,
-    //     ExcelColumnDeleteColumn, ExcelColumnInsertColumn, ExcelColumnCopyColumn,
-    //     ExcelColumnCutColumn, ExcelColumnMergeColumns, ExcelColumnUnmergeColumns,
-    // ExcelSheetActivateSheet, ExcelSheetSelectAllSheets, ExcelSheetSelectSheet,
-    //     ExcelSheetCreateSheet, ExcelSheetDeleteSheet, ExcelSheetHideSheet,
-    //     ExcelSheetShowSheet, ExcelSheetCopySheet, ExcelSheetMoveSheet,
-    //     ExcelSheetRenameSheet, ExcelSheetProtectSheet, ExcelSheetUnprotectSheet,
-    //     ExcelSheetSetPageOrientation,
-    // ExcelWorkbookActivateWorkbook, ExcelWorkbookOpenWorkbook,
-    //     ExcelWorkbookCloseWorkbook, ExcelWorkbookCloseWorkbooks,
-    //     ExcelWorkbookCreateWorkbook, ExcelWorkbookSaveWorkbook,
-    //     ExcelWorkbookSaveAsWorkbook, ExcelWorkbookSaveCopyAsWorkbook,
-    //     ExcelWorkbookProtectWorkbook, ExcelWorkbookUnprotectWorkbook,
-    //     ExcelWorkbookPrintWorkbook, ExcelWorkbookZoomWorkbook,
-    //     ExcelWorkbookFreezeWorkbookPanes, ExcelWorkbookUnfreezeWorkbookPanes,
-    //     ExcelWorkbookGetInfoWorkbook,
-    // ExcelMacrosRunMacro,
-    // WebMacroOpenBrowser, WebMacroLaunchNewInstance, WebMacroCheckedElement,
-    //     WebMacroClickElement, WebMacroCopyLink, WebMacroCopyValue,
-    //     WebMacroDownloadFile, WebMacroExtractData, WebMacroInjectJSScript,
-    //     WebMacroRespondToJSDialog, WebMacroPopulateField, WebMacroPrintPage,
-    //     WebMacroSavePageSource, WebMacroNavigateToURL, WebMacroCreateTab,
-    //     WebMacroTakeScreenshot, WebMacroUploadFile, WebMacroSetProxy,
-    // WebBrowserNewTab, WebBrowserChangeTab, WebBrowserCloseTab,
-    //     WebBrowserNavigateToURL, WebBrowserClickElement, WebBrowserCheckElement,
-    //     WebBrowserPopulateField, WebBrowserDownloadFile, WebBrowserExtractData,
-    //     WebBrowserTakeScreenshot, WebBrowserFocusElement,
-    //     WebBrowserElementExists, WebBrowserExtractTable, WebBrowserSelectElement,
-    //     WebBrowserSavePageSource, WebBrowserPrintPage, WebBrowserSetProxy,
-    //     WebBrowserWaitElement, WebBrowserWaitAttributeChange, WebBrowserGoBack,
-    //     WebBrowserGoForward, WebBrowserReloadPage, WebBrowserSelectText,
-    //     WebBrowserCopy, WebBrowserCut, WebBrowserPaste
+    ExcelCellActivateCell, ExcelCellSelectAddress, ExcelCellSelectAllCells,
+        ExcelCellSetCellValue, ExcelCellGetCellValue, ExcelCellClearCell,
+        ExcelCellDeleteCell, ExcelCellInsertCell, ExcelCellCopyCell,
+        ExcelCellCutCell, ExcelCellMergeCells, ExcelCellUnmergeCells,
+        ExcelCellPasteToCell,
+    ExcelRowSelectRow, ExcelRowSetRowValue, ExcelRowClearRow, ExcelRowDeleteRow,
+        ExcelRowInsertRow, ExcelRowCopyRow, ExcelRowCutRow, ExcelRowMergeRows,
+        ExcelRowUnmergeRows,
+    ExcelColumnSelectColumn, ExcelColumnSetColumnValue, ExcelColumnClearColumn,
+        ExcelColumnDeleteColumn, ExcelColumnInsertColumn, ExcelColumnCopyColumn,
+        ExcelColumnCutColumn, ExcelColumnMergeColumns, ExcelColumnUnmergeColumns,
+    ExcelSheetActivateSheet, ExcelSheetSelectAllSheets, ExcelSheetSelectSheet,
+        ExcelSheetCreateSheet, ExcelSheetDeleteSheet, ExcelSheetHideSheet,
+        ExcelSheetShowSheet, ExcelSheetCopySheet, ExcelSheetMoveSheet,
+        ExcelSheetRenameSheet, ExcelSheetProtectSheet, ExcelSheetUnprotectSheet,
+        ExcelSheetSetPageOrientation,
+    ExcelWorkbookActivateWorkbook, ExcelWorkbookOpenWorkbook,
+        ExcelWorkbookCloseWorkbook, ExcelWorkbookCloseWorkbooks,
+        ExcelWorkbookCreateWorkbook, ExcelWorkbookSaveWorkbook,
+        ExcelWorkbookSaveAsWorkbook, ExcelWorkbookSaveCopyAsWorkbook,
+        ExcelWorkbookProtectWorkbook, ExcelWorkbookUnprotectWorkbook,
+        ExcelWorkbookPrintWorkbook, ExcelWorkbookZoomWorkbook,
+        ExcelWorkbookFreezeWorkbookPanes, ExcelWorkbookUnfreezeWorkbookPanes,
+        ExcelWorkbookGetInfoWorkbook,
+    ExcelMacrosRunMacro,
+    WebMacroOpenBrowser, WebMacroLaunchNewInstance, WebMacroCheckedElement,
+        WebMacroClickElement, WebMacroCopyLink, WebMacroCopyValue,
+        WebMacroDownloadFile, WebMacroExtractData, WebMacroInjectJSScript,
+        WebMacroRespondToJSDialog, WebMacroPopulateField, WebMacroPrintPage,
+        WebMacroSavePageSource, WebMacroNavigateToURL, WebMacroCreateTab,
+        WebMacroTakeScreenshot, WebMacroUploadFile, WebMacroSetProxy,
+    WebBrowserNewTab, WebBrowserChangeTab, WebBrowserCloseTab,
+        WebBrowserNavigateToURL, WebBrowserClickElement, WebBrowserCheckElement,
+        WebBrowserPopulateField, WebBrowserDownloadFile, WebBrowserExtractData,
+        WebBrowserTakeScreenshot, WebBrowserFocusElement,
+        WebBrowserElementExists, WebBrowserExtractTable, WebBrowserSelectElement,
+        WebBrowserSavePageSource, WebBrowserPrintPage, WebBrowserSetProxy,
+        WebBrowserWaitElement, WebBrowserWaitAttributeChange, WebBrowserGoBack,
+        WebBrowserGoForward, WebBrowserReloadPage, WebBrowserSelectText,
+        WebBrowserCopy, WebBrowserCut, WebBrowserPaste
 }
 
 export default DialogComponents

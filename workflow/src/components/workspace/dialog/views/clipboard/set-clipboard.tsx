@@ -1,12 +1,15 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, ClipboardSetClipboard, IClipboardSetClipboardValueField
+} from '../../../../../lib/control'
 
 interface Props {
     control: Base
 }
 
 const SetClipboard: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as ClipboardSetClipboard,
+        data = ctrl.data,
         [value, setValue] = useState(data.value)
 
     useEffect(() => {
@@ -18,8 +21,8 @@ const SetClipboard: FC<Props> = ({ control }: Props): ReactElement => {
         setValue(data.value)
     }
 
-    const onValueChange = (which: string, value: string) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IClipboardSetClipboardValueField, value: string) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

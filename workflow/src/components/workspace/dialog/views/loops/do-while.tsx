@@ -1,7 +1,9 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import BlockArea from '../../components/block-area'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, LoopsDoWhile, ILoopsDoWhileValueField
+} from '../../../../../lib/control'
 import { OPERATORS, TYPES } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
@@ -11,7 +13,8 @@ interface Props {
 }
 
 const DoWhile: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as LoopsDoWhile,
+        data = ctrl.data,
         [bodyActivity, setBodyActivity] = useState(data.body),
         [leftOp, setLeftOp] = useState(data.leftOp),
         [operator, setOperator] = useState(data.operator),
@@ -32,18 +35,18 @@ const DoWhile: FC<Props> = ({ control }: Props): ReactElement => {
     }
 
     const onAddActivity = (where: number, activity: Base) => {
-        control.AddActivity(where, null, activity)
+        ctrl.AddActivity(where, null, activity)
     }
 
-    const onValueChange = (which: string, value: string) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: ILoopsDoWhileValueField, value: string) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 
     return (
         <div className="py-2">
             <p className="mb-0">Body:</p>
-            <BlockArea control={control}
+            <BlockArea control={ctrl}
                 className="mb-2"
                 placeholder="Drop Sequence Here"
                 activity={bodyActivity}

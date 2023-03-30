@@ -1,5 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, ErrorHandlingThrow, IErrorHandlingThrowValueField
+} from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -8,7 +10,8 @@ interface Props {
 }
 
 const Throw: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as ErrorHandlingThrow,
+        data = ctrl.data,
         [exception, setException] = useState(data.exception)
 
     useEffect(() => {
@@ -20,8 +23,8 @@ const Throw: FC<Props> = ({ control }: Props): ReactElement => {
         setException(data.exception)
     }
 
-    const onValueChange = (which: string, value: string) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IErrorHandlingThrowValueField, value: string) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

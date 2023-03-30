@@ -1,7 +1,9 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import Activity from './try-catch-activity'
-import { Base, ErrorHandlingTryCatch } from '../../../../../lib/control'
+import {
+    Base, ErrorHandlingTryCatch
+} from '../../../../../lib/control'
 import { EXCEPTIONS } from '../../../../../lib/constants'
 
 interface Props {
@@ -9,7 +11,8 @@ interface Props {
 }
 
 const TryCatch: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as ErrorHandlingTryCatch,
+        data = ctrl.data,
         [tryActivity, setTryActivity] = useState(data.try),
         [finallyActivity, setFinallyActivity] = useState(data.finally),
         [catches, setCatches] = useState(data.catches),
@@ -42,7 +45,7 @@ const TryCatch: FC<Props> = ({ control }: Props): ReactElement => {
 
     const onAddNewCatch = (value: string) => {
         if (value && value !== 'Browse for Types...') {
-            (control as ErrorHandlingTryCatch).AddNewCatch(value)
+            ctrl.AddNewCatch(value)
             resetLayout()
             setExceptions(exceptions.filter(el => el !== value))
             setActive(data.catches.length)
@@ -51,16 +54,16 @@ const TryCatch: FC<Props> = ({ control }: Props): ReactElement => {
     }
 
     const onUpdateExceptionName = (index: number, name: string) => {
-        (control as ErrorHandlingTryCatch).UpdateExceptionName(index, name)
+        ctrl.UpdateExceptionName(index, name)
     }
 
     const onAddActivity = (which: number, where: number, activity: Base) => {
-        control.AddActivity(which, where, activity)
+        ctrl.AddActivity(which, where, activity)
     }
 
     return (
         <>
-            <Activity control={control}
+            <Activity control={ctrl}
                 type="Try"
                 active={active === 0}
                 activity={tryActivity}
@@ -71,7 +74,7 @@ const TryCatch: FC<Props> = ({ control }: Props): ReactElement => {
             {
                 catches.map((el: {exception: string, name: string, activity: Base | null}, index: number) => (
                     <Activity key={index}
-                        control={control}
+                        control={ctrl}
                         type={el.exception}
                         name={el.name}
                         active={active === index + 1}
@@ -101,7 +104,7 @@ const TryCatch: FC<Props> = ({ control }: Props): ReactElement => {
                 </div>
             }
             <hr className="mt-0 mb-2" />
-            <Activity control={control}
+            <Activity control={ctrl}
                 type="Finally"
                 active={true}
                 activity={finallyActivity}

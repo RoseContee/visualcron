@@ -1,6 +1,8 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import BlockArea from '../../components/block-area'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, LoopsFor, ILoopsForValueField
+} from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -9,7 +11,8 @@ interface Props {
 }
 
 const For: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as LoopsFor,
+        data = ctrl.data,
         [x, setX] = useState(data.x),
         [y, setY] = useState(data.y),
         [step, setStep] = useState(data.step),
@@ -27,13 +30,13 @@ const For: FC<Props> = ({ control }: Props): ReactElement => {
         setBodyActivity(data.body)
     }
 
-    const onValueChange = (which: string, value: string) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: ILoopsForValueField, value: string) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 
     const onAddActivity = (where: number, activity: Base) => {
-        control.AddActivity(null, where, activity)
+        ctrl.AddActivity(null, where, activity)
     }
 
     return (
@@ -79,7 +82,7 @@ const For: FC<Props> = ({ control }: Props): ReactElement => {
                 </div>
             </div>
             <p className="mb-0">Body:</p>
-            <BlockArea control={control}
+            <BlockArea control={ctrl}
                 placeholder="Drop Sequence Here"
                 activity={bodyActivity}
                 onAdd={onAddActivity}

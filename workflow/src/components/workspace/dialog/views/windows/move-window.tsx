@@ -1,5 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, WindowsMoveWindow, IWindowsMoveWindowValueField
+} from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -8,7 +10,8 @@ interface Props {
 }
 
 const MoveWindow: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as WindowsMoveWindow,
+        data = ctrl.data,
         [x, setX] = useState(data.x),
         [y, setY] = useState(data.y)
 
@@ -22,8 +25,8 @@ const MoveWindow: FC<Props> = ({ control }: Props): ReactElement => {
         setY(data.y)
     }
 
-    const onValueChange = (which: string, name: string) => {
-        control.UpdateValue(which, name)
+    const onValueChange = (which: IWindowsMoveWindowValueField, name: string) => {
+        ctrl.UpdateValue(which, name)
         resetLayout()
     }
 

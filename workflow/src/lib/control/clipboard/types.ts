@@ -11,9 +11,12 @@ class Clipboard extends Base {
     }
 }
 
+
 interface IClipboardSetClipboardData {
     value: string
 }
+type IClipboardSetClipboardValueField = 'value'
+
 class ClipboardSetClipboard extends Clipboard {
     data: IClipboardSetClipboardData
     constructor(index: number) {
@@ -24,10 +27,13 @@ class ClipboardSetClipboard extends Clipboard {
     }
 }
 
+
 interface IClipboardGetClipboardData {
     variableType: string,
     variable: string
 }
+type IClipboardGetClipboardValueField = 'variableType' | 'variable'
+
 class ClipboardGetClipboard extends Clipboard {
     data: IClipboardGetClipboardData
     constructor(index: number) {
@@ -39,7 +45,9 @@ class ClipboardGetClipboard extends Clipboard {
     }
 }
 
+
 type IClipboardClearClipboardData = null
+
 class ClipboardClearClipboard extends Clipboard {
     data: IClipboardClearClipboardData
     constructor(index: number) {
@@ -48,8 +56,12 @@ class ClipboardClearClipboard extends Clipboard {
     }
 }
 
+
 export { ClipboardSetClipboard, ClipboardGetClipboard, ClipboardClearClipboard }
 export {
     type IClipboardSetClipboardData, type IClipboardGetClipboardData,
     type IClipboardClearClipboardData
+}
+export {
+    type IClipboardSetClipboardValueField, type IClipboardGetClipboardValueField
 }

@@ -1,12 +1,15 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, ExcelSetFullScreenMode, IExcelSetFullScreenModeValueField
+} from '../../../../../lib/control'
 
 interface Props {
     control: Base
 }
 
-const SetExcelVisibility: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+const SetFullScreenMode: FC<Props> = ({ control }: Props): ReactElement => {
+    const ctrl = control as ExcelSetFullScreenMode,
+        data = ctrl.data,
         [fullscreen, setFullscreen] = useState(data.fullscreen)
 
     useEffect(() => {
@@ -18,8 +21,8 @@ const SetExcelVisibility: FC<Props> = ({ control }: Props): ReactElement => {
         setFullscreen(data.fullscreen)
     }
 
-    const onValueChange = (which: string, value: boolean) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IExcelSetFullScreenModeValueField, value: boolean) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 
@@ -33,4 +36,4 @@ const SetExcelVisibility: FC<Props> = ({ control }: Props): ReactElement => {
         </label>
     )
 }
-export default SetExcelVisibility
+export default SetFullScreenMode

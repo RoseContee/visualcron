@@ -1,5 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, FileWriteFile, IFileWriteFileValueField
+} from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -8,7 +10,8 @@ interface Props {
 }
 
 const WriteFile: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as FileWriteFile,
+        data = ctrl.data,
         [path, setPath] = useState(data.path),
         [text, setText] = useState(data.text)
 
@@ -22,8 +25,8 @@ const WriteFile: FC<Props> = ({ control }: Props): ReactElement => {
         setText(data.text)
     }
 
-    const onValueChange = (which: string, value: string) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IFileWriteFileValueField, value: string) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

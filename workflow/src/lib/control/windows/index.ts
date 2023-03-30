@@ -13,3 +13,6 @@ export {
     type IWindowsMinimizeWindowData, type IWindowsRestoreWindowData,
     type IWindowsResizeWindowData, type IWindowsMoveWindowData
 } from './types'
+export {
+    type IWindowsResizeWindowValueField, type IWindowsMoveWindowValueField
+} from './types'

@@ -1,14 +1,17 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, WindowsAttachWindow
+} from '../../../../../lib/control'
 
 interface Props {
     control: Base
 }
 
 const AttachWindow: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as WindowsAttachWindow,
+        data = ctrl.data,
         [activity, setActivity] = useState(data.activity)
 
     useEffect(() => {
@@ -21,7 +24,7 @@ const AttachWindow: FC<Props> = ({ control }: Props): ReactElement => {
     }
 
     const onAddActivity = (activity: Base) => {
-        control.AddActivity(null, null, activity)
+        ctrl.AddActivity(null, null, activity)
     }
 
     return (
@@ -35,7 +38,7 @@ const AttachWindow: FC<Props> = ({ control }: Props): ReactElement => {
                     <Dialog control={activity} />
                 </div>
                 :
-                <DropActivity control={control}
+                <DropActivity control={ctrl}
                     hover={false}
                     label={true}
                     placeholder="Drop Sequence Here"

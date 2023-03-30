@@ -1,12 +1,15 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, OtherWait, IOtherWaitValueField
+} from '../../../../../lib/control'
 
 interface Props {
     control: Base
 }
 
 const Wait: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as OtherWait,
+        data = ctrl.data,
         [hours, setHours] = useState(data.hours),
         [minutes, setMinutes] = useState(data.minutes),
         [seconds, setSeconds] = useState(data.seconds),
@@ -24,8 +27,8 @@ const Wait: FC<Props> = ({ control }: Props): ReactElement => {
         setMilliseconds(data.milliseconds)
     }
 
-    const onValueChange = (which: string, value: string) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IOtherWaitValueField, value: string) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

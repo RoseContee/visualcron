@@ -1,13 +1,15 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
-
+import {
+    Base, ExcelCellActivateCell, IExcelCellActivateCellValueField
+} from '../../../../../lib/control'
 
 interface Props {
     control: Base
 }
 
 const ActivateCell: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as ExcelCellActivateCell,
+        data = ctrl.data,
         [address, setAddress] = useState(data.address)
 
     useEffect(() => {
@@ -19,8 +21,8 @@ const ActivateCell: FC<Props> = ({ control }: Props): ReactElement => {
         setAddress(data.address)
     }
 
-    const onValueChange = (which: string, value: string) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IExcelCellActivateCellValueField, value: string) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

@@ -1,12 +1,15 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, VariablesSetVariable, IVariablesSetVariableValueField
+} from '../../../../../lib/control'
 
 interface Props {
     control: Base
 }
 
 const SetVariable: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as VariablesSetVariable,
+        data = ctrl.data,
         [variable, setVariable] = useState(data.variable),
         [value, setValue] = useState(data.value)
 
@@ -20,8 +23,8 @@ const SetVariable: FC<Props> = ({ control }: Props): ReactElement => {
         setValue(data.value)
     }
 
-    const onValueChange = (which: string, value: string | boolean) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IVariablesSetVariableValueField, value: string | boolean) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

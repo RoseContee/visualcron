@@ -11,7 +11,9 @@ class ExcelWorkbook extends Base {
     }
 }
 
+
 interface IExcelWorkbookActivateWorkbookData {}
+
 class ExcelWorkbookActivateWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookActivateWorkbookData
     constructor(index: number) {
@@ -20,7 +22,9 @@ class ExcelWorkbookActivateWorkbook extends ExcelWorkbook {
     }
 }
 
+
 interface IExcelWorkbookOpenWorkbookData {}
+
 class ExcelWorkbookOpenWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookOpenWorkbookData
     constructor(index: number) {
@@ -29,7 +33,9 @@ class ExcelWorkbookOpenWorkbook extends ExcelWorkbook {
     }
 }
 
+
 interface IExcelWorkbookCloseWorkbookData {}
+
 class ExcelWorkbookCloseWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookCloseWorkbookData
     constructor(index: number) {
@@ -38,7 +44,9 @@ class ExcelWorkbookCloseWorkbook extends ExcelWorkbook {
     }
 }
 
+
 interface IExcelWorkbookCloseWorkbooksData {}
+
 class ExcelWorkbookCloseWorkbooks extends ExcelWorkbook {
     data: IExcelWorkbookCloseWorkbooksData
     constructor(index: number) {
@@ -47,7 +55,9 @@ class ExcelWorkbookCloseWorkbooks extends ExcelWorkbook {
     }
 }
 
+
 interface IExcelWorkbookCreateWorkbookData {}
+
 class ExcelWorkbookCreateWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookCreateWorkbookData
     constructor(index: number) {
@@ -56,7 +66,9 @@ class ExcelWorkbookCreateWorkbook extends ExcelWorkbook {
     }
 }
 
+
 interface IExcelWorkbookSaveWorkbookData {}
+
 class ExcelWorkbookSaveWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookSaveWorkbookData
     constructor(index: number) {
@@ -65,7 +77,9 @@ class ExcelWorkbookSaveWorkbook extends ExcelWorkbook {
     }
 }
 
+
 interface IExcelWorkbookSaveAsWorkbookData {}
+
 class ExcelWorkbookSaveAsWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookSaveAsWorkbookData
     constructor(index: number) {
@@ -74,7 +88,9 @@ class ExcelWorkbookSaveAsWorkbook extends ExcelWorkbook {
     }
 }
 
+
 interface IExcelWorkbookSaveCopyAsWorkbookData {}
+
 class ExcelWorkbookSaveCopyAsWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookSaveCopyAsWorkbookData
     constructor(index: number) {
@@ -83,7 +99,9 @@ class ExcelWorkbookSaveCopyAsWorkbook extends ExcelWorkbook {
     }
 }
 
+
 interface IExcelWorkbookProtectWorkbookData {}
+
 class ExcelWorkbookProtectWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookProtectWorkbookData
     constructor(index: number) {
@@ -92,7 +110,9 @@ class ExcelWorkbookProtectWorkbook extends ExcelWorkbook {
     }
 }
 
+
 interface IExcelWorkbookUnprotectWorkbookData {}
+
 class ExcelWorkbookUnprotectWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookUnprotectWorkbookData
     constructor(index: number) {
@@ -101,7 +121,9 @@ class ExcelWorkbookUnprotectWorkbook extends ExcelWorkbook {
     }
 }
 
+
 interface IExcelWorkbookPrintWorkbookData {}
+
 class ExcelWorkbookPrintWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookPrintWorkbookData
     constructor(index: number) {
@@ -110,7 +132,9 @@ class ExcelWorkbookPrintWorkbook extends ExcelWorkbook {
     }
 }
 
+
 interface IExcelWorkbookZoomWorkbookData {}
+
 class ExcelWorkbookZoomWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookZoomWorkbookData
     constructor(index: number) {
@@ -119,7 +143,9 @@ class ExcelWorkbookZoomWorkbook extends ExcelWorkbook {
     }
 }
 
+
 interface IExcelWorkbookFreezeWorkbookPanesData {}
+
 class ExcelWorkbookFreezeWorkbookPanes extends ExcelWorkbook {
     data: IExcelWorkbookFreezeWorkbookPanesData
     constructor(index: number) {
@@ -128,7 +154,9 @@ class ExcelWorkbookFreezeWorkbookPanes extends ExcelWorkbook {
     }
 }
 
+
 interface IExcelWorkbookUnfreezeWorkbookPanesData {}
+
 class ExcelWorkbookUnfreezeWorkbookPanes extends ExcelWorkbook {
     data: IExcelWorkbookUnfreezeWorkbookPanesData
     constructor(index: number) {
@@ -137,7 +165,9 @@ class ExcelWorkbookUnfreezeWorkbookPanes extends ExcelWorkbook {
     }
 }
 
+
 interface IExcelWorkbookGetInfoWorkbookData {}
+
 class ExcelWorkbookGetInfoWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookGetInfoWorkbookData
     constructor(index: number) {
@@ -145,6 +175,7 @@ class ExcelWorkbookGetInfoWorkbook extends ExcelWorkbook {
         this.data = {}
     }
 }
+
 
 export {
     ExcelWorkbookActivateWorkbook, ExcelWorkbookOpenWorkbook,

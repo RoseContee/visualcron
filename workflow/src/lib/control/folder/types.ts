@@ -12,10 +12,13 @@ class Folder extends Base {
     }
 }
 
+
 interface IFolderCopyFolderData {
     source: string,
     destination: string
 }
+type IFolderCopyFolderValueField = 'source' | 'destination'
+
 class FolderCopyFolder extends Folder {
     data: IFolderCopyFolderData
     constructor(index: number) {
@@ -27,9 +30,12 @@ class FolderCopyFolder extends Folder {
     }
 }
 
+
 interface IFolderCreateFolderData {
     path: string
 }
+type IFolderCreateFolderValueField = 'path'
+
 class FolderCreateFolder extends Folder {
     data: IFolderCreateFolderData
     constructor(index: number) {
@@ -40,10 +46,13 @@ class FolderCreateFolder extends Folder {
     }
 }
 
+
 interface IFolderDeleteFolderData {
     path: string,
     recursive: boolean
 }
+type IFolderDeleteFolderValueField = 'path' | 'recursive'
+
 class FolderDeleteFolder extends Folder {
     data: IFolderDeleteFolderData
     constructor(index: number) {
@@ -55,9 +64,12 @@ class FolderDeleteFolder extends Folder {
     }
 }
 
+
 interface IFolderEmptyFolderData {
     path: string
 }
+type IFolderEmptyFolderValueField = 'path'
+
 class FolderEmptyFolder extends Folder {
     data: IFolderEmptyFolderData
     constructor(index: number) {
@@ -68,9 +80,12 @@ class FolderEmptyFolder extends Folder {
     }
 }
 
+
 interface IFolderFolderExistsData {
     path: string
 }
+type IFolderFolderExistsValueField = 'path'
+
 class FolderFolderExists extends Folder {
     data: IFolderFolderExistsData
     constructor(index: number) {
@@ -81,10 +96,13 @@ class FolderFolderExists extends Folder {
     }
 }
 
+
 interface IFolderMoveFolderData {
     source: string,
     destination: string
 }
+type IFolderMoveFolderValueField = 'source' | 'destination'
+
 class FolderMoveFolder extends Folder {
     data: IFolderMoveFolderData
     constructor(index: number) {
@@ -96,9 +114,12 @@ class FolderMoveFolder extends Folder {
     }
 }
 
+
 interface IFolderOpenFolderData {
     path: string
 }
+type IFolderOpenFolderValueField = 'path'
+
 class FolderOpenFolder extends Folder {
     data: IFolderOpenFolderData
     constructor(index: number) {
@@ -109,10 +130,13 @@ class FolderOpenFolder extends Folder {
     }
 }
 
+
 interface IFolderRenameFolderData {
     path: string,
     newName: string
 }
+type IFolderRenameFolderValueField = 'path' | 'newName'
+
 class FolderRenameFolder extends Folder {
     data: IFolderRenameFolderData
     constructor(index: number) {
@@ -124,9 +148,12 @@ class FolderRenameFolder extends Folder {
     }
 }
 
+
 interface IFolderTouchFolderData {
     path: string
 }
+type IFolderTouchFolderValueField = 'path'
+
 class FolderTouchFolder extends Folder {
     data: IFolderTouchFolderData
     constructor(index: number) {
@@ -137,10 +164,13 @@ class FolderTouchFolder extends Folder {
     }
 }
 
+
 interface IFolderGetFoldersData {
     name: string,
     body: Base | null
 }
+type IFolderGetFoldersValueField = 'name'
+
 class FolderGetFolders extends Folder {
     data: IFolderGetFoldersData
     constructor(index: number) {
@@ -168,11 +198,14 @@ class FolderGetFolders extends Folder {
     }
 }
 
+
 interface IFolderWaitForFolderData {
     path: string,
     wait: number,
     throwException: boolean
 }
+type IFolderWaitForFolderValueField = 'path' | 'wait' | 'throwException'
+
 class FolderWaitForFolder extends Folder {
     data: IFolderWaitForFolderData
     constructor(index: number) {
@@ -184,6 +217,7 @@ class FolderWaitForFolder extends Folder {
         }
     }
 }
+
 
 export {
     FolderCopyFolder, FolderCreateFolder, FolderDeleteFolder,
@@ -198,4 +232,12 @@ export {
     type IFolderOpenFolderData, type IFolderRenameFolderData,
     type IFolderTouchFolderData, type IFolderGetFoldersData,
     type IFolderWaitForFolderData
+}
+export {
+    type IFolderCopyFolderValueField, type IFolderCreateFolderValueField,
+    type IFolderDeleteFolderValueField, type IFolderEmptyFolderValueField,
+    type IFolderFolderExistsValueField, type IFolderMoveFolderValueField,
+    type IFolderOpenFolderValueField, type IFolderRenameFolderValueField,
+    type IFolderTouchFolderValueField, type IFolderGetFoldersValueField,
+    type IFolderWaitForFolderValueField
 }

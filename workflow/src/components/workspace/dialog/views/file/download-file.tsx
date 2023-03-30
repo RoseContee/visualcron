@@ -1,5 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, FileDownloadFile, IFileDownloadFileValueField
+} from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -8,7 +10,8 @@ interface Props {
 }
 
 const DownloadFile: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as FileDownloadFile,
+        data = ctrl.data,
         [url, setURL] = useState(data.url),
         [path, setPath] = useState(data.path)
 
@@ -22,8 +25,8 @@ const DownloadFile: FC<Props> = ({ control }: Props): ReactElement => {
         setPath(data.path)
     }
 
-    const onValueChange = (which: string, value: string) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IFileDownloadFileValueField, value: string) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

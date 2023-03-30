@@ -1,5 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, ProcessesStartProcess, IProcessesStartProcessValueField
+} from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -8,7 +10,8 @@ interface Props {
 }
 
 const StartProcess: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as ProcessesStartProcess,
+        data = ctrl.data,
         [filename, setFilename] = useState(data.filename),
         [argument, setArgument] = useState(data.argument)
 
@@ -22,8 +25,8 @@ const StartProcess: FC<Props> = ({ control }: Props): ReactElement => {
         setArgument(data.argument)
     }
 
-    const onValueChange = (which: string, value: string) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IProcessesStartProcessValueField, value: string) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

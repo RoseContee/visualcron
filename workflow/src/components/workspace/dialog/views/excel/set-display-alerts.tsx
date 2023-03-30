@@ -1,12 +1,15 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, ExcelSetDisplayAlerts, IExcelSetDisplayAlertsValueField
+} from '../../../../../lib/control'
 
 interface Props {
     control: Base
 }
 
 const SetDisplayAlerts: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as ExcelSetDisplayAlerts,
+        data = ctrl.data,
         [displayAlerts, setDisplayAlerts] = useState(data.displayAlerts)
 
     useEffect(() => {
@@ -18,8 +21,8 @@ const SetDisplayAlerts: FC<Props> = ({ control }: Props): ReactElement => {
         setDisplayAlerts(data.displayAlerts)
     }
 
-    const onValueChange = (which: string, value: boolean) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IExcelSetDisplayAlertsValueField, value: boolean) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

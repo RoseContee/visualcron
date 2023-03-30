@@ -1,9 +1,10 @@
 import { dragStart, dragEnd } from '../store'
+import { IControlType } from './control'
 import { DRAG_DATA_FORMAT } from './constants'
 
-export const setDragStart = (event: React.DragEvent<HTMLParagraphElement>, source: string, type: string) => {
+export const setDragStart = (event: React.DragEvent<HTMLParagraphElement>, source: string, type: IControlType | number) => {
     dragStart(source)
-    event.dataTransfer.setData(DRAG_DATA_FORMAT, type)
+    event.dataTransfer.setData(DRAG_DATA_FORMAT, type.toString())
     event.dataTransfer.effectAllowed = 'copy'
 }
 

@@ -1,5 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, ControlsSetValue, IControlsSetValueValueField
+} from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -8,7 +10,8 @@ interface Props {
 }
 
 const SetValue: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as ControlsSetValue,
+        data = ctrl.data,
         [value, setValue] = useState(data.value)
 
     useEffect(() => {
@@ -20,8 +23,8 @@ const SetValue: FC<Props> = ({ control }: Props): ReactElement => {
         setValue(data.value)
     }
 
-    const onValueChange = (which: string, value: string) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IControlsSetValueValueField, value: string) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

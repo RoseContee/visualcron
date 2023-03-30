@@ -12,7 +12,9 @@ class Mouse extends Base {
     }
 }
 
+
 interface IMouseClickData {}
+
 class MouseClick extends Mouse {
     data: IMouseClickData
     constructor(index: number) {
@@ -24,7 +26,9 @@ class MouseClick extends Mouse {
     }
 }
 
+
 interface IMouseDoubleClickData {}
+
 class MouseDoubleClick extends Mouse {
     data: IMouseDoubleClickData
     constructor(index: number) {
@@ -36,7 +40,9 @@ class MouseDoubleClick extends Mouse {
     }
 }
 
+
 interface IMouseMouseMoveData {}
+
 class MouseMouseMove extends Mouse {
     data: IMouseMouseMoveData
     constructor(index: number) {
@@ -48,10 +54,13 @@ class MouseMouseMove extends Mouse {
     }
 }
 
+
 interface IMouseMouseKeyData {
     key: string,
     status: string
 }
+type IMouseMouseKeyValueField = 'key' | 'status'
+
 class MouseMouseKey extends Mouse {
     data: IMouseMouseKeyData
     constructor(index: number) {
@@ -66,10 +75,14 @@ class MouseMouseKey extends Mouse {
     }
 }
 
+
 export {
     MouseClick, MouseDoubleClick, MouseMouseMove, MouseMouseKey
 }
 export {
     type IMouseClickData, type IMouseDoubleClickData, type IMouseMouseMoveData,
     type IMouseMouseKeyData
+}
+export {
+    type IMouseMouseKeyValueField
 }

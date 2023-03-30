@@ -1,12 +1,15 @@
 import React, { FC, ReactElement, useEffect } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, ListGetInfo as LListGetInfo
+} from '../../../../../lib/control'
 
 interface Props {
     control: Base
 }
 
 const ListGetInfo: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data
+    const ctrl = control as LListGetInfo,
+        data = ctrl.data
 
     useEffect(() => {
         resetLayout()

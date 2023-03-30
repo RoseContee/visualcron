@@ -11,7 +11,9 @@ class Image extends Base {
     }
 }
 
+
 interface IImageTakeScreenshotData {}
+
 class ImageTakeScreenshot extends Image {
     data: IImageTakeScreenshotData
     constructor(index: number) {
@@ -22,6 +24,7 @@ class ImageTakeScreenshot extends Image {
         return `The 'FilePath' property must be filled.`
     }
 }
+
 
 export { ImageTakeScreenshot }
 export { type IImageTakeScreenshotData }

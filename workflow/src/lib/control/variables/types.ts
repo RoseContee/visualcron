@@ -12,10 +12,13 @@ class Variables extends Base {
     }
 }
 
+
 interface IVariablesSetVariableData {
     variable: string,
     value: string
 }
+type IVariablesSetVariableValueField = 'variable' | 'value'
+
 class VariablesSetVariable extends Variables {
     data: IVariablesSetVariableData
     constructor(index: number) {
@@ -27,5 +30,7 @@ class VariablesSetVariable extends Variables {
     }
 }
 
+
 export { VariablesSetVariable }
 export { type IVariablesSetVariableData }
+export { type IVariablesSetVariableValueField }

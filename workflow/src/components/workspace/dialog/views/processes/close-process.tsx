@@ -1,5 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, ProcessesCloseProcess, IProcessesCloseProcessValueField
+} from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -8,7 +10,8 @@ interface Props {
 }
 
 const CloseProcess: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as ProcessesCloseProcess,
+        data = ctrl.data,
         [processName, setProcessName] = useState(data.processName)
 
     useEffect(() => {
@@ -20,8 +23,8 @@ const CloseProcess: FC<Props> = ({ control }: Props): ReactElement => {
         setProcessName(data.processName)
     }
 
-    const onValueChange = (which: string, value: string) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IProcessesCloseProcessValueField, value: string) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

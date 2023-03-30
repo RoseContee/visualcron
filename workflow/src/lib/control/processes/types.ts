@@ -12,10 +12,13 @@ class Processes extends Base {
     }
 }
 
+
 interface IProcessesStartProcessData {
     filename: string,
     argument: string
 }
+type IProcessesStartProcessValueField = 'filename' | 'argument'
+
 class ProcessesStartProcess extends Processes {
     data: IProcessesStartProcessData
     constructor(index: number) {
@@ -36,9 +39,12 @@ class ProcessesStartProcess extends Processes {
     }
 }
 
+
 interface IProcessesCloseProcessData {
     processName: string
 }
+type IProcessesCloseProcessValueField = 'processName'
+
 class ProcessesCloseProcess extends Processes {
     data: IProcessesCloseProcessData
     constructor(index: number) {
@@ -53,7 +59,11 @@ class ProcessesCloseProcess extends Processes {
     }
 }
 
+
 export { ProcessesStartProcess, ProcessesCloseProcess }
 export {
     type IProcessesStartProcessData, type IProcessesCloseProcessData
+}
+export {
+    type IProcessesStartProcessValueField, type IProcessesCloseProcessValueField
 }

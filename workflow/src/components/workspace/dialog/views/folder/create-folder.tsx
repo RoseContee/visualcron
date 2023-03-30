@@ -1,5 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, FolderCreateFolder, IFolderCreateFolderValueField
+} from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -8,7 +10,8 @@ interface Props {
 }
 
 const CreateFolder: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as FolderCreateFolder,
+        data = ctrl.data,
         [path, setPath] = useState(data.path)
 
     useEffect(() => {
@@ -20,8 +23,8 @@ const CreateFolder: FC<Props> = ({ control }: Props): ReactElement => {
         setPath(data.path)
     }
 
-    const onValueChange = (which: string, value: string) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IFolderCreateFolderValueField, value: string) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

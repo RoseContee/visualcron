@@ -1,7 +1,9 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import BlockArea from '../../components/block-area'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, LoopsWhile, ILoopsWhileValueField
+} from '../../../../../lib/control'
 import { OPERATORS, TYPES } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
@@ -11,7 +13,8 @@ interface Props {
 }
 
 const While: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as LoopsWhile,
+        data = ctrl.data,
         [leftOp, setLeftOp] = useState(data.leftOp),
         [operator, setOperator] = useState(data.operator),
         [rightOp, setRightOp] = useState(data.rightOp),
@@ -31,13 +34,13 @@ const While: FC<Props> = ({ control }: Props): ReactElement => {
         setBodyActivity(data.body)
     }
 
-    const onValueChange = (which: string, value: string) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: ILoopsWhileValueField, value: string) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 
     const onAddActivity = (where: number, activity: Base) => {
-        control.AddActivity(null, where, activity)
+        ctrl.AddActivity(null, where, activity)
     }
 
     return (
@@ -81,7 +84,7 @@ const While: FC<Props> = ({ control }: Props): ReactElement => {
                 <div className="input-group-text form-button ms-1 invisible" />
             </div>
             <p className="mb-0">Body:</p>
-            <BlockArea control={control}
+            <BlockArea control={ctrl}
                 placeholder="Drop Sequence Here"
                 activity={bodyActivity}
                 onAdd={onAddActivity}

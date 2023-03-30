@@ -11,6 +11,7 @@ class ErrorHandling extends Base {
     }
 }
 
+
 interface IErrorHandlingTryCatchItem {
     exception: string,
     name: string,
@@ -21,6 +22,7 @@ interface IErrorHandlingTryCatchData {
     catches: Array<IErrorHandlingTryCatchItem>,
     finally: Base | null
 }
+
 class ErrorHandlingTryCatch extends ErrorHandling {
     data: IErrorHandlingTryCatchData
     constructor(index: number) {
@@ -91,7 +93,9 @@ class ErrorHandlingTryCatch extends ErrorHandling {
     }
 }
 
+
 type IErrorHandlingRethrowData = null
+
 class ErrorHandlingRethrow extends ErrorHandling {
     data: IErrorHandlingRethrowData
     constructor(index: number) {
@@ -113,9 +117,12 @@ class ErrorHandlingRethrow extends ErrorHandling {
     }
 }
 
+
 interface IErrorHandlingThrowData {
     exception: string
 }
+type IErrorHandlingThrowValueField = 'exception'
+
 class ErrorHandlingThrow extends ErrorHandling {
     data: IErrorHandlingThrowData
     constructor(index: number) {
@@ -129,6 +136,7 @@ class ErrorHandlingThrow extends ErrorHandling {
     }
 }
 
+
 export {
     ErrorHandlingTryCatch, ErrorHandlingRethrow, ErrorHandlingThrow
 }
@@ -136,4 +144,7 @@ export {
     type IErrorHandlingTryCatchData, type IErrorHandlingRethrowData,
     type IErrorHandlingThrowData,
     type IErrorHandlingTryCatchItem
+}
+export {
+    type IErrorHandlingThrowValueField
 }

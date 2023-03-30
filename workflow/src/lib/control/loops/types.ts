@@ -31,6 +31,7 @@ class Loops extends Base {
     }
 }
 
+
 interface ILoopsWhileData {
     leftOp: string,
     operator: string,
@@ -38,6 +39,9 @@ interface ILoopsWhileData {
     type: string,
     body: Base | null
 }
+type ILoopsWhileValueField = 'leftOp' | 'operator' | 'rightOp'
+                            | 'type'
+
 class LoopsWhile extends Loops {
     data: ILoopsWhileData
     constructor(index: number) {
@@ -68,6 +72,7 @@ class LoopsWhile extends Loops {
     }
 }
 
+
 interface ILoopsDoWhileData {
     body: Base | null,
     leftOp: string,
@@ -75,6 +80,9 @@ interface ILoopsDoWhileData {
     rightOp: string,
     type: string
 }
+type ILoopsDoWhileValueField = 'leftOp' | 'operator' | 'rightOp'
+                            | 'type'
+
 class LoopsDoWhile extends Loops {
     data: ILoopsDoWhileData
     constructor(index: number) {
@@ -105,12 +113,15 @@ class LoopsDoWhile extends Loops {
     }
 }
 
+
 interface ILoopsForData {
     x: number,
     y: number,
     step: number,
     body: Base | null
 }
+type ILoopsForValueField = 'x' | 'y' | 'step'
+
 class LoopsFor extends Loops {
     data: ILoopsForData
     constructor(index: number) {
@@ -140,6 +151,7 @@ class LoopsFor extends Loops {
     }
 }
 
+
 interface ILoopsForEachData {
     x: string,
     column: number,
@@ -149,6 +161,10 @@ interface ILoopsForEachData {
     startRow: number,
     body: Base | null
 }
+type ILoopsForEachValueField = 'x' | 'column' | 'fieldSeparator'
+                            | 'textQualifier' | 'lineBreak'
+                            | 'startRow'
+
 class LoopsForEach extends Loops {
     data: ILoopsForEachData
     constructor(index: number) {
@@ -181,9 +197,11 @@ class LoopsForEach extends Loops {
     }
 }
 
+
 interface ILoopsFlowData {
     activities: Array<Base>
 }
+
 class LoopsFlow extends Loops {
     data: ILoopsFlowData
     constructor(index: number) {
@@ -224,7 +242,9 @@ class LoopsFlow extends Loops {
     }
 }
 
+
 type ILoopsLabelData = null
+
 class LoopsLabel extends Loops {
     data: ILoopsLabelData
     constructor(index: number) {
@@ -236,9 +256,12 @@ class LoopsLabel extends Loops {
     }
 }
 
+
 interface ILoopsGoToData {
     label: string | null
 }
+type ILoopsGoToValueField = 'label'
+
 class LoopsGoTo extends Loops {
     data: ILoopsGoToData
     constructor(index: number) {
@@ -252,7 +275,9 @@ class LoopsGoTo extends Loops {
     }
 }
 
+
 type ILoopsEndLoopData = null
+
 class LoopsEndLoop extends Loops {
     data: ILoopsEndLoopData
     constructor(index: number) {
@@ -264,7 +289,9 @@ class LoopsEndLoop extends Loops {
     }
 }
 
+
 type ILoopsContinueLoopData = null
+
 class LoopsContinueLoop extends Loops {
     data: ILoopsContinueLoopData
     constructor(index: number) {
@@ -276,6 +303,7 @@ class LoopsContinueLoop extends Loops {
     }
 }
 
+
 export {
     LoopsWhile, LoopsDoWhile, LoopsFor, LoopsForEach, LoopsFlow,
     LoopsLabel, LoopsGoTo, LoopsEndLoop, LoopsContinueLoop
@@ -284,4 +312,9 @@ export {
     type ILoopsWhileData, type ILoopsDoWhileData, type ILoopsForData,
     type ILoopsForEachData, type ILoopsFlowData, type ILoopsLabelData,
     type ILoopsGoToData, type ILoopsEndLoopData, type ILoopsContinueLoopData
+}
+export {
+    type ILoopsWhileValueField, type ILoopsDoWhileValueField,
+    type ILoopsForValueField, type ILoopsForEachValueField,
+    type ILoopsGoToValueField
 }

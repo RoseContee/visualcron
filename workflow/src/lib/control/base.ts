@@ -26,7 +26,7 @@ class Base {
         this.collapsed = false
         this.error = ''
         this.errorChild = 0
-        //this.data = null
+        this.data = null
     }
     Root(): Base {
         return this.parent ? this.parent.Root() : this

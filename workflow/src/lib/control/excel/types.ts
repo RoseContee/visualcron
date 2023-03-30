@@ -13,9 +13,11 @@ class Excel extends Base {
     }
 }
 
+
 interface IExcelNewExcelData {
     activity: Base | null
 }
+
 class ExcelNewExcel extends Excel {
     data: IExcelNewExcelData
     constructor(index: number) {
@@ -45,9 +47,11 @@ class ExcelNewExcel extends Excel {
     }
 }
 
+
 interface IExcelAttachToExcelData {
     activity: Base | null
 }
+
 class ExcelAttachToExcel extends Excel {
     data: IExcelAttachToExcelData
     constructor(index: number) {
@@ -77,7 +81,9 @@ class ExcelAttachToExcel extends Excel {
     }
 }
 
+
 type IExcelQuitExcelData = null
+
 class ExcelQuitExcel extends Excel {
     data: IExcelQuitExcelData
     constructor(index: number) {
@@ -90,9 +96,12 @@ class ExcelQuitExcel extends Excel {
     }
 }
 
+
 interface IExcelSetExcelVisibilityData {
     visible: boolean
 }
+type IExcelSetExcelVisibilityValueField = 'visible'
+
 class ExcelSetExcelVisibility extends Excel {
     data: IExcelSetExcelVisibilityData
     constructor(index: number) {
@@ -106,9 +115,12 @@ class ExcelSetExcelVisibility extends Excel {
     }
 }
 
+
 interface IExcelSetExcelInteractivityData {
     interactive: boolean
 }
+type IExcelSetExcelInteractivityValueField = 'interactive'
+
 class ExcelSetExcelInteractivity extends Excel {
     data: IExcelSetExcelInteractivityData
     constructor(index: number) {
@@ -122,9 +134,12 @@ class ExcelSetExcelInteractivity extends Excel {
     }
 }
 
+
 interface IExcelSetDisplayAlertsData {
     displayAlerts: boolean
 }
+type IExcelSetDisplayAlertsValueField = 'displayAlerts'
+
 class ExcelSetDisplayAlerts extends Excel {
     data: IExcelSetDisplayAlertsData
     constructor(index: number) {
@@ -138,9 +153,12 @@ class ExcelSetDisplayAlerts extends Excel {
     }
 }
 
+
 interface IExcelSetFullScreenModeData {
     fullscreen: boolean
 }
+type IExcelSetFullScreenModeValueField = 'fullscreen'
+
 class ExcelSetFullScreenMode extends Excel {
     data: IExcelSetFullScreenModeData
     constructor(index: number) {
@@ -154,6 +172,7 @@ class ExcelSetFullScreenMode extends Excel {
     }
 }
 
+
 export {
     ExcelNewExcel, ExcelAttachToExcel, ExcelQuitExcel,
     ExcelSetExcelVisibility, ExcelSetExcelInteractivity,
@@ -164,4 +183,8 @@ export {
     type IExcelQuitExcelData, type IExcelSetExcelVisibilityData,
     type IExcelSetExcelInteractivityData, type IExcelSetDisplayAlertsData,
     type IExcelSetFullScreenModeData
+}
+export {
+    type IExcelSetExcelVisibilityValueField, type IExcelSetExcelInteractivityValueField,
+    type IExcelSetDisplayAlertsValueField, type IExcelSetFullScreenModeValueField
 }

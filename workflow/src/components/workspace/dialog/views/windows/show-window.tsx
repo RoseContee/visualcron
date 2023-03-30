@@ -1,12 +1,15 @@
 import React, { FC, ReactElement, useEffect } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, WindowsShowWindow
+} from '../../../../../lib/control'
 
 interface Props {
     control: Base
 }
 
 const ShowWindow: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data
+    const ctrl = control as WindowsShowWindow,
+        data = ctrl.data
 
     useEffect(() => {
         resetLayout()
@@ -17,11 +20,9 @@ const ShowWindow: FC<Props> = ({ control }: Props): ReactElement => {
     }
 
     return (
-        <>
-            <div className="text-center">
-                <span className="text-link">Click to select</span>
-            </div>
-        </>
+        <div className="text-center">
+            <span className="text-link">Click to select</span>
+        </div>
     )
 }
 export default ShowWindow

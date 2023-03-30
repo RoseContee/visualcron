@@ -11,6 +11,7 @@ class Conditions extends Base {
     }
 }
 
+
 interface IConditionsIfData {
     leftOp: string,
     operator: string,
@@ -19,7 +20,9 @@ interface IConditionsIfData {
     then: Base | null
     else: Base | null
 }
-type IConditionsIfActivityString = 'then' | 'else'
+type IConditionsIfValueField = 'leftOp' | 'operator' | 'rightOp' | 'type'
+type IConditionsIfBodyField = 'then' | 'else'
+
 class ConditionsIf extends Conditions {
     data: IConditionsIfData
     constructor(index: number) {
@@ -33,10 +36,10 @@ class ConditionsIf extends Conditions {
             else: null
         }
     }
-    AddActivity(which: IConditionsIfActivityString, where: number, control: Base) {
+    AddActivity(which: IConditionsIfBodyField, where: number, control: Base) {
         super.AddActivity(which, where, control, this.data[which])
     }
-    AddNewActivity(which: IConditionsIfActivityString, activity: Base) {
+    AddNewActivity(which: IConditionsIfBodyField, activity: Base) {
         this.data[which] = activity
     }
     RemoveChild(index: number): void {
@@ -54,6 +57,7 @@ class ConditionsIf extends Conditions {
     }
 }
 
+
 interface IConditionsSwitchCaseItem {
     value: string, activity: Base | null
 }
@@ -62,6 +66,8 @@ interface IConditionsSwitchData {
     default: Base | null
     cases: Array<IConditionsSwitchCaseItem>
 }
+type IConditionsSwitchValueField = 'expression'
+
 class ConditionsSwitch extends Conditions {
     data: IConditionsSwitchData
     constructor(index: number) {
@@ -124,10 +130,15 @@ class ConditionsSwitch extends Conditions {
     }
 }
 
+
 export { ConditionsIf, ConditionsSwitch }
 export {
     type IConditionsIfData, type IConditionsSwitchData
 }
 export {
-    type IConditionsIfActivityString, type IConditionsSwitchCaseItem
+    type IConditionsSwitchCaseItem
+}
+export {
+    type IConditionsIfValueField, type IConditionsIfBodyField,
+    type IConditionsSwitchValueField
 }

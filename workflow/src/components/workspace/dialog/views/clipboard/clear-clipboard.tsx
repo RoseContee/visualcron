@@ -1,5 +1,7 @@
 import React, { FC, ReactElement } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, //ClipboardClearClipboard
+} from '../../../../../lib/control'
 
 interface Props {
     control: Base

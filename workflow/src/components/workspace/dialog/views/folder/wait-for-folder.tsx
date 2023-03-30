@@ -1,5 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, FolderWaitForFolder, IFolderWaitForFolderValueField
+} from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -8,7 +10,8 @@ interface Props {
 }
 
 const WaitForFolder: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as FolderWaitForFolder,
+        data = ctrl.data,
         [path, setPath] = useState(data.path),
         [wait, setWait] = useState(data.wait),
         [throwException, setThrowException] = useState(data.throwException)
@@ -24,8 +27,8 @@ const WaitForFolder: FC<Props> = ({ control }: Props): ReactElement => {
         setThrowException(data.throwException)
     }
 
-    const onValueChange = (which: string, value: string | number | boolean) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IFolderWaitForFolderValueField, value: string | number | boolean) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

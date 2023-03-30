@@ -1,5 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, FolderDeleteFolder, IFolderDeleteFolderValueField
+} from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -8,7 +10,8 @@ interface Props {
 }
 
 const DeleteFolder: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as FolderDeleteFolder,
+        data = ctrl.data,
         [path, setPath] = useState(data.path),
         [recursive, setRecursive] = useState(data.recursive)
 
@@ -22,8 +25,8 @@ const DeleteFolder: FC<Props> = ({ control }: Props): ReactElement => {
         setRecursive(data.recursive)
     }
 
-    const onValueChange = (which: string, value: string | boolean) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IFolderDeleteFolderValueField, value: string | boolean) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

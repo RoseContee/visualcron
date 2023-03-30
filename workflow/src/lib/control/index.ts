@@ -1,16 +1,29 @@
 export { default as ControlboxMenu } from './menu'
-export { ConditionsIf, ConditionsSwitch } from './conditions'
 export {
-    type IConditionsIfData, type IConditionsSwitchData,
-    type IConditionsIfActivityString, type IConditionsSwitchCaseItem
+    ConditionsIf, ConditionsSwitch
+} from './conditions'
+export {
+    type IConditionsIfData, type IConditionsSwitchData
+} from './conditions'
+export {
+    type IConditionsSwitchCaseItem
+} from './conditions'
+export {
+    type IConditionsIfValueField, type IConditionsIfBodyField,
+    type IConditionsSwitchValueField
 } from './conditions'
 export {
     ErrorHandlingTryCatch, ErrorHandlingRethrow, ErrorHandlingThrow
 } from './error-handling'
 export {
     type IErrorHandlingTryCatchData, type IErrorHandlingRethrowData,
-    type IErrorHandlingThrowData,
+    type IErrorHandlingThrowData
+} from './error-handling'
+export {
     type IErrorHandlingTryCatchItem
+} from './error-handling'
+export {
+    type IErrorHandlingThrowValueField
 } from './error-handling'
 export {
     LoopsWhile, LoopsDoWhile, LoopsFor, LoopsForEach, LoopsFlow, LoopsLabel,
@@ -22,16 +35,27 @@ export {
     type ILoopsGoToData, type ILoopsEndLoopData, type ILoopsContinueLoopData
 } from './loops'
 export {
+    type ILoopsWhileValueField, type ILoopsDoWhileValueField,
+    type ILoopsForValueField, type ILoopsForEachValueField,
+    type ILoopsGoToValueField
+} from './loops'
+export {
     OtherAssign, OtherSequence, OtherWait
 } from './other'
 export {
     type IOtherAssignData, type IOtherSequenceData, type IOtherWaitData
 } from './other'
 export {
+    type IOtherAssignValueField, type IOtherWaitValueField
+} from './other'
+export {
     ProcessesStartProcess, ProcessesCloseProcess
 } from './processes'
 export {
     type IProcessesStartProcessData, type IProcessesCloseProcessData
+} from './processes'
+export {
+    type IProcessesStartProcessValueField, type IProcessesCloseProcessValueField
 } from './processes'
 export {
     WindowsAttachWindow, WindowsGetActiveWindow, WindowsCloseWindow,
@@ -46,8 +70,12 @@ export {
     type IWindowsMinimizeWindowData, type IWindowsRestoreWindowData,
     type IWindowsResizeWindowData, type IWindowsMoveWindowData
 } from './windows'
+export {
+    type IWindowsResizeWindowValueField, type IWindowsMoveWindowValueField
+} from './windows'
 export { TextSendText } from './text'
 export { type ITextSendTextData } from './text'
+export { type ITextSendTextValueField } from './text'
 export { ImageTakeScreenshot } from './image'
 export { type IImageTakeScreenshotData } from './image'
 export {
@@ -60,11 +88,17 @@ export {
     type IControlsExpandCollapseData, type IControlsSetFocusData
 } from './controls'
 export {
+    type IControlsSetValueValueField, type IControlsGetValueValueField
+} from './controls'
+export {
     MouseClick, MouseDoubleClick, MouseMouseMove, MouseMouseKey
 } from './mouse'
 export {
     type IMouseClickData, type IMouseDoubleClickData, type IMouseMouseMoveData,
     type IMouseMouseKeyData
+} from './mouse'
+export {
+    type IMouseMouseKeyValueField
 } from './mouse'
 export {
     OCRSearchTextAndClick, OCRSearchTextAndHover, OCRRecognizeAndGetText,
@@ -74,8 +108,13 @@ export {
     type IOCRSearchTextAndClickData, type IOCRSearchTextAndHoverData,
     type IOCRRecognizeAndGetTextData, type IOCRWaitForTextData
 } from './ocr'
+export {
+    type IOCRSearchTextAndClickValueField, type IOCRSearchTextAndHoverValueField,
+    type IOCRRecognizeAndGetTextValueField, type IOCRWaitForTextValueField
+} from './ocr'
 export { VariablesSetVariable } from './variables'
 export { type IVariablesSetVariableData } from './variables'
+export { type IVariablesSetVariableValueField } from './variables'
 export {
     KeyboardKeyEvent, KeyboardPressKey
 } from './keyboard'
@@ -83,11 +122,17 @@ export {
     type IKeyboardKeyEventData, type IKeyboardPressKeyData
 } from './keyboard'
 export {
+    type IKeyboardKeyEventValueField, type IKeyboardPressKeyValueField
+} from './keyboard'
+export {
     ClipboardSetClipboard, ClipboardGetClipboard, ClipboardClearClipboard
 } from './clipboard'
 export {
     type IClipboardSetClipboardData, type IClipboardGetClipboardData,
     type IClipboardClearClipboardData
+} from './clipboard'
+export {
+    type IClipboardSetClipboardValueField, type IClipboardGetClipboardValueField
 } from './clipboard'
 export {
     FileWriteFile, FileAppendFile, FileDeleteFile, FileCopyFile, FileMoveFile,
@@ -105,6 +150,16 @@ export {
     type IFileEmptyRecycleBinData
 } from './file'
 export {
+    type IFileWriteFileValueField, type IFileAppendFileValueField,
+    type IFileDeleteFileValueField, type IFileCopyFileValueField,
+    type IFileMoveFileValueField, type IFileFileExistsValueField,
+    type IFileDownloadFileValueField, type IFileReadFileValueField,
+    type IFileOpenFileValueField, type IFileRenameFileValueField,
+    type IFileTouchFileValueField, type IFileGetFilesValueField,
+    type IFileArchiveCompressValueField, type IFileArchiveExtractValueField,
+    type IFileWaitForFileValueField, type IFileCreateShortcutValueField
+} from './file'
+export {
     FolderCopyFolder, FolderCreateFolder, FolderDeleteFolder, FolderEmptyFolder,
     FolderFolderExists, FolderMoveFolder, FolderOpenFolder, FolderRenameFolder,
     FolderTouchFolder, FolderGetFolders, FolderWaitForFolder
@@ -116,6 +171,14 @@ export {
     type IFolderOpenFolderData, type IFolderRenameFolderData,
     type IFolderTouchFolderData, type IFolderGetFoldersData,
     type IFolderWaitForFolderData
+} from './folder'
+export {
+    type IFolderCopyFolderValueField, type IFolderCreateFolderValueField,
+    type IFolderDeleteFolderValueField, type IFolderEmptyFolderValueField,
+    type IFolderFolderExistsValueField, type IFolderMoveFolderValueField,
+    type IFolderOpenFolderValueField, type IFolderRenameFolderValueField,
+    type IFolderTouchFolderValueField, type IFolderGetFoldersValueField,
+    type IFolderWaitForFolderValueField
 } from './folder'
 export {
     ListCreate, ListUpdate, ListDelete, ListClear, ListSetValue, ListExists,
@@ -149,6 +212,10 @@ export {
     type IExcelSetFullScreenModeData
 } from './excel'
 export {
+    type IExcelSetExcelVisibilityValueField, type IExcelSetExcelInteractivityValueField,
+    type IExcelSetDisplayAlertsValueField, type IExcelSetFullScreenModeValueField
+} from './excel'
+export {
     ExcelCellActivateCell, ExcelCellSelectAddress, ExcelCellSelectAllCells,
     ExcelCellSetCellValue, ExcelCellGetCellValue, ExcelCellClearCell,
     ExcelCellDeleteCell, ExcelCellInsertCell, ExcelCellCopyCell,
@@ -163,6 +230,9 @@ export {
     type IExcelCellCopyCellData, type IExcelCellCutCellData,
     type IExcelCellMergeCellsData, type IExcelCellUnmergeCellsData,
     type IExcelCellPasteToCellData
+} from './excel-cell'
+export {
+    type IExcelCellActivateCellValueField
 } from './excel-cell'
 export {
     ExcelRowSelectRow, ExcelRowSetRowValue, ExcelRowClearRow, ExcelRowDeleteRow,
@@ -276,7 +346,7 @@ export {
 } from './types'
 export {
     type IControlParent, type IControlType,
-    type IControlData
+    type IControlData, type IControlDataValueField
 } from './types'
 export {
     type IControlItem, type IControlMenu,

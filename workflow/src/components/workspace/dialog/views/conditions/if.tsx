@@ -1,7 +1,9 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import BlockArea from '../../components/block-area'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, ConditionsIf, IConditionsIfValueField, IConditionsIfBodyField
+} from '../../../../../lib/control'
 import { OPERATORS, TYPES } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
@@ -11,7 +13,8 @@ interface Props {
 }
 
 const If: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as ConditionsIf,
+        data = ctrl.data,
         [leftOp, setLeftOp] = useState(data.leftOp),
         [operator, setOperator] = useState(data.operator),
         [rightOp, setRightOp] = useState(data.rightOp),
@@ -35,13 +38,13 @@ const If: FC<Props> = ({ control }: Props): ReactElement => {
         setHasChild(data.then || data.else)
     }
 
-    const onValueChange = (which: string, value: string) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IConditionsIfValueField, value: string) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 
-    const onAddActivity = (which: string, where: number, activity: Base) => {
-        control.AddActivity(which, where, activity)
+    const onAddActivity = (which: IConditionsIfBodyField, where: number, activity: Base) => {
+        ctrl.AddActivity(which, where, activity)
     }
 
     return (
@@ -87,14 +90,14 @@ const If: FC<Props> = ({ control }: Props): ReactElement => {
             <div className={hasChild ? 'd-flex' : 'row'}>
                 <div className={hasChild ? 'me-2' : 'col'}>
                     <p className="text-center m-0">Then:</p>
-                    <BlockArea control={control}
+                    <BlockArea control={ctrl}
                         activity={thenActivity}
                         onAdd={(where: number, activity: Base) => onAddActivity('then', where, activity)}
                     />
                 </div>
                 <div className={hasChild ? '' : 'col'}>
                     <p className="text-center m-0">Else:</p>
-                    <BlockArea control={control}
+                    <BlockArea control={ctrl}
                         activity={elseActivity}
                         onAdd={(where: number, activity: Base) => onAddActivity('else', where, activity)}
                     />

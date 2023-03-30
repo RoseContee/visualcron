@@ -1,5 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, WindowsResizeWindow, IWindowsResizeWindowValueField
+} from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -8,7 +10,8 @@ interface Props {
 }
 
 const ResizeWindow: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as WindowsResizeWindow,
+        data = ctrl.data,
         [width, setWidth] = useState(data.width),
         [height, setHeight] = useState(data.height)
 
@@ -22,8 +25,8 @@ const ResizeWindow: FC<Props> = ({ control }: Props): ReactElement => {
         setHeight(data.height)
     }
 
-    const onValueChange = (which: string, name: string) => {
-        control.UpdateValue(which, name)
+    const onValueChange = (which: IWindowsResizeWindowValueField, name: string) => {
+        ctrl.UpdateValue(which, name)
         resetLayout()
     }
 

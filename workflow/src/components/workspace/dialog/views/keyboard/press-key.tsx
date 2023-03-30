@@ -1,5 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Base } from '../../../../../lib/control'
+import {
+    Base, KeyboardPressKey, IKeyboardPressKeyValueField
+} from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -8,7 +10,8 @@ interface Props {
 }
 
 const PressKey: FC<Props> = ({ control }: Props): ReactElement => {
-    const data = control.data,
+    const ctrl = control as KeyboardPressKey,
+        data = ctrl.data,
         [keys, setKeys] = useState(data.keys),
         [conbination, setConbination] = useState(data.conbination)
 
@@ -22,8 +25,8 @@ const PressKey: FC<Props> = ({ control }: Props): ReactElement => {
         setConbination(data.conbination)
     }
 
-    const onValueChange = (which: string, value: string | boolean) => {
-        control.UpdateValue(which, value)
+    const onValueChange = (which: IKeyboardPressKeyValueField, value: string | boolean) => {
+        ctrl.UpdateValue(which, value)
         resetLayout()
     }
 

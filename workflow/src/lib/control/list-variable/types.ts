@@ -12,7 +12,9 @@ class List extends Base {
     }
 }
 
+
 interface IListCreateData {}
+
 class ListCreate extends List {
     data: IListCreateData
     constructor(index: number) {
@@ -25,7 +27,9 @@ class ListCreate extends List {
     }
 }
 
+
 interface IListUpdateData {}
+
 class ListUpdate extends List {
     data: IListUpdateData
     constructor(index: number) {
@@ -38,7 +42,9 @@ class ListUpdate extends List {
     }
 }
 
+
 interface IListDeleteData {}
+
 class ListDelete extends List {
     data: IListDeleteData
     constructor(index: number) {
@@ -51,7 +57,9 @@ class ListDelete extends List {
     }
 }
 
+
 interface IListClearData {}
+
 class ListClear extends List {
     data: IListClearData
     constructor(index: number) {
@@ -64,7 +72,9 @@ class ListClear extends List {
     }
 }
 
+
 interface IListSetValueData {}
+
 class ListSetValue extends List {
     data: IListSetValueData
     constructor(index: number) {
@@ -77,7 +87,9 @@ class ListSetValue extends List {
     }
 }
 
+
 interface IListExistsData {}
+
 class ListExists extends List {
     data: IListExistsData
     constructor(index: number) {
@@ -90,7 +102,9 @@ class ListExists extends List {
     }
 }
 
+
 interface IListDuplicateData {}
+
 class ListDuplicate extends List {
     data: IListDuplicateData
     constructor(index: number) {
@@ -103,7 +117,9 @@ class ListDuplicate extends List {
     }
 }
 
+
 interface IListMergeData {}
+
 class ListMerge extends List {
     data: IListMergeData
     constructor(index: number) {
@@ -116,7 +132,9 @@ class ListMerge extends List {
     }
 }
 
+
 interface IListRenameData {}
+
 class ListRename extends List {
     data: IListRenameData
     constructor(index: number) {
@@ -129,7 +147,9 @@ class ListRename extends List {
     }
 }
 
+
 interface IListReverseData {}
+
 class ListReverse extends List {
     data: IListReverseData
     constructor(index: number) {
@@ -142,7 +162,9 @@ class ListReverse extends List {
     }
 }
 
+
 interface IListShuffleData {}
+
 class ListShuffle extends List {
     data: IListShuffleData
     constructor(index: number) {
@@ -155,7 +177,9 @@ class ListShuffle extends List {
     }
 }
 
+
 interface IListSortData {}
+
 class ListSort extends List {
     data: IListSortData
     constructor(index: number) {
@@ -168,7 +192,9 @@ class ListSort extends List {
     }
 }
 
+
 interface IListSubtractData {}
+
 class ListSubtract extends List {
     data: IListSubtractData
     constructor(index: number) {
@@ -181,7 +207,9 @@ class ListSubtract extends List {
     }
 }
 
+
 interface IListDistinctData {}
+
 class ListDistinct extends List {
     data: IListDistinctData
     constructor(index: number) {
@@ -194,7 +222,9 @@ class ListDistinct extends List {
     }
 }
 
+
 interface IListSaveData {}
+
 class ListSave extends List {
     data: IListSaveData
     constructor(index: number) {
@@ -207,7 +237,9 @@ class ListSave extends List {
     }
 }
 
+
 interface IListGetInfoData {}
+
 class ListGetInfo extends List {
     data: IListGetInfoData
     constructor(index: number) {
@@ -220,7 +252,9 @@ class ListGetInfo extends List {
     }
 }
 
+
 interface IListColumnCreateData {}
+
 class ListColumnCreate extends List {
     data: IListColumnCreateData
     constructor(index: number) {
@@ -233,7 +267,9 @@ class ListColumnCreate extends List {
     }
 }
 
+
 interface IListColumnDeleteData {}
+
 class ListColumnDelete extends List {
     data: IListColumnDeleteData
     constructor(index: number) {
@@ -246,7 +282,9 @@ class ListColumnDelete extends List {
     }
 }
 
+
 interface IListColumnDuplicateData {}
+
 class ListColumnDuplicate extends List {
     data: IListColumnDuplicateData
     constructor(index: number) {
@@ -259,7 +297,9 @@ class ListColumnDuplicate extends List {
     }
 }
 
+
 interface IListColumnClearData {}
+
 class ListColumnClear extends List {
     data: IListColumnClearData
     constructor(index: number) {
@@ -272,7 +312,9 @@ class ListColumnClear extends List {
     }
 }
 
+
 interface IListColumnExistsData {}
+
 class ListColumnExists extends List {
     data: IListColumnExistsData
     constructor(index: number) {
@@ -285,7 +327,9 @@ class ListColumnExists extends List {
     }
 }
 
+
 interface IListColumnMoveData {}
+
 class ListColumnMove extends List {
     data: IListColumnMoveData
     constructor(index: number) {
@@ -298,7 +342,9 @@ class ListColumnMove extends List {
     }
 }
 
+
 interface IListColumnRenameData {}
+
 class ListColumnRename extends List {
     data: IListColumnRenameData
     constructor(index: number) {
@@ -311,7 +357,9 @@ class ListColumnRename extends List {
     }
 }
 
+
 interface IListRowAddData {}
+
 class ListRowAdd extends List {
     data: IListRowAddData
     constructor(index: number) {
@@ -324,7 +372,9 @@ class ListRowAdd extends List {
     }
 }
 
+
 interface IListRowInsertData {}
+
 class ListRowInsert extends List {
     data: IListRowInsertData
     constructor(index: number) {
@@ -337,7 +387,9 @@ class ListRowInsert extends List {
     }
 }
 
+
 interface IListRowUpdateData {}
+
 class ListRowUpdate extends List {
     data: IListRowUpdateData
     constructor(index: number) {
@@ -350,7 +402,9 @@ class ListRowUpdate extends List {
     }
 }
 
+
 interface IListRowDeleteData {}
+
 class ListRowDelete extends List {
     data: IListRowDeleteData
     constructor(index: number) {
@@ -363,7 +417,9 @@ class ListRowDelete extends List {
     }
 }
 
+
 interface IListRowClearData {}
+
 class ListRowClear extends List {
     data: IListRowClearData
     constructor(index: number) {
@@ -376,7 +432,9 @@ class ListRowClear extends List {
     }
 }
 
+
 interface IListRowMoveData {}
+
 class ListRowMove extends List {
     data: IListRowMoveData
     constructor(index: number) {
@@ -388,6 +446,7 @@ class ListRowMove extends List {
         return this.GetSettingsRequireError()
     }
 }
+
 
 export {
     ListCreate, ListUpdate, ListDelete, ListClear,
