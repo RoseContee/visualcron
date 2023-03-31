@@ -2,7 +2,8 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import ComboBox from '../../components/combo-box'
 import Activity from './switch-case-activity'
 import {
-    Base, ConditionsSwitch, IConditionsSwitchValueField
+    Base, ConditionsSwitch,
+    IBlockAreaIndex
 } from '../../../../../lib/control'
 import { CASES } from '../../../../../lib/constants'
 
@@ -33,8 +34,8 @@ const Switch: FC<Props> = ({ control }: Props): ReactElement => {
         setCases(data.cases)
     }
 
-    const onValueChange = (which: IConditionsSwitchValueField, value: string) => {
-        ctrl.UpdateValue(which, value)
+    const onExpressionChange = (value: string) => {
+        data.expression = value
         resetLayout()
     }
 
@@ -67,17 +68,17 @@ const Switch: FC<Props> = ({ control }: Props): ReactElement => {
         ctrl.UpdateCaseValue(index, value)
     }
 
-    const onAddActivity = (which: number, where: number, activity: Base) => {
+    const onAddActivity = (which: number, where: IBlockAreaIndex, activity: Base) => {
         ctrl.AddActivity(which, where, activity)
     }
 
     return (
         <>
             <div className="input-group mb-3">
-                <span className="input-group-text pe-1">Expression:</span>
+                <span className="input-group-text me-1">Expression:</span>
                 <input type="text" className="form-control" placeholder="Enter a VB expression"
                     value={expression}
-                    onChange={e => onValueChange('expression', e.target.value)}
+                    onChange={e => onExpressionChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -87,7 +88,9 @@ const Switch: FC<Props> = ({ control }: Props): ReactElement => {
                 active={activeCase === 0}
                 activity={defaultActivity}
                 onActivate={() => setActiveCase(0)}
-                onAddActivity={(where: number, activity: Base) => onAddActivity(0, where, activity)}
+                onAddActivity={(where: IBlockAreaIndex, activity: Base) => {
+                    onAddActivity(0, where, activity)
+                }}
             />
             {
                 cases.map((el: {value: string, activity: Base | null}, index: number) => (
@@ -98,7 +101,9 @@ const Switch: FC<Props> = ({ control }: Props): ReactElement => {
                         activity={el.activity}
                         onActivate={() => setActiveCase(index + 1)}
                         onUpdateCaseValue={(value: string) => onUpdateCaseValue(index, value)}
-                        onAddActivity={(where: number, activity: Base) => onAddActivity(index + 1, where, activity)}
+                        onAddActivity={(where: IBlockAreaIndex, activity: Base) => {
+                            onAddActivity(index + 1, where, activity)
+                        }}
                         existsCaseValue={(value: string) => existsCaseValue(value, index + 1)}
                     />
                 ))

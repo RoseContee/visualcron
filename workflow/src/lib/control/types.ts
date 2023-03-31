@@ -1,34 +1,26 @@
 import { Base } from './base'
 import {
     ConditionsIf, ConditionsSwitch,
-    IConditionsIfData, IConditionsSwitchData,
-    IConditionsIfValueField, IConditionsIfBodyField,
-    IConditionsSwitchValueField
+    IConditionsIfData, IConditionsSwitchData
 } from './conditions'
 import {
     ErrorHandlingTryCatch, ErrorHandlingRethrow, ErrorHandlingThrow,
-    IErrorHandlingTryCatchData, IErrorHandlingRethrowData, IErrorHandlingThrowData,
-    IErrorHandlingThrowValueField
+    IErrorHandlingTryCatchData, IErrorHandlingRethrowData, IErrorHandlingThrowData
 } from './error-handling'
 import {
     LoopsWhile, LoopsDoWhile, LoopsFor, LoopsForEach, LoopsFlow, LoopsLabel,
     LoopsGoTo, LoopsEndLoop, LoopsContinueLoop,
     ILoopsWhileData, ILoopsDoWhileData, ILoopsForData, ILoopsForEachData,
     ILoopsFlowData, ILoopsLabelData, ILoopsGoToData, ILoopsEndLoopData,
-    ILoopsContinueLoopData,
-    ILoopsWhileValueField, ILoopsDoWhileValueField,
-    ILoopsForValueField, ILoopsForEachValueField,
-    ILoopsGoToValueField
+    ILoopsContinueLoopData
 } from './loops'
 import {
     OtherAssign, OtherSequence, OtherWait,
-    IOtherAssignData, IOtherSequenceData, IOtherWaitData,
-    IOtherAssignValueField, IOtherWaitValueField
+    IOtherAssignData, IOtherSequenceData, IOtherWaitData
 } from './other'
 import {
     ProcessesStartProcess, ProcessesCloseProcess,
-    IProcessesStartProcessData, IProcessesCloseProcessData,
-    IProcessesStartProcessValueField, IProcessesCloseProcessValueField
+    IProcessesStartProcessData, IProcessesCloseProcessData
 } from './processes'
 import {
     WindowsAttachWindow, WindowsGetActiveWindow, WindowsCloseWindow,
@@ -38,13 +30,11 @@ import {
     IWindowsAttachWindowData, IWindowsGetActiveWindowData, IWindowsCloseWindowData,
     IWindowsHideWindowData, IWindowsShowWindowData, IWindowsMaximizeWindowData,
     IWindowsMinimizeWindowData, IWindowsRestoreWindowData,
-    IWindowsResizeWindowData, IWindowsMoveWindowData,
-    IWindowsResizeWindowValueField, IWindowsMoveWindowValueField
+    IWindowsResizeWindowData, IWindowsMoveWindowData
 } from './windows'
 import {
     TextSendText,
-    ITextSendTextData,
-    ITextSendTextValueField
+    ITextSendTextData
 } from './text'
 import {
     ImageTakeScreenshot,
@@ -55,38 +45,31 @@ import {
     ControlsExpandCollapse, ControlsSetFocus,
     IControlsInvokeData, IControlsSetValueData, IControlsGetValueData,
     IControlsSelectionStateData, IControlsExpandCollapseData,
-    IControlsSetFocusData,
-    IControlsSetValueValueField, IControlsGetValueValueField
+    IControlsSetFocusData
 } from './controls'
 import {
     MouseClick, MouseDoubleClick, MouseMouseMove, MouseMouseKey,
     IMouseClickData, IMouseDoubleClickData, IMouseMouseMoveData,
-    IMouseMouseKeyData,
-    IMouseMouseKeyValueField
+    IMouseMouseKeyData
 } from './mouse'
 import {
     OCRSearchTextAndClick, OCRSearchTextAndHover, OCRRecognizeAndGetText,
     OCRWaitForText,
     IOCRSearchTextAndClickData, IOCRSearchTextAndHoverData,
-    IOCRRecognizeAndGetTextData, IOCRWaitForTextData,
-    IOCRSearchTextAndClickValueField, IOCRSearchTextAndHoverValueField,
-    IOCRRecognizeAndGetTextValueField, IOCRWaitForTextValueField
+    IOCRRecognizeAndGetTextData, IOCRWaitForTextData
 } from './ocr'
 import {
     VariablesSetVariable,
-    IVariablesSetVariableData,
-    IVariablesSetVariableValueField
+    IVariablesSetVariableData
 } from './variables'
 import {
     KeyboardKeyEvent, KeyboardPressKey,
-    IKeyboardKeyEventData, IKeyboardPressKeyData,
-    IKeyboardKeyEventValueField, IKeyboardPressKeyValueField
+    IKeyboardKeyEventData, IKeyboardPressKeyData
 } from './keyboard'
 import {
     ClipboardSetClipboard, ClipboardGetClipboard, ClipboardClearClipboard,
     IClipboardSetClipboardData, IClipboardGetClipboardData,
-    IClipboardClearClipboardData,
-    IClipboardSetClipboardValueField, IClipboardGetClipboardValueField
+    IClipboardClearClipboardData
 } from './clipboard'
 import {
     FileWriteFile, FileAppendFile, FileDeleteFile, FileCopyFile, FileMoveFile,
@@ -98,15 +81,7 @@ import {
     IFileDownloadFileData, IFileReadFileData, IFileOpenFileData,
     IFileRenameFileData, IFileTouchFileData, IFileGetFilesData,
     IFileArchiveCompressData, IFileArchiveExtractData, IFileWaitForFileData,
-    IFileCreateShortcutData, IFileEmptyRecycleBinData,
-    IFileWriteFileValueField, IFileAppendFileValueField,
-    IFileDeleteFileValueField, IFileCopyFileValueField,
-    IFileMoveFileValueField, IFileFileExistsValueField,
-    IFileDownloadFileValueField, IFileReadFileValueField,
-    IFileOpenFileValueField, IFileRenameFileValueField,
-    IFileTouchFileValueField, IFileGetFilesValueField,
-    IFileArchiveCompressValueField, IFileArchiveExtractValueField,
-    IFileWaitForFileValueField, IFileCreateShortcutValueField
+    IFileCreateShortcutData, IFileEmptyRecycleBinData
 } from './file'
 import {
     FolderCopyFolder, FolderCreateFolder, FolderDeleteFolder, FolderEmptyFolder,
@@ -115,13 +90,7 @@ import {
     IFolderCopyFolderData, IFolderCreateFolderData, IFolderDeleteFolderData,
     IFolderEmptyFolderData, IFolderFolderExistsData, IFolderMoveFolderData,
     IFolderOpenFolderData, IFolderRenameFolderData, IFolderTouchFolderData,
-    IFolderGetFoldersData, IFolderWaitForFolderData,
-    IFolderCopyFolderValueField, IFolderCreateFolderValueField,
-    IFolderDeleteFolderValueField, IFolderEmptyFolderValueField,
-    IFolderFolderExistsValueField, IFolderMoveFolderValueField,
-    IFolderOpenFolderValueField, IFolderRenameFolderValueField,
-    IFolderTouchFolderValueField, IFolderGetFoldersValueField,
-    IFolderWaitForFolderValueField
+    IFolderGetFoldersData, IFolderWaitForFolderData
 } from './folder'
 import {
     ListCreate, ListUpdate, ListDelete, ListClear, ListSetValue, ListExists,
@@ -144,9 +113,7 @@ import {
     ExcelSetExcelInteractivity, ExcelSetDisplayAlerts, ExcelSetFullScreenMode,
     IExcelNewExcelData, IExcelAttachToExcelData, IExcelQuitExcelData,
     IExcelSetExcelVisibilityData, IExcelSetExcelInteractivityData,
-    IExcelSetDisplayAlertsData, IExcelSetFullScreenModeData,
-    IExcelSetExcelVisibilityValueField, IExcelSetExcelInteractivityValueField,
-    IExcelSetDisplayAlertsValueField, IExcelSetFullScreenModeValueField
+    IExcelSetDisplayAlertsData, IExcelSetFullScreenModeData
 } from './excel'
 import {
     ExcelCellActivateCell, ExcelCellSelectAddress, ExcelCellSelectAllCells,
@@ -159,8 +126,7 @@ import {
     IExcelCellGetCellValueData, IExcelCellClearCellData, IExcelCellDeleteCellData,
     IExcelCellInsertCellData, IExcelCellCopyCellData, IExcelCellCutCellData,
     IExcelCellMergeCellsData, IExcelCellUnmergeCellsData,
-    IExcelCellPasteToCellData,
-    IExcelCellActivateCellValueField
+    IExcelCellPasteToCellData
 } from './excel-cell'
 import {
     ExcelRowSelectRow, ExcelRowSetRowValue, ExcelRowClearRow, ExcelRowDeleteRow,
@@ -187,7 +153,7 @@ import {
     ExcelSheetRenameSheet, ExcelSheetProtectSheet, ExcelSheetUnprotectSheet,
     ExcelSheetSetPageOrientation,
     IExcelSheetActivateSheetData, IExcelSheetSelectAllSheetsData,
-    IExcelSheetSelectSheet, IExcelSheetCreateSheetData, IExcelSheetDeleteSheetData,
+    IExcelSheetSelectSheetData, IExcelSheetCreateSheetData, IExcelSheetDeleteSheetData,
     IExcelSheetHideSheetData, IExcelSheetShowSheetData, IExcelSheetCopySheetData,
     IExcelSheetMoveSheetData, IExcelSheetRenameSheetData,
     IExcelSheetProtectSheetData, IExcelSheetUnprotectSheetData,
@@ -504,7 +470,7 @@ type IControlData = IConditionsIfData | IConditionsSwitchData
         | IExcelColumnCutColumnData | IExcelColumnMergeColumnsData
         | IExcelColumnUnmergeColumnsData
     | IExcelSheetActivateSheetData | IExcelSheetSelectAllSheetsData
-        | IExcelSheetSelectSheet | IExcelSheetCreateSheetData
+        | IExcelSheetSelectSheetData | IExcelSheetCreateSheetData
         | IExcelSheetDeleteSheetData | IExcelSheetHideSheetData
         | IExcelSheetShowSheetData | IExcelSheetCopySheetData
         | IExcelSheetMoveSheetData | IExcelSheetRenameSheetData
@@ -542,40 +508,7 @@ type IControlData = IConditionsIfData | IConditionsSwitchData
         | IWebBrowserReloadPageData | IWebBrowserSelectTextData
         | IWebBrowserCopyData | IWebBrowserCutData | IWebBrowserPasteData
 
-type IControlDataValueField = IConditionsIfValueField | IConditionsIfBodyField |
-        IConditionsSwitchValueField
-    | IErrorHandlingThrowValueField
-    | ILoopsWhileValueField | ILoopsDoWhileValueField
-        | ILoopsForValueField | ILoopsForEachValueField
-        | ILoopsGoToValueField
-    | IOtherAssignValueField | IOtherWaitValueField
-    | IProcessesStartProcessValueField | IProcessesCloseProcessValueField
-    | IWindowsResizeWindowValueField | IWindowsMoveWindowValueField
-    | ITextSendTextValueField
-    | IControlsSetValueValueField | IControlsGetValueValueField
-    | IMouseMouseKeyValueField
-    | IOCRSearchTextAndClickValueField | IOCRSearchTextAndHoverValueField
-        | IOCRRecognizeAndGetTextValueField | IOCRWaitForTextValueField
-    | IVariablesSetVariableValueField
-    | IKeyboardKeyEventValueField | IKeyboardPressKeyValueField
-    | IClipboardSetClipboardValueField | IClipboardGetClipboardValueField
-    | IFileWriteFileValueField | IFileAppendFileValueField
-        | IFileDeleteFileValueField | IFileCopyFileValueField
-        | IFileMoveFileValueField | IFileFileExistsValueField
-        | IFileDownloadFileValueField | IFileReadFileValueField
-        | IFileOpenFileValueField | IFileRenameFileValueField
-        | IFileTouchFileValueField | IFileGetFilesValueField
-        | IFileArchiveCompressValueField | IFileArchiveExtractValueField
-        | IFileWaitForFileValueField | IFileCreateShortcutValueField
-    | IFolderCopyFolderValueField | IFolderCreateFolderValueField
-        | IFolderDeleteFolderValueField | IFolderEmptyFolderValueField
-        | IFolderFolderExistsValueField | IFolderMoveFolderValueField
-        | IFolderOpenFolderValueField | IFolderRenameFolderValueField
-        | IFolderTouchFolderValueField | IFolderGetFoldersValueField
-        | IFolderWaitForFolderValueField
-    | IExcelSetExcelVisibilityValueField | IExcelSetExcelInteractivityValueField
-        | IExcelSetDisplayAlertsValueField | IExcelSetFullScreenModeValueField
-    | IExcelCellActivateCellValueField
+type IBlockAreaIndex = 0 | 1
 
 interface IControlItem {
     icon: string,
@@ -596,7 +529,10 @@ export {
 }
 export {
     type IControlParent, type IControlType,
-    type IControlData, type IControlDataValueField
+    type IControlData
+}
+export {
+    type IBlockAreaIndex
 }
 export {
     type IControlItem, type IControlMenu,

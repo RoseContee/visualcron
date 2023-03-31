@@ -1,4 +1,4 @@
-import React, { FC, ReactElement, useEffect, useState } from 'react'
+import React, { FC, CSSProperties, ReactElement, useEffect, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 import store from '../../../../store'
@@ -7,7 +7,7 @@ import { CONTROLBOX, DIALOG, DRAG_DATA_FORMAT } from '../../../../lib/constants'
 import { setDragEnd } from '../../../../lib/utils'
 
 interface Props {
-    control: Base, className?: string, style?: React.CSSProperties, hover?: boolean,
+    control: Base, className?: string, style?: CSSProperties, hover?: boolean,
     label?: boolean, placeholder?: string, bar?: boolean,
     onAdd?: Function, onHover?: Function
 }

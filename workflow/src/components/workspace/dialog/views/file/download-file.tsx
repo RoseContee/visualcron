@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, FileDownloadFile, IFileDownloadFileValueField
+    Base, FileDownloadFile
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
@@ -25,9 +25,13 @@ const DownloadFile: FC<Props> = ({ control }: Props): ReactElement => {
         setPath(data.path)
     }
 
-    const onValueChange = (which: IFileDownloadFileValueField, value: string) => {
-        ctrl.UpdateValue(which, value)
+    const onURLChange = (value: string) => {
+        data.url = value
         resetLayout()
+    }
+
+    const onPathChange = (value: string) => {
+        data.path = value
     }
 
     return (
@@ -36,14 +40,14 @@ const DownloadFile: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text w-25">URL address:</span>
                 <input className="form-control"
                     value={url}
-                    onChange={e => onValueChange('url', e.target.value)}
+                    onChange={e => onURLChange(e.target.value)}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-25">File path:</span>
                 <input className="form-control"
                     value={path}
-                    onChange={e => onValueChange('path', e.target.value)}
+                    onChange={e => onPathChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

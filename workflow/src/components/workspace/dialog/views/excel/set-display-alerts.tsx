@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, ExcelSetDisplayAlerts, IExcelSetDisplayAlertsValueField
+    Base, ExcelSetDisplayAlerts
 } from '../../../../../lib/control'
 
 interface Props {
@@ -21,19 +21,21 @@ const SetDisplayAlerts: FC<Props> = ({ control }: Props): ReactElement => {
         setDisplayAlerts(data.displayAlerts)
     }
 
-    const onValueChange = (which: IExcelSetDisplayAlertsValueField, value: boolean) => {
-        ctrl.UpdateValue(which, value)
+    const onDisplayAlertsChange = (value: boolean) => {
+        data.displayAlerts = value
         resetLayout()
     }
 
     return (
-        <label className="form-check">
-            <span className="form-check-label me-1">Display alerts:</span>
-            <input type="checkbox" className="form-check-input"
-                checked={displayAlerts}
-                onChange={e => onValueChange('displayAlerts', e.target.checked)}
-            />
-        </label>
+        <div>
+            <label className="form-check">
+                <span className="form-check-label me-1">Display alerts:</span>
+                <input type="checkbox" className="form-check-input"
+                    checked={displayAlerts}
+                    onChange={e => onDisplayAlertsChange(e.target.checked)}
+                />
+            </label>
+        </div>
     )
 }
 export default SetDisplayAlerts

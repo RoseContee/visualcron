@@ -23,7 +23,7 @@ export const dragEnd = () => {
     })
 }
 
-export const forceRendering = () => {
+export const renderDialog = () => {
     store.dispatch({
         type: 'control/Rendering'
     })

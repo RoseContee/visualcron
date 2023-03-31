@@ -2,7 +2,8 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import Activity from './try-catch-activity'
 import {
-    Base, ErrorHandlingTryCatch
+    Base, ErrorHandlingTryCatch,
+    IBlockAreaIndex
 } from '../../../../../lib/control'
 import { EXCEPTIONS } from '../../../../../lib/constants'
 
@@ -57,7 +58,7 @@ const TryCatch: FC<Props> = ({ control }: Props): ReactElement => {
         ctrl.UpdateExceptionName(index, name)
     }
 
-    const onAddActivity = (which: number, where: number, activity: Base) => {
+    const onAddActivity = (which: number, where: IBlockAreaIndex, activity: Base) => {
         ctrl.AddActivity(which, where, activity)
     }
 
@@ -68,7 +69,9 @@ const TryCatch: FC<Props> = ({ control }: Props): ReactElement => {
                 active={active === 0}
                 activity={tryActivity}
                 onActivate={() => setActive(0)}
-                onAddActivity={(where: number, activity: Base) => onAddActivity(0, where, activity)}
+                onAddActivity={(where: IBlockAreaIndex, activity: Base) => {
+                    onAddActivity(0, where, activity)
+                }}
             />
             <p className="fw-bold border-bottom m-0 mt-2">Catch</p>
             {
@@ -81,7 +84,9 @@ const TryCatch: FC<Props> = ({ control }: Props): ReactElement => {
                         activity={el.activity}
                         onActivate={() => setActive(index + 1)}
                         onUpdateName={(name: string) => onUpdateExceptionName(index, name)}
-                        onAddActivity={(where: number, activity: Base) => onAddActivity(index + 1, where, activity)}
+                        onAddActivity={(where: IBlockAreaIndex, activity: Base) => {
+                            onAddActivity(index + 1, where, activity)
+                        }}
                     />
                 ))
             }
@@ -108,7 +113,9 @@ const TryCatch: FC<Props> = ({ control }: Props): ReactElement => {
                 type="Finally"
                 active={true}
                 activity={finallyActivity}
-                onAddActivity={(where: number, activity: Base) => onAddActivity(catches.length + 1, where, activity)}
+                onAddActivity={(where: IBlockAreaIndex, activity: Base) => {
+                    onAddActivity(catches.length + 1, where, activity)
+                }}
             />
         </>
     )

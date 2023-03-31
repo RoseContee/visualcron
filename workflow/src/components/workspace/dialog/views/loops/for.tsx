@@ -1,7 +1,8 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import BlockArea from '../../components/block-area'
 import {
-    Base, LoopsFor, ILoopsForValueField
+    Base, LoopsFor,
+    IBlockAreaIndex
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
@@ -30,13 +31,23 @@ const For: FC<Props> = ({ control }: Props): ReactElement => {
         setBodyActivity(data.body)
     }
 
-    const onValueChange = (which: ILoopsForValueField, value: string) => {
-        ctrl.UpdateValue(which, value)
+    const onXChange = (value: number) => {
+        data.x = value
         resetLayout()
     }
 
-    const onAddActivity = (where: number, activity: Base) => {
-        ctrl.AddActivity(null, where, activity)
+    const onYChange = (value: number) => {
+        data.y = value
+        resetLayout()
+    }
+
+    const onStepChange = (value: number) => {
+        data.step = value
+        resetLayout()
+    }
+
+    const onAddActivity = (where: IBlockAreaIndex, activity: Base) => {
+        ctrl.AddActivity(where, activity)
     }
 
     return (
@@ -45,9 +56,9 @@ const For: FC<Props> = ({ control }: Props): ReactElement => {
                 <div className="col-6">
                     <div className="input-group mb-2">
                         <span className="input-group-text w-20">For X:</span>
-                        <input type="text" className="form-control"
+                        <input type="number" className="form-control"
                             value={x}
-                            onChange={e => onValueChange('x', e.target.value)}
+                            onChange={e => onXChange(+e.target.value)}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />
@@ -57,9 +68,9 @@ const For: FC<Props> = ({ control }: Props): ReactElement => {
                 <div className="col-6">
                     <div className="input-group mb-2">
                         <span className="input-group-text w-20">For Y:</span>
-                        <input type="text" className="form-control"
+                        <input type="number" className="form-control"
                             value={y}
-                            onChange={e => onValueChange('y', e.target.value)}
+                            onChange={e => onYChange(+e.target.value)}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />
@@ -71,9 +82,9 @@ const For: FC<Props> = ({ control }: Props): ReactElement => {
                 <div className="col-6">
                     <div className="input-group mb-2">
                         <span className="input-group-text w-20">Step:</span>
-                        <input type="text" className="form-control"
+                        <input type="number" className="form-control"
                             value={step}
-                            onChange={e => onValueChange('step', e.target.value)}
+                            onChange={e => onStepChange(+e.target.value)}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />

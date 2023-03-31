@@ -1,7 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import {
-    Base, LoopsGoTo, ILoopsGoToValueField
+    Base, LoopsGoTo
 } from '../../../../../lib/control'
 
 interface Props {
@@ -22,18 +22,18 @@ const GoTo: FC<Props> = ({ control }: Props): ReactElement => {
         setLabel(data.label)
     }
 
-    const onValueChange = (which: ILoopsGoToValueField, value: string) => {
-        ctrl.UpdateValue(which, value)
+    const onLabelChange = (value: string) => {
+        data.label = value
         resetLayout()
     }
 
     return (
         <div className="input-group">
-            <span className="input-group-text pe-1">Label:</span>
+            <span className="input-group-text me-1">Label:</span>
             <Select className="form-control border-0 p-0"
                 options={[]}
                 value={label}
-                onChange={(value: string) => onValueChange('label', value)}
+                onChange={onLabelChange}
             />
         </div>
     )

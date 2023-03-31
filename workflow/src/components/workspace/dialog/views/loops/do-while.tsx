@@ -2,7 +2,8 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import BlockArea from '../../components/block-area'
 import {
-    Base, LoopsDoWhile, ILoopsDoWhileValueField
+    Base, LoopsDoWhile,
+    IBlockAreaIndex
 } from '../../../../../lib/control'
 import { OPERATORS, TYPES } from '../../../../../lib/constants'
 
@@ -34,12 +35,27 @@ const DoWhile: FC<Props> = ({ control }: Props): ReactElement => {
         setType(data.type)
     }
 
-    const onAddActivity = (where: number, activity: Base) => {
-        ctrl.AddActivity(where, null, activity)
+    const onAddActivity = (where: IBlockAreaIndex, activity: Base) => {
+        ctrl.AddActivity(where, activity)
     }
 
-    const onValueChange = (which: ILoopsDoWhileValueField, value: string) => {
-        ctrl.UpdateValue(which, value)
+    const onLeftOpChange = (value: string) => {
+        data.leftOp = value
+        resetLayout()
+    }
+
+    const onOperatorChange = (value: string) => {
+        data.operator = value
+        resetLayout()
+    }
+
+    const onRightOpChange = (value: string) => {
+        data.rightOp = value
+        resetLayout()
+    }
+
+    const onTypeChange = (value: string) => {
+        data.type = value
         resetLayout()
     }
 
@@ -56,7 +72,7 @@ const DoWhile: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text w-35">Left operand:</span>
                 <input type="text" className="form-control"
                     value={leftOp}
-                    onChange={e => onValueChange('leftOp', e.target.value)}
+                    onChange={e => onLeftOpChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -67,7 +83,7 @@ const DoWhile: FC<Props> = ({ control }: Props): ReactElement => {
                 <Select className="form-control border-0 p-0"
                     options={OPERATORS}
                     value={operator}
-                    onChange={(value: string) => onValueChange('operator', value)}
+                    onChange={onOperatorChange}
                 />
                 <div className="input-group-text form-button ms-1 invisible" />
             </div>
@@ -75,7 +91,7 @@ const DoWhile: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text w-35">Right operand:</span>
                 <input type="text" className="form-control"
                     value={rightOp}
-                    onChange={e => onValueChange('rightOp', e.target.value)}
+                    onChange={e => onRightOpChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -86,7 +102,7 @@ const DoWhile: FC<Props> = ({ control }: Props): ReactElement => {
                 <Select className="form-control border-0 p-0"
                     options={TYPES}
                     value={type}
-                    onChange={(value: string) => onValueChange('type', value)}
+                    onChange={onTypeChange}
                 />
                 <div className="input-group-text form-button ms-1 invisible" />
             </div>

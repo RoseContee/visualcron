@@ -1,4 +1,5 @@
 import { Base } from '../base'
+import { IBlockAreaIndex } from '../index'
 import Data from './data'
 
 class ErrorHandling extends Base {
@@ -45,30 +46,29 @@ class ErrorHandlingTryCatch extends ErrorHandling {
     UpdateExceptionName(index: number, name: string) {
         this.data.catches[index].name = name
     }
-    AddActivity(which: number, where: number, control: Base) {
+    AddActivity(which: number, where: IBlockAreaIndex, control: Base) {
         const activity = !which ? this.data.try
                     : which === this.data.catches.length + 1 ? this.data.finally
                     : this.data.catches[which - 1].activity
-        super.AddActivity(which, where, control, activity)
-    }
-    AddNewActivity(which: string | number | null, activity: Base) {
-        if (!which) this.data.try = activity
-        else if (which === this.data.catches.length + 1) this.data.finally = activity
+        const newActivity = super.GetNewActivity(control, where, activity)
+        if (!which) this.data.try = newActivity
+        else if (which === this.data.catches.length + 1) this.data.finally = newActivity
         else {
-            this.data.catches = this.data.catches.map((el: {exception: string, name: string, activity: Base | null}, index: number) => {
-                if (index === which as number - 1) el.activity = activity
+            this.data.catches = this.data.catches.map((el: IErrorHandlingTryCatchItem, index: number) => {
+                if (index === which - 1) el.activity = newActivity
                 return el
             })
         }
+        this.ForceRedering()
     }
-    RemoveChild(index: number): void {
+    RemoveChild(index: number) {
         if (this.data.try?.index === index) this.data.try = null
         else if (this.data.finally?.index === index) this.data.finally = null
         else this.RemoveChildFromCatches(index)
     }
-    RemoveChildFromCatches(index: number): void {
-        this.data.catches = this.data.catches.map((el: {exception: string, name: string, activity: Base | null}) => {
-            el.activity && el.activity.index === index && (el.activity = null)
+    RemoveChildFromCatches(index: number) {
+        this.data.catches = this.data.catches.map((el: IErrorHandlingTryCatchItem) => {
+            if (el.activity?.index === index) el.activity = null
             return el
         })
     }
@@ -76,14 +76,14 @@ class ErrorHandlingTryCatch extends ErrorHandling {
         return super.Search(index) ?? this.data.try?.Search(index)
             ?? this.data.finally?.Search(index) ?? this.SearchFromCatches(index)
     }
-    SearchFromCatches(index: number) {
-        let control
+    SearchFromCatches(index: number): Base | undefined {
+        let control: Base | undefined
         for (let i = 0; i < this.data.catches.length; i++) {
             if ((control = this.data.catches[i].activity?.Search(index))) return control
         }
         return undefined
     }
-    CheckError(): void {
+    CheckError() {
         super.CheckError()
         this.data.try?.CheckError()
         this.data.finally?.CheckError()
@@ -103,16 +103,16 @@ class ErrorHandlingRethrow extends ErrorHandling {
         this.data = null
     }
     GetError(): string {
-        let node = this.parent, notError = false
+        let node = this.parent, noError = false
         while (node && !(node instanceof ErrorHandlingTryCatch)) {
             node = node.parent
         }
         if (node) {
             for (let i = 0; i < node.data.catches.length; i++) {
-                if ((notError = !!node.data.catches[i].activity?.Search(this.index))) break
+                if ((noError = !!node.data.catches[i].activity?.Search(this.index))) break
             }
         }
-        return notError ? ''
+        return noError ? ''
             : `Rethrow activity '${this.title}' must be the child of a Catch handler of a TryCatch activity.`
     }
 }
@@ -121,7 +121,6 @@ class ErrorHandlingRethrow extends ErrorHandling {
 interface IErrorHandlingThrowData {
     exception: string
 }
-type IErrorHandlingThrowValueField = 'exception'
 
 class ErrorHandlingThrow extends ErrorHandling {
     data: IErrorHandlingThrowData
@@ -142,9 +141,5 @@ export {
 }
 export {
     type IErrorHandlingTryCatchData, type IErrorHandlingRethrowData,
-    type IErrorHandlingThrowData,
-    type IErrorHandlingTryCatchItem
-}
-export {
-    type IErrorHandlingThrowValueField
+    type IErrorHandlingThrowData
 }

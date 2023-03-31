@@ -6,9 +6,5 @@ export {
     type IConditionsIfData, type IConditionsSwitchData
 } from './types'
 export {
-    type IConditionsSwitchCaseItem
-} from './types'
-export {
-    type IConditionsIfValueField, type IConditionsIfBodyField,
-    type IConditionsSwitchValueField
+    type IConditionsIfBodyField
 } from './types'

@@ -16,7 +16,6 @@ class Text extends Base {
 interface ITextSendTextData {
     text: string
 }
-type ITextSendTextValueField = 'text'
 
 class TextSendText extends Text {
     data: ITextSendTextData
@@ -31,4 +30,3 @@ class TextSendText extends Text {
 
 export { TextSendText }
 export { type ITextSendTextData }
-export { type ITextSendTextValueField }

@@ -2,7 +2,8 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import BlockArea from '../../components/block-area'
 import {
-    Base, LoopsForEach, ILoopsForEachValueField
+    Base, LoopsForEach,
+    IBlockAreaIndex
 } from '../../../../../lib/control'
 import { FIELD_SEPARATORS, LINE_BREAKS } from '../../../../../lib/constants'
 
@@ -38,13 +39,38 @@ const ForEach: FC<Props> = ({ control }: Props): ReactElement => {
         setBodyActivity(data.body)
     }
 
-    const onValueChange = (which: ILoopsForEachValueField, value: string) => {
-        ctrl.UpdateValue(which, value)
+    const onXChange = (value: string) => {
+        data.x = value
         resetLayout()
     }
 
-    const onAddActivity = (where: number, activity: Base) => {
-        ctrl.AddActivity(null, where, activity)
+    const onColumnChange = (value: number) => {
+        data.column = value
+        resetLayout()
+    }
+
+    const onFieldSeparatorChange = (value: string) => {
+        data.fieldSeparator = value
+        resetLayout()
+    }
+
+    const onTextQualifierChange = (value: string) => {
+        data.textQualifier = value
+        resetLayout()
+    }
+
+    const onLineBreakChange = (value: string) => {
+        data.lineBreak = value
+        resetLayout()
+    }
+
+    const onStartRowChange = (value: number) => {
+        data.startRow = value
+        resetLayout()
+    }
+
+    const onAddActivity = (where: IBlockAreaIndex, activity: Base) => {
+        ctrl.AddActivity(where, activity)
     }
     
     return (
@@ -55,7 +81,7 @@ const ForEach: FC<Props> = ({ control }: Props): ReactElement => {
                         <span className="input-group-text w-40">For each row x in:</span>
                         <input type="text" className="form-control"
                             value={x}
-                            onChange={e => onValueChange('x', e.target.value)}
+                            onChange={e => onXChange(e.target.value)}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />
@@ -65,9 +91,9 @@ const ForEach: FC<Props> = ({ control }: Props): ReactElement => {
                 <div className="col-6">
                     <div className="input-group mb-2">
                         <div className="input-group-text w-40">Use column:</div>
-                        <input type="text" className="form-control"
+                        <input type="number" className="form-control"
                             value={column}
-                            onChange={e => onValueChange('column', e.target.value)}
+                            onChange={e => onColumnChange(+e.target.value)}
                         />
                         <div className="input-group-text form-button ms-1 invisible" />
                     </div>
@@ -80,7 +106,7 @@ const ForEach: FC<Props> = ({ control }: Props): ReactElement => {
                         <Select className="form-control border-0 p-0"
                             options={FIELD_SEPARATORS}
                             value={fieldSeparator}
-                            onChange={(value: string) => onValueChange('fieldSeparator', value)}
+                            onChange={onFieldSeparatorChange}
                         />
                         <div className="input-group-text form-button ms-1 invisible" />
                     </div>
@@ -90,7 +116,7 @@ const ForEach: FC<Props> = ({ control }: Props): ReactElement => {
                         <div className="input-group-text w-40">Text qualifier:</div>
                         <input type="text" className="form-control"
                             value={textQualifier}
-                            onChange={e => onValueChange('textQualifier', e.target.value)}
+                            onChange={e => onTextQualifierChange(e.target.value)}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />
@@ -105,7 +131,7 @@ const ForEach: FC<Props> = ({ control }: Props): ReactElement => {
                         <Select className="form-control border-0 p-0"
                             options={LINE_BREAKS}
                             value={lineBreak}
-                            onChange={(value: string) => onValueChange('lineBreak', value)}
+                            onChange={onLineBreakChange}
                         />
                         <div className="input-group-text form-button ms-1 invisible" />
                     </div>
@@ -113,9 +139,9 @@ const ForEach: FC<Props> = ({ control }: Props): ReactElement => {
                 <div className="col-6">
                     <div className="input-group mb-2">
                         <div className="input-group-text w-40">Start row:</div>
-                        <input type="text" className="form-control"
+                        <input type="number" className="form-control"
                             value={startRow}
-                            onChange={e => onValueChange('startRow', e.target.value)}
+                            onChange={e => onStartRowChange(+e.target.value)}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />

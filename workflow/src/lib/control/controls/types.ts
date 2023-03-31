@@ -30,7 +30,6 @@ class ControlsInvoke extends Controls {
 interface IControlsSetValueData {
     value: string
 }
-type IControlsSetValueValueField = 'value'
 
 class ControlsSetValue extends Controls {
     data: IControlsSetValueData
@@ -50,7 +49,6 @@ interface IControlsGetValueData {
     variableType: string,
     variable: string
 }
-type IControlsGetValueValueField = 'variableType' | 'variable'
 
 class ControlsGetValue extends Controls {
     data: IControlsGetValueData
@@ -117,7 +115,4 @@ export {
     type IControlsInvokeData, type IControlsSetValueData,
     type IControlsGetValueData, type IControlsSelectionStateData,
     type IControlsExpandCollapseData, type IControlsSetFocusData
-}
-export {
-    type IControlsSetValueValueField, type IControlsGetValueValueField
 }

@@ -24,7 +24,7 @@ const Flow: FC<Props> = ({ control }: Props): ReactElement => {
     }
 
     const onAddActivity = (index: number, activity: Base) => {
-        ctrl.AddActivity(index, null, activity)
+        ctrl.AddActivity(index, activity)
     }
 
     return (

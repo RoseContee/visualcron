@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, ProcessesCloseProcess, IProcessesCloseProcessValueField
+    Base, ProcessesCloseProcess
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
@@ -23,8 +23,8 @@ const CloseProcess: FC<Props> = ({ control }: Props): ReactElement => {
         setProcessName(data.processName)
     }
 
-    const onValueChange = (which: IProcessesCloseProcessValueField, value: string) => {
-        ctrl.UpdateValue(which, value)
+    const onProcessNameChange = (value: string) => {
+        data.processName = value
         resetLayout()
     }
 
@@ -37,7 +37,7 @@ const CloseProcess: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text w-30">File name:</span>
                 <input type="text" className="form-control"
                     value={processName}
-                    onChange={e => onValueChange('processName', e.target.value)}
+                    onChange={e => onProcessNameChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

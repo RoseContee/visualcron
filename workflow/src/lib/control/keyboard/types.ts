@@ -17,7 +17,6 @@ interface IKeyboardKeyEventData {
     key: string,
     status: string
 }
-type IKeyboardKeyEventValueField = 'key' | 'status'
 
 class KeyboardKeyEvent extends Keyboard {
     data: IKeyboardKeyEventData
@@ -35,7 +34,6 @@ interface IKeyboardPressKeyData {
     keys: string,
     conbination: boolean
 }
-type IKeyboardPressKeyValueField = 'keys' | 'conbination'
 
 class KeyboardPressKey extends Keyboard {
     data: IKeyboardPressKeyData
@@ -52,7 +50,4 @@ class KeyboardPressKey extends Keyboard {
 export { KeyboardKeyEvent, KeyboardPressKey }
 export {
     type IKeyboardKeyEventData, type IKeyboardPressKeyData
-}
-export {
-    type IKeyboardKeyEventValueField, type IKeyboardPressKeyValueField
 }

@@ -9,6 +9,3 @@ export {
     type IControlsGetValueData, type IControlsSelectionStateData,
     type IControlsExpandCollapseData, type IControlsSetFocusData
 } from './types'
-export {
-    type IControlsSetValueValueField, type IControlsGetValueValueField
-} from './types'

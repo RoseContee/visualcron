@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, FolderMoveFolder, IFolderMoveFolderValueField
+    Base, FolderMoveFolder
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
@@ -25,8 +25,13 @@ const MoveFolder: FC<Props> = ({ control }: Props): ReactElement => {
         setDestination(data.destination)
     }
 
-    const onValueChange = (which: IFolderMoveFolderValueField, value: string) => {
-        ctrl.UpdateValue(which, value)
+    const onSourceChange = (value: string) => {
+        data.source = value
+        resetLayout()
+    }
+
+    const onDestinationChange = (value: string) => {
+        data.destination = value
         resetLayout()
     }
 
@@ -36,7 +41,7 @@ const MoveFolder: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text w-35">Source folder:</span>
                 <input className="form-control"
                     value={source}
-                    onChange={e => onValueChange('source', e.target.value)}
+                    onChange={e => onSourceChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -46,7 +51,7 @@ const MoveFolder: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text w-35">Destination folder:</span>
                 <input className="form-control"
                     value={destination}
-                    onChange={e => onValueChange('destination', e.target.value)}
+                    onChange={e => onDestinationChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

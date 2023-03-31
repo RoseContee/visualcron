@@ -49,4 +49,7 @@ export const DRAG_DATA_FORMAT = 'dragging',
         'LaunchApplication2', 'OemSemicolon', 'Oemplus', 'Oemcomma', 'OemMinus', 'OemPeriod', 'Oem2', 'Oemtilde',
         'OemOpenBrackets', 'Oem5', 'OemCloseBrackets', 'OemQuotes', 'Oem8', 'OemBackslash', 'ProcessKey',
         'Packets', 'Attn', 'Crsel', 'Exsel', 'EraseEof', 'Play', 'Zoom', 'NoName', 'Pa1', 'OemClear'
+    ],
+    SHEET_ORIENTATION = [
+        'Portrait', 'Landscape'
     ]

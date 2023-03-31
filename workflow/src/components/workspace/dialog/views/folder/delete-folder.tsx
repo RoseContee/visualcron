@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, FolderDeleteFolder, IFolderDeleteFolderValueField
+    Base, FolderDeleteFolder
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
@@ -25,8 +25,13 @@ const DeleteFolder: FC<Props> = ({ control }: Props): ReactElement => {
         setRecursive(data.recursive)
     }
 
-    const onValueChange = (which: IFolderDeleteFolderValueField, value: string | boolean) => {
-        ctrl.UpdateValue(which, value)
+    const onPathChange = (value: string) => {
+        data.path = value
+        resetLayout()
+    }
+
+    const onRecursiveChange = (value: boolean) => {
+        data.recursive = value
         resetLayout()
     }
 
@@ -36,7 +41,7 @@ const DeleteFolder: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text me-1">Folder path:</span>
                 <input className="form-control"
                     value={path}
-                    onChange={e => onValueChange('path', e.target.value)}
+                    onChange={e => onPathChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -45,7 +50,7 @@ const DeleteFolder: FC<Props> = ({ control }: Props): ReactElement => {
             <label className="form-check">
                 <input type="checkbox" className="form-check-input"
                     checked={recursive}
-                    onChange={e => onValueChange('recursive', e.target.checked)}
+                    onChange={e => onRecursiveChange(e.target.checked)}
                 />
                 <span className="form-check-label ms-1">Recursive</span>
             </label>

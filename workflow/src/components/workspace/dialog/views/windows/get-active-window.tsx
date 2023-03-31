@@ -24,7 +24,7 @@ const GetActiveWindow: FC<Props> = ({ control }: Props): ReactElement => {
     }
 
     const onAddActivity = (activity: Base) => {
-        ctrl.AddActivity(null, null, activity)
+        ctrl.AddActivity(activity)
     }
 
     return (
@@ -39,7 +39,7 @@ const GetActiveWindow: FC<Props> = ({ control }: Props): ReactElement => {
                     hover={false}
                     label={true}
                     placeholder="Drop Sequence Here"
-                    onAdd={(activity: Base) => onAddActivity(activity)}
+                    onAdd={onAddActivity}
                 />
             }
         </>

@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, FileWaitForFile, IFileWaitForFileValueField
+    Base, FileWaitForFile
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
@@ -27,8 +27,18 @@ const WaitForFile: FC<Props> = ({ control }: Props): ReactElement => {
         setThrowException(data.throwException)
     }
 
-    const onValueChange = (which: IFileWaitForFileValueField, value: string | number | boolean) => {
-        ctrl.UpdateValue(which, value)
+    const onPathChange = (value: string) => {
+        data.path = value
+        resetLayout()
+    }
+    
+    const onWaitChange = (value: number) => {
+        data.wait = value
+        resetLayout()
+    }
+
+    const onThrowExceptionChange = (value: boolean) => {
+        data.throwException = value
         resetLayout()
     }
 
@@ -38,7 +48,7 @@ const WaitForFile: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text w-25">File path:</span>
                 <input type="text" className="form-control"
                     value={path}
-                    onChange={e => onValueChange('path', e.target.value)}
+                    onChange={e => onPathChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -48,14 +58,14 @@ const WaitForFile: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text w-25">Wait for file:</span>
                 <input type="number" className="form-control"
                     value={wait}
-                    onChange={e => onValueChange('wait', e.target.value)}
+                    onChange={e => onWaitChange(+e.target.value)}
                 />
                 <span className="input-group-text ms-1">ms</span>
             </div>
             <label className="form-check">
                 <input type="checkbox" className="form-check-input"
                     checked={throwException}
-                    onChange={e => onValueChange('throwException', e.target.checked)}
+                    onChange={e => onThrowExceptionChange(e.target.checked)}
                 />
                 <span className="form-check-label ms-1">Throw Exception</span>
             </label>

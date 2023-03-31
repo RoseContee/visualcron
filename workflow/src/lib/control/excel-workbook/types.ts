@@ -8,39 +8,70 @@ class ExcelWorkbook extends Base {
             data = Data[type as keyof typeof Data]
         this.icon = data!.icon
         this.title = data!.title
+        this.width = 320
     }
 }
 
 
-interface IExcelWorkbookActivateWorkbookData {}
+interface IExcelWorkbookActivateWorkbookData {
+    workbook: string
+}
 
 class ExcelWorkbookActivateWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookActivateWorkbookData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            workbook: ''
+        }
+    }
+    GetError(): string {
+        const error = this.data.workbook ? ''
+            : `The 'Workbook' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelWorkbookOpenWorkbookData {}
+interface IExcelWorkbookOpenWorkbookData {
+    filename: string
+}
 
 class ExcelWorkbookOpenWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookOpenWorkbookData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            filename: ''
+        }
+    }
+    GetError(): string {
+        const error = this.data.filename ? ''
+            : `The 'Filename' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelWorkbookCloseWorkbookData {}
+interface IExcelWorkbookCloseWorkbookData {
+    workbook: string
+}
 
 class ExcelWorkbookCloseWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookCloseWorkbookData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            workbook: ''
+        }
+    }
+    GetError(): string {
+        const error = this.data.workbook ? ''
+            : `The 'Workbook' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
@@ -51,7 +82,13 @@ class ExcelWorkbookCloseWorkbooks extends ExcelWorkbook {
     data: IExcelWorkbookCloseWorkbooksData
     constructor(index: number) {
         super(index)
+        this.width = undefined
+        this.emptyBody = true
+        this.needExcel = true
         this.data = {}
+    }
+    GetError(): string {
+        return this.GetExcelActionsError()
     }
 }
 
@@ -62,117 +99,243 @@ class ExcelWorkbookCreateWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookCreateWorkbookData
     constructor(index: number) {
         super(index)
+        this.width = undefined
+        this.emptyBody = true
+        this.needExcel = true
         this.data = {}
+    }
+    GetError(): string {
+        return this.GetExcelActionsError()
     }
 }
 
 
-interface IExcelWorkbookSaveWorkbookData {}
+interface IExcelWorkbookSaveWorkbookData {
+    workbook: string
+}
 
 class ExcelWorkbookSaveWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookSaveWorkbookData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            workbook: ''
+        }
+    }
+    GetError(): string {
+        const error = this.data.workbook ? ''
+            : `The 'Workbook' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelWorkbookSaveAsWorkbookData {}
+interface IExcelWorkbookSaveAsWorkbookData {
+    workbook: string,
+    filename: string
+}
 
 class ExcelWorkbookSaveAsWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookSaveAsWorkbookData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            workbook: '',
+            filename: ''
+        }
+    }
+    GetError(): string {
+        const error1 = this.data.workbook ? ''
+            : `The 'Workbook' field must be filled.`
+        const error2 = this.data.filename ? ''
+            : `The 'Filename' field must be filled.`
+        return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelWorkbookSaveCopyAsWorkbookData {}
+interface IExcelWorkbookSaveCopyAsWorkbookData {
+    workbook: string,
+    filename: string
+}
 
 class ExcelWorkbookSaveCopyAsWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookSaveCopyAsWorkbookData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            workbook: '',
+            filename: ''
+        }
+    }
+    GetError(): string {
+        const error1 = this.data.workbook ? ''
+            : `The 'Workbook' field must be filled.`
+        const error2 = this.data.filename ? ''
+            : `The 'Filename' field must be filled.`
+        return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelWorkbookProtectWorkbookData {}
+interface IExcelWorkbookProtectWorkbookData {
+    workbook: string,
+    password: string
+}
 
 class ExcelWorkbookProtectWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookProtectWorkbookData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            workbook: '',
+            password: ''
+        }
+    }
+    GetError(): string {
+        const error = this.data.workbook ? ''
+            : `The 'Workbook' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelWorkbookUnprotectWorkbookData {}
+interface IExcelWorkbookUnprotectWorkbookData {
+    workbook: string,
+    password: string
+}
 
 class ExcelWorkbookUnprotectWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookUnprotectWorkbookData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            workbook: '',
+            password: ''
+        }
+    }
+    GetError(): string {
+        const error = this.data.workbook ? ''
+            : `The 'Workbook' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelWorkbookPrintWorkbookData {}
+interface IExcelWorkbookPrintWorkbookData {
+    workbook: string
+}
 
 class ExcelWorkbookPrintWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookPrintWorkbookData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            workbook: ''
+        }
+    }
+    GetError(): string {
+        const error = this.data.workbook ? ''
+            : `The 'Workbook' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelWorkbookZoomWorkbookData {}
+interface IExcelWorkbookZoomWorkbookData {
+    workbook: string,
+    zoom: number
+}
 
 class ExcelWorkbookZoomWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookZoomWorkbookData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            workbook: '',
+            zoom: 100
+        }
+    }
+    GetError(): string {
+        const error = this.data.workbook ? ''
+            : `The 'Workbook' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelWorkbookFreezeWorkbookPanesData {}
+interface IExcelWorkbookFreezeWorkbookPanesData {
+    workbook: string
+}
 
 class ExcelWorkbookFreezeWorkbookPanes extends ExcelWorkbook {
     data: IExcelWorkbookFreezeWorkbookPanesData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            workbook: ''
+        }
+    }
+    GetError(): string {
+        const error = this.data.workbook ? ''
+            : `The 'Workbook' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelWorkbookUnfreezeWorkbookPanesData {}
+interface IExcelWorkbookUnfreezeWorkbookPanesData {
+    workbook: string
+}
 
 class ExcelWorkbookUnfreezeWorkbookPanes extends ExcelWorkbook {
     data: IExcelWorkbookUnfreezeWorkbookPanesData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            workbook: ''
+        }
+    }
+    GetError(): string {
+        const error = this.data.workbook ? ''
+            : `The 'Workbook' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelWorkbookGetInfoWorkbookData {}
+interface IExcelWorkbookGetInfoWorkbookData {
+    workbook: string,
+    info: string,
+    variableType: string,
+    variable: string
+}
 
 class ExcelWorkbookGetInfoWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookGetInfoWorkbookData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            workbook: '',
+            info: '',
+            variableType: 'User',
+            variable: ''
+        }
+    }
+    GetError(): string {
+        const error = this.data.workbook ? ''
+            : `The 'Workbook' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 

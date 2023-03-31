@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, ProcessesStartProcess, IProcessesStartProcessValueField
+    Base, ProcessesStartProcess
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
@@ -25,8 +25,14 @@ const StartProcess: FC<Props> = ({ control }: Props): ReactElement => {
         setArgument(data.argument)
     }
 
-    const onValueChange = (which: IProcessesStartProcessValueField, value: string) => {
-        ctrl.UpdateValue(which, value)
+    const onFileNameChange = (value: string) => {
+        data.filename = value
+        ctrl.ForceRedering()
+        resetLayout()
+    }
+
+    const onArgumentChange = (value: string) => {
+        data.argument = value
         resetLayout()
     }
 
@@ -36,7 +42,7 @@ const StartProcess: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text w-30">File name:</span>
                 <input type="text" className="form-control"
                     value={filename}
-                    onChange={e => onValueChange('filename', e.target.value)}
+                    onChange={e => onFileNameChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -46,7 +52,7 @@ const StartProcess: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text w-30">Arguments:</span>
                 <input type="text" className="form-control"
                     value={argument}
-                    onChange={e => onValueChange('argument', e.target.value)}
+                    onChange={e => onArgumentChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

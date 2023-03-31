@@ -9,8 +9,3 @@ export {
     type ILoopsForEachData, type ILoopsFlowData, type ILoopsLabelData,
     type ILoopsGoToData, type ILoopsEndLoopData, type ILoopsContinueLoopData
 } from './types'
-export {
-    type ILoopsWhileValueField, type ILoopsDoWhileValueField,
-    type ILoopsForValueField, type ILoopsForEachValueField,
-    type ILoopsGoToValueField
-} from './types'

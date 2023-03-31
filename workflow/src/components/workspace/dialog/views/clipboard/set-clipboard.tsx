@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, ClipboardSetClipboard, IClipboardSetClipboardValueField
+    Base, ClipboardSetClipboard
 } from '../../../../../lib/control'
 
 interface Props {
@@ -21,8 +21,8 @@ const SetClipboard: FC<Props> = ({ control }: Props): ReactElement => {
         setValue(data.value)
     }
 
-    const onValueChange = (which: IClipboardSetClipboardValueField, value: string) => {
-        ctrl.UpdateValue(which, value)
+    const onValueChange = (value: string) => {
+        data.value = value
         resetLayout()
     }
 
@@ -31,7 +31,7 @@ const SetClipboard: FC<Props> = ({ control }: Props): ReactElement => {
             <span className="input-group-text me-1">Value:</span>
             <input className="form-control"
                 value={value}
-                onChange={e => onValueChange('value', e.target.value)}
+                onChange={e => onValueChange(e.target.value)}
             />
         </div>
     )

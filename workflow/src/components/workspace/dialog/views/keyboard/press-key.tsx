@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, KeyboardPressKey, IKeyboardPressKeyValueField
+    Base, KeyboardPressKey
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
@@ -25,8 +25,13 @@ const PressKey: FC<Props> = ({ control }: Props): ReactElement => {
         setConbination(data.conbination)
     }
 
-    const onValueChange = (which: IKeyboardPressKeyValueField, value: string | boolean) => {
-        ctrl.UpdateValue(which, value)
+    const onKeysChange = (value: string) => {
+        data.keys = value
+        resetLayout()
+    }
+
+    const onConbinationChange = (value: boolean) => {
+        data.conbination = value
         resetLayout()
     }
 
@@ -36,7 +41,7 @@ const PressKey: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text w-10">Keys:</span>
                 <input type="text" className="form-control"
                     value={keys}
-                    onChange={e => onValueChange('keys', e.target.value)}
+                    onChange={e => onKeysChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -46,7 +51,7 @@ const PressKey: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="form-check-label me-1">Is conbination:</span>
                 <input type="checkbox" className="form-check-input"
                     checked={conbination}
-                    onChange={e => onValueChange('conbination', e.target.checked)}
+                    onChange={e => onConbinationChange(e.target.checked)}
                 />
             </label>
         </>

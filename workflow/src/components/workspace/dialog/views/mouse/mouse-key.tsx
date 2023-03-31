@@ -1,7 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import {
-    Base, MouseMouseKey, IMouseMouseKeyValueField
+    Base, MouseMouseKey
 } from '../../../../../lib/control'
 import { MOUSE_KEYS, KEY_STATUS } from '../../../../../lib/constants'
 
@@ -25,8 +25,13 @@ const MouseKey: FC<Props> = ({ control }: Props): ReactElement => {
         setStatus(data.status)
     }
 
-    const onValueChange = (which: IMouseMouseKeyValueField, value: string) => {
-        ctrl.UpdateValue(which, value)
+    const onKeyChange = (value: string) => {
+        data.key = value
+        resetLayout()
+    }
+
+    const onStatusChange = (value: string) => {
+        data.status = value
         resetLayout()
     }
 
@@ -40,7 +45,7 @@ const MouseKey: FC<Props> = ({ control }: Props): ReactElement => {
                 <Select className="form-control border-0 p-0"
                     options={MOUSE_KEYS}
                     value={key}
-                    onChange={(value: string) => onValueChange('key', value)}
+                    onChange={onKeyChange}
                 />
             </div>
             <div className="input-group">
@@ -48,7 +53,7 @@ const MouseKey: FC<Props> = ({ control }: Props): ReactElement => {
                 <Select className="form-control border-0 p-0"
                     options={KEY_STATUS}
                     value={status}
-                    onChange={(value: string) => onValueChange('status', value)}
+                    onChange={onStatusChange}
                 />
             </div>
         </>

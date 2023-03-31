@@ -22,26 +22,25 @@ class WindowsAttachWindow extends Windows {
     data: IWindowsAttachWindowData
     constructor(index: number) {
         super(index)
+
         const activity = newControl(OtherSequence.name as IControlType)
         activity.title = 'Do'
-        activity.parent = this as Base
+        activity.parent = this
         this.data = {
             activity: activity
         }
     }
-    AddActivity(which: null, where: null, control: Base) {
-        super.AddActivity(which, where, control)
+    AddActivity(control: Base) {
+        this.data.activity = super.GetNewActivity(control)
+        this.ForceRedering()
     }
-    AddNewActivity(which: string | number | null, activity: Base) {
-        this.data.activity = activity
-    }
-    RemoveChild(index: number): void {
+    RemoveChild(index: number) {
         if (this.data.activity?.index === index) this.data.activity = null
     }
     Search(index: number): Base | undefined {
         return super.Search(index) ?? this.data.activity?.Search(index)
     }
-    CheckError(): void {
+    CheckError() {
         super.CheckError()
         this.data.activity?.CheckError()
     }
@@ -56,26 +55,25 @@ class WindowsGetActiveWindow extends Windows {
     data: IWindowsGetActiveWindowData
     constructor(index: number) {
         super(index)
+
         const activity = newControl(OtherSequence.name as IControlType)
         activity.title = 'Do'
-        activity.parent = this as Base
+        activity.parent = this
         this.data = {
             activity: activity
         }
     }
-    AddActivity(which: null, where: null, control: Base) {
-        super.AddActivity(which, where, control)
+    AddActivity(control: Base) {
+        this.data.activity = super.GetNewActivity(control)
+        this.ForceRedering()
     }
-    AddNewActivity(which: string | number | null, activity: Base) {
-        this.data.activity = activity
-    }
-    RemoveChild(index: number): void {
+    RemoveChild(index: number) {
         if (this.data.activity?.index === index) this.data.activity = null
     }
     Search(index: number): Base | undefined {
         return super.Search(index) ?? this.data.activity?.Search(index)
     }
-    CheckError(): void {
+    CheckError() {
         super.CheckError()
         this.data.activity?.CheckError()
     }
@@ -152,7 +150,6 @@ interface IWindowsResizeWindowData {
     width: number,
     height: number
 }
-type IWindowsResizeWindowValueField = 'width' | 'height'
 
 class WindowsResizeWindow extends Windows {
     data: IWindowsResizeWindowData
@@ -170,7 +167,6 @@ interface IWindowsMoveWindowData {
     x: number,
     y: number
 }
-type IWindowsMoveWindowValueField = 'x' | 'y'
 
 class WindowsMoveWindow extends Windows {
     data: IWindowsMoveWindowData
@@ -197,7 +193,4 @@ export {
     type IWindowsShowWindowData, type IWindowsMaximizeWindowData,
     type IWindowsMinimizeWindowData, type IWindowsRestoreWindowData,
     type IWindowsResizeWindowData, type IWindowsMoveWindowData
-}
-export {
-    type IWindowsResizeWindowValueField, type IWindowsMoveWindowValueField
 }

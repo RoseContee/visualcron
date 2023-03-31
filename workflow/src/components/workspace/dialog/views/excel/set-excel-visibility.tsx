@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, ExcelSetExcelVisibility, IExcelSetExcelVisibilityValueField
+    Base, ExcelSetExcelVisibility
 } from '../../../../../lib/control'
 
 interface Props {
@@ -21,19 +21,21 @@ const SetExcelVisibility: FC<Props> = ({ control }: Props): ReactElement => {
         setVisible(data.visible)
     }
 
-    const onValueChange = (which: IExcelSetExcelVisibilityValueField, value: boolean) => {
-        ctrl.UpdateValue(which, value)
+    const onVisibleChange = (value: boolean) => {
+        data.visible = value
         resetLayout()
     }
 
     return (
-        <label className="form-check">
-            <span className="form-check-label me-1">Is visible:</span>
-            <input type="checkbox" className="form-check-input"
-                checked={visible}
-                onChange={e => onValueChange('visible', e.target.checked)}
-            />
-        </label>
+        <div>
+            <label className="form-check">
+                <span className="form-check-label me-1">Is visible:</span>
+                <input type="checkbox" className="form-check-input"
+                    checked={visible}
+                    onChange={e => onVisibleChange(e.target.checked)}
+                />
+            </label>
+        </div>
     )
 }
 export default SetExcelVisibility

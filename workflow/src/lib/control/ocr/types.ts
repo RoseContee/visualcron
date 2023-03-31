@@ -18,7 +18,6 @@ interface IOCRSearchTextAndClickData {
     language: string,
     caseSensitive: boolean
 }
-type IOCRSearchTextAndClickValueField = 'text' | 'language' | 'caseSensitive'
 
 class OCRSearchTextAndClick extends OCR {
     data: IOCRSearchTextAndClickData
@@ -41,7 +40,6 @@ interface IOCRSearchTextAndHoverData {
     language: string,
     caseSensitive: boolean
 }
-type IOCRSearchTextAndHoverValueField = 'text' | 'language' | 'caseSensitive'
 
 class OCRSearchTextAndHover extends OCR {
     data: IOCRSearchTextAndHoverData
@@ -64,7 +62,6 @@ interface IOCRRecognizeAndGetTextData {
     language: string,
     caseSensitive: boolean
 }
-type IOCRRecognizeAndGetTextValueField = 'text' | 'language' | 'caseSensitive'
 
 class OCRRecognizeAndGetText extends OCR {
     data: IOCRRecognizeAndGetTextData
@@ -87,7 +84,6 @@ interface IOCRWaitForTextData {
     language: string,
     caseSensitive: boolean
 }
-type IOCRWaitForTextValueField = 'text' | 'language' | 'caseSensitive'
 
 class OCRWaitForText extends OCR {
     data: IOCRWaitForTextData
@@ -112,8 +108,4 @@ export {
 export {
     type IOCRSearchTextAndClickData, type IOCRSearchTextAndHoverData,
     type IOCRRecognizeAndGetTextData, type IOCRWaitForTextData
-}
-export {
-    type IOCRSearchTextAndClickValueField, type IOCRSearchTextAndHoverValueField,
-    type IOCRRecognizeAndGetTextValueField, type IOCRWaitForTextValueField
 }

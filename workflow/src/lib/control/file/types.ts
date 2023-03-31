@@ -1,4 +1,5 @@
 import { Base } from '../base'
+import { IBlockAreaIndex } from '../index'
 import Data from './data'
 
 class File extends Base {
@@ -17,7 +18,6 @@ interface IFileWriteFileData {
     path: string,
     text: string
 }
-type IFileWriteFileValueField = 'path' | 'text'
 
 class FileWriteFile extends File {
     data: IFileWriteFileData
@@ -35,7 +35,6 @@ interface IFileAppendFileData {
     path: string,
     text: string
 }
-type IFileAppendFileValueField = 'path' | 'text'
 
 class FileAppendFile extends File {
     data: IFileAppendFileData
@@ -52,7 +51,6 @@ class FileAppendFile extends File {
 interface IFileDeleteFileData {
     path: string
 }
-type IFileDeleteFileValueField = 'path'
 
 class FileDeleteFile extends File {
     data: IFileDeleteFileData
@@ -69,7 +67,6 @@ interface IFileCopyFileData {
     source: string,
     destination: string
 }
-type IFileCopyFileValueField = 'source' | 'destination'
 
 class FileCopyFile extends File {
     data: IFileCopyFileData
@@ -87,7 +84,6 @@ interface IFileMoveFileData {
     source: string,
     destination: string
 }
-type IFileMoveFileValueField = 'source' | 'destination'
 
 class FileMoveFile extends File {
     data: IFileMoveFileData
@@ -104,7 +100,6 @@ class FileMoveFile extends File {
 interface IFileFileExistsData {
     path: string
 }
-type IFileFileExistsValueField = 'path'
 
 class FileFileExists extends File {
     data: IFileFileExistsData
@@ -121,7 +116,6 @@ interface IFileDownloadFileData {
     url: string,
     path: string
 }
-type IFileDownloadFileValueField = 'url' | 'path'
 
 class FileDownloadFile extends File {
     data: IFileDownloadFileData
@@ -138,7 +132,6 @@ class FileDownloadFile extends File {
 interface IFileReadFileData {
     path: string
 }
-type IFileReadFileValueField = 'path'
 
 class FileReadFile extends File {
     data: IFileReadFileData
@@ -154,7 +147,6 @@ class FileReadFile extends File {
 interface IFileOpenFileData {
     path: string
 }
-type IFileOpenFileValueField = 'path'
 
 class FileOpenFile extends File {
     data: IFileOpenFileData
@@ -171,7 +163,6 @@ interface IFileRenameFileData {
     path: string,
     newName: string
 }
-type IFileRenameFileValueField = 'path' | 'newName'
 
 class FileRenameFile extends File {
     data: IFileRenameFileData
@@ -188,7 +179,6 @@ class FileRenameFile extends File {
 interface IFileTouchFileData {
     path: string
 }
-type IFileTouchFileValueField = 'path'
 
 class FileTouchFile extends File {
     data: IFileTouchFileData
@@ -205,7 +195,6 @@ interface IFileGetFilesData {
     name: string,
     body: Base | null
 }
-type IFileGetFilesValueField = 'name'
 
 class FileGetFiles extends File {
     data: IFileGetFilesData
@@ -216,19 +205,17 @@ class FileGetFiles extends File {
             body: null
         }
     }
-    AddActivity(which: null, where: number, control: Base) {
-        super.AddActivity(which, where, control, this.data.body)
+    AddActivity(where: IBlockAreaIndex, control: Base) {
+        this.data.body = super.GetNewActivity(control, where, this.data.body)
+        this.ForceRedering()
     }
-    AddNewActivity(which: string | number | null, activity: Base) {
-        this.data.body = activity
-    }
-    RemoveChild(index: number): void {
+    RemoveChild(index: number) {
         if (this.data.body?.index === index) this.data.body = null
     }
     Search(index: number): Base | undefined {
         return super.Search(index) ?? this.data.body?.Search(index)
     }
-    CheckError(): void {
+    CheckError() {
         super.CheckError()
         this.data.body?.CheckError()
     }
@@ -238,7 +225,6 @@ class FileGetFiles extends File {
 interface IFileArchiveCompressData {
     path: string
 }
-type IFileArchiveCompressValueField = 'path'
 
 class FileArchiveCompress extends File {
     data: IFileArchiveCompressData
@@ -255,7 +241,6 @@ interface IFileArchiveExtractData {
     source: string,
     destination: string
 }
-type IFileArchiveExtractValueField = 'source' | 'destination'
 
 class FileArchiveExtract extends File {
     data: IFileArchiveExtractData
@@ -274,7 +259,6 @@ interface IFileWaitForFileData {
     wait: number,
     throwException: boolean
 }
-type IFileWaitForFileValueField = 'path' | 'wait' | 'throwException'
 
 class FileWaitForFile extends File {
     data: IFileWaitForFileData
@@ -293,7 +277,6 @@ interface IFileCreateShortcutData {
     source: string,
     destination: string
 }
-type IFileCreateShortcutValueField = 'source' | 'destination'
 
 class FileCreateShortcut extends File {
     data: IFileCreateShortcutData
@@ -335,14 +318,4 @@ export {
     type IFileArchiveCompressData, type IFileArchiveExtractData,
     type IFileWaitForFileData, type IFileCreateShortcutData,
     type IFileEmptyRecycleBinData
-}
-export {
-    type IFileWriteFileValueField, type IFileAppendFileValueField,
-    type IFileDeleteFileValueField, type IFileCopyFileValueField,
-    type IFileMoveFileValueField, type IFileFileExistsValueField,
-    type IFileDownloadFileValueField, type IFileReadFileValueField,
-    type IFileOpenFileValueField, type IFileRenameFileValueField,
-    type IFileTouchFileValueField, type IFileGetFilesValueField,
-    type IFileArchiveCompressValueField, type IFileArchiveExtractValueField,
-    type IFileWaitForFileValueField, type IFileCreateShortcutValueField
 }

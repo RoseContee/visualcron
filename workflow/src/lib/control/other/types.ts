@@ -1,4 +1,9 @@
 import { Base } from '../base'
+import {
+    LoopsFlow, ExcelAttachToExcel, ExcelNewExcel,
+    newControl,
+    IControlType
+} from '../index'
 import Data from './data'
 
 class Other extends Base {
@@ -16,7 +21,6 @@ interface IOtherAssignData {
     to: string,
     expression: string
 }
-type IOtherAssignValueField = 'to' | 'expression'
 
 class OtherAssign extends Other {
     data: IOtherAssignData
@@ -42,15 +46,37 @@ class OtherSequence extends Other {
             activities: []
         }
     }
-    AddActivity(which: number, where: null, control: Base) {
+    AddActivity(which: number, control: Base) {
         if (this.data.activities.find((el: Base) => el.index === control.index)) return
-        super.AddActivity(which, where, control)
-    }
-    AddNewActivity(which: string | number | null, activity: Base) {
-        this.data.activities.splice(which, 0, activity)
+        let newActivity = super.GetNewActivity(control)
+        if (newActivity.needFlow) {
+            const newFlow = newControl(LoopsFlow.name as IControlType) as LoopsFlow
+            newActivity.parent = newFlow
+            newFlow.data.activities.push(newActivity)
+            newFlow.parent = this
+            newActivity = newFlow
+        } else if (newActivity.needExcel) {
+            let node = this.parent
+            while (node
+                && !(node instanceof ExcelAttachToExcel)
+                && !(node instanceof ExcelNewExcel)
+            ) {
+                node = node.parent
+            }
+            if (!node) {
+                const newAttach = newControl(ExcelAttachToExcel.name as IControlType) as ExcelAttachToExcel
+                const sequence = newAttach.data.activity as OtherSequence
+                newActivity.parent = sequence
+                sequence.data.activities.push(newActivity)
+                newAttach.parent = this
+                newActivity = newAttach
+            }
+        }
+        this.data.activities.splice(which, 0, newActivity)
         this.data.activities = Array.from(this.data.activities)
+        this.ForceRedering()
     }
-    RemoveChild(index: number): void {
+    RemoveChild(index: number) {
         this.data.activities = this.data.activities.filter((el: Base) => {
             return el.index !== index
         })
@@ -66,7 +92,7 @@ class OtherSequence extends Other {
         }
         return undefined
     }
-    CheckError(): void {
+    CheckError() {
         super.CheckError()
         for (let i = 0; i < this.data.activities.length; i++) {
             this.data.activities[i].CheckError()
@@ -81,7 +107,6 @@ interface IOtherWaitData {
     seconds: number,
     milliseconds: number
 }
-type IOtherWaitValueField = 'hours' | 'minutes' | 'seconds' | 'millisenconds'
 
 class OtherWait extends Other {
     data: IOtherWaitData
@@ -100,7 +125,4 @@ class OtherWait extends Other {
 export { OtherAssign, OtherSequence, OtherWait }
 export {
     type IOtherAssignData, type IOtherSequenceData, type IOtherWaitData
-}
-export {
-    type IOtherAssignValueField, type IOtherWaitValueField
 }

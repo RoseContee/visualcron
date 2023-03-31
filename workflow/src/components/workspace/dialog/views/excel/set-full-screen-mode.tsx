@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, ExcelSetFullScreenMode, IExcelSetFullScreenModeValueField
+    Base, ExcelSetFullScreenMode
 } from '../../../../../lib/control'
 
 interface Props {
@@ -21,19 +21,21 @@ const SetFullScreenMode: FC<Props> = ({ control }: Props): ReactElement => {
         setFullscreen(data.fullscreen)
     }
 
-    const onValueChange = (which: IExcelSetFullScreenModeValueField, value: boolean) => {
-        ctrl.UpdateValue(which, value)
+    const onFullscreenChange = (value: boolean) => {
+        data.fullscreen = value
         resetLayout()
     }
 
     return (
-        <label className="form-check">
-            <span className="form-check-label me-1">Full screen:</span>
-            <input type="checkbox" className="form-check-input"
-                checked={fullscreen}
-                onChange={e => onValueChange('fullscreen', e.target.checked)}
-            />
-        </label>
+        <div>
+            <label className="form-check">
+                <span className="form-check-label me-1">Full screen:</span>
+                <input type="checkbox" className="form-check-input"
+                    checked={fullscreen}
+                    onChange={e => onFullscreenChange(e.target.checked)}
+                />
+            </label>
+        </div>
     )
 }
 export default SetFullScreenMode

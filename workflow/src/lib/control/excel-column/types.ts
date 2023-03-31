@@ -8,105 +8,210 @@ class ExcelColumn extends Base {
             data = Data[type as keyof typeof Data]
         this.icon = data!.icon
         this.title = data!.title
+        this.width = 320
     }
 }
 
 
-interface IExcelColumnSelectColumnData {}
+interface IExcelColumnSelectColumnData {
+    column: string
+}
 
 class ExcelColumnSelectColumn extends ExcelColumn {
     data: IExcelColumnSelectColumnData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            column: ''
+        }
+    }
+    GetError(): string {
+        const error = this.data.column ? ''
+            : `The 'Column' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelColumnSetColumnValueData {}
+interface IExcelColumnSetColumnValueData {
+    column: string,
+    value: string
+}
 
 class ExcelColumnSetColumnValue extends ExcelColumn {
     data: IExcelColumnSetColumnValueData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            column: '',
+            value: ''
+        }
+    }
+    GetError(): string {
+        const error = this.data.column ? ''
+            : `The 'Column' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelColumnClearColumnData {}
+interface IExcelColumnClearColumnData {
+    column: string
+}
 
 class ExcelColumnClearColumn extends ExcelColumn {
     data: IExcelColumnClearColumnData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            column: ''
+        }
+    }
+    GetError(): string {
+        const error = this.data.column ? ''
+            : `The 'Column' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelColumnDeleteColumnData {}
+interface IExcelColumnDeleteColumnData {
+    column: string
+}
 
 class ExcelColumnDeleteColumn extends ExcelColumn {
     data: IExcelColumnDeleteColumnData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            column: ''
+        }
+    }
+    GetError(): string {
+        const error = this.data.column ? ''
+            : `The 'Column' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelColumnInsertColumnData {}
+interface IExcelColumnInsertColumnData {
+    column: string
+}
 
 class ExcelColumnInsertColumn extends ExcelColumn {
     data: IExcelColumnInsertColumnData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            column: ''
+        }
+    }
+    GetError(): string {
+        const error = this.data.column ? ''
+            : `The 'Column' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelColumnCopyColumnData {}
+interface IExcelColumnCopyColumnData {
+    source: string,
+    destination: string
+}
 
 class ExcelColumnCopyColumn extends ExcelColumn {
     data: IExcelColumnCopyColumnData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            source: '',
+            destination: ''
+        }
+    }
+    GetError(): string {
+        const error1 = this.data.source ? ''
+            : `The 'SourceColumn' field must be filled.`
+        const error2 = this.data.source ? ''
+            : `The 'DestinationColumn' field must be filled.`
+        return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelColumnCutColumnData {}
+interface IExcelColumnCutColumnData {
+    source: string,
+    destination: string
+}
 
 class ExcelColumnCutColumn extends ExcelColumn {
     data: IExcelColumnCutColumnData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            source: '',
+            destination: ''
+        }
+    }
+    GetError(): string {
+        const error1 = this.data.source ? ''
+            : `The 'SourceColumn' field must be filled.`
+        const error2 = this.data.source ? ''
+            : `The 'DestinationColumn' field must be filled.`
+        return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelColumnMergeColumnsData {}
+interface IExcelColumnMergeColumnsData {
+    source: string,
+    destination: string
+}
 
 class ExcelColumnMergeColumns extends ExcelColumn {
     data: IExcelColumnMergeColumnsData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            source: '',
+            destination: ''
+        }
+    }
+    GetError(): string {
+        const error1 = this.data.source ? ''
+            : `The 'SourceColumn' field must be filled.`
+        const error2 = this.data.source ? ''
+            : `The 'DestinationColumn' field must be filled.`
+        return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelColumnUnmergeColumnsData {}
+interface IExcelColumnUnmergeColumnsData {
+    column: string
+}
 
 class ExcelColumnUnmergeColumns extends ExcelColumn {
     data: IExcelColumnUnmergeColumnsData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            column: ''
+        }
+    }
+    GetError(): string {
+        const error = this.data.column ? ''
+            : `The 'Column' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 

@@ -1,4 +1,4 @@
-import React, { FC } from 'react'
+import { FC } from 'react'
 import { Base, IControlType } from '../../../../lib/control'
 import { ConditionsIf, ConditionsSwitch } from './conditions'
 import {

@@ -15,7 +15,6 @@ class Clipboard extends Base {
 interface IClipboardSetClipboardData {
     value: string
 }
-type IClipboardSetClipboardValueField = 'value'
 
 class ClipboardSetClipboard extends Clipboard {
     data: IClipboardSetClipboardData
@@ -32,7 +31,6 @@ interface IClipboardGetClipboardData {
     variableType: string,
     variable: string
 }
-type IClipboardGetClipboardValueField = 'variableType' | 'variable'
 
 class ClipboardGetClipboard extends Clipboard {
     data: IClipboardGetClipboardData
@@ -61,7 +59,4 @@ export { ClipboardSetClipboard, ClipboardGetClipboard, ClipboardClearClipboard }
 export {
     type IClipboardSetClipboardData, type IClipboardGetClipboardData,
     type IClipboardClearClipboardData
-}
-export {
-    type IClipboardSetClipboardValueField, type IClipboardGetClipboardValueField
 }

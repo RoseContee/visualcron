@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, VariablesSetVariable, IVariablesSetVariableValueField
+    Base, VariablesSetVariable
 } from '../../../../../lib/control'
 
 interface Props {
@@ -23,8 +23,13 @@ const SetVariable: FC<Props> = ({ control }: Props): ReactElement => {
         setValue(data.value)
     }
 
-    const onValueChange = (which: IVariablesSetVariableValueField, value: string | boolean) => {
-        ctrl.UpdateValue(which, value)
+    const onVariableChange = (value: string) => {
+        data.variable = value
+        resetLayout()
+    }
+
+    const onValueChange = (value: string) => {
+        data.value = value
         resetLayout()
     }
 
@@ -34,14 +39,14 @@ const SetVariable: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text w-20">Variable:</span>
                 <input type="text" className="form-control"
                     value={variable}
-                    onChange={e => onValueChange('variable', e.target.value)}
+                    onChange={e => onVariableChange(e.target.value)}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-20">Value:</span>
                 <input type="text" className="form-control"
                     value={value}
-                    onChange={e => onValueChange('value', e.target.value)}
+                    onChange={e => onValueChange(e.target.value)}
                 />
             </div>
         </>

@@ -1,5 +1,8 @@
 import { Base } from '../base'
-import { FileGetFiles, FolderGetFolders } from '../index'
+import {
+    FileGetFiles, FolderGetFolders,
+    IBlockAreaIndex
+} from '../index'
 import Data from './data'
 
 class Loops extends Base {
@@ -39,8 +42,6 @@ interface ILoopsWhileData {
     type: string,
     body: Base | null
 }
-type ILoopsWhileValueField = 'leftOp' | 'operator' | 'rightOp'
-                            | 'type'
 
 class LoopsWhile extends Loops {
     data: ILoopsWhileData
@@ -54,19 +55,17 @@ class LoopsWhile extends Loops {
             body: null
         }
     }
-    AddActivity(which: null, where: number, control: Base) {
-        super.AddActivity(which, where, control, this.data.body)
+    AddActivity(where: IBlockAreaIndex, control: Base) {
+        this.data.body = super.GetNewActivity(control, where, this.data.body)
+        this.ForceRedering()
     }
-    AddNewActivity(which: string | number | null, activity: Base) {
-        this.data.body = activity
-    }
-    RemoveChild(index: number): void {
+    RemoveChild(index: number) {
         if (this.data.body?.index === index) this.data.body = null
     }
     Search(index: number): Base | undefined {
         return super.Search(index) ?? this.data.body?.Search(index)
     }
-    CheckError(): void {
+    CheckError() {
         super.CheckError()
         this.data.body?.CheckError()
     }
@@ -80,8 +79,6 @@ interface ILoopsDoWhileData {
     rightOp: string,
     type: string
 }
-type ILoopsDoWhileValueField = 'leftOp' | 'operator' | 'rightOp'
-                            | 'type'
 
 class LoopsDoWhile extends Loops {
     data: ILoopsDoWhileData
@@ -95,19 +92,17 @@ class LoopsDoWhile extends Loops {
             type: 'String'
         }
     }
-    AddActivity(which: null, where: number, control: Base) {
-        super.AddActivity(which, where, control, this.data.body)
+    AddActivity(where: IBlockAreaIndex, control: Base) {
+        this.data.body = super.GetNewActivity(control, where, this.data.body)
+        this.ForceRedering()
     }
-    AddNewActivity(which: string | number | null, activity: Base) {
-        this.data.body = activity
-    }
-    RemoveChild(index: number): void {
+    RemoveChild(index: number) {
         if (this.data.body?.index === index) this.data.body = null
     }
     Search(index: number): Base | undefined {
         return super.Search(index) ?? this.data.body?.Search(index)
     }
-    CheckError(): void {
+    CheckError() {
         super.CheckError()
         this.data.body?.CheckError()
     }
@@ -120,7 +115,6 @@ interface ILoopsForData {
     step: number,
     body: Base | null
 }
-type ILoopsForValueField = 'x' | 'y' | 'step'
 
 class LoopsFor extends Loops {
     data: ILoopsForData
@@ -133,19 +127,17 @@ class LoopsFor extends Loops {
             body: null
         }
     }
-    AddActivity(which: null, where: number, control: Base) {
-        super.AddActivity(which, where, control, this.data.body)
+    AddActivity(where: IBlockAreaIndex, control: Base) {
+        this.data.body = super.GetNewActivity(control, where, this.data.body)
+        this.ForceRedering()
     }
-    AddNewActivity(which: string | number | null, activity: Base) {
-        this.data.body = activity
-    }
-    RemoveChild(index: number): void {
+    RemoveChild(index: number) {
         if (this.data.body?.index === index) this.data.body = null
     }
     Search(index: number): Base | undefined {
         return super.Search(index) ?? this.data.body?.Search(index)
     }
-    CheckError(): void {
+    CheckError() {
         super.CheckError()
         this.data.body?.CheckError()
     }
@@ -161,9 +153,6 @@ interface ILoopsForEachData {
     startRow: number,
     body: Base | null
 }
-type ILoopsForEachValueField = 'x' | 'column' | 'fieldSeparator'
-                            | 'textQualifier' | 'lineBreak'
-                            | 'startRow'
 
 class LoopsForEach extends Loops {
     data: ILoopsForEachData
@@ -179,19 +168,17 @@ class LoopsForEach extends Loops {
             body: null
         }
     }
-    AddActivity(which: null, where: number, control: Base) {
-        super.AddActivity(which, where, control, this.data.body)
+    AddActivity(where: IBlockAreaIndex, control: Base) {
+        this.data.body = super.GetNewActivity(control, where, this.data.body)
+        this.ForceRedering()
     }
-    AddNewActivity(which: string | number | null, activity: Base) {
-        this.data.body = activity
-    }
-    RemoveChild(index: number): void {
+    RemoveChild(index: number) {
         if (this.data.body?.index === index) this.data.body = null
     }
     Search(index: number): Base | undefined {
         return super.Search(index) ?? this.data.body?.Search(index)
     }
-    CheckError(): void {
+    CheckError() {
         super.CheckError()
         this.data.body?.CheckError()
     }
@@ -210,15 +197,14 @@ class LoopsFlow extends Loops {
             activities: []
         }
     }
-    AddActivity(which: number, where: null, control: Base) {
+    AddActivity(which: number, control: Base) {
         if (this.data.activities.find((el: Base) => el.index === control.index)) return
-        super.AddActivity(which, where, control)
-    }
-    AddNewActivity(which: string | number | null, activity: Base) {
-        this.data.activities.splice(which, 0, activity)
+        const newActivity = super.GetNewActivity(control)
+        this.data.activities.splice(which, 0, newActivity)
         this.data.activities = Array.from(this.data.activities)
+        this.ForceRedering()
     }
-    RemoveChild(index: number): void {
+    RemoveChild(index: number) {
         this.data.activities = this.data.activities.filter((el: Base) => {
             return el.index !== index
         })
@@ -234,7 +220,7 @@ class LoopsFlow extends Loops {
         }
         return undefined
     }
-    CheckError(): void {
+    CheckError() {
         super.CheckError()
         for (let i = 0; i < this.data.activities.length; i++) {
             this.data.activities[i].CheckError()
@@ -249,6 +235,7 @@ class LoopsLabel extends Loops {
     data: ILoopsLabelData
     constructor(index: number) {
         super(index)
+        this.needFlow = true
         this.data = null
     }
     GetError(): string {
@@ -260,12 +247,12 @@ class LoopsLabel extends Loops {
 interface ILoopsGoToData {
     label: string | null
 }
-type ILoopsGoToValueField = 'label'
 
 class LoopsGoTo extends Loops {
     data: ILoopsGoToData
     constructor(index: number) {
         super(index)
+        this.needFlow = true
         this.data = {
             label: null
         }
@@ -312,9 +299,4 @@ export {
     type ILoopsWhileData, type ILoopsDoWhileData, type ILoopsForData,
     type ILoopsForEachData, type ILoopsFlowData, type ILoopsLabelData,
     type ILoopsGoToData, type ILoopsEndLoopData, type ILoopsContinueLoopData
-}
-export {
-    type ILoopsWhileValueField, type ILoopsDoWhileValueField,
-    type ILoopsForValueField, type ILoopsForEachValueField,
-    type ILoopsGoToValueField
 }

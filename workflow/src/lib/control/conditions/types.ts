@@ -1,4 +1,5 @@
 import { Base } from '../base'
+import { IBlockAreaIndex } from '../index'
 import Data from './data'
 
 class Conditions extends Base {
@@ -20,7 +21,6 @@ interface IConditionsIfData {
     then: Base | null
     else: Base | null
 }
-type IConditionsIfValueField = 'leftOp' | 'operator' | 'rightOp' | 'type'
 type IConditionsIfBodyField = 'then' | 'else'
 
 class ConditionsIf extends Conditions {
@@ -36,13 +36,11 @@ class ConditionsIf extends Conditions {
             else: null
         }
     }
-    AddActivity(which: IConditionsIfBodyField, where: number, control: Base) {
-        super.AddActivity(which, where, control, this.data[which])
+    AddActivity(which: IConditionsIfBodyField, where: IBlockAreaIndex, control: Base) {
+        this.data[which] = super.GetNewActivity(control, where, this.data[which])
+        this.ForceRedering()
     }
-    AddNewActivity(which: IConditionsIfBodyField, activity: Base) {
-        this.data[which] = activity
-    }
-    RemoveChild(index: number): void {
+    RemoveChild(index: number) {
         if (this.data.then?.index === index) this.data.then = null
         else if (this.data.else?.index === index) this.data.else = null
     }
@@ -50,7 +48,7 @@ class ConditionsIf extends Conditions {
         return super.Search(index) ?? this.data.then?.Search(index)
             ?? this.data.else?.Search(index)
     }
-    CheckError(): void {
+    CheckError() {
         super.CheckError()
         this.data.then?.CheckError()
         this.data.else?.CheckError()
@@ -66,7 +64,6 @@ interface IConditionsSwitchData {
     default: Base | null
     cases: Array<IConditionsSwitchCaseItem>
 }
-type IConditionsSwitchValueField = 'expression'
 
 class ConditionsSwitch extends Conditions {
     data: IConditionsSwitchData
@@ -86,27 +83,26 @@ class ConditionsSwitch extends Conditions {
     UpdateCaseValue(index: number, value: string) {
         this.data.cases[index].value = value
     }
-    AddActivity(which: number, where: number, control: Base) {
+    AddActivity(which: number, where: IBlockAreaIndex, control: Base) {
         const activity = !which ? this.data.default
-                    : this.data.cases[which - 1].activity
-        super.AddActivity(which, where, control, activity)
-    }
-    AddNewActivity(which: string | number | null, activity: Base) {
-        if (!which) this.data.default = activity
+                    : this.data.cases[which - 1]?.activity
+        const newActivity = super.GetNewActivity(control, where, activity)
+        if (!which) this.data.default = newActivity
         else {
-            this.data.cases = this.data.cases.map((el: {value: string, activity: Base | null}, index: number) => {
-                if (index === which as number - 1) el.activity = activity
+            this.data.cases = this.data.cases.map((el: IConditionsSwitchCaseItem, index: number) => {
+                if (index === which - 1) el.activity = newActivity
                 return el
             })
         }
+        this.ForceRedering()
     }
-    RemoveChild(index: number): void {
+    RemoveChild(index: number) {
         if (this.data.default?.index === index) this.data.default = null
         else this.RemoveChildFromCases(index)
     }
-    RemoveChildFromCases(index: number): void {
-        this.data.cases = this.data.cases.map((el: {value: string, activity: Base | null}) => {
-            el.activity && el.activity.index === index && (el.activity = null)
+    RemoveChildFromCases(index: number) {
+        this.data.cases = this.data.cases.map((el: IConditionsSwitchCaseItem) => {
+            if (el.activity?.index === index) el.activity = null
             return el
         })
     }
@@ -114,14 +110,14 @@ class ConditionsSwitch extends Conditions {
         return super.Search(index) ?? this.data.default?.Search(index)
             ?? this.SearchFromCases(index)
     }
-    SearchFromCases(index: number) {
-        let control
+    SearchFromCases(index: number): Base | undefined {
+        let control: Base | undefined
         for (let i = 0; i < this.data.cases.length; i++) {
             if ((control = this.data.cases[i].activity?.Search(index))) return control
         }
         return undefined
     }
-    CheckError(): void {
+    CheckError() {
         super.CheckError()
         this.data.default?.CheckError()
         for (let i = 0; i < this.data.cases.length; i++) {
@@ -136,9 +132,5 @@ export {
     type IConditionsIfData, type IConditionsSwitchData
 }
 export {
-    type IConditionsSwitchCaseItem
-}
-export {
-    type IConditionsIfValueField, type IConditionsIfBodyField,
-    type IConditionsSwitchValueField
+    type IConditionsIfBodyField
 }

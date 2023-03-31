@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, FileRenameFile, IFileRenameFileValueField
+    Base, FileRenameFile
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
@@ -25,8 +25,13 @@ const RenameFile: FC<Props> = ({ control }: Props): ReactElement => {
         setNewName(data.newName)
     }
 
-    const onValueChange = (which: IFileRenameFileValueField, value: string) => {
-        ctrl.UpdateValue(which, value)
+    const onPathChange = (value: string) => {
+        data.path = value
+        resetLayout()
+    }
+
+    const onNewNameChange = (value: string) => {
+        data.newName = value
         resetLayout()
     }
 
@@ -36,7 +41,7 @@ const RenameFile: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text w-20">File path:</span>
                 <input className="form-control"
                     value={path}
-                    onChange={e => onValueChange('path', e.target.value)}
+                    onChange={e => onPathChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -46,7 +51,7 @@ const RenameFile: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text w-20">New name:</span>
                 <input className="form-control"
                     value={newName}
-                    onChange={e => onValueChange('newName', e.target.value)}
+                    onChange={e => onNewNameChange(e.target.value)}
                 />
             </div>
         </>

@@ -16,6 +16,3 @@ export {
     type IExcelCellMergeCellsData, type IExcelCellUnmergeCellsData,
     type IExcelCellPasteToCellData
 } from './types'
-export {
-    type IExcelCellActivateCellValueField
-} from './types'

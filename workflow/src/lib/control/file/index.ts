@@ -17,13 +17,3 @@ export {
     type IFileWaitForFileData, type IFileCreateShortcutData,
     type IFileEmptyRecycleBinData
 } from './types'
-export {
-    type IFileWriteFileValueField, type IFileAppendFileValueField,
-    type IFileDeleteFileValueField, type IFileCopyFileValueField,
-    type IFileMoveFileValueField, type IFileFileExistsValueField,
-    type IFileDownloadFileValueField, type IFileReadFileValueField,
-    type IFileOpenFileValueField, type IFileRenameFileValueField,
-    type IFileTouchFileValueField, type IFileGetFilesValueField,
-    type IFileArchiveCompressValueField, type IFileArchiveExtractValueField,
-    type IFileWaitForFileValueField, type IFileCreateShortcutValueField
-} from './types'

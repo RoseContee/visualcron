@@ -59,7 +59,6 @@ interface IMouseMouseKeyData {
     key: string,
     status: string
 }
-type IMouseMouseKeyValueField = 'key' | 'status'
 
 class MouseMouseKey extends Mouse {
     data: IMouseMouseKeyData
@@ -82,7 +81,4 @@ export {
 export {
     type IMouseClickData, type IMouseDoubleClickData, type IMouseMouseMoveData,
     type IMouseMouseKeyData
-}
-export {
-    type IMouseMouseKeyValueField
 }

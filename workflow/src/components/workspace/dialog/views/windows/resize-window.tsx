@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, WindowsResizeWindow, IWindowsResizeWindowValueField
+    Base, WindowsResizeWindow
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
@@ -25,8 +25,13 @@ const ResizeWindow: FC<Props> = ({ control }: Props): ReactElement => {
         setHeight(data.height)
     }
 
-    const onValueChange = (which: IWindowsResizeWindowValueField, name: string) => {
-        ctrl.UpdateValue(which, name)
+    const onWidthChange = (value: number) => {
+        data.width = value
+        resetLayout()
+    }
+
+    const onHeightChange = (value: number) => {
+        data.height = value
         resetLayout()
     }
 
@@ -37,9 +42,9 @@ const ResizeWindow: FC<Props> = ({ control }: Props): ReactElement => {
             </div>
             <div className="input-group mb-1">
                 <span className="input-group-text w-15">Width:</span>
-                <input type="text" className="form-control"
+                <input type="number" className="form-control"
                     value={width}
-                    onChange={e => onValueChange('width', e.target.value)}
+                    onChange={e => onWidthChange(+e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -47,9 +52,9 @@ const ResizeWindow: FC<Props> = ({ control }: Props): ReactElement => {
             </div>
             <div className="input-group">
                 <span className="input-group-text w-15">Height:</span>
-                <input type="text" className="form-control"
+                <input type="number" className="form-control"
                     value={height}
-                    onChange={e => onValueChange('height', e.target.value)}
+                    onChange={e => onHeightChange(+e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

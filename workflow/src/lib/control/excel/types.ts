@@ -22,26 +22,25 @@ class ExcelNewExcel extends Excel {
     data: IExcelNewExcelData
     constructor(index: number) {
         super(index)
+
         const activity = newControl(OtherSequence.name as IControlType)
         activity.title = 'Do'
-        activity.parent = this as Base
+        activity.parent = this
         this.data = {
             activity: activity
         }
     }
-    AddActivity(which: null, where: null, control: Base) {
-        super.AddActivity(which, where, control)
+    AddActivity(control: Base) {
+        this.data.activity = super.GetNewActivity(control)
+        this.ForceRedering()
     }
-    AddNewActivity(which: string | number | null, activity: Base) {
-        this.data.activity = activity
-    }
-    RemoveChild(index: number): void {
+    RemoveChild(index: number) {
         if (this.data.activity?.index === index) this.data.activity = null
     }
     Search(index: number): Base | undefined {
         return super.Search(index) ?? this.data.activity?.Search(index)
     }
-    CheckError(): void {
+    CheckError() {
         super.CheckError()
         this.data.activity?.CheckError()
     }
@@ -56,6 +55,7 @@ class ExcelAttachToExcel extends Excel {
     data: IExcelAttachToExcelData
     constructor(index: number) {
         super(index)
+
         const activity = newControl(OtherSequence.name as IControlType)
         activity.title = 'Do'
         activity.parent = this
@@ -63,19 +63,17 @@ class ExcelAttachToExcel extends Excel {
             activity: activity
         }
     }
-    AddActivity(which: null, where: null, control: Base) {
-        super.AddActivity(which, where, control)
+    AddActivity(control: Base) {
+        this.data.activity = super.GetNewActivity(control)
+        this.ForceRedering()
     }
-    AddNewActivity(which: string | number | null, activity: Base) {
-        this.data.activity = activity
-    }
-    RemoveChild(index: number): void {
+    RemoveChild(index: number) {
         if (this.data.activity?.index === index) this.data.activity = null
     }
     Search(index: number): Base | undefined {
         return super.Search(index) ?? this.data.activity?.Search(index)
     }
-    CheckError(): void {
+    CheckError() {
         super.CheckError()
         this.data.activity?.CheckError()
     }
@@ -89,6 +87,7 @@ class ExcelQuitExcel extends Excel {
     constructor(index: number) {
         super(index)
         this.width = undefined
+        this.needExcel = true
         this.data = null
     }
     GetError(): string {
@@ -100,12 +99,12 @@ class ExcelQuitExcel extends Excel {
 interface IExcelSetExcelVisibilityData {
     visible: boolean
 }
-type IExcelSetExcelVisibilityValueField = 'visible'
 
 class ExcelSetExcelVisibility extends Excel {
     data: IExcelSetExcelVisibilityData
     constructor(index: number) {
         super(index)
+        this.needExcel = true
         this.data = {
             visible: false
         }
@@ -119,12 +118,12 @@ class ExcelSetExcelVisibility extends Excel {
 interface IExcelSetExcelInteractivityData {
     interactive: boolean
 }
-type IExcelSetExcelInteractivityValueField = 'interactive'
 
 class ExcelSetExcelInteractivity extends Excel {
     data: IExcelSetExcelInteractivityData
     constructor(index: number) {
         super(index)
+        this.needExcel = true
         this.data = {
             interactive: false
         }
@@ -138,12 +137,12 @@ class ExcelSetExcelInteractivity extends Excel {
 interface IExcelSetDisplayAlertsData {
     displayAlerts: boolean
 }
-type IExcelSetDisplayAlertsValueField = 'displayAlerts'
 
 class ExcelSetDisplayAlerts extends Excel {
     data: IExcelSetDisplayAlertsData
     constructor(index: number) {
         super(index)
+        this.needExcel = true
         this.data = {
             displayAlerts: false
         }
@@ -157,12 +156,12 @@ class ExcelSetDisplayAlerts extends Excel {
 interface IExcelSetFullScreenModeData {
     fullscreen: boolean
 }
-type IExcelSetFullScreenModeValueField = 'fullscreen'
 
 class ExcelSetFullScreenMode extends Excel {
     data: IExcelSetFullScreenModeData
     constructor(index: number) {
         super(index)
+        this.needExcel = true
         this.data = {
             fullscreen: false
         }
@@ -183,8 +182,4 @@ export {
     type IExcelQuitExcelData, type IExcelSetExcelVisibilityData,
     type IExcelSetExcelInteractivityData, type IExcelSetDisplayAlertsData,
     type IExcelSetFullScreenModeData
-}
-export {
-    type IExcelSetExcelVisibilityValueField, type IExcelSetExcelInteractivityValueField,
-    type IExcelSetDisplayAlertsValueField, type IExcelSetFullScreenModeValueField
 }

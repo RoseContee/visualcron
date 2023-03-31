@@ -13,11 +13,3 @@ export {
     type IFolderTouchFolderData, type IFolderGetFoldersData,
     type IFolderWaitForFolderData
 } from './types'
-export {
-    type IFolderCopyFolderValueField, type IFolderCreateFolderValueField,
-    type IFolderDeleteFolderValueField, type IFolderEmptyFolderValueField,
-    type IFolderFolderExistsValueField, type IFolderMoveFolderValueField,
-    type IFolderOpenFolderValueField, type IFolderRenameFolderValueField,
-    type IFolderTouchFolderValueField, type IFolderGetFoldersValueField,
-    type IFolderWaitForFolderValueField
-} from './types'

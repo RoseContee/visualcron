@@ -1,4 +1,3 @@
-import { forceRendering } from '../../../store'
 import { Base } from '../base'
 import Data from './data'
 
@@ -17,36 +16,41 @@ class ExcelCell extends Base {
 interface IExcelCellActivateCellData {
     address: string
 }
-type IExcelCellActivateCellValueField = 'address'
 
 class ExcelCellActivateCell extends ExcelCell {
     data: IExcelCellActivateCellData
     constructor(index: number) {
         super(index)
+        this.needExcel = true
         this.data = {
             address: ''
         }
     }
-    UpdateValue(which: string, value: string): void {
-        super.UpdateValue(which, value)
-        this.CheckError()
-        forceRendering()
-    }
     GetError(): string {
-        let error = this.data.address ? ''
+        const error = this.data.address ? ''
             : `The 'Address' field must be filled.`
-        return `${error}\n${this.GetExcelActionsError()}`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelCellSelectAddressData {}
+interface IExcelCellSelectAddressData {
+    address: string
+}
 
 class ExcelCellSelectAddress extends ExcelCell {
     data: IExcelCellSelectAddressData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            address: ''
+        }
+    }
+    GetError(): string {
+        const error = this.data.address ? ''
+            : `The 'Address' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
@@ -57,117 +61,242 @@ class ExcelCellSelectAllCells extends ExcelCell {
     data: IExcelCellSelectAllCellsData
     constructor(index: number) {
         super(index)
+        this.width = undefined
+        this.needExcel = true
         this.data = {}
+    }
+    GetError(): string {
+        return this.GetExcelActionsError()
     }
 }
 
 
-interface IExcelCellSetCellValueData {}
+interface IExcelCellSetCellValueData {
+    address: string,
+    value: string
+}
 
 class ExcelCellSetCellValue extends ExcelCell {
     data: IExcelCellSetCellValueData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            address: '',
+            value: ''
+        }
+    }
+    GetError(): string {
+        const error = this.data.address ? ''
+            : `The 'Address' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelCellGetCellValueData {}
+interface IExcelCellGetCellValueData {
+    address: string,
+    variableType: string,
+    variable: string
+}
 
 class ExcelCellGetCellValue extends ExcelCell {
     data: IExcelCellGetCellValueData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            address: '',
+            variableType: 'User',
+            variable: ''
+        }
+    }
+    GetError(): string {
+        const error1 = this.data.address ? ''
+            : `The 'Address' field must be filled.`
+        const error2 = this.data.variable ? ''
+            : `The 'VariableName' field must be filled.`
+        return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelCellClearCellData {}
+interface IExcelCellClearCellData {
+    address: string
+}
 
 class ExcelCellClearCell extends ExcelCell {
     data: IExcelCellClearCellData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            address: ''
+        }
+    }
+    GetError(): string {
+        const error = this.data.address ? ''
+            : `The 'Address' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelCellDeleteCellData {}
+interface IExcelCellDeleteCellData {
+    address: string
+}
 
 class ExcelCellDeleteCell extends ExcelCell {
     data: IExcelCellDeleteCellData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            address: ''
+        }
+    }
+    GetError(): string {
+        const error = this.data.address ? ''
+            : `The 'Address' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelCellInsertCellData {}
+interface IExcelCellInsertCellData {
+    address: string
+}
 
 class ExcelCellInsertCell extends ExcelCell {
     data: IExcelCellInsertCellData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            address: ''
+        }
+    }
+    GetError(): string {
+        const error = this.data.address ? ''
+            : `The 'Address' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelCellCopyCellData {}
+interface IExcelCellCopyCellData {
+    source: string,
+    destination: string
+}
 
 class ExcelCellCopyCell extends ExcelCell {
     data: IExcelCellCopyCellData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            source: '',
+            destination: ''
+        }
+    }
+    GetError(): string {
+        const error1 = this.data.source ? ''
+            : `The 'SourceAddress' field must be filled.`
+        const error2 = this.data.destination ? ''
+            : `The 'DestinationAddress' field must be filled.`
+        return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelCellCutCellData {}
+interface IExcelCellCutCellData {
+    source: string,
+    destination: string
+}
 
 class ExcelCellCutCell extends ExcelCell {
     data: IExcelCellCutCellData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            source: '',
+            destination: ''
+        }
+    }
+    GetError(): string {
+        const error1 = this.data.source ? ''
+            : `The 'SourceAddress' field must be filled.`
+        const error2 = this.data.destination ? ''
+            : `The 'DestinationAddress' field must be filled.`
+        return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelCellMergeCellsData {}
+interface IExcelCellMergeCellsData {
+    source: string,
+    destination: string
+}
 
 class ExcelCellMergeCells extends ExcelCell {
     data: IExcelCellMergeCellsData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            source: '',
+            destination: ''
+        }
+    }
+    GetError(): string {
+        const error1 = this.data.source ? ''
+            : `The 'SourceAddress' field must be filled.`
+        const error2 = this.data.destination ? ''
+            : `The 'DestinationAddress' field must be filled.`
+        return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelCellUnmergeCellsData {}
+interface IExcelCellUnmergeCellsData {
+    source: string
+}
 
 class ExcelCellUnmergeCells extends ExcelCell {
     data: IExcelCellUnmergeCellsData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            source: ''
+        }
+    }
+    GetError(): string {
+        const error = this.data.source ? ''
+            : `The 'Address' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelCellPasteToCellData {}
+interface IExcelCellPasteToCellData {
+    address: string
+}
 
 class ExcelCellPasteToCell extends ExcelCell {
     data: IExcelCellPasteToCellData
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.needExcel = true
+        this.data = {
+            address: ''
+        }
+    }
+    GetError(): string {
+        const error = this.data.address ? ''
+            : `The 'Address' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
@@ -188,7 +317,4 @@ export {
     type IExcelCellCopyCellData, type IExcelCellCutCellData,
     type IExcelCellMergeCellsData, type IExcelCellUnmergeCellsData,
     type IExcelCellPasteToCellData
-}
-export {
-    type IExcelCellActivateCellValueField
 }

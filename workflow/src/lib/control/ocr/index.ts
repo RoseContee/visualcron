@@ -7,7 +7,3 @@ export {
     type IOCRSearchTextAndClickData, type IOCRSearchTextAndHoverData,
     type IOCRRecognizeAndGetTextData, type IOCRWaitForTextData
 } from './types'
-export {
-    type IOCRSearchTextAndClickValueField, type IOCRSearchTextAndHoverValueField,
-    type IOCRRecognizeAndGetTextValueField, type IOCRWaitForTextValueField
-} from './types'

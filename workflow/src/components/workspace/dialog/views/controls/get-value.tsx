@@ -1,7 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import {
-    Base, ControlsGetValue, IControlsGetValueValueField
+    Base, ControlsGetValue
 } from '../../../../../lib/control'
 import { VARIABLE_TYPE } from '../../../../../lib/constants'
 
@@ -25,8 +25,13 @@ const GetValue: FC<Props> = ({ control }: Props): ReactElement => {
         setVariable(data.variable)
     }
 
-    const onValueChange = (which: IControlsGetValueValueField, value: string) => {
-        ctrl.UpdateValue(which, value)
+    const onVariableTypeChange = (value: string) => {
+        data.variableType = value
+        resetLayout()
+    }
+
+    const onVariableChange = (value: string) => {
+        data.variable = value
         resetLayout()
     }
 
@@ -40,7 +45,7 @@ const GetValue: FC<Props> = ({ control }: Props): ReactElement => {
                 <Select className="form-control border-0 p-0"
                     options={VARIABLE_TYPE}
                     value={variableType}
-                    onChange={(value: string) => onValueChange('variableType', value)}
+                    onChange={onVariableTypeChange}
                 />
             </div>
             <div className="input-group">
@@ -48,7 +53,7 @@ const GetValue: FC<Props> = ({ control }: Props): ReactElement => {
                 <Select className="form-control border-0 p-0"
                     options={[]}
                     value={variable}
-                    onChange={(value: string) => onValueChange('variable', value)}
+                    onChange={onVariableChange}
                 />
             </div>
         </>

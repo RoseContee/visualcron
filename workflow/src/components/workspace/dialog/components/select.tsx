@@ -4,7 +4,7 @@ import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 
 type SelectOption = {text: string, value: string} | string
 interface Props {
-    className?: string, autoFocus?: boolean, value?: string, options: Array<SelectOption>,
+    className?: string, autoFocus?: boolean, value?: string | null, options: Array<SelectOption>,
     onChange?: Function, onBlur?: Function
 }
 
@@ -66,7 +66,7 @@ const Select: FC<Props> = (
     const onClickValue = (index: number) => {
         if (onChange) {
             const option = options[index]
-            onChange(typeof option === 'string' ? option : option.value)
+            onChange(!option || typeof option === 'string' ? option : option.value)
         }
         setSelectedIndex(index)
         setActive(false)

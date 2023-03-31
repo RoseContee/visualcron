@@ -1,4 +1,3 @@
-import { forceRendering } from '../../../store'
 import { Base } from '../base'
 import Data from './data'
 
@@ -17,7 +16,6 @@ interface IProcessesStartProcessData {
     filename: string,
     argument: string
 }
-type IProcessesStartProcessValueField = 'filename' | 'argument'
 
 class ProcessesStartProcess extends Processes {
     data: IProcessesStartProcessData
@@ -27,11 +25,6 @@ class ProcessesStartProcess extends Processes {
             filename: '',
             argument: ''
         }
-    }
-    UpdateValue(which: string, value: string): void {
-        super.UpdateValue(which, value)
-        this.CheckError()
-        forceRendering()
     }
     GetError(): string {
         return this.data.filename ? ''
@@ -43,7 +36,6 @@ class ProcessesStartProcess extends Processes {
 interface IProcessesCloseProcessData {
     processName: string
 }
-type IProcessesCloseProcessValueField = 'processName'
 
 class ProcessesCloseProcess extends Processes {
     data: IProcessesCloseProcessData
@@ -63,7 +55,4 @@ class ProcessesCloseProcess extends Processes {
 export { ProcessesStartProcess, ProcessesCloseProcess }
 export {
     type IProcessesStartProcessData, type IProcessesCloseProcessData
-}
-export {
-    type IProcessesStartProcessValueField, type IProcessesCloseProcessValueField
 }

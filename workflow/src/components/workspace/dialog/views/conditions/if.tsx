@@ -2,7 +2,8 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import BlockArea from '../../components/block-area'
 import {
-    Base, ConditionsIf, IConditionsIfValueField, IConditionsIfBodyField
+    Base, ConditionsIf, IConditionsIfBodyField,
+    IBlockAreaIndex
 } from '../../../../../lib/control'
 import { OPERATORS, TYPES } from '../../../../../lib/constants'
 
@@ -38,12 +39,27 @@ const If: FC<Props> = ({ control }: Props): ReactElement => {
         setHasChild(data.then || data.else)
     }
 
-    const onValueChange = (which: IConditionsIfValueField, value: string) => {
-        ctrl.UpdateValue(which, value)
+    const onLeftOpChange = (value: string) => {
+        data.leftOp = value
         resetLayout()
     }
 
-    const onAddActivity = (which: IConditionsIfBodyField, where: number, activity: Base) => {
+    const onOperatorChange = (value: string) => {
+        data.operator = value
+        resetLayout()
+    }
+
+    const onRightOpChange = (value: string) => {
+        data.rightOp = value
+        resetLayout()
+    }
+
+    const onTypeChange = (value: string) => {
+        data.type = value
+        resetLayout()
+    }
+
+    const onAddActivity = (which: IConditionsIfBodyField, where: IBlockAreaIndex, activity: Base) => {
         ctrl.AddActivity(which, where, activity)
     }
 
@@ -53,7 +69,7 @@ const If: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text w-35">Left operand:</span>
                 <input type="text" className="form-control"
                     value={leftOp}
-                    onChange={e => onValueChange('leftOp', e.target.value)}
+                    onChange={e => onLeftOpChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -64,7 +80,7 @@ const If: FC<Props> = ({ control }: Props): ReactElement => {
                 <Select className="form-control border-0 p-0"
                     options={OPERATORS}
                     value={operator}
-                    onChange={(value: string) => onValueChange('operator', value)}
+                    onChange={onOperatorChange}
                 />
                 <div className="input-group-text form-button ms-1 invisible" />
             </div>
@@ -72,7 +88,7 @@ const If: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text w-35">Right operand:</span>
                 <input type="text" className="form-control"
                     value={rightOp}
-                    onChange={e => onValueChange('rightOp', e.target.value)}
+                    onChange={e => onRightOpChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -83,7 +99,7 @@ const If: FC<Props> = ({ control }: Props): ReactElement => {
                 <Select className="form-control border-0 p-0"
                     options={TYPES}
                     value={type}
-                    onChange={(value: string) => onValueChange('type', value)}
+                    onChange={onTypeChange}
                 />
                 <div className="input-group-text form-button ms-1 invisible" />
             </div>
@@ -92,14 +108,18 @@ const If: FC<Props> = ({ control }: Props): ReactElement => {
                     <p className="text-center m-0">Then:</p>
                     <BlockArea control={ctrl}
                         activity={thenActivity}
-                        onAdd={(where: number, activity: Base) => onAddActivity('then', where, activity)}
+                        onAdd={(where: 0 | 1, activity: Base) => {
+                            onAddActivity('then', where, activity)
+                        }}
                     />
                 </div>
                 <div className={hasChild ? '' : 'col'}>
                     <p className="text-center m-0">Else:</p>
                     <BlockArea control={ctrl}
                         activity={elseActivity}
-                        onAdd={(where: number, activity: Base) => onAddActivity('else', where, activity)}
+                        onAdd={(where: 0 | 1, activity: Base) => {
+                            onAddActivity('else', where, activity)
+                        }}
                     />
                 </div>
             </div>

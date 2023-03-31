@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, OCRRecognizeAndGetText, IOCRRecognizeAndGetTextValueField
+    Base, OCRRecognizeAndGetText
 } from '../../../../../lib/control'
 
 interface Props {
@@ -25,8 +25,18 @@ const RecognizeAndGetText: FC<Props> = ({ control }: Props): ReactElement => {
         setCaseSensitive(data.caseSensitive)
     }
 
-    const onValueChange = (which: IOCRRecognizeAndGetTextValueField, value: string | boolean) => {
-        ctrl.UpdateValue(which, value)
+    const onTextChange = (value: string) => {
+        data.text = value
+        resetLayout()
+    }
+
+    const onLanguageChange = (value: string) => {
+        data.language = value
+        resetLayout()
+    }
+
+    const onCaseSensitiveChange = (value: boolean) => {
+        data.caseSensitive = value
         resetLayout()
     }
 
@@ -39,20 +49,20 @@ const RecognizeAndGetText: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text w-30">Search text:</span>
                 <input type="text" className="form-control"
                     value={text}
-                    onChange={e => onValueChange('text', e.target.value)}
+                    onChange={e => onTextChange(e.target.value)}
                 />
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-30">OCR language:</span>
                 <input type="text" className="form-control"
                     value={language}
-                    onChange={e => onValueChange('language', e.target.value)}
+                    onChange={e => onLanguageChange(e.target.value)}
                 />
             </div>
             <label className="form-check">
                 <input type="checkbox" className="form-check-input"
                     checked={caseSensitive}
-                    onChange={e => onValueChange('caseSensitive', e.target.checked)}
+                    onChange={e => onCaseSensitiveChange(e.target.checked)}
                 />
                 <span className="form-check-label ms-1">Is Case Sensitive</span>
             </label>

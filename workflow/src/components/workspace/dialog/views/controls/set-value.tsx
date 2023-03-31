@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, ControlsSetValue, IControlsSetValueValueField
+    Base, ControlsSetValue
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
@@ -23,8 +23,8 @@ const SetValue: FC<Props> = ({ control }: Props): ReactElement => {
         setValue(data.value)
     }
 
-    const onValueChange = (which: IControlsSetValueValueField, value: string) => {
-        ctrl.UpdateValue(which, value)
+    const onValueChange = (value: string) => {
+        data.value = value
         resetLayout()
     }
 
@@ -37,7 +37,7 @@ const SetValue: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text me-1">Value:</span>
                 <input type="text" className="form-control"
                     value={value}
-                    onChange={e => onValueChange('value', e.target.value)}
+                    onChange={e => onValueChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

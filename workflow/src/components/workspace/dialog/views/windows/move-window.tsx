@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, WindowsMoveWindow, IWindowsMoveWindowValueField
+    Base, WindowsMoveWindow
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
@@ -25,8 +25,13 @@ const MoveWindow: FC<Props> = ({ control }: Props): ReactElement => {
         setY(data.y)
     }
 
-    const onValueChange = (which: IWindowsMoveWindowValueField, name: string) => {
-        ctrl.UpdateValue(which, name)
+    const onXChange = (value: number) => {
+        data.x = value
+        resetLayout()
+    }
+
+    const onYChange = (value: number) => {
+        data.y = value
         resetLayout()
     }
 
@@ -37,9 +42,9 @@ const MoveWindow: FC<Props> = ({ control }: Props): ReactElement => {
             </div>
             <div className="input-group mb-1">
                 <span className="input-group-text w-5">X:</span>
-                <input type="text" className="form-control"
+                <input type="number" className="form-control"
                     value={x}
-                    onChange={e => onValueChange('x', e.target.value)}
+                    onChange={e => onXChange(+e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -47,9 +52,9 @@ const MoveWindow: FC<Props> = ({ control }: Props): ReactElement => {
             </div>
             <div className="input-group">
                 <span className="input-group-text w-5">Y:</span>
-                <input type="text" className="form-control"
+                <input type="number" className="form-control"
                     value={y}
-                    onChange={e => onValueChange('y', e.target.value)}
+                    onChange={e => onYChange(+e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

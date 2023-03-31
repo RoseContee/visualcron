@@ -18,7 +18,7 @@ interface Props {
 const Dialog: FC<Props> = ({ control, root }: Props): ReactElement => {
     const type: IControlType = control.constructor.name as IControlType,
         View = DialogComponents[type as keyof typeof DialogComponents],
-        {icon, index, width: w, data} = control,
+        {icon, index, width: w, showTooltip, emptyBody, data} = control,
         parentErrorMsg = 'One or more children have validation errors or warnings.',
         [collapsed, setCollapsed] = useState(control.collapsed),
         [title, setTitle] = useState(control.title),
@@ -71,7 +71,7 @@ const Dialog: FC<Props> = ({ control, root }: Props): ReactElement => {
     }
 
     return (
-        <div className={`dialog ${collapsed ? 'collapsed' : ''}`}
+        <div className={`dialog ${collapsed ? 'collapsed' : ''} ${emptyBody ? 'empty' : ''}`}
             style={{
                 minWidth: root && (data as IOtherSequenceData).activities.length ? 'auto'
                             : collapsed ? undefined : w
@@ -82,8 +82,10 @@ const Dialog: FC<Props> = ({ control, root }: Props): ReactElement => {
             <div className="dialog-header">
                 <div className="dialog-title"
                     title={
-                        `Type:   ${type}\n` +
-                        `Name: ${title}`
+                        showTooltip ?
+                            `Type:   ${type}\n` +
+                            `Name: ${title}`
+                        : ''
                     }
                 >
                     <div className="dialog-icon">
@@ -110,7 +112,7 @@ const Dialog: FC<Props> = ({ control, root }: Props): ReactElement => {
                         </span>
                     }
                     {
-                        data && !root &&
+                        data && !emptyBody && !root &&
                         <span className="dialog-button" title={collapsed ? 'Expand' : 'Collapse'}
                             onClick={onToggleCollapse}
                         >

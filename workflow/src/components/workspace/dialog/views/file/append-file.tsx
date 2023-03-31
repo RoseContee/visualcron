@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, FileAppendFile, IFileAppendFileValueField
+    Base, FileAppendFile
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
@@ -25,8 +25,13 @@ const AppendFile: FC<Props> = ({ control }: Props): ReactElement => {
         setText(data.text)
     }
 
-    const onValueChange = (which: IFileAppendFileValueField, value: string) => {
-        ctrl.UpdateValue(which, value)
+    const onPathChange = (value: string) => {
+        data.path = value
+        resetLayout()
+    }
+
+    const onTextChange = (value: string) => {
+        data.text = value
         resetLayout()
     }
 
@@ -36,7 +41,7 @@ const AppendFile: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text w-20">File path:</span>
                 <input className="form-control"
                     value={path}
-                    onChange={e => onValueChange('path', e.target.value)}
+                    onChange={e => onPathChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -46,7 +51,7 @@ const AppendFile: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text w-20">Text:</span>
                 <input className="form-control"
                     value={text}
-                    onChange={e => onValueChange('text', e.target.value)}
+                    onChange={e => onTextChange(e.target.value)}
                 />
             </div>
         </>

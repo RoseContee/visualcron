@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, TextSendText, ITextSendTextValueField
+    Base, TextSendText
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
@@ -23,8 +23,8 @@ const SendText: FC<Props> = ({ control }: Props): ReactElement => {
         setText(data.text)
     }
 
-    const onValueChange = (which: ITextSendTextValueField, value: string) => {
-        ctrl.UpdateValue(which, value)
+    const onTextChange = (value: string) => {
+        data.text = value
         resetLayout()
     }
 
@@ -37,7 +37,7 @@ const SendText: FC<Props> = ({ control }: Props): ReactElement => {
                 <span className="input-group-text w-15">Text:</span>
                 <input type="text" className="form-control"
                     value={text}
-                    onChange={e => onValueChange('text', e.target.value)}
+                    onChange={e => onTextChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

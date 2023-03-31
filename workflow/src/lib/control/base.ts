@@ -1,28 +1,30 @@
 import {
-    OtherSequence, LoopsLabel, LoopsGoTo, LoopsFlow,
-    ExcelNewExcel, ExcelQuitExcel, ExcelSetExcelVisibility,
-    ExcelSetExcelInteractivity, ExcelSetDisplayAlerts,
-    ExcelSetFullScreenMode, ExcelCellActivateCell,
-    ExcelAttachToExcel,
+    OtherSequence, ExcelNewExcel, ExcelAttachToExcel,
     newControl,
-    IControlType, IControlParent, IControlData
+    IControlType, IControlParent, IControlData,
+    IBlockAreaIndex
 } from './index'
-import { forceRendering } from '../../store'
+import { renderDialog } from '../../store'
 
 class Base {
     icon: string
     title: string
-    parent: Base | null
+    parent: IControlParent | null
     index: number
     width?: number
+    showTooltip: boolean
+    emptyBody?: true
     collapsed: boolean
     error: string
     errorChild: number
+    needFlow?: true
+    needExcel?: true
     data: IControlData
     constructor(index: number) {
         this.icon =  this.title = ''
         this.parent = null
         this.index = index
+        this.showTooltip = false
         this.collapsed = false
         this.error = ''
         this.errorChild = 0
@@ -31,58 +33,35 @@ class Base {
     Root(): Base {
         return this.parent ? this.parent.Root() : this
     }
-    UpdateValue(which: string, value: string | number | boolean): void {
-        this.data[which] = value
+    ForceRedering() {
+        this.Root().CheckError()
+        renderDialog()
     }
-    AddActivity(which: string | number | null, where: number | null, control: Base, oldActivity?: Base | null): void {
-        //Old Parent
+    GetNewActivity(control: Base, where?: IBlockAreaIndex, oldActivity?: Base | null): Base {
+        //Remove control from flow list when moving in flow.
         control.Remove(false)
-        //Old Parent
 
         let newActivity = control
         if (oldActivity) {
-            newActivity = newControl(OtherSequence.name as IControlType)
-            if (where) newActivity.data.activities.push(oldActivity, control)
-            else newActivity.data.activities.push(control, oldActivity)
-            control.parent = oldActivity.parent = newActivity
-        } else if (this instanceof OtherSequence) {
-            if (control instanceof LoopsLabel || control instanceof LoopsGoTo) {
-                newActivity = newControl(LoopsFlow.name as IControlType)
-                newActivity.data.activities.push(control)
-                control.parent = newActivity
-            } else if (control instanceof ExcelQuitExcel
-                || control instanceof ExcelSetExcelVisibility
-                || control instanceof ExcelSetExcelInteractivity
-                || control instanceof ExcelSetDisplayAlerts
-                || control instanceof ExcelSetFullScreenMode
-                || control instanceof ExcelCellActivateCell
-            ) {
-                newActivity = newControl(ExcelAttachToExcel.name as IControlType)
-                const sequence = newActivity.data.activity
-                sequence.data.activities.push(control)
-                control.parent = newActivity.data.activity
-            }
+            const newSequence = newControl(OtherSequence.name as IControlType) as OtherSequence
+            control.parent = oldActivity.parent = newSequence
+            if (where) newSequence.data.activities.push(oldActivity, control)
+            else newSequence.data.activities.push(control, oldActivity)
+            newActivity = newSequence
         }
-        newActivity.parent = this
-        const that: IControlParent = this as unknown as IControlParent
-        that.AddNewActivity(which, newActivity)
-
-        this.Root().CheckError()
-        forceRendering()
+        newActivity.parent = this as unknown as IControlParent
+        return newActivity
     }
-    Remove(needRendering: boolean = true): void {
+    Remove(needRendering: boolean = true) {
         if (!this.parent) return
-        (this.parent as IControlParent).RemoveChild(this.index)
-        if (needRendering) {
-            this.Root().CheckError()
-            forceRendering()
-        }
+        this.parent.RemoveChild(this.index)
+        if (needRendering) this.ForceRedering()
     }
     Search(index: number): Base | undefined {
         if (this.index === index) return this
         return undefined
     }
-    CheckError(): void {
+    CheckError() {
         this.errorChild = 0
         if ((this.error = this.GetError())) {
             let node = this.parent

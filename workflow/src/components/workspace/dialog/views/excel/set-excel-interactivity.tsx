@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, ExcelSetExcelInteractivity, IExcelSetExcelInteractivityValueField
+    Base, ExcelSetExcelInteractivity
 } from '../../../../../lib/control'
 
 interface Props {
@@ -21,19 +21,21 @@ const SetExcelInteractivity: FC<Props> = ({ control }: Props): ReactElement => {
         setInteractive(data.interactive)
     }
 
-    const onValueChange = (which: IExcelSetExcelInteractivityValueField, value: boolean) => {
-        ctrl.UpdateValue(which, value)
+    const onInteractiveChange = (value: boolean) => {
+        data.interactive = value
         resetLayout()
     }
 
     return (
-        <label className="form-check">
-            <span className="form-check-label me-1">Is interactive:</span>
-            <input type="checkbox" className="form-check-input"
-                checked={interactive}
-                onChange={e => onValueChange('interactive', e.target.checked)}
-            />
-        </label>
+        <div>
+            <label className="form-check">
+                <span className="form-check-label me-1">Is interactive:</span>
+                <input type="checkbox" className="form-check-input"
+                    checked={interactive}
+                    onChange={e => onInteractiveChange(e.target.checked)}
+                />
+            </label>
+        </div>
     )
 }
 export default SetExcelInteractivity

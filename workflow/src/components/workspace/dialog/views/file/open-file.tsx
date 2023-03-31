@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, FileOpenFile, IFileOpenFileValueField
+    Base, FileOpenFile
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
@@ -23,8 +23,8 @@ const OpenFile: FC<Props> = ({ control }: Props): ReactElement => {
         setPath(data.path)
     }
 
-    const onValueChange = (which: IFileOpenFileValueField, value: string) => {
-        ctrl.UpdateValue(which, value)
+    const onPathChange = (value: string) => {
+        data.path = value
         resetLayout()
     }
 
@@ -33,7 +33,7 @@ const OpenFile: FC<Props> = ({ control }: Props): ReactElement => {
             <span className="input-group-text me-1">File path:</span>
             <input className="form-control"
                 value={path}
-                onChange={e => onValueChange('path', e.target.value)}
+                onChange={e => onPathChange(e.target.value)}
             />
             <div className="input-group-text form-button ms-1">
                 <img src={IconVariables} className="icon" alt="Variables" />
