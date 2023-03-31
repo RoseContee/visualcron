@@ -21,7 +21,7 @@ class ExcelWorkbookActivateWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookActivateWorkbookData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             workbook: ''
         }
@@ -42,7 +42,7 @@ class ExcelWorkbookOpenWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookOpenWorkbookData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             filename: ''
         }
@@ -63,7 +63,7 @@ class ExcelWorkbookCloseWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookCloseWorkbookData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             workbook: ''
         }
@@ -84,7 +84,7 @@ class ExcelWorkbookCloseWorkbooks extends ExcelWorkbook {
         super(index)
         this.width = undefined
         this.emptyBody = true
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {}
     }
     GetError(): string {
@@ -101,7 +101,7 @@ class ExcelWorkbookCreateWorkbook extends ExcelWorkbook {
         super(index)
         this.width = undefined
         this.emptyBody = true
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {}
     }
     GetError(): string {
@@ -118,7 +118,7 @@ class ExcelWorkbookSaveWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookSaveWorkbookData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             workbook: ''
         }
@@ -140,7 +140,7 @@ class ExcelWorkbookSaveAsWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookSaveAsWorkbookData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             workbook: '',
             filename: ''
@@ -165,7 +165,7 @@ class ExcelWorkbookSaveCopyAsWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookSaveCopyAsWorkbookData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             workbook: '',
             filename: ''
@@ -190,7 +190,7 @@ class ExcelWorkbookProtectWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookProtectWorkbookData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             workbook: '',
             password: ''
@@ -213,7 +213,7 @@ class ExcelWorkbookUnprotectWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookUnprotectWorkbookData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             workbook: '',
             password: ''
@@ -235,7 +235,7 @@ class ExcelWorkbookPrintWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookPrintWorkbookData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             workbook: ''
         }
@@ -257,7 +257,7 @@ class ExcelWorkbookZoomWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookZoomWorkbookData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             workbook: '',
             zoom: 100
@@ -279,7 +279,7 @@ class ExcelWorkbookFreezeWorkbookPanes extends ExcelWorkbook {
     data: IExcelWorkbookFreezeWorkbookPanesData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             workbook: ''
         }
@@ -300,7 +300,7 @@ class ExcelWorkbookUnfreezeWorkbookPanes extends ExcelWorkbook {
     data: IExcelWorkbookUnfreezeWorkbookPanesData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             workbook: ''
         }
@@ -324,7 +324,7 @@ class ExcelWorkbookGetInfoWorkbook extends ExcelWorkbook {
     data: IExcelWorkbookGetInfoWorkbookData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             workbook: '',
             info: '',

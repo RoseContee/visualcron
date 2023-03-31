@@ -21,7 +21,7 @@ class ExcelSheetActivateSheet extends ExcelSheet {
     data: IExcelSheetActivateSheetData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             sheet: ''
         }
@@ -41,7 +41,7 @@ class ExcelSheetSelectAllSheets extends ExcelSheet {
     constructor(index: number) {
         super(index)
         this.width = undefined
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {}
     }
     GetError(): string {
@@ -58,7 +58,7 @@ class ExcelSheetSelectSheet extends ExcelSheet {
     data: IExcelSheetSelectSheetData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             sheet: ''
         }
@@ -79,7 +79,7 @@ class ExcelSheetCreateSheet extends ExcelSheet {
     data: IExcelSheetCreateSheetData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             sheet: ''
         }
@@ -100,7 +100,7 @@ class ExcelSheetDeleteSheet extends ExcelSheet {
     data: IExcelSheetDeleteSheetData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             sheet: ''
         }
@@ -121,7 +121,7 @@ class ExcelSheetHideSheet extends ExcelSheet {
     data: IExcelSheetHideSheetData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             sheet: ''
         }
@@ -142,7 +142,7 @@ class ExcelSheetShowSheet extends ExcelSheet {
     data: IExcelSheetShowSheetData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             sheet: ''
         }
@@ -164,7 +164,7 @@ class ExcelSheetCopySheet extends ExcelSheet {
     data: IExcelSheetCopySheetData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             source: '',
             destination: ''
@@ -189,7 +189,7 @@ class ExcelSheetMoveSheet extends ExcelSheet {
     data: IExcelSheetMoveSheetData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             sheet: '',
             afterSheet: ''
@@ -214,7 +214,7 @@ class ExcelSheetRenameSheet extends ExcelSheet {
     data: IExcelSheetRenameSheetData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             sheet: '',
             newName: ''
@@ -239,7 +239,7 @@ class ExcelSheetProtectSheet extends ExcelSheet {
     data: IExcelSheetProtectSheetData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             sheet: '',
             password: ''
@@ -262,7 +262,7 @@ class ExcelSheetUnprotectSheet extends ExcelSheet {
     data: IExcelSheetUnprotectSheetData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             sheet: '',
             password: ''
@@ -285,7 +285,7 @@ class ExcelSheetSetPageOrientation extends ExcelSheet {
     data: IExcelSheetSetPageOrientationData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             sheet: '',
             orientation: 'Portrait'

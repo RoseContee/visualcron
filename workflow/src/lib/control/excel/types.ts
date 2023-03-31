@@ -87,7 +87,7 @@ class ExcelQuitExcel extends Excel {
     constructor(index: number) {
         super(index)
         this.width = undefined
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = null
     }
     GetError(): string {
@@ -104,7 +104,7 @@ class ExcelSetExcelVisibility extends Excel {
     data: IExcelSetExcelVisibilityData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             visible: false
         }
@@ -123,7 +123,7 @@ class ExcelSetExcelInteractivity extends Excel {
     data: IExcelSetExcelInteractivityData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             interactive: false
         }
@@ -142,7 +142,7 @@ class ExcelSetDisplayAlerts extends Excel {
     data: IExcelSetDisplayAlertsData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             displayAlerts: false
         }
@@ -161,7 +161,7 @@ class ExcelSetFullScreenMode extends Excel {
     data: IExcelSetFullScreenModeData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             fullscreen: false
         }

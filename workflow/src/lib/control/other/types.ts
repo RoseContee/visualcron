@@ -1,6 +1,7 @@
-import { Base } from '../base'
+import { Base, INeedAction } from '../base'
 import {
-    LoopsFlow, ExcelAttachToExcel, ExcelNewExcel,
+    LoopsFlow, ExcelAttachToExcel, ExcelNewExcel, WebMacroOpenBrowser,
+    WebMacroLaunchNewInstance,
     newControl,
     IControlType
 } from '../index'
@@ -26,6 +27,7 @@ class OtherAssign extends Other {
     data: IOtherAssignData
     constructor(index: number) {
         super(index)
+        this.type = 'Assign'
         this.data = {
             to: '',
             expression: ''
@@ -42,6 +44,7 @@ class OtherSequence extends Other {
     data: IOtherSequenceData
     constructor(index: number) {
         super(index)
+        this.type = 'Sequence'
         this.data = {
             activities: []
         }
@@ -49,32 +52,66 @@ class OtherSequence extends Other {
     AddActivity(which: number, control: Base) {
         if (this.data.activities.find((el: Base) => el.index === control.index)) return
         let newActivity = super.GetNewActivity(control)
-        if (newActivity.needFlow) {
-            const newFlow = newControl(LoopsFlow.name as IControlType) as LoopsFlow
-            newActivity.parent = newFlow
-            newFlow.data.activities.push(newActivity)
-            newFlow.parent = this
-            newActivity = newFlow
-        } else if (newActivity.needExcel) {
-            let node = this.parent
-            while (node
-                && !(node instanceof ExcelAttachToExcel)
-                && !(node instanceof ExcelNewExcel)
-            ) {
-                node = node.parent
-            }
-            if (!node) {
-                const newAttach = newControl(ExcelAttachToExcel.name as IControlType) as ExcelAttachToExcel
-                const sequence = newAttach.data.activity as OtherSequence
-                newActivity.parent = sequence
-                sequence.data.activities.push(newActivity)
-                newAttach.parent = this
-                newActivity = newAttach
-            }
-        }
+        const fabric = new Map<INeedAction, (sequence: OtherSequence, which: number, control: Base) => boolean>([
+            ['Flow', this.AddFlowAction],
+            ['Excel', this.AddExcelAction],
+            ['Browser', this.AddBrowserAction],
+            ['Instance', this.AddInstanceAction]
+        ])
+        if (fabric.get(newActivity.needAction)?.(this, which, control)) return
         this.data.activities.splice(which, 0, newActivity)
         this.data.activities = Array.from(this.data.activities)
         this.ForceRedering()
+    }
+    AddFlowAction(sequence: OtherSequence, which: number, control: Base): boolean {
+        const newFlow = newControl(LoopsFlow.name as IControlType) as LoopsFlow
+        newFlow.AddActivity(0, control)
+        sequence.AddActivity(which, newFlow)
+        return true
+    }
+    AddExcelAction(sequence: OtherSequence, which: number, control: Base): boolean {
+        let node = sequence.parent
+        while (node
+            && !(node instanceof ExcelAttachToExcel)
+            && !(node instanceof ExcelNewExcel)
+        ) {
+            node = node.parent
+        }
+        if (!node) {
+            const newAttach = newControl(ExcelAttachToExcel.name as IControlType) as ExcelAttachToExcel
+            (newAttach.data.activity as OtherSequence).AddActivity(0, control)
+            sequence.AddActivity(which, newAttach)
+            return true
+        }
+        return false
+    }
+    AddBrowserAction(sequence: OtherSequence, which: number, control: Base): boolean {
+        let node = sequence.parent
+        while (node
+            && !(node instanceof WebMacroOpenBrowser)
+        ) {
+            node = node.parent
+        }
+        if (!node) {
+            const newBrowser = newControl(WebMacroOpenBrowser.name as IControlType) as WebMacroOpenBrowser
+            (newBrowser.data.activity as OtherSequence).AddActivity(0, control)
+            sequence.AddActivity(which, newBrowser)
+            return true
+        }
+        return false
+    }
+    AddInstanceAction(sequence: OtherSequence, which: number, control: Base): boolean {
+        let node = sequence.parent
+        while (node && !(node instanceof WebMacroLaunchNewInstance)) {
+            node = node.parent
+        }
+        if (!node) {
+            const newInstance = newControl(WebMacroLaunchNewInstance.name as IControlType) as WebMacroLaunchNewInstance
+            (newInstance.data.activity as OtherSequence).AddActivity(0, control)
+            sequence.AddActivity(which, newInstance)
+            return true
+        }
+        return false
     }
     RemoveChild(index: number) {
         this.data.activities = this.data.activities.filter((el: Base) => {

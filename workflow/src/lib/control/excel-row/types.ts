@@ -21,7 +21,7 @@ class ExcelRowSelectRow extends ExcelRow {
     data: IExcelRowSelectRowData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             row: ''
         }
@@ -43,7 +43,7 @@ class ExcelRowSetRowValue extends ExcelRow {
     data: IExcelRowSetRowValueData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             row: '',
             value: ''
@@ -65,7 +65,7 @@ class ExcelRowClearRow extends ExcelRow {
     data: IExcelRowClearRowData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             row: ''
         }
@@ -86,7 +86,7 @@ class ExcelRowDeleteRow extends ExcelRow {
     data: IExcelRowDeleteRowData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             row: ''
         }
@@ -107,7 +107,7 @@ class ExcelRowInsertRow extends ExcelRow {
     data: IExcelRowInsertRowData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             row: ''
         }
@@ -129,7 +129,7 @@ class ExcelRowCopyRow extends ExcelRow {
     data: IExcelRowCopyRowData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             source: '',
             destination: ''
@@ -154,7 +154,7 @@ class ExcelRowCutRow extends ExcelRow {
     data: IExcelRowCutRowData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             source: '',
             destination: ''
@@ -179,7 +179,7 @@ class ExcelRowMergeRows extends ExcelRow {
     data: IExcelRowMergeRowsData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             source: '',
             destination: ''
@@ -203,7 +203,7 @@ class ExcelRowUnmergeRows extends ExcelRow {
     data: IExcelRowUnmergeRowsData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             row: ''
         }

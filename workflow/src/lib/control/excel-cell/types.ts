@@ -21,7 +21,7 @@ class ExcelCellActivateCell extends ExcelCell {
     data: IExcelCellActivateCellData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             address: ''
         }
@@ -42,7 +42,7 @@ class ExcelCellSelectAddress extends ExcelCell {
     data: IExcelCellSelectAddressData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             address: ''
         }
@@ -62,7 +62,7 @@ class ExcelCellSelectAllCells extends ExcelCell {
     constructor(index: number) {
         super(index)
         this.width = undefined
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {}
     }
     GetError(): string {
@@ -80,7 +80,7 @@ class ExcelCellSetCellValue extends ExcelCell {
     data: IExcelCellSetCellValueData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             address: '',
             value: ''
@@ -104,7 +104,7 @@ class ExcelCellGetCellValue extends ExcelCell {
     data: IExcelCellGetCellValueData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             address: '',
             variableType: 'User',
@@ -129,7 +129,7 @@ class ExcelCellClearCell extends ExcelCell {
     data: IExcelCellClearCellData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             address: ''
         }
@@ -150,7 +150,7 @@ class ExcelCellDeleteCell extends ExcelCell {
     data: IExcelCellDeleteCellData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             address: ''
         }
@@ -171,7 +171,7 @@ class ExcelCellInsertCell extends ExcelCell {
     data: IExcelCellInsertCellData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             address: ''
         }
@@ -193,7 +193,7 @@ class ExcelCellCopyCell extends ExcelCell {
     data: IExcelCellCopyCellData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             source: '',
             destination: ''
@@ -218,7 +218,7 @@ class ExcelCellCutCell extends ExcelCell {
     data: IExcelCellCutCellData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             source: '',
             destination: ''
@@ -243,7 +243,7 @@ class ExcelCellMergeCells extends ExcelCell {
     data: IExcelCellMergeCellsData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             source: '',
             destination: ''
@@ -267,7 +267,7 @@ class ExcelCellUnmergeCells extends ExcelCell {
     data: IExcelCellUnmergeCellsData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             source: ''
         }
@@ -288,7 +288,7 @@ class ExcelCellPasteToCell extends ExcelCell {
     data: IExcelCellPasteToCellData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             address: ''
         }

@@ -6,28 +6,26 @@ import {
 } from './index'
 import { renderDialog } from '../../store'
 
+type INeedAction = 'Flow' | 'Excel' | 'Browser' | 'Instance' | undefined
+
 class Base {
     icon: string
     title: string
     parent: IControlParent | null
-    index: number
-    width?: number
-    showTooltip: boolean
-    emptyBody?: true
+    index: number //Unique number
+    width?: number //Minimum width of dialog
+    type?: string //Type for tooltip
+    emptyBody?: true //If true, will show only dialog header
     collapsed: boolean
     error: string
-    errorChild: number
-    needFlow?: true
-    needExcel?: true
+    needAction: INeedAction //need additional control(parent) only when drop in Sequence
     data: IControlData
     constructor(index: number) {
         this.icon =  this.title = ''
         this.parent = null
         this.index = index
-        this.showTooltip = false
         this.collapsed = false
         this.error = ''
-        this.errorChild = 0
         this.data = null
     }
     Root(): Base {
@@ -62,11 +60,11 @@ class Base {
         return undefined
     }
     CheckError() {
-        this.errorChild = 0
+        this.error = ''
         if ((this.error = this.GetError())) {
             let node = this.parent
             while (node) {
-                node.errorChild++
+                node.error = 'One or more children have validation errors or warnings.'
                 node = node.parent
             }
         }
@@ -94,3 +92,4 @@ class Base {
 }
 
 export { Base }
+export { type INeedAction }

@@ -8,6 +8,7 @@ class WebBrowser extends Base {
             data = Data[type as keyof typeof Data]
         this.icon = data!.icon
         this.title = data!.title
+        this.width = 320
     }
 }
 
@@ -18,6 +19,7 @@ class WebBrowserNewTab extends WebBrowser {
     data: IWebBrowserNewTabData
     constructor(index: number) {
         super(index)
+        this.title = 'Open New Tab'
         this.data = {}
     }
 }
@@ -30,6 +32,9 @@ class WebBrowserChangeTab extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
+    }
+    GetError(): string {
+        return `The 'TabName' property must be filled.`
     }
 }
 
@@ -53,6 +58,9 @@ class WebBrowserNavigateToURL extends WebBrowser {
         super(index)
         this.data = {}
     }
+    GetError(): string {
+        return `The 'URL' property must be filled.`
+    }
 }
 
 
@@ -62,7 +70,11 @@ class WebBrowserClickElement extends WebBrowser {
     data: IWebBrowserClickElementData
     constructor(index: number) {
         super(index)
+        this.title = 'Click to Element'
         this.data = {}
+    }
+    GetError(): string {
+        return `The 'Selector' property must be filled.`
     }
 }
 
@@ -75,6 +87,9 @@ class WebBrowserCheckElement extends WebBrowser {
         super(index)
         this.data = {}
     }
+    GetError(): string {
+        return `The 'Selector' property must be filled.`
+    }
 }
 
 
@@ -85,6 +100,9 @@ class WebBrowserPopulateField extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
+    }
+    GetError(): string {
+        return `The 'Selector' property must be filled.`
     }
 }
 
@@ -97,6 +115,11 @@ class WebBrowserDownloadFile extends WebBrowser {
         super(index)
         this.data = {}
     }
+    GetError(): string {
+        return `The 'URL' property must be filled.\n` +
+                `The 'FolderPath' property must be filled.\n` +
+                `The 'FileName' property must be filled.`
+    }
 }
 
 
@@ -107,6 +130,12 @@ class WebBrowserExtractData extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
+    }
+    GetError(): string {
+        return `The 'Selector' property must be filled.\n` +
+                `The 'Attribute' property must be filled.\n` +
+                `The 'FolderPath' property must be filled.\n` +
+                `The 'FileName' property must be filled.`
     }
 }
 
@@ -119,6 +148,10 @@ class WebBrowserTakeScreenshot extends WebBrowser {
         super(index)
         this.data = {}
     }
+    GetError(): string {
+        return `The 'FolderPath' property must be filled.\n` +
+                `The 'FileName' property must be filled.`
+    }
 }
 
 
@@ -130,6 +163,9 @@ class WebBrowserFocusElement extends WebBrowser {
         super(index)
         this.data = {}
     }
+    GetError(): string {
+        return `The 'Selector' property must be filled.\n`
+    }
 }
 
 
@@ -139,7 +175,13 @@ class WebBrowserElementExists extends WebBrowser {
     data: IWebBrowserElementExistsData
     constructor(index: number) {
         super(index)
+        this.title = 'Is element exists'
         this.data = {}
+    }
+    GetError(): string {
+        return `The 'Selector' property must be filled.\n` +
+                `The 'FolderPath' property must be filled.\n` +
+                `The 'FileName' property must be filled.`
     }
 }
 
@@ -152,6 +194,11 @@ class WebBrowserExtractTable extends WebBrowser {
         super(index)
         this.data = {}
     }
+    GetError(): string {
+        return `The 'Selector' property must be filled.\n` +
+                `The 'FolderPath' property must be filled.\n` +
+                `The 'FileName' property must be filled.`
+    }
 }
 
 
@@ -162,6 +209,9 @@ class WebBrowserSelectElement extends WebBrowser {
     constructor(index: number) {
         super(index)
         this.data = {}
+    }
+    GetError(): string {
+        return `The 'Selector' property must be filled.\n`
     }
 }
 
@@ -174,6 +224,10 @@ class WebBrowserSavePageSource extends WebBrowser {
         super(index)
         this.data = {}
     }
+    GetError(): string {
+        return `The 'FolderPath' property must be filled.\n` +
+                `The 'FileName' property must be filled.`
+    }
 }
 
 
@@ -183,6 +237,7 @@ class WebBrowserPrintPage extends WebBrowser {
     data: IWebBrowserPrintPageData
     constructor(index: number) {
         super(index)
+        this.width = undefined
         this.data = {}
     }
 }
@@ -196,6 +251,11 @@ class WebBrowserSetProxy extends WebBrowser {
         super(index)
         this.data = {}
     }
+    GetError(): string {
+        return `The 'Schema' property must be filled.\n` +
+                `The 'Host' property must be filled.` +
+                `The 'Port' property must be filled.`
+    }
 }
 
 
@@ -205,7 +265,11 @@ class WebBrowserWaitElement extends WebBrowser {
     data: IWebBrowserWaitElementData
     constructor(index: number) {
         super(index)
+        this.title = 'Wait for element'
         this.data = {}
+    }
+    GetError(): string {
+        return `The 'Selector' property must be filled.\n`
     }
 }
 
@@ -216,7 +280,14 @@ class WebBrowserWaitAttributeChange extends WebBrowser {
     data: IWebBrowserWaitAttributeChangeData
     constructor(index: number) {
         super(index)
+        this.title = 'Wait attribute to change'
         this.data = {}
+    }
+    GetError(): string {
+        return `The 'Selector' property must be filled.\n` +
+                `The 'Attribute' property must be filled.\n` +
+                `The 'FolderPath' property must be filled.\n` +
+                `The 'FileName' property must be filled.`
     }
 }
 
@@ -227,6 +298,7 @@ class WebBrowserGoBack extends WebBrowser {
     data: IWebBrowserGoBackData
     constructor(index: number) {
         super(index)
+        this.width = undefined
         this.data = {}
     }
 }
@@ -238,6 +310,7 @@ class WebBrowserGoForward extends WebBrowser {
     data: IWebBrowserGoForwardData
     constructor(index: number) {
         super(index)
+        this.width = undefined
         this.data = {}
     }
 }
@@ -249,6 +322,7 @@ class WebBrowserReloadPage extends WebBrowser {
     data: IWebBrowserReloadPageData
     constructor(index: number) {
         super(index)
+        this.width = undefined
         this.data = {}
     }
 }
@@ -262,6 +336,9 @@ class WebBrowserSelectText extends WebBrowser {
         super(index)
         this.data = {}
     }
+    GetError(): string {
+        return `The 'StartElementSelector' property must be filled.\n`
+    }
 }
 
 
@@ -271,6 +348,7 @@ class WebBrowserCopy extends WebBrowser {
     data: IWebBrowserCopyData
     constructor(index: number) {
         super(index)
+        this.width = undefined
         this.data = {}
     }
 }
@@ -282,6 +360,7 @@ class WebBrowserCut extends WebBrowser {
     data: IWebBrowserCutData
     constructor(index: number) {
         super(index)
+        this.width = undefined
         this.data = {}
     }
 }
@@ -293,6 +372,7 @@ class WebBrowserPaste extends WebBrowser {
     data: IWebBrowserPasteData
     constructor(index: number) {
         super(index)
+        this.width = undefined
         this.data = {}
     }
 }

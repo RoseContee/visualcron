@@ -23,7 +23,7 @@ class ExcelMacrosRunMacro extends ExcelMacros {
     data: IExcelMacrosRunMacroData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             macroName: '',
             args: '',

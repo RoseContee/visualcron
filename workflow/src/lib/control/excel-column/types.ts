@@ -21,7 +21,7 @@ class ExcelColumnSelectColumn extends ExcelColumn {
     data: IExcelColumnSelectColumnData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             column: ''
         }
@@ -43,7 +43,7 @@ class ExcelColumnSetColumnValue extends ExcelColumn {
     data: IExcelColumnSetColumnValueData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             column: '',
             value: ''
@@ -65,7 +65,7 @@ class ExcelColumnClearColumn extends ExcelColumn {
     data: IExcelColumnClearColumnData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             column: ''
         }
@@ -86,7 +86,7 @@ class ExcelColumnDeleteColumn extends ExcelColumn {
     data: IExcelColumnDeleteColumnData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             column: ''
         }
@@ -107,7 +107,7 @@ class ExcelColumnInsertColumn extends ExcelColumn {
     data: IExcelColumnInsertColumnData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             column: ''
         }
@@ -129,7 +129,7 @@ class ExcelColumnCopyColumn extends ExcelColumn {
     data: IExcelColumnCopyColumnData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             source: '',
             destination: ''
@@ -154,7 +154,7 @@ class ExcelColumnCutColumn extends ExcelColumn {
     data: IExcelColumnCutColumnData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             source: '',
             destination: ''
@@ -179,7 +179,7 @@ class ExcelColumnMergeColumns extends ExcelColumn {
     data: IExcelColumnMergeColumnsData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             source: '',
             destination: ''
@@ -203,7 +203,7 @@ class ExcelColumnUnmergeColumns extends ExcelColumn {
     data: IExcelColumnUnmergeColumnsData
     constructor(index: number) {
         super(index)
-        this.needExcel = true
+        this.needAction = 'Excel'
         this.data = {
             column: ''
         }

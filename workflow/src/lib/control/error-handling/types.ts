@@ -29,6 +29,7 @@ class ErrorHandlingTryCatch extends ErrorHandling {
     constructor(index: number) {
         super(index)
         this.width = 400
+        this.type = 'TryCatch'
         this.data = {
             try: null,
             catches: [],
@@ -42,6 +43,7 @@ class ErrorHandlingTryCatch extends ErrorHandling {
     AddNewCatch(exception: string) {
         this.data.catches.push({exception: exception, name: 'exception', activity: null})
         this.data.catches = Array.from(this.data.catches)
+        this.ForceRedering()
     }
     UpdateExceptionName(index: number, name: string) {
         this.data.catches[index].name = name
@@ -100,6 +102,7 @@ class ErrorHandlingRethrow extends ErrorHandling {
     data: IErrorHandlingRethrowData
     constructor(index: number) {
         super(index)
+        this.type = 'Rethrow'
         this.data = null
     }
     GetError(): string {
@@ -118,17 +121,15 @@ class ErrorHandlingRethrow extends ErrorHandling {
 }
 
 
-interface IErrorHandlingThrowData {
-    exception: string
-}
+interface IErrorHandlingThrowData {}
 
 class ErrorHandlingThrow extends ErrorHandling {
     data: IErrorHandlingThrowData
     constructor(index: number) {
         super(index)
-        this.data = {
-            exception: ''
-        }
+        this.type = 'Throw'
+        this.emptyBody = true
+        this.data = {}
     }
     GetError(): string {
         return `Value for a required activity argument 'Exception' was not supplied.`

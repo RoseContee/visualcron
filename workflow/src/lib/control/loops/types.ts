@@ -235,7 +235,7 @@ class LoopsLabel extends Loops {
     data: ILoopsLabelData
     constructor(index: number) {
         super(index)
-        this.needFlow = true
+        this.needAction = 'Flow'
         this.data = null
     }
     GetError(): string {
@@ -252,7 +252,7 @@ class LoopsGoTo extends Loops {
     data: ILoopsGoToData
     constructor(index: number) {
         super(index)
-        this.needFlow = true
+        this.needAction = 'Flow'
         this.data = {
             label: null
         }

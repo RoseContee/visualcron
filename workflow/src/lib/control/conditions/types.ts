@@ -70,6 +70,7 @@ class ConditionsSwitch extends Conditions {
     constructor(index: number) {
         super(index)
         this.width = 400
+        this.type = 'Switch<String>'
         this.data = {
             expression: '"value"',
             default: null,
