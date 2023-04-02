@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, ExcelRowDeleteRow
+    ExcelRowDeleteRow,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const DeleteRow: FC<Props> = ({ control }: Props): ReactElement => {
+const DeleteRow: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ExcelRowDeleteRow,
         data = ctrl.data,
         [row, setRow] = useState(data.row)

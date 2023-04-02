@@ -1,15 +1,14 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import {
-    Base, ControlsGetValue
+    ControlsGetValue,
+    IViewProps
 } from '../../../../../lib/control'
 import { VARIABLE_TYPE } from '../../../../../lib/constants'
 
-interface Props {
-    control: Base
-}
-
-const GetValue: FC<Props> = ({ control }: Props): ReactElement => {
+const GetValue: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ControlsGetValue,
         data = ctrl.data,
         [variableType, setVariableType] = useState(data.variableType),

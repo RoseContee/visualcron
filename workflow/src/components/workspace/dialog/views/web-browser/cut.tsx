@@ -1,13 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
-    Base, //WebBrowserCut
+    //WebBrowserCut,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const Cut: FC<Props> = ({ control }: Props): ReactElement => {
+const Cut: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     return (
         <></>
     )

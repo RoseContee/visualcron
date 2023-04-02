@@ -1,15 +1,14 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import {
-    Base, ExcelCellGetCellValue
+    ExcelCellGetCellValue,
+    IViewProps
 } from '../../../../../lib/control'
 import { VARIABLE_TYPE } from '../../../../../lib/constants'
 
-interface Props {
-    control: Base
-}
-
-const GetCellValue: FC<Props> = ({ control }: Props): ReactElement => {
+const GetCellValue: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ExcelCellGetCellValue,
         data = ctrl.data,
         [address, setAddress] = useState(data.address),

@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, ClipboardSetClipboard
+    ClipboardSetClipboard,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const SetClipboard: FC<Props> = ({ control }: Props): ReactElement => {
+const SetClipboard: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ClipboardSetClipboard,
         data = ctrl.data,
         [value, setValue] = useState(data.value)

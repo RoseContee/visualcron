@@ -508,6 +508,10 @@ type IControlData = IConditionsIfData | IConditionsSwitchData
         | IWebBrowserReloadPageData | IWebBrowserSelectTextData
         | IWebBrowserCopyData | IWebBrowserCutData | IWebBrowserPasteData
 
+interface IViewProps {
+    control: Base,
+    onOpenContextMenu?: Function
+}
 type IBlockAreaIndex = 0 | 1
 
 interface IControlItem {
@@ -532,7 +536,7 @@ export {
     type IControlData
 }
 export {
-    type IBlockAreaIndex
+    type IBlockAreaIndex, type IViewProps
 }
 export {
     type IControlItem, type IControlMenu,

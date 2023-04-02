@@ -1,13 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
-    Base, //WebMacroCopyLink
+    //WebMacroCopyLink,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const CopyLink: FC<Props> = ({ control }: Props): ReactElement => {
+const CopyLink: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     return (
         <></>
     )

@@ -2,14 +2,13 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
 import {
-    Base, LoopsFlow
+    Base, LoopsFlow,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const Flow: FC<Props> = ({ control }: Props): ReactElement => {
+const Flow: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as LoopsFlow,
         data = ctrl.data,
         [activities, setActivites] = useState(data.activities)

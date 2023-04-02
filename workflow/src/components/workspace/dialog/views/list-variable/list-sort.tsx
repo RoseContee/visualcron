@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect } from 'react'
 import {
-    Base, ListSort as LListSort
+    ListSort as LListSort,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const ListSort: FC<Props> = ({ control }: Props): ReactElement => {
+const ListSort: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as LListSort,
         data = ctrl.data
 

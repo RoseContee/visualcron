@@ -21,6 +21,7 @@ class ProcessesStartProcess extends Processes {
     data: IProcessesStartProcessData
     constructor(index: number) {
         super(index)
+        this.width = 260
         this.data = {
             filename: '',
             argument: ''
@@ -41,6 +42,7 @@ class ProcessesCloseProcess extends Processes {
     data: IProcessesCloseProcessData
     constructor(index: number) {
         super(index)
+        this.width = 250
         this.data = {
             processName: ''
         }

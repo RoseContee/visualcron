@@ -1,13 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {    
-    Base, //WebMacroRespondToJSDialog
+    //WebMacroRespondToJSDialog,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const RespondToJSDialog: FC<Props> = ({ control }: Props): ReactElement => {
+const RespondToJSDialog: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     return (
         <></>
     )

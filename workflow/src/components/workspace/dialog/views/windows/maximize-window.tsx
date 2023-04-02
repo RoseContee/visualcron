@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect } from 'react'
 import {
-    Base, WindowsMaximizeWindow
+    WindowsMaximizeWindow,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const MaximizeWindow: FC<Props> = ({ control }: Props): ReactElement => {
+const MaximizeWindow: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as WindowsMaximizeWindow,
         data = ctrl.data
 

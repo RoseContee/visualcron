@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect } from 'react'
 import {
-    Base, ListColumnDuplicate
+    ListColumnDuplicate,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const ColumnDuplicate: FC<Props> = ({ control }: Props): ReactElement => {
+const ColumnDuplicate: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ListColumnDuplicate,
         data = ctrl.data
 

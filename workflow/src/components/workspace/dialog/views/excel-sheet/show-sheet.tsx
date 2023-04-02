@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, ExcelSheetShowSheet
+    ExcelSheetShowSheet,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const ShowSheet: FC<Props> = ({ control }: Props): ReactElement => {
+const ShowSheet: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ExcelSheetShowSheet,
         data = ctrl.data,
         [sheet, setSheet] = useState(data.sheet)

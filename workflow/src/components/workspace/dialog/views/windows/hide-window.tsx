@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect } from 'react'
 import {
-    Base, WindowsHideWindow
+    WindowsHideWindow,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const HideWindow: FC<Props> = ({ control }: Props): ReactElement => {
+const HideWindow: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as WindowsHideWindow,
         data = ctrl.data
 

@@ -1,15 +1,14 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, FileFileExists
+    FileFileExists,
+    IViewProps
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
-interface Props {
-    control: Base
-}
-
-const FileExists: FC<Props> = ({ control }: Props): ReactElement => {
+const FileExists: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as FileFileExists,
         data = ctrl.data,
         [path, setPath] = useState(data.path)

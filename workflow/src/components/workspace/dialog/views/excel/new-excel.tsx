@@ -2,14 +2,13 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
 import {
-    Base, ExcelNewExcel
+    Base, ExcelNewExcel,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const NewExcel: FC<Props> = ({ control }: Props): ReactElement => {
+const NewExcel: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ExcelNewExcel,
         data = ctrl.data,
         [activity, setActivity] = useState(data.activity)

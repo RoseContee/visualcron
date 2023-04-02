@@ -1,13 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
-    Base, //WebBrowserPrintPage
+    //WebBrowserPrintPage,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const PrintPage: FC<Props> = ({ control }: Props): ReactElement => {
+const PrintPage: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     return (
         <></>
     )

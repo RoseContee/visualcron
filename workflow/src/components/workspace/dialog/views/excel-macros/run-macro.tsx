@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, ExcelMacrosRunMacro
+    ExcelMacrosRunMacro,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const RunMacro: FC<Props> = ({ control }: Props): ReactElement => {
+const RunMacro: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ExcelMacrosRunMacro,
         data = ctrl.data,
         [macroName, setMacroName] = useState(data.macroName),

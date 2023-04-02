@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect } from 'react'
 import {
-    Base, ListReverse as LListReverse
+    ListReverse as LListReverse,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const ListReverse: FC<Props> = ({ control }: Props): ReactElement => {
+const ListReverse: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as LListReverse,
         data = ctrl.data
 

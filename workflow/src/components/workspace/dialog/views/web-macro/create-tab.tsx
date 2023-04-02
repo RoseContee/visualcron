@@ -1,13 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
-    Base, //WebMacroCreateTab
+    //WebMacroCreateTab,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const CreateTab: FC<Props> = ({ control }: Props): ReactElement => {
+const CreateTab: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     return (
         <></>
     )

@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, OCRSearchTextAndClick
+    OCRSearchTextAndClick,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const SearchTextAndClick: FC<Props> = ({ control }: Props): ReactElement => {
+const SearchTextAndClick: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as OCRSearchTextAndClick,
         data = ctrl.data,
         [text, setText] = useState(data.text),

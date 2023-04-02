@@ -1,15 +1,14 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import {
-    Base, KeyboardKeyEvent
+    KeyboardKeyEvent,
+    IViewProps
 } from '../../../../../lib/control'
 import { KEYBOARD_KEYS, KEY_STATUS } from '../../../../../lib/constants'
 
-interface Props {
-    control: Base
-}
-
-const KeyEvent: FC<Props> = ({ control }: Props): ReactElement => {
+const KeyEvent: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as KeyboardKeyEvent,
         data = ctrl.data,
         [key, setKey] = useState(data.key),

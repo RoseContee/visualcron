@@ -1,15 +1,14 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, WindowsResizeWindow
+    WindowsResizeWindow,
+    IViewProps
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
-interface Props {
-    control: Base
-}
-
-const ResizeWindow: FC<Props> = ({ control }: Props): ReactElement => {
+const ResizeWindow: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as WindowsResizeWindow,
         data = ctrl.data,
         [width, setWidth] = useState(data.width),

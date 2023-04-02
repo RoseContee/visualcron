@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect } from 'react'
 import {
-    Base, ListShuffle as LListShuffle
+    ListShuffle as LListShuffle,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const ListShuffle: FC<Props> = ({ control }: Props): ReactElement => {
+const ListShuffle: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as LListShuffle,
         data = ctrl.data
 

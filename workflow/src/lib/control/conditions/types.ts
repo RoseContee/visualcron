@@ -27,6 +27,7 @@ class ConditionsIf extends Conditions {
     data: IConditionsIfData
     constructor(index: number) {
         super(index)
+        this.width = 275
         this.data = {
             leftOp: 'Value 1',
             operator: 'Equal',

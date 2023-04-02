@@ -1,15 +1,14 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, FileArchiveCompress
+    FileArchiveCompress,
+    IViewProps
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
-interface Props {
-    control: Base
-}
-
-const ArchiveCompress: FC<Props> = ({ control }: Props): ReactElement => {
+const ArchiveCompress: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as FileArchiveCompress,
         data = ctrl.data,
         [path, setPath] = useState(data.path)

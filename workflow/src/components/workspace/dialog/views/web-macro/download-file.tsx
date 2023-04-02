@@ -1,13 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
-    Base, //WebMacroDownloadFile
+    //WebMacroDownloadFile,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const DownloadFile: FC<Props> = ({ control }: Props): ReactElement => {
+const DownloadFile: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     return (
         <></>
     )

@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, ExcelColumnSetColumnValue
+    ExcelColumnSetColumnValue,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const SetColumnValue: FC<Props> = ({ control }: Props): ReactElement => {
+const SetColumnValue: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ExcelColumnSetColumnValue,
         data = ctrl.data,
         [column, setColumn] = useState(data.column),

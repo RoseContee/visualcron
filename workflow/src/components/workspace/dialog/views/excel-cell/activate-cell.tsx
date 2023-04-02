@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, ExcelCellActivateCell
+    ExcelCellActivateCell,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const ActivateCell: FC<Props> = ({ control }: Props): ReactElement => {
+const ActivateCell: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ExcelCellActivateCell,
         data = ctrl.data,
         [address, setAddress] = useState(data.address)

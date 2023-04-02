@@ -282,7 +282,7 @@ export {
     type IControlData
 } from './types'
 export {
-    type IBlockAreaIndex
+    type IViewProps, type IBlockAreaIndex
 } from './types'
 export {
     type IControlItem, type IControlMenu,

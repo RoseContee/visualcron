@@ -27,6 +27,7 @@ class OtherAssign extends Other {
     data: IOtherAssignData
     constructor(index: number) {
         super(index)
+        this.width = 395
         this.type = 'Assign'
         this.data = {
             to: '',
@@ -149,6 +150,7 @@ class OtherWait extends Other {
     data: IOtherWaitData
     constructor(index: number) {
         super(index)
+        this.width = 240
         this.data = {
             hours: 0,
             minutes: 0,

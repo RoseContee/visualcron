@@ -1,15 +1,14 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, FileWriteFile
+    FileWriteFile,
+    IViewProps
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
-interface Props {
-    control: Base
-}
-
-const WriteFile: FC<Props> = ({ control }: Props): ReactElement => {
+const WriteFile: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as FileWriteFile,
         data = ctrl.data,
         [path, setPath] = useState(data.path),

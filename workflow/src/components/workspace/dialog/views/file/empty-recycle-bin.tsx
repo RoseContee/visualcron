@@ -1,13 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
-    Base, //FileEmptyRecycleBin
+    //FileEmptyRecycleBin,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const CreateShortcut: FC<Props> = ({ control }: Props): ReactElement => {
+const CreateShortcut: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     return (
         <></>
     )

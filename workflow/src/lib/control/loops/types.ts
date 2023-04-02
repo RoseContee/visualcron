@@ -47,6 +47,7 @@ class LoopsWhile extends Loops {
     data: ILoopsWhileData
     constructor(index: number) {
         super(index)
+        this.width = 275
         this.data = {
             leftOp: 'Value 1',
             operator: 'Equal',
@@ -84,6 +85,7 @@ class LoopsDoWhile extends Loops {
     data: ILoopsDoWhileData
     constructor(index: number) {
         super(index)
+        this.width = 275
         this.data = {
             body: null,
             leftOp: 'Value 1',
@@ -120,6 +122,7 @@ class LoopsFor extends Loops {
     data: ILoopsForData
     constructor(index: number) {
         super(index)
+        this.width = 440
         this.data = {
             x: 1,
             y: 3,
@@ -158,6 +161,7 @@ class LoopsForEach extends Loops {
     data: ILoopsForEachData
     constructor(index: number) {
         super(index)
+        this.width = 540
         this.data = {
             x: '',
             column: 0,

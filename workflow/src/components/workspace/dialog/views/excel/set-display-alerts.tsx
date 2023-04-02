@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, ExcelSetDisplayAlerts
+    ExcelSetDisplayAlerts,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const SetDisplayAlerts: FC<Props> = ({ control }: Props): ReactElement => {
+const SetDisplayAlerts: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ExcelSetDisplayAlerts,
         data = ctrl.data,
         [displayAlerts, setDisplayAlerts] = useState(data.displayAlerts)

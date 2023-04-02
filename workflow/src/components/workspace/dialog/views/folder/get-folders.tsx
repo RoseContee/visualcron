@@ -2,14 +2,12 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import BlockArea from '../../components/block-area'
 import {
     Base, FolderGetFolders,
-    IBlockAreaIndex
+    IViewProps, IBlockAreaIndex
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const GetFolders: FC<Props> = ({ control }: Props): ReactElement => {
+const GetFolders: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as FolderGetFolders,
         data = ctrl.data,
         [name, setName] = useState(data.name),

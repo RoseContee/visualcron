@@ -1,13 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
-    Base, //WebMacroTakeScreenshot
+    //WebMacroTakeScreenshot,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const TakeScreenshot: FC<Props> = ({ control }: Props): ReactElement => {
+const TakeScreenshot: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     return (
         <></>
     )

@@ -1,15 +1,14 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, WindowsMoveWindow
+    WindowsMoveWindow,
+    IViewProps
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
-interface Props {
-    control: Base
-}
-
-const MoveWindow: FC<Props> = ({ control }: Props): ReactElement => {
+const MoveWindow: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as WindowsMoveWindow,
         data = ctrl.data,
         [x, setX] = useState(data.x),

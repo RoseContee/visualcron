@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, ExcelSetExcelVisibility
+    ExcelSetExcelVisibility,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const SetExcelVisibility: FC<Props> = ({ control }: Props): ReactElement => {
+const SetExcelVisibility: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ExcelSetExcelVisibility,
         data = ctrl.data,
         [visible, setVisible] = useState(data.visible)

@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect } from 'react'
 import {
-    Base, WindowsMinimizeWindow
+    WindowsMinimizeWindow,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const MinimizeWindow: FC<Props> = ({ control }: Props): ReactElement => {
+const MinimizeWindow: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as WindowsMinimizeWindow,
         data = ctrl.data
 

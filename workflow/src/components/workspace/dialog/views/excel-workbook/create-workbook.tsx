@@ -1,13 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
-    Base, //ExcelWorkbookCreateWorkbook
+    //ExcelWorkbookCreateWorkbook,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const CreateWorkbook: FC<Props> = ({ control }: Props): ReactElement => {
+const CreateWorkbook: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     return (
         <></>
     )

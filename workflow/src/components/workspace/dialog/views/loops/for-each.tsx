@@ -3,17 +3,15 @@ import Select from '../../components/select'
 import BlockArea from '../../components/block-area'
 import {
     Base, LoopsForEach,
-    IBlockAreaIndex
+    IViewProps, IBlockAreaIndex
 } from '../../../../../lib/control'
 import { FIELD_SEPARATORS, LINE_BREAKS } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
-interface Props {
-    control: Base
-}
-
-const ForEach: FC<Props> = ({ control }: Props): ReactElement => {
+const ForEach: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as LoopsForEach,
         data = ctrl.data,
         [x, setX] = useState(data.x),

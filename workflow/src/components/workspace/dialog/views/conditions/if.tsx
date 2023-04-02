@@ -3,17 +3,15 @@ import Select from '../../components/select'
 import BlockArea from '../../components/block-area'
 import {
     Base, ConditionsIf, IConditionsIfBodyField,
-    IBlockAreaIndex
+    IViewProps, IBlockAreaIndex
 } from '../../../../../lib/control'
 import { OPERATORS, TYPES } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
-interface Props {
-    control: Base
-}
-
-const If: FC<Props> = ({ control }: Props): ReactElement => {
+const If: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ConditionsIf,
         data = ctrl.data,
         [leftOp, setLeftOp] = useState(data.leftOp),

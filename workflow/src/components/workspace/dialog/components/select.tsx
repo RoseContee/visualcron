@@ -1,4 +1,4 @@
-import React, { FC, ReactElement, useEffect, useState } from 'react'
+import React, { FC, ReactElement, useEffect, useRef, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 
@@ -11,7 +11,8 @@ interface Props {
 const Select: FC<Props> = (
     {className, autoFocus, value, options, onChange, onBlur}: Props
 ): ReactElement => {
-    const [focus, setFocus] = useState(!!autoFocus),
+    const thisRef = useRef<HTMLDivElement>(null),
+        [focus, setFocus] = useState(!!autoFocus),
         [selectedIndex, setSelectedIndex] = useState(-1),
         [text, setText] = useState(''),
         [active, setActive] = useState(false),
@@ -47,12 +48,7 @@ const Select: FC<Props> = (
     }, [selectedIndex])
 
     const onClickOutsideSelect = (e: MouseEvent) => {
-        let node = e.target as Element, inside
-        while (!(inside = node.classList.contains('custom-select'))
-            && node.nodeName !== 'BODY'
-            && (node = node.parentNode as Element)
-        ) {}
-        if (!inside) {
+        if (!thisRef.current?.contains(e.target as Node)) {
             setActive(false)
             if (focus) setFocus(false)
         }
@@ -74,9 +70,11 @@ const Select: FC<Props> = (
 
     return (
         <div className={`custom-select ${active ? 'active' : ''} ${className || ''}`}
+            ref={thisRef}
             onClick={() => setFocus(true)}
         >
             <div className="selected-text input-group"
+                onContextMenu={() => setActive(false)}
                 onClick={onToggleOptions}
             >
                 <div className="form-control">{ text }</div>

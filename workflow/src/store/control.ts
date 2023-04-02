@@ -6,7 +6,8 @@ const controlSlice = createSlice({
     name: 'control',
     initialState: {
         index: 0,
-        rendering: 0
+        rendering: 0,
+        contextMenu: 0
     },
     reducers: {
         IncreaseIndex(state) {
@@ -14,6 +15,12 @@ const controlSlice = createSlice({
         },
         Rendering(state) {
             state.rendering = (state.rendering + 1) % MAX_LIMIT
+        },
+        OpenContextMenu(state, action) {
+            state.contextMenu = action.payload
+        },
+        CloseContextMenu(state) {
+            state.contextMenu = 0
         }
     }
 })

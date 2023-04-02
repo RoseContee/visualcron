@@ -1,15 +1,14 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, FileDeleteFile
+    FileDeleteFile,
+    IViewProps
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
-interface Props {
-    control: Base
-}
-
-const DeleteFile: FC<Props> = ({ control }: Props): ReactElement => {
+const DeleteFile: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as FileDeleteFile,
         data = ctrl.data,
         [path, setPath] = useState(data.path)

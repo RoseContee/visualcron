@@ -1,15 +1,14 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import {
-    Base, MouseMouseKey
+    MouseMouseKey,
+    IViewProps
 } from '../../../../../lib/control'
 import { MOUSE_KEYS, KEY_STATUS } from '../../../../../lib/constants'
 
-interface Props {
-    control: Base
-}
-
-const MouseKey: FC<Props> = ({ control }: Props): ReactElement => {
+const MouseKey: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as MouseMouseKey,
         data = ctrl.data,
         [key, setKey] = useState(data.key),

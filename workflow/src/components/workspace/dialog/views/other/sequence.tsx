@@ -2,14 +2,13 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
 import {
-    Base, OtherSequence
+    Base, OtherSequence,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const Sequence: FC<Props> = ({ control }: Props): ReactElement => {
+const Sequence: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as OtherSequence,
         data = ctrl.data,
         [activities, setActivites] = useState(data.activities)

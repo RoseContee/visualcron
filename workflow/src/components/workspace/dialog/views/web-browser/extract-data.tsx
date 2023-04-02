@@ -1,13 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
-    Base, //WebBrowserExtractData
+    //WebBrowserExtractData,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const ExtractData: FC<Props> = ({ control }: Props): ReactElement => {
+const ExtractData: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     return (
         <div className="text-center">
             <span className="text-link">Click to open settings</span>

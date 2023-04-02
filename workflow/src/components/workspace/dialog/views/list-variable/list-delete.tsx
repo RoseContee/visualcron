@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect } from 'react'
 import {
-    Base, ListDelete as LListDelete
+    ListDelete as LListDelete,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const ListDelete: FC<Props> = ({ control }: Props): ReactElement => {
+const ListDelete: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as LListDelete,
         data = ctrl.data
 

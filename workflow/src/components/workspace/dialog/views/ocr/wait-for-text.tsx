@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, OCRWaitForText
+    OCRWaitForText,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const WaitForText: FC<Props> = ({ control }: Props): ReactElement => {
+const WaitForText: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as OCRWaitForText,
         data = ctrl.data,
         [text, setText] = useState(data.text),

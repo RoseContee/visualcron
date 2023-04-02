@@ -1,15 +1,14 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, FolderEmptyFolder
+    FolderEmptyFolder,
+    IViewProps
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
-interface Props {
-    control: Base
-}
-
-const EmptyFolder: FC<Props> = ({ control }: Props): ReactElement => {
+const EmptyFolder: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as FolderEmptyFolder,
         data = ctrl.data,
         [path, setPath] = useState(data.path)

@@ -1,15 +1,14 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import {
-    Base, ClipboardGetClipboard
+    ClipboardGetClipboard,
+    IViewProps
 } from '../../../../../lib/control'
 import { VARIABLE_TYPE } from '../../../../../lib/constants'
 
-interface Props {
-    control: Base
-}
-
-const GetClipboard: FC<Props> = ({ control }: Props): ReactElement => {
+const GetClipboard: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ClipboardGetClipboard,
         data = ctrl.data,
         [variableType, setVariableType] = useState(data.variableType),

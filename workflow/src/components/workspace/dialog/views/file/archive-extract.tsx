@@ -1,15 +1,14 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, FileArchiveExtract
+    FileArchiveExtract,
+    IViewProps
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
-interface Props {
-    control: Base
-}
-
-const ArchiveExtract: FC<Props> = ({ control }: Props): ReactElement => {
+const ArchiveExtract: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as FileArchiveExtract,
         data = ctrl.data,
         [source, setSource] = useState(data.source),

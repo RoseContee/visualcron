@@ -2,14 +2,13 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
 import {
-    Base, WindowsGetActiveWindow
+    Base, WindowsGetActiveWindow,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const GetActiveWindow: FC<Props> = ({ control }: Props): ReactElement => {
+const GetActiveWindow: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as WindowsGetActiveWindow,
         data = ctrl.data,
         [activity, setActivity] = useState(data.activity)

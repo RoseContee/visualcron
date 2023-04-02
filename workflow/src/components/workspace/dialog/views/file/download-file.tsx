@@ -1,15 +1,14 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, FileDownloadFile
+    FileDownloadFile,
+    IViewProps
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
-interface Props {
-    control: Base
-}
-
-const DownloadFile: FC<Props> = ({ control }: Props): ReactElement => {
+const DownloadFile: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as FileDownloadFile,
         data = ctrl.data,
         [url, setURL] = useState(data.url),

@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect } from 'react'
 import {
-    Base, MouseDoubleClick
+    MouseDoubleClick,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const DoubleClick: FC<Props> = ({ control }: Props): ReactElement => {
+const DoubleClick: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as MouseDoubleClick,
         data = ctrl.data
 

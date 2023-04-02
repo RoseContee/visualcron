@@ -3,17 +3,15 @@ import Select from '../../components/select'
 import BlockArea from '../../components/block-area'
 import {
     Base, LoopsWhile,
-    IBlockAreaIndex
+    IViewProps, IBlockAreaIndex
 } from '../../../../../lib/control'
 import { OPERATORS, TYPES } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
-interface Props {
-    control: Base
-}
-
-const While: FC<Props> = ({ control }: Props): ReactElement => {
+const While: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as LoopsWhile,
         data = ctrl.data,
         [leftOp, setLeftOp] = useState(data.leftOp),

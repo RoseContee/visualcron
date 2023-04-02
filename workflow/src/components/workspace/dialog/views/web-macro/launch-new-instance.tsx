@@ -2,14 +2,13 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
 import {
-    Base, WebMacroLaunchNewInstance
+    Base, WebMacroLaunchNewInstance,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const LaunchNewInstance: FC<Props> = ({ control }: Props): ReactElement => {
+const LaunchNewInstance: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as WebMacroLaunchNewInstance,
         data = ctrl.data,
         [activity, setActivity] = useState(data.activity)

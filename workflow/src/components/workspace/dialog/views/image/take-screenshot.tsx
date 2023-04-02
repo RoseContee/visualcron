@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect } from 'react'
 import {
-    Base, ImageTakeScreenshot
+    ImageTakeScreenshot,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const TakeScreenshot: FC<Props> = ({ control }: Props): ReactElement => {
+const TakeScreenshot: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ImageTakeScreenshot,
         data = ctrl.data
 

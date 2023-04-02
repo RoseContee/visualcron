@@ -1,15 +1,14 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, ProcessesCloseProcess
+    ProcessesCloseProcess,
+    IViewProps
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
-interface Props {
-    control: Base
-}
-
-const CloseProcess: FC<Props> = ({ control }: Props): ReactElement => {
+const CloseProcess: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ProcessesCloseProcess,
         data = ctrl.data,
         [processName, setProcessName] = useState(data.processName)

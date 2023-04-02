@@ -1,15 +1,14 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, FileReadFile
+    FileReadFile,
+    IViewProps
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
-interface Props {
-    control: Base
-}
-
-const ReadFile: FC<Props> = ({ control }: Props): ReactElement => {
+const ReadFile: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as FileReadFile,
         data = ctrl.data,
         [path, setPath] = useState(data.path)

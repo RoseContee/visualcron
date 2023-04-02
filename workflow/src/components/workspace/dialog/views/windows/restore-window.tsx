@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect } from 'react'
 import {
-    Base, WindowsRestoreWindow
+    WindowsRestoreWindow,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const RestoreWindow: FC<Props> = ({ control }: Props): ReactElement => {
+const RestoreWindow: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as WindowsRestoreWindow,
         data = ctrl.data
 

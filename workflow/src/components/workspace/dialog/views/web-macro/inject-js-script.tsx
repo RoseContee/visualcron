@@ -1,13 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
-    Base, //WebMacroInjectJSScript
+    //WebMacroInjectJSScript,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const InjectJSScript: FC<Props> = ({ control }: Props): ReactElement => {
+const InjectJSScript: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     return (
         <></>
     )

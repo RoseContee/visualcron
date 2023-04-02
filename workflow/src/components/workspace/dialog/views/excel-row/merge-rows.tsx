@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, ExcelRowMergeRows
+    ExcelRowMergeRows,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const MergeRows: FC<Props> = ({ control }: Props): ReactElement => {
+const MergeRows: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ExcelRowMergeRows,
         data = ctrl.data,
         [source, setSource] = useState(data.source),

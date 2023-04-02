@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, ExcelSetFullScreenMode
+    ExcelSetFullScreenMode,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const SetFullScreenMode: FC<Props> = ({ control }: Props): ReactElement => {
+const SetFullScreenMode: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ExcelSetFullScreenMode,
         data = ctrl.data,
         [fullscreen, setFullscreen] = useState(data.fullscreen)

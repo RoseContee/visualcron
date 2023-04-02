@@ -1,15 +1,14 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, FolderDeleteFolder
+    FolderDeleteFolder,
+    IViewProps
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
-interface Props {
-    control: Base
-}
-
-const DeleteFolder: FC<Props> = ({ control }: Props): ReactElement => {
+const DeleteFolder: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as FolderDeleteFolder,
         data = ctrl.data,
         [path, setPath] = useState(data.path),

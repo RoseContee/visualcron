@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, OtherWait
+    OtherWait,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const Wait: FC<Props> = ({ control }: Props): ReactElement => {
+const Wait: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as OtherWait,
         data = ctrl.data,
         [hours, setHours] = useState(data.hours),

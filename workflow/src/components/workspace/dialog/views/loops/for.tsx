@@ -2,16 +2,14 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import BlockArea from '../../components/block-area'
 import {
     Base, LoopsFor,
-    IBlockAreaIndex
+    IViewProps, IBlockAreaIndex
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
-interface Props {
-    control: Base
-}
-
-const For: FC<Props> = ({ control }: Props): ReactElement => {
+const For: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as LoopsFor,
         data = ctrl.data,
         [x, setX] = useState(data.x),

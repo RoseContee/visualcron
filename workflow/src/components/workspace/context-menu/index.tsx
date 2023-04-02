@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import Item from './item'
 
-import IconCollapse from '../../assets/icons/context-menu/collapse.png'
-import IconExpand from '../../assets/icons/context-menu/expand.png'
-import IconCut from '../../assets/icons/context-menu/cut.png'
-import IconCopy from '../../assets/icons/context-menu/copy.png'
-import IconPaste from '../../assets/icons/context-menu/paste.png'
-import IconDelete from '../../assets/icons/context-menu/delete.png'
+import IconCollapse from '../../../assets/icons/context-menu/collapse.png'
+import IconExpand from '../../../assets/icons/context-menu/expand.png'
+import IconCut from '../../../assets/icons/context-menu/cut.png'
+import IconCopy from '../../../assets/icons/context-menu/copy.png'
+import IconPaste from '../../../assets/icons/context-menu/paste.png'
+import IconDelete from '../../../assets/icons/context-menu/delete.png'
 
 interface Props {
     x: number,

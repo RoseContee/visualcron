@@ -1,15 +1,14 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, TextSendText
+    TextSendText,
+    IViewProps
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
-interface Props {
-    control: Base
-}
-
-const SendText: FC<Props> = ({ control }: Props): ReactElement => {
+const SendText: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as TextSendText,
         data = ctrl.data,
         [text, setText] = useState(data.text)

@@ -34,3 +34,16 @@ export const generateControlIndex = () => {
         type: 'control/IncreaseIndex'
     })
 }
+
+export const openContextMenu = (index: number) => {
+    store.dispatch({
+        type: 'control/OpenContextMenu',
+        payload: index
+    })
+}
+
+export const closeContextMenu = () => {
+    store.dispatch({
+        type: 'control/CloseContextMenu'
+    })
+}

@@ -1,15 +1,14 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import {
-    Base, ExcelSheetSetPageOrientation
+    ExcelSheetSetPageOrientation,
+    IViewProps
 } from '../../../../../lib/control'
 import { SHEET_ORIENTATION } from '../../../../../lib/constants'
 
-interface Props {
-    control: Base
-}
-
-const SetPageOrientation: FC<Props> = ({ control }: Props): ReactElement => {
+const SetPageOrientation: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ExcelSheetSetPageOrientation,
         data = ctrl.data,
         [sheet, setSheet] = useState(data.sheet),

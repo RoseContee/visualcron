@@ -1,15 +1,14 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, OtherAssign
+    OtherAssign,
+    IViewProps
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
-interface Props {
-    control: Base
-}
-
-const Assign: FC<Props> = ({ control }: Props): ReactElement => {
+const Assign: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as OtherAssign,
         data = ctrl.data,
         [to, setTo] = useState(data.to),

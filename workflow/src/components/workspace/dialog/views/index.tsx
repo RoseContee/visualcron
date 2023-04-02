@@ -1,5 +1,5 @@
 import { FC } from 'react'
-import { Base, IControlType } from '../../../../lib/control'
+import { IControlType, IViewProps } from '../../../../lib/control'
 import { ConditionsIf, ConditionsSwitch } from './conditions'
 import {
     ErrorHandlingTryCatch, ErrorHandlingRethrow, ErrorHandlingThrow
@@ -110,11 +110,8 @@ import {
     WebBrowserCopy, WebBrowserCut, WebBrowserPaste
 } from './web-browser'
 
-interface Props {
-    control: Base
-}
 type IDialogComponents = {
-    [type in IControlType]: FC<Props>
+    [type in IControlType]: FC<IViewProps>
 }
 const DialogComponents: IDialogComponents = {
     ConditionsIf, ConditionsSwitch,

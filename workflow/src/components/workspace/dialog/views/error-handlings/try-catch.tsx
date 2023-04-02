@@ -3,15 +3,13 @@ import Select from '../../components/select'
 import Activity from './try-catch-activity'
 import {
     Base, ErrorHandlingTryCatch,
-    IBlockAreaIndex
+    IViewProps, IBlockAreaIndex
 } from '../../../../../lib/control'
 import { EXCEPTIONS } from '../../../../../lib/constants'
 
-interface Props {
-    control: Base
-}
-
-const TryCatch: FC<Props> = ({ control }: Props): ReactElement => {
+const TryCatch: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ErrorHandlingTryCatch,
         data = ctrl.data,
         [tryActivity, setTryActivity] = useState(data.try),

@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect } from 'react'
 import {
-    Base, ListRowInsert
+    ListRowInsert,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const RowInsert: FC<Props> = ({ control }: Props): ReactElement => {
+const RowInsert: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ListRowInsert,
         data = ctrl.data
 

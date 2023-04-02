@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, ExcelWorkbookUnprotectWorkbook
+    ExcelWorkbookUnprotectWorkbook,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const UnprotectWorkbook: FC<Props> = ({ control }: Props): ReactElement => {
+const UnprotectWorkbook: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ExcelWorkbookUnprotectWorkbook,
         data = ctrl.data,
         [workbook, setWorkbook] = useState(data.workbook),

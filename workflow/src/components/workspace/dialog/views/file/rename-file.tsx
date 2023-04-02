@@ -1,15 +1,14 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, FileRenameFile
+    FileRenameFile,
+    IViewProps
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
-interface Props {
-    control: Base
-}
-
-const RenameFile: FC<Props> = ({ control }: Props): ReactElement => {
+const RenameFile: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as FileRenameFile,
         data = ctrl.data,
         [path, setPath] = useState(data.path),

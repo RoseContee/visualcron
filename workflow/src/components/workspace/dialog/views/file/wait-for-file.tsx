@@ -1,15 +1,14 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, FileWaitForFile
+    FileWaitForFile,
+    IViewProps
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
-interface Props {
-    control: Base
-}
-
-const WaitForFile: FC<Props> = ({ control }: Props): ReactElement => {
+const WaitForFile: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as FileWaitForFile,
         data = ctrl.data,
         [path, setPath] = useState(data.path),

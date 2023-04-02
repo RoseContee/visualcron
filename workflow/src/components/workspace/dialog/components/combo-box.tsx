@@ -10,7 +10,8 @@ interface Props {
 const ComboBox: FC<Props> = (
     {className, autoFocus, forceFocus, datalist, value, onChange, onForceFocused}: Props
 ): ReactElement => {
-    const inputRef = useRef<HTMLInputElement>(null),
+    const thisRef = useRef<HTMLDivElement>(null),
+        inputRef = useRef<HTMLInputElement>(null),
         [focus, setFocus] = useState(!!autoFocus),
         [val, setVal] = useState(value || ''),
         [selectFrom, setSelectFrom] = useState(-1),
@@ -52,12 +53,7 @@ const ComboBox: FC<Props> = (
     }, [selectFrom])
 
     const onClickOutsideComboBox = (e: MouseEvent) => {
-        let node = e.target as Element, inside = false
-        while (!(inside = node.classList.contains('combo-box'))
-            && node.nodeName !== 'BODY'
-            && (node = node.parentNode as Element)
-        ) {}
-        if (!inside) {
+        if (!thisRef.current?.contains(e.target as Node)) {
             setOpen(false)
             if (focus) setFocus(false)
         }
@@ -133,7 +129,10 @@ const ComboBox: FC<Props> = (
     }
 
     return (
-        <div className={`combo-box ${className || ''}`} onClick={() => setFocus(true)}>
+        <div className={`combo-box ${className || ''}`}
+            ref={thisRef}
+            onClick={() => setFocus(true)}
+        >
             <div className="input-group">
                 <input type="text" className="form-control"
                     ref={inputRef} autoFocus={!!autoFocus}

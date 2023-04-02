@@ -2,14 +2,13 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
 import {
-    Base, WebMacroOpenBrowser
+    Base, WebMacroOpenBrowser,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const OpenBrowser: FC<Props> = ({ control }: Props): ReactElement => {
+const OpenBrowser: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as WebMacroOpenBrowser,
         data = ctrl.data,
         [activity, setActivity] = useState(data.activity)

@@ -1,13 +1,13 @@
 import React, { FC, ReactElement } from 'react'
 import {
-    Base, //ErrorHandlingThrow
+    //ErrorHandlingThrow,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
 
-const Throw: FC<Props> = ({ control }: Props): ReactElement => {
+const Throw: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     return (
         <></>
     )

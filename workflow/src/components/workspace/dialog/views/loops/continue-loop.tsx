@@ -1,13 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
-    Base, //LoopsContinueLoop
+    //LoopsContinueLoop,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const ContinueLoop: FC<Props> = ({ control }: Props): ReactElement => {
+const ContinueLoop: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     return (
         <></>
     )

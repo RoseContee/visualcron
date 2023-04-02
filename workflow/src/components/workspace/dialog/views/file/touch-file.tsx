@@ -1,15 +1,14 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import {
-    Base, FileTouchFile
+    FileTouchFile,
+    IViewProps
 } from '../../../../../lib/control'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
-interface Props {
-    control: Base
-}
-
-const TouchFile: FC<Props> = ({ control }: Props): ReactElement => {
+const TouchFile: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as FileTouchFile,
         data = ctrl.data,
         [path, setPath] = useState(data.path)

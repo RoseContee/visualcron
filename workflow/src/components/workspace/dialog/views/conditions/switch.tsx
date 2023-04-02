@@ -3,17 +3,15 @@ import ComboBox from '../../components/combo-box'
 import Activity from './switch-case-activity'
 import {
     Base, ConditionsSwitch,
-    IBlockAreaIndex
+    IViewProps, IBlockAreaIndex
 } from '../../../../../lib/control'
 import { CASES } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
-interface Props {
-    control: Base
-}
-
-const Switch: FC<Props> = ({ control }: Props): ReactElement => {
+const Switch: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ConditionsSwitch,
         data = ctrl.data,
         [expression, setExpression] = useState(data.expression),

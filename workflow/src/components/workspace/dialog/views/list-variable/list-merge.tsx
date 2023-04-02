@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect } from 'react'
 import {
-    Base, ListMerge as LListMerge
+    ListMerge as LListMerge,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const ListMerge: FC<Props> = ({ control }: Props): ReactElement => {
+const ListMerge: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as LListMerge,
         data = ctrl.data
 

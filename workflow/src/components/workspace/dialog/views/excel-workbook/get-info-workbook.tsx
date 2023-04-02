@@ -1,15 +1,14 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import {
-    Base, ExcelWorkbookGetInfoWorkbook
+    ExcelWorkbookGetInfoWorkbook,
+    IViewProps
 } from '../../../../../lib/control'
 import { VARIABLE_TYPE } from '../../../../../lib/constants'
 
-interface Props {
-    control: Base
-}
-
-const GetInfoWorkbook: FC<Props> = ({ control }: Props): ReactElement => {
+const GetInfoWorkbook: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ExcelWorkbookGetInfoWorkbook,
         data = ctrl.data,
         [workbook, setWorkbook] = useState(data.workbook),

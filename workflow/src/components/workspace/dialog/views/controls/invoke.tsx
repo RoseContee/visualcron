@@ -1,13 +1,12 @@
 import React, { FC, ReactElement, useEffect } from 'react'
 import {
-    Base, ControlsInvoke
+    ControlsInvoke,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const Invoke: FC<Props> = ({ control }: Props): ReactElement => {
+const Invoke: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as ControlsInvoke,
         data = ctrl.data
 

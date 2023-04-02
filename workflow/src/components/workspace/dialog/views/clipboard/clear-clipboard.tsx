@@ -1,13 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
-    Base, //ClipboardClearClipboard
+    //ClipboardClearClipboard,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const ClearClipboard: FC<Props> = ({ control }: Props): ReactElement => {
+const ClearClipboard: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     return (
         <></>
     )

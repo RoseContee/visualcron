@@ -3,17 +3,15 @@ import Select from '../../components/select'
 import BlockArea from '../../components/block-area'
 import {
     Base, LoopsDoWhile,
-    IBlockAreaIndex
+    IViewProps, IBlockAreaIndex
 } from '../../../../../lib/control'
 import { OPERATORS, TYPES } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
-interface Props {
-    control: Base
-}
-
-const DoWhile: FC<Props> = ({ control }: Props): ReactElement => {
+const DoWhile: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as LoopsDoWhile,
         data = ctrl.data,
         [bodyActivity, setBodyActivity] = useState(data.body),

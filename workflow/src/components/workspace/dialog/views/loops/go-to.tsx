@@ -1,14 +1,13 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../components/select'
 import {
-    Base, LoopsGoTo
+    LoopsGoTo,
+    IViewProps
 } from '../../../../../lib/control'
 
-interface Props {
-    control: Base
-}
-
-const GoTo: FC<Props> = ({ control }: Props): ReactElement => {
+const GoTo: FC<IViewProps> = (
+    { control }: IViewProps
+): ReactElement => {
     const ctrl = control as LoopsGoTo,
         data = ctrl.data,
         [label, setLabel] = useState(data.label)
