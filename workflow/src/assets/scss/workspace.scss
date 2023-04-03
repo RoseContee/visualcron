@@ -11,6 +11,13 @@
             min-width: 200px;
             border: 1px solid var(--primary-border);
             border-radius: 2px;
+            &.active {
+                border-color: var(--primary-active-border);
+                & > .dialog-header {
+                    background-color: var(--primary-active-bg);
+                    border-color: var(--primary-active-border);
+                }
+            }
             &.collapsed {
                 .dialog-body {
                     p {

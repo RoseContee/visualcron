@@ -4,7 +4,7 @@ import { faAnglesUp, faAnglesDown, faTimes } from '@fortawesome/free-solid-svg-i
 import DialogComponents from './views'
 import ContextMenu from '../context-menu'
 
-import store, { openContextMenu, closeContextMenu } from '../../../store'
+import store, { setContextMenu, clearContextMenu } from '../../../store'
 import { Base, IControlType, IOtherSequenceData } from '../../../lib/control'
 import { DIALOG } from '../../../lib/constants'
 import { setDragStart, setDragEnd } from '../../../lib/utils'
@@ -29,12 +29,10 @@ const Dialog: FC<Props> = ({ control, root }: Props): ReactElement => {
         [rendering, setRendering] = useState(0)
 
     useEffect(() => {
-        document.addEventListener('mousedown', onClickOutsideDialog)
         const unsubscribe = store.subscribe(() => {
             setRendering(store.getState().control.rendering)
         })
         return () => {
-            document.removeEventListener('mousedown', onClickOutsideDialog)
             unsubscribe()
         }
     }, [])
@@ -43,25 +41,6 @@ const Dialog: FC<Props> = ({ control, root }: Props): ReactElement => {
         resetLayout()
         // eslint-disable-next-line
     }, [control, rendering])
-
-    const onClickOutsideDialog = () => {
-        closeContextMenu()
-        setMenuPos(null)
-    }
-
-    const onContextMenu = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-        if (store.getState().control.contextMenu) return
-        const node = e.target as HTMLElement
-        if (node.nodeName !== 'INPUT' && node.nodeName !== 'LI') {
-            e.preventDefault()
-            onOpenContextMenu({x: e.clientX, y: e.clientY})
-        }
-    }
-
-    const onOpenContextMenu = (pos: IContextMenuPos) => {
-        openContextMenu(index)
-        setMenuPos(pos)
-    }
 
     const resetLayout = () => {
         setCollapsed(control.collapsed)
@@ -79,6 +58,21 @@ const Dialog: FC<Props> = ({ control, root }: Props): ReactElement => {
         setDragEnd(e)
     }
 
+    const onContextMenu = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+        if (store.getState().control.contextMenu) return
+        const node = e.target as HTMLElement
+        if (node.nodeName !== 'INPUT' && node.nodeName !== 'LI') {
+            e.preventDefault()
+            setContextMenu(index)
+            setMenuPos({x: e.clientX, y: e.clientY})
+        }
+    }
+
+    const onContextMenuClose = () => {
+        clearContextMenu()
+        setMenuPos(null)
+    }
+
     const onTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         control.title = e.target.value
         resetLayout()
@@ -94,18 +88,24 @@ const Dialog: FC<Props> = ({ control, root }: Props): ReactElement => {
     }
 
     return (
-        <div className={`dialog ${collapsed ? 'collapsed' : ''} ${emptyBody ? 'empty' : ''}`}
+        <div className={`dialog ${collapsed ? 'collapsed' : ''} ${emptyBody ? 'empty' : ''} ${root ? 'active' : ''}`}
             style={{
                 minWidth: root && (data as IOtherSequenceData).activities.length ? 'auto'
                             : collapsed ? undefined : w
             }}
-            onContextMenu={onContextMenu}
             data-dialog={index} draggable={!root}
             onDragStart={onDragStart} onDragEnd={onDragEnd}
+            onContextMenu={onContextMenu}
         >
             {
                 menuPos &&
-                <ContextMenu x={menuPos.x} y={menuPos.y} />
+                <ContextMenu x={menuPos.x} y={menuPos.y}
+                    control={index}
+                    root={root}
+                    collapsed={collapsed}
+                    onClose={onContextMenuClose}
+                    onDelete={onDelete}
+                />
             }
             <div className="dialog-header">
                 <div className="dialog-title"

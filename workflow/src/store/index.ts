@@ -35,15 +35,35 @@ export const generateControlIndex = () => {
     })
 }
 
-export const openContextMenu = (index: number) => {
+export const setContextMenu = (index: number) => {
     store.dispatch({
         type: 'control/OpenContextMenu',
         payload: index
     })
 }
 
-export const closeContextMenu = () => {
+export const clearContextMenu = () => {
     store.dispatch({
         type: 'control/CloseContextMenu'
+    })
+}
+
+export const setCopyControl = (index: number) => {
+    store.dispatch({
+        type: 'control/CopyControl',
+        payload: index
+    })
+}
+
+export const setCutControl = (index: number) => {
+    store.dispatch({
+        type: 'control/CutControl',
+        payload: index
+    })
+}
+
+export const clearCutControl = () => {
+    store.dispatch({
+        type: 'control/ClearCutControl'
     })
 }
