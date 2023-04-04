@@ -1,6 +1,8 @@
 import React, { FC, ReactElement } from 'react'
 import Dialog from './dialog'
-import { OtherSequence, IControlType, newControl } from '../../lib/control'
+import {
+    OtherSequence, IControlType, newControl
+} from '../../lib/control'
 
 const control = newControl(OtherSequence.name as IControlType)
 

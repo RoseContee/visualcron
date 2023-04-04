@@ -2,18 +2,21 @@
     position: relative;
     .input-group {
         &:hover {
-            .form-control,
+            .form-control {
+                border-color: var(--form-control-hover-border) !important;
+            }
             .input-group-text {
                 border-color: var(--form-control-hover-border) !important;
+                background-color: var(--form-control-select-button-group-hover-bg) !important;
             }
         }
         .input-group-text {
             padding: 0 .25rem !important;
-            background-color: var(--form-control-bg) !important;
+            background-color: var(--form-control-select-button-bg) !important;
             border: 1px solid var(--form-control-border) !important;
             transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
             &:hover {
-                background-color: var(--body-bg) !important;
+                background-color: var(--form-control-select-button-hover-bg) !important;
             }
         }
     }

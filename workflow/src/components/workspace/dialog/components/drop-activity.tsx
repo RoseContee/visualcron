@@ -39,13 +39,15 @@ const DropActivity: FC<Props> = (
             source = state.drag.source
         if (onAdd && source) {
             const type = e.dataTransfer.getData(DRAG_DATA_FORMAT)
-            let activity
+            let activity: Base | undefined
             if (source === CONTROLBOX) {
                 activity = newControl(type as IControlType)
             } else if (source === DIALOG) {
-                const index = parseInt(type),
-                    root = control.Root()
-                activity = root.Search(index)
+                const index = parseInt(type)
+                if (index !== control.index) {
+                    const root = control.Root()
+                    activity = root.Search(index)
+                }
             }
             if (activity) onAdd(activity)
             setDragEnd(e)

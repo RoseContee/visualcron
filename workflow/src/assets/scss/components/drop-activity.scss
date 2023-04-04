@@ -6,7 +6,7 @@
     text-align: center;
     &.active {
         .bar-area {
-            background-color: var(--body-text);
+            background-color: var(--drop-activity-color);
         }
         .hover-area > *:not(:first-child) {
             display: block;
@@ -14,7 +14,7 @@
     }
     .hover-area {
         width: 100%;
-        color: var(--body-text);
+        color: var(--drop-activity-color);
         margin-top: .5rem;
         margin-bottom: .5rem;
         overflow: hidden;

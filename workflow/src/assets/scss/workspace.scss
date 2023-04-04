@@ -1,4 +1,5 @@
 .workspace {
+    margin-right: 240px;
     padding: .5rem;
     overflow: auto;
     .workspace-area {
@@ -59,7 +60,7 @@
                     .dialog-button {
                         cursor: pointer;
                         &:hover {
-                            background-color: var(--form-control-border);
+                            background-color: var(--form-button-hover-bg);
                             &.close {
                                 background-color: var(--text-danger);
                             }
@@ -84,7 +85,7 @@
                     justify-content: center;
                     border: 1px solid var(--primary-border);
                     &:hover, &.active {
-                        border-color: var(--form-control-hover-border);
+                        border-color: var(--form-button-hover-border);
                     }
                 }
             }

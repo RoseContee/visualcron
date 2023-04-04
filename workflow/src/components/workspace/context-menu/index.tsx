@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useEffect, useRef } from 'react'
 import Item from './item'
-import store, { setCopyControl, setCutControl, clearCutControl } from '../../../store'
+import store, { setCopyControl } from '../../../store'
 
 import IconCollapse from '../../../assets/icons/context-menu/collapse.png'
 import IconExpand from '../../../assets/icons/context-menu/expand.png'
@@ -24,7 +24,7 @@ const ContextMenu: FC<Props> = (
 ): ReactElement => {
     const thisRef = useRef<HTMLDivElement>(null),
         storeState = store.getState().control,
-        copyingCtrl = storeState.copying || storeState.cutting
+        copyingCtrl = storeState.copying
 
     useEffect(() => {
         document.addEventListener('mousedown', onClickOutsideMenu)
@@ -40,7 +40,8 @@ const ContextMenu: FC<Props> = (
     }
 
     const onCutClick = () => {
-        setCutControl(control)
+        setCopyControl(control)
+        onDelete && onDelete()
         onClose && onClose()
     }
 
@@ -51,7 +52,6 @@ const ContextMenu: FC<Props> = (
 
     const onPasteClick = () => {
         console.log(copyingCtrl)
-        if (storeState.cutting) clearCutControl()
         onClose && onClose()
     }
 

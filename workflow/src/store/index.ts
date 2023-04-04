@@ -54,16 +54,3 @@ export const setCopyControl = (index: number) => {
         payload: index
     })
 }
-
-export const setCutControl = (index: number) => {
-    store.dispatch({
-        type: 'control/CutControl',
-        payload: index
-    })
-}
-
-export const clearCutControl = () => {
-    store.dispatch({
-        type: 'control/ClearCutControl'
-    })
-}

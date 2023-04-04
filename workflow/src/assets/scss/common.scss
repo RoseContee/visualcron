@@ -1,3 +1,11 @@
+::-webkit-scrollbar {
+    width: 16px;
+}
+::-webkit-scrollbar-button:single-button {
+	border-width: 8px;
+    height: 16px;
+    width: 16px;
+}
 body {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
@@ -103,6 +111,7 @@ hr {
         opacity: 1;
     }
     &:hover {
+        background-color: var(--form-control-hover-bg);
         border-color: var(--form-control-hover-border);
     }
     &:focus {
@@ -124,8 +133,8 @@ hr {
     border: 1px solid var(--form-control-border);
     cursor: pointer;
     &:hover {
-        background-color: var(--form-control-border);
-        border-color: var(--form-control-hover-border);
+        background-color: var(--form-button-hover-bg);
+        border-color: var(--form-button-hover-border);
     }
 }
 .form-check {

@@ -37,7 +37,7 @@
                 }
                 &:hover:before {
                     top: 10px;
-                    left: -3px;
+                    left: calc(-1rem + -3px);
                     border-width: 3px;
                     border-color: transparent #4daacb #4daacb transparent;
                 }
@@ -48,12 +48,14 @@
         }
         .controls-group-title {
             position: relative;
-            padding-left: 1rem;
+            font-weight: bold;
+            margin: 1px 0 1px 1rem;
+            background-color: var(--control-group-title-bg);
             &:before {
                 content: '';
                 position: absolute;
                 top: 8px;
-                left: 0;
+                left: -1rem;
                 border-style: solid;
                 border-width: 4px;
                 border-color: transparent transparent transparent #fafafa;
@@ -75,8 +77,8 @@
                         pointer-events: none;
                     }
                     &:hover {
-                        background-color: var(--primary-bg);
-                        border-color: var(--primary-border);
+                        background-color: var(--control-hover-bg);
+                        border-color: var(--control-hover-border);
                     }
                 }
             }
