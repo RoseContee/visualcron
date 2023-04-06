@@ -55,9 +55,9 @@ hr {
 }
 .border,
 .border-top,
-.border-right,
+.border-end,
 .border-bottom,
-.border-left {
+.border-start {
     --bs-border-color: var(--primary-border);
 }
 .w-5 {
