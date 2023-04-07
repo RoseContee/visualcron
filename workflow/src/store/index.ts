@@ -1,11 +1,11 @@
 import { configureStore } from '@reduxjs/toolkit'
 import dragReducer from './drag'
-import controlReducer from './control'
+import actionsReducer from './actions'
 
 const store = configureStore({
     reducer: {
         drag: dragReducer,
-        control: controlReducer
+        actions: actionsReducer
     }
 })
 export default store
@@ -25,32 +25,32 @@ export const dragEnd = () => {
 
 export const renderDialog = () => {
     store.dispatch({
-        type: 'control/Rendering'
+        type: 'actions/Rendering'
     })
 }
 
-export const generateControlIndex = () => {
+export const generateActionIndex = () => {
     store.dispatch({
-        type: 'control/IncreaseIndex'
+        type: 'actions/IncreaseIndex'
     })
 }
 
 export const setContextMenu = (index: number) => {
     store.dispatch({
-        type: 'control/OpenContextMenu',
+        type: 'actions/OpenContextMenu',
         payload: index
     })
 }
 
 export const clearContextMenu = () => {
     store.dispatch({
-        type: 'control/CloseContextMenu'
+        type: 'actions/CloseContextMenu'
     })
 }
 
-export const setCopyControl = (index: number) => {
+export const setCopyAction = (index: number) => {
     store.dispatch({
-        type: 'control/CopyControl',
+        type: 'actions/CopyAction',
         payload: index
     })
 }

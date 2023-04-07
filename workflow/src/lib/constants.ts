@@ -1,5 +1,5 @@
 export const DRAG_DATA_FORMAT = 'dragging',
-    CONTROLBOX = 'controlbox',
+    ACTIONSBOX = 'actionsbox',
     DIALOG = 'dialog',
     OPERATORS = [
         'Equal', 'Not Equal', 'Contains', 'Smaller', 'Larger', 'SmallerOrEqual',

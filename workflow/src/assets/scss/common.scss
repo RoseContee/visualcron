@@ -19,6 +19,7 @@ code {
     font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
 .main-container {
+    display: flex;
     background-color: var(--body-bg);
     color: var(--body-text);
 }

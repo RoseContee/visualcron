@@ -2,18 +2,19 @@ import React, { FC, CSSProperties, ReactElement, useEffect, useState } from 'rea
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 import store from '../../../../store'
-import { Base, IControlType, newControl } from '../../../../lib/control'
-import { CONTROLBOX, DIALOG, DRAG_DATA_FORMAT } from '../../../../lib/constants'
+import { Base, IActionType, newAction } from '../../../../lib/actions'
+import { ACTIONSBOX, DIALOG, DRAG_DATA_FORMAT } from '../../../../lib/constants'
 import { setDragEnd } from '../../../../lib/utils'
 
+
 interface Props {
-    control: Base, className?: string, style?: CSSProperties, hover?: boolean,
+    action: Base, className?: string, style?: CSSProperties, hover?: boolean,
     label?: boolean, placeholder?: string, bar?: boolean,
     onAdd?: Function, onHover?: Function
 }
 
 const DropActivity: FC<Props> = (
-    {control, className, style, hover, label, placeholder, bar, onAdd, onHover}: Props
+    {action, className, style, hover, label, placeholder, bar, onAdd, onHover}: Props
 ): ReactElement => {
     const [hovered, setHovered] = useState(false)
 
@@ -40,12 +41,12 @@ const DropActivity: FC<Props> = (
         if (onAdd && source) {
             const type = e.dataTransfer.getData(DRAG_DATA_FORMAT)
             let activity: Base | undefined
-            if (source === CONTROLBOX) {
-                activity = newControl(type as IControlType)
+            if (source === ACTIONSBOX) {
+                activity = newAction(type as IActionType)
             } else if (source === DIALOG) {
                 const index = parseInt(type)
-                if (index !== control.index) {
-                    const root = control.Root()
+                if (index !== action.index) {
+                    const root = action.Root()
                     activity = root.Search(index)
                 }
             }

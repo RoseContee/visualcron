@@ -1,0 +1,44 @@
+import React, { FC, ReactElement, useEffect, useState } from 'react'
+import {
+    ExcelRowUnmergeRows,
+    IViewProps
+} from '../../../../../lib/actions'
+
+const UnmergeRows: FC<IViewProps> = (
+    { action }: IViewProps
+): ReactElement => {
+    const act = action as ExcelRowUnmergeRows,
+        data = act.data,
+        [row, setRow] = useState(data.row)
+
+    useEffect(() => {
+        resetLayout()
+        // eslint-disable-next-line
+    }, [data])
+
+    const resetLayout = () => {
+        setRow(data.row)
+    }
+
+    const onRowChange = (value: string) => {
+        data.row = value
+        act.ForceRedering()
+        resetLayout()
+    }
+
+    return (
+        <>
+            <div className="text-center mb-2">
+                <span className="text-link">Click to select Excel element</span>
+            </div>
+            <div className="input-group">
+                <span className="input-group-text me-1">Row:</span>
+                <input type="text" className="form-control"
+                    value={row}
+                    onChange={e => onRowChange(e.target.value)}
+                />
+            </div>
+        </>
+    )
+}
+export default UnmergeRows

@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useEffect, useRef } from 'react'
 import Item from './item'
-import store, { setCopyControl } from '../../../store'
+import store, { setCopyAction } from '../../../store'
 
 import IconCollapse from '../../../assets/icons/context-menu/collapse.png'
 import IconExpand from '../../../assets/icons/context-menu/expand.png'
@@ -9,10 +9,11 @@ import IconCopy from '../../../assets/icons/context-menu/copy.png'
 import IconPaste from '../../../assets/icons/context-menu/paste.png'
 import IconDelete from '../../../assets/icons/context-menu/delete.png'
 
+
 interface Props {
     x: number,
     y: number,
-    control: number,
+    action: number,
     root?: boolean,
     collapsed?: boolean,
     onClose?: Function,
@@ -20,10 +21,10 @@ interface Props {
 }
 
 const ContextMenu: FC<Props> = (
-    {x, y, control, root, collapsed, onClose, onDelete}: Props
+    {x, y, action, root, collapsed, onClose, onDelete}: Props
 ): ReactElement => {
     const thisRef = useRef<HTMLDivElement>(null),
-        storeState = store.getState().control,
+        storeState = store.getState().actions,
         copyingCtrl = storeState.copying
 
     useEffect(() => {
@@ -40,13 +41,13 @@ const ContextMenu: FC<Props> = (
     }
 
     const onCutClick = () => {
-        setCopyControl(control)
+        setCopyAction(action)
         onDelete && onDelete()
         onClose && onClose()
     }
 
     const onCopyClick = () => {
-        setCopyControl(control)
+        setCopyAction(action)
         onClose && onClose()
     }
 

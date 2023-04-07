@@ -1,5 +1,6 @@
 .custom-select {
     position: relative;
+    cursor: default;
     .selected-text.input-group {
         &:hover {
             .form-control {

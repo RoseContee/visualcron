@@ -2,6 +2,7 @@ import React, { FC, ReactElement, useEffect, useRef, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 
+
 interface Props {
     className?: string, autoFocus?: boolean, forceFocus?: boolean, datalist?: Array<string>, value?: string,
     onChange?: Function, onForceFocused?: Function
@@ -17,7 +18,17 @@ const ComboBox: FC<Props> = (
         [selectFrom, setSelectFrom] = useState(-1),
         [open, setOpen] = useState(false),
         [dataIndex, setDataIndex] = useState((datalist || []).findIndex((el: string) => el === value)),
-        [hover, setHover] = useState(-1)
+        [hover, setHover] = useState(-1),
+        focusRef = useRef(focus),
+        _setFocus = (focus: boolean) => {
+            focusRef.current = focus
+            setFocus(focus)
+        },
+        openRef = useRef(open),
+        _setOpen = (open: boolean) => {
+            openRef.current = open
+            setOpen(open)
+        }
 
     useEffect(() => {
         document.addEventListener('mousedown', onClickOutsideComboBox)
@@ -54,8 +65,8 @@ const ComboBox: FC<Props> = (
 
     const onClickOutsideComboBox = (e: MouseEvent) => {
         if (!thisRef.current?.contains(e.target as Node)) {
-            setOpen(false)
-            if (focus) setFocus(false)
+            _setOpen(false)
+            if (focusRef.current) _setFocus(false)
         }
     }
 

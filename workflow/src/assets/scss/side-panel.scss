@@ -1,0 +1,26 @@
+.side-panel {
+    height: 100vh;
+    &.left-panel {
+        border-right: 1px solid var(--primary-border);
+    }
+    &.right-panel {
+        border-left: 1px solid var(--primary-border);
+    }
+    .panel-area {
+        padding-top: .5rem;
+        height: 100%;
+        .side-button {
+            display: flex;
+            align-items: center;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            cursor: default;
+            margin: 0;
+            img {
+                width: 10px;
+                height: 10px;
+                margin-bottom: .25rem;
+            }
+        }
+    }
+}

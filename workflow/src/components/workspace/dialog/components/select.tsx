@@ -2,6 +2,7 @@ import React, { FC, ReactElement, useEffect, useRef, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 
+
 type SelectOption = {text: string, value: string} | string
 interface Props {
     className?: string, autoFocus?: boolean, value?: string | null, options: Array<SelectOption>,
@@ -16,7 +17,17 @@ const Select: FC<Props> = (
         [selectedIndex, setSelectedIndex] = useState(-1),
         [text, setText] = useState(''),
         [active, setActive] = useState(false),
-        [hover, setHover] = useState(-1)
+        [hover, setHover] = useState(-1),
+        focusRef = useRef(focus),
+        _setFocus = (focus: boolean) => {
+            focusRef.current = focus
+            setFocus(focus)
+        },
+        activeRef = useRef(active),
+        _setActive = (active: boolean) => {
+            activeRef.current = active
+            setActive(active)
+        }
 
     useEffect(() => {
         document.addEventListener('mousedown', onClickOutsideSelect)
@@ -49,8 +60,8 @@ const Select: FC<Props> = (
 
     const onClickOutsideSelect = (e: MouseEvent) => {
         if (!thisRef.current?.contains(e.target as Node)) {
-            setActive(false)
-            if (focus) setFocus(false)
+            _setActive(false)
+            if (focusRef.current) _setFocus(false)
         }
     }
 

@@ -1,15 +1,16 @@
 import React, { FC, ReactElement, useState } from 'react'
 import Dialog from '../index'
 import DropActivity from './drop-activity'
-import { Base } from '../../../../lib/control'
+import { Base } from '../../../../lib/actions'
+
 
 interface Props {
-    control: Base, className?: string, placeholder?: string, activity: Base | null,
+    action: Base, className?: string, placeholder?: string, activity: Base | null,
     onAdd?: Function
 }
 
 const BlockArea: FC<Props> = (
-    {control, className, placeholder, activity, onAdd}: Props
+    {action, className, placeholder, activity, onAdd}: Props
 ): ReactElement => {
     const [hovered, setHovered] = useState(false)
 
@@ -19,15 +20,15 @@ const BlockArea: FC<Props> = (
                 activity ?
                 <div className="d-flex justify-content-center">
                     <div>
-                        <DropActivity control={control}
+                        <DropActivity action={action}
                             className="py-1"
                             hover={true}
                             bar={true}
                             onAdd={(activity: Base) => onAdd && onAdd(0, activity)}
                             onHover={setHovered}
                         />
-                        <Dialog control={activity} />
-                        <DropActivity control={control}
+                        <Dialog action={activity} />
+                        <DropActivity action={action}
                             className="py-1"
                             hover={true}
                             bar={true}
@@ -37,7 +38,7 @@ const BlockArea: FC<Props> = (
                     </div>
                 </div>
                 :
-                <DropActivity control={control}
+                <DropActivity action={action}
                     className="d-flex align-items-center h-100 py-2"
                     hover={false}
                     label={true}

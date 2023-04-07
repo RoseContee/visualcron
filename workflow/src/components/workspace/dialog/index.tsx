@@ -1,36 +1,37 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faAnglesUp, faAnglesDown, faTimes } from '@fortawesome/free-solid-svg-icons'
-import DialogComponents from './views'
+import ActionsComponent from './actions'
 import ContextMenu from '../context-menu'
 
 import store, { setContextMenu, clearContextMenu } from '../../../store'
-import { Base, IControlType, IOtherSequenceData } from '../../../lib/control'
+import { Base, IActionType, IOtherSequenceData } from '../../../lib/actions'
 import { DIALOG } from '../../../lib/constants'
 import { setDragStart, setDragEnd } from '../../../lib/utils'
 
 import IconFailure from '../../../assets/icons/failure.png'
 
+
+type IContextMenuPos = {x: number, y: number} | null
 interface Props {
-    control: Base,
+    action: Base,
     root?: boolean
 }
-type IContextMenuPos = {x: number, y: number} | null
 
-const Dialog: FC<Props> = ({ control, root }: Props): ReactElement => {
-    const classType = control.constructor.name as IControlType,
-        View = DialogComponents[classType as keyof typeof DialogComponents],
-        {icon, index, width: w, type, emptyBody, data} = control,
+const Dialog: FC<Props> = ({ action, root }: Props): ReactElement => {
+    const actionType = action.constructor.name as IActionType,
+        View = ActionsComponent[actionType as keyof typeof ActionsComponent],
+        {icon, index, width: w, type, emptyBody, data} = action,
         [menuPos, setMenuPos] = useState<IContextMenuPos>(null),
-        [collapsed, setCollapsed] = useState(control.collapsed),
-        [title, setTitle] = useState(control.title),
-        [error, setError] = useState(control.error),
+        [collapsed, setCollapsed] = useState(action.collapsed),
+        [title, setTitle] = useState(action.title),
+        [error, setError] = useState(action.error),
         [editTitle, setEditTitle] = useState(false),
         [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().control.rendering)
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -40,12 +41,12 @@ const Dialog: FC<Props> = ({ control, root }: Props): ReactElement => {
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [control, rendering])
+    }, [action, rendering])
 
     const resetLayout = () => {
-        setCollapsed(control.collapsed)
-        setTitle(control.title)
-        setError(control.error)
+        setCollapsed(action.collapsed)
+        setTitle(action.title)
+        setError(action.error)
     }
 
     const onDragStart = (e: React.DragEvent<HTMLDivElement>) => {
@@ -59,7 +60,7 @@ const Dialog: FC<Props> = ({ control, root }: Props): ReactElement => {
     }
 
     const onContextMenu = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-        if (store.getState().control.contextMenu) return
+        if (store.getState().actions.contextMenu) return
         const node = e.target as HTMLElement
         if (node.nodeName !== 'INPUT' && node.nodeName !== 'LI') {
             e.preventDefault()
@@ -74,17 +75,17 @@ const Dialog: FC<Props> = ({ control, root }: Props): ReactElement => {
     }
 
     const onTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        control.title = e.target.value
+        action.title = e.target.value
         resetLayout()
     }
 
     const onToggleCollapse = () => {
-        control.collapsed = !control.collapsed
+        action.collapsed = !action.collapsed
         resetLayout()
     }
 
     const onDelete = () => {
-        control.Remove()
+        action.Remove()
     }
 
     return (
@@ -100,7 +101,7 @@ const Dialog: FC<Props> = ({ control, root }: Props): ReactElement => {
             {
                 menuPos &&
                 <ContextMenu x={menuPos.x} y={menuPos.y}
-                    control={index}
+                    action={index}
                     root={root}
                     collapsed={collapsed}
                     onClose={onContextMenuClose}
@@ -162,7 +163,7 @@ const Dialog: FC<Props> = ({ control, root }: Props): ReactElement => {
                     collapsed && data ?
                     <p className="text-center m-0">This is the collapsed view</p>
                     :
-                    <View control={control} />
+                    <View action={action} />
                 }
             </div>
         </div>
