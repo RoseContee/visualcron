@@ -1,0 +1,32 @@
+.card {
+    width: 400px;
+    height: 700px;
+    margin-right: 5px;
+    border: solid 1px var(--card-border);
+    border-radius: 0;
+    .card-header {
+        padding: .25rem;
+        background-color: var(--card-header-bg);
+        border-radius: 0;
+        .card-title {
+            text-align: center;
+            margin: 0;
+        }
+    }
+    .card-body {
+        padding: .25rem;
+        background-color: var(--body-bg);
+        border: none;
+        border-radius: 0;
+        overflow: auto;
+    }
+    .card-footer {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        padding: .25rem;
+        background-color: var(--card-header-bg);
+        border: none;
+        border-radius: 0;
+    }
+}

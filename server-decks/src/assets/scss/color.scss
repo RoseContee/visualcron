@@ -1,0 +1,39 @@
+/* Define Theme Color */
+.main-container,
+.main-container.darkblue {
+    --body-bg: #071d34;
+    --body-text: #c4c4c4;
+
+    --text-danger: #ff4848;
+
+    --card-border: #213951;
+    --card-header-bg: #041527;
+
+    --dropdown-bg: #1c3146;
+    --dropdown-border: #53616d;
+    --dropdown-hover-border: #2f455c;
+
+    --form-control-border: #2c445d;
+
+    --form-button-hover-bg: #2c445d;
+    --form-button-hover-border: #21c2f8;
+}
+.main-container.darkgrey {
+    --body-bg: #303030;
+    --body-text: #c4c4c4;
+
+    --form-control-border: #434343;
+
+    --form-button-hover-bg: #434343;
+    --form-button-hover-border: #21c2f8;
+}
+.main-container.lightgrey {
+    --body-bg: #ffffff;
+    --body-text: #000000;
+
+    --form-control-border: #acacac;
+
+    --form-button-hover-bg: #ffd700;
+    --form-button-hover-border: #7eb4ea;
+}
+/* End Define Color */

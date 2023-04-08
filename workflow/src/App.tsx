@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
 import ActionsBox from './components/actions-box'
 import Workspace from './components/workspace'
 import PropertiesBox from './components/properties-box'
@@ -12,8 +12,9 @@ import IconRight from './assets/icons/side-panel/right.png'
 
 
 type ITheme = 'darkblue' | 'darkgrey' | 'lightgrey'
+interface Props {}
 
-function App() {
+const App: FC<Props> = (): ReactElement => {
     const [theme, setTheme] = useState<ITheme>('darkblue'),
 		[openActions, setOpenActions] = useState(true),
 		[openProperties, setOpenProperties] = useState(true)

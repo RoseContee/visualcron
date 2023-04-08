@@ -80,12 +80,19 @@ export const DarkgreyScrollTheme = `
 `
 
 export const LightgreyScrollTheme = `
-::-webkit-scrollbar-thumb {
+::-webkit-scrollbar-thumb:vertical {
     background-image: linear-gradient(to right, #f2f2f2, #cfcfcf);
     border: 1px solid #707070;
 }
-::-webkit-scrollbar-thumb:hover {
+::-webkit-scrollbar-thumb:vertical:hover {
     background-image: linear-gradient(to right, #fcf4d0, #f1d13f);
+}
+::-webkit-scrollbar-thumb:horizontal {
+    background-image: linear-gradient(to top, #f2f2f2, #cfcfcf);
+    border: 1px solid #707070;
+}
+::-webkit-scrollbar-thumb:horizontal:hover {
+    background-image: linear-gradient(to top, #fcf4d0, #f1d13f);
 }
 ::-webkit-scrollbar-track {
     background: #f0f0f0;

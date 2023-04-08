@@ -1,0 +1,11 @@
+.carousel {
+    &.carousel-slider {
+        padding: 0 30px;
+    }
+    .slider-wrapper {
+        height: auto !important;
+        .slide {
+            min-width: auto;
+        }
+    }
+}
