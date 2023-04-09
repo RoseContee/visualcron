@@ -1,19 +1,19 @@
-import { IMenuGroup } from '../../index'
+import { IMenuItem } from '../../index'
 
-const Menu: IMenuGroup = {
+const Menu: IMenuItem = {
     title: 'Health',
     items: [
         {
             title: 'Server health',
-            type: 'VisualCronServerHealth'
+            type: 'VisualcronServerHealth'
         },
         {
             title: 'Server health chart',
-            type: 'VisualCronServerHealthChart'
+            type: 'VisualcronServerHealthChart'
         },
         {
             title: 'Server health log history',
-            type: 'VisualCronServerHealthLog'
+            type: 'VisualcronServerHealthLog'
         }
     ]
 }

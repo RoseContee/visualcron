@@ -1,15 +1,15 @@
-import { IMenuGroup } from '../../index'
+import { IMenuItem } from '../../index'
 
-const Menu: IMenuGroup = {
+const Menu: IMenuItem = {
     title: 'MFT',
     items: [
         {
             title: 'Number of MFT servers',
-            type: 'VisualCronMFTServers'
+            type: 'VisualcronMFTServers'
         },
         {
             title: 'Number of connected users',
-            type: 'VisualCronMFTUsers'
+            type: 'VisualcronMFTUsers'
         }
     ]
 }

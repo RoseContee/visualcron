@@ -1,16 +1,16 @@
-import { IMenuGroup } from '../../index'
+import { IMenuItem } from '../../index'
 import { Menu as Chart } from './chart'
 
-const Menu: IMenuGroup = {
+const Menu: IMenuItem = {
     title: 'ROI',
     items: [
         {
             title: 'Total amount',
-            type: 'VisualCronROIAmount'
+            type: 'VisualcronROIAmount'
         },
         {
             title: 'Total time',
-            type: 'VisualCronROITime'
+            type: 'VisualcronROITime'
         },
         Chart
     ]

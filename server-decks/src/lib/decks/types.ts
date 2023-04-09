@@ -1,15 +1,103 @@
-interface IMenuItem {
-    title: string,
-    type: string
+import Base from './base'
+import {
+    ServerOSInfo, ServerNetworkInfo, ServerCPUUsage, ServerMemoryUsage,
+    ServerUptime, ServerComputerInfo,
+    IServerOSInfoData, IServerNetworkInfoData, IServerCPUUsageData,
+    IServerMemoryUsageData, IServerUptimeData, IServerComputerInfoData
+} from './server-computer'
+import {
+    VisualcronClientsList, VisualcronClientsCount, VisualcronVersion,
+    VisualcronServerEvents, VisualcronRunningJobs, VisualcronNextRunJob,
+    VisualcronJobRuns, VisualcronJobsRunning, VisualcronJobCount,
+    VisualcronJobSuccessRatio, VisualcronNextExecution, VisualcronMFTServers,
+    VisualcronMFTUsers, VisualcronServerHealth, VisualcronServerHealthChart,
+    VisualcronServerHealthLog, VisualcronROIAmount, VisualcronROITime,
+    VisualcronROIChartAmount, VisualcronROIChartTime, VisualcronCPUUsage,
+    VisualcronMemoryUsage, VisualcronUptime, VisualcronDatabase,
+    VisualcronMessages, VisualcronData, VisualcronRoles, VisualcronLicense,
+    IVisualcronClientsListData, IVisualcronClientsCountData,
+    IVisualcronVersionData, IVisualcronServerEventsData,
+    IVisualcronRunningJobsData, IVisualcronNextRunJobData, IVisualcronJobRunsData,
+    IVisualcronJobsRunningData, IVisualcronJobCountData,
+    IVisualcronJobSuccessRatioData, IVisualcronNextExecutionData,
+    IVisualcronMFTServersData, IVisualcronMFTUsersData,
+    IVisualcronServerHealthData, IVisualcronServerHealthChartData,
+    IVisualcronServerHealthLogData, IVisualcronROIAmountData,
+    IVisualcronROITimeData, IVisualcronROIChartAmountData,
+    IVisualcronROIChartTimeData, IVisualcronCPUUsageData,
+    IVisualcronMemoryUsageData, IVisualcronUptimeData,
+    IVisualcronDatabaseData, IVisualcronMessagesData, IVisualcronDataData,
+    IVisualcronRolesData, IVisualcronLicenseData
+} from './visualcron-server'
+
+const DeckClasses = {
+    ServerOSInfo, ServerNetworkInfo, ServerCPUUsage, ServerMemoryUsage,
+        ServerUptime, ServerComputerInfo,
+    VisualcronClientsList, VisualcronClientsCount, VisualcronVersion,
+        VisualcronServerEvents, VisualcronRunningJobs, VisualcronNextRunJob,
+        VisualcronJobRuns, VisualcronJobsRunning, VisualcronJobCount,
+        VisualcronJobSuccessRatio, VisualcronNextExecution, VisualcronMFTServers,
+        VisualcronMFTUsers, VisualcronServerHealth, VisualcronServerHealthChart,
+        VisualcronServerHealthLog, VisualcronROIAmount, VisualcronROITime,
+        VisualcronROIChartAmount, VisualcronROIChartTime, VisualcronCPUUsage,
+        VisualcronMemoryUsage, VisualcronUptime, VisualcronDatabase,
+        VisualcronMessages, VisualcronData, VisualcronRoles, VisualcronLicense
 }
-interface IMenuGroup {
+
+type IDeckType = 'ServerOSInfo' | 'ServerNetworkInfo' | 'ServerCPUUsage'
+        | 'ServerMemoryUsage' | 'ServerUptime' | 'ServerComputerInfo'
+    | 'VisualcronClientsList' | 'VisualcronClientsCount' | 'VisualcronVersion'
+        | 'VisualcronServerEvents' | 'VisualcronRunningJobs'
+        | 'VisualcronNextRunJob' | 'VisualcronJobRuns' | 'VisualcronJobsRunning'
+        | 'VisualcronJobCount' | 'VisualcronJobSuccessRatio'
+        | 'VisualcronNextExecution' | 'VisualcronMFTServers' | 'VisualcronMFTUsers'
+        | 'VisualcronServerHealth' | 'VisualcronServerHealthChart'
+        | 'VisualcronServerHealthLog' | 'VisualcronROIAmount'
+        | 'VisualcronROITime' | 'VisualcronROIChartAmount'
+        | 'VisualcronROIChartTime' | 'VisualcronCPUUsage'
+        | 'VisualcronMemoryUsage' | 'VisualcronUptime' | 'VisualcronDatabase'
+        | 'VisualcronMessages' | 'VisualcronData' | 'VisualcronRoles'
+        | 'VisualcronLicense'
+type IDeckData = IServerOSInfoData | IServerNetworkInfoData | IServerCPUUsageData
+        | IServerMemoryUsageData | IServerUptimeData | IServerComputerInfoData
+    | IVisualcronClientsListData | IVisualcronClientsCountData
+        | IVisualcronVersionData | IVisualcronServerEventsData
+        | IVisualcronRunningJobsData | IVisualcronNextRunJobData
+        | IVisualcronJobRunsData | IVisualcronJobsRunningData
+        | IVisualcronJobCountData | IVisualcronJobSuccessRatioData
+        | IVisualcronNextExecutionData | IVisualcronMFTServersData
+        | IVisualcronMFTUsersData | IVisualcronServerHealthData
+        | IVisualcronServerHealthChartData | IVisualcronServerHealthLogData
+        | IVisualcronROIAmountData | IVisualcronROITimeData
+        | IVisualcronROIChartAmountData | IVisualcronROIChartTimeData
+        | IVisualcronCPUUsageData | IVisualcronMemoryUsageData
+        | IVisualcronUptimeData | IVisualcronDatabaseData
+        | IVisualcronMessagesData | IVisualcronDataData | IVisualcronRolesData
+        | IVisualcronLicenseData
+
+interface IViewProps {
+    deck: Base,
+    openSetting?: boolean,
+    onUpdateTitle?: Function
+}
+
+type IDeck = Base
+type IDecks = Array<IDeck>
+interface ICard {
+    pinned: IDecks,
+    unpinned: IDecks
+}
+type ICards = Array<ICard>
+
+interface IMenuItem {
     icon?: string,
     title: string,
-    items: Array<IMenuGroup | IMenuItem>
+    type?: IDeckType,
+    items?: Array<IMenuItem>
 }
-type IMainMenu = Array<IMenuGroup>
 
-export {
-    type IMenuItem, type IMenuGroup,
-    type IMainMenu
-}
+export { DeckClasses }
+export { type IDeckType, type IDeckData }
+export { type IViewProps }
+export { type IDeck, type IDecks, type ICard, type ICards }
+export { type IMenuItem }

@@ -1,13 +1,13 @@
-import { IMenuGroup } from '../../../index'
+import { IMenuItem } from '../../../index'
 
-const Menu: IMenuGroup = {
+const Menu: IMenuItem = {
     title: 'Chart',
     items: [{
         title: 'Amount',
-        type: 'VisualCronROIChartAmount'
+        type: 'VisualcronROIChartAmount'
     }, {
         title: 'Time',
-        type: 'VisualCronROIChartTime'
+        type: 'VisualcronROIChartTime'
     }]
 }
 export default Menu

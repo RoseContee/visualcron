@@ -1,4 +1,4 @@
-import { IMenuGroup } from '../index'
+import { IMenuItem } from '../index'
 import { Menu as Clients } from './clients'
 import { Menu as Version } from './version'
 import { Menu as Events } from './events'
@@ -7,8 +7,11 @@ import { Menu as MFT } from './mft'
 import { Menu as Health } from './health'
 import { Menu as ROI } from './roi'
 
-const Menu: IMenuGroup = {
-    title: 'Version',
+import IconVisualcronServer from '../../../assets/icons/visualcron-server.png'
+
+const Menu: IMenuItem = {
+    icon: IconVisualcronServer,
+    title: 'Visualcron Server',
     items: [
         Clients,
         Version,
@@ -19,29 +22,29 @@ const Menu: IMenuGroup = {
         ROI,
         {
             title: 'CPU usage',
-            type: 'VisualCronCPUUsage'
+            type: 'VisualcronCPUUsage'
         },
         {
             title: 'Memory usage',
-            type: 'VisualCronMemoryUsage'
+            type: 'VisualcronMemoryUsage'
         }, {
             title: 'Uptime',
-            type: 'VisualCronUptime'
+            type: 'VisualcronUptime'
         }, {
             title: 'Database statistics',
-            type: 'VisualCronDatabase'
+            type: 'VisualcronDatabase'
         }, {
             title: 'Messages sent/received',
-            type: 'VisualCronMessages'
+            type: 'VisualcronMessages'
         }, {
             title: 'Data sent/received',
-            type: 'VisualCronData'
+            type: 'VisualcronData'
         }, {
             title: 'Roles',
-            type: 'VisualCronRoles'
+            type: 'VisualcronRoles'
         }, {
             title: 'Server license',
-            type: 'VisualCronLicense'
+            type: 'VisualcronLicense'
         }
     ]
 }

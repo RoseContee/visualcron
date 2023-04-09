@@ -1,35 +1,35 @@
-import { IMenuGroup } from '../../index'
+import { IMenuItem } from '../../index'
 
-const Menu: IMenuGroup = {
+const Menu: IMenuItem = {
     title: 'Jobs',
     items: [
         {
             title: 'Running jobs',
-            type: 'VisualCronRunningJobs'
+            type: 'VisualcronRunningJobs'
         },
         {
             title: 'Next run of job',
-            type: 'VisualCronNextRunJob'
+            type: 'VisualcronNextRunJob'
         },
         {
             title: 'Job runs',
-            type: 'VisualCronJobRuns'
+            type: 'VisualcronJobRuns'
         },
         {
             title: 'Jobs runing',
-            type: 'VisualCronJobsRunning'
+            type: 'VisualcronJobsRunning'
         },
         {
             title: 'Job count',
-            type: 'VisualCronJobCount'
+            type: 'VisualcronJobCount'
         },
         {
             title: 'Job success ratio',
-            type: 'VisualCronJobSuccessRatio'
+            type: 'VisualcronJobSuccessRatio'
         },
         {
             title: 'Next execution',
-            type: 'VisualCronNextExecution'
+            type: 'VisualcronNextExecution'
         }
     ]
 }

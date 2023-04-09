@@ -5,18 +5,11 @@ import 'bootstrap/dist/css/bootstrap.min.css'
 import 'react-responsive-carousel/lib/styles/carousel.min.css'
 import './index.scss'
 
-// import './lib/api'
+import './lib/api'
 import 'bootstrap/dist/js/bootstrap.bundle'
 
 import App from './App'
 import reportWebVitals from './reportWebVitals'
-
-// import { Dropdown } from 'react-bootstrap'
-// Dropdown.prototype.toggle = function (_original) {
-//     return function (e) {
-//         if (e) return _original.call(this)
-//     }
-// }(Dropdown.prototype.toggle)
 
 const root = ReactDOM.createRoot(
   	document.getElementById('root') as HTMLElement

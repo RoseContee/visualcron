@@ -1,8 +1,11 @@
-import { IMenuGroup } from '../index'
+import { IMenuItem } from '../index'
 import { Menu as OperatingSystem } from './operating-system'
 import { Menu as Network } from './network'
 
-const Menu: IMenuGroup = {
+import IconServerComputer from '../../../assets/icons/server-computer.png'
+
+const Menu: IMenuItem = {
+    icon: IconServerComputer,
     title: 'Server Computer',
     items: [
         OperatingSystem,

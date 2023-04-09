@@ -1,11 +1,11 @@
-import { IMenuGroup } from '../../index'
+import { IMenuItem } from '../../index'
 
-const Menu: IMenuGroup = {
+const Menu: IMenuItem = {
     title: 'Version',
     items: [
         {
             title: 'Current version',
-            type: 'VisualCronVersion'
+            type: 'VisualcronVersion'
         }
     ]
 }

@@ -1,0 +1,40 @@
+export {}
+
+declare global {
+    interface Window {
+        updateServerOSInfo: Function,
+        updateServerNetworkInfo: Function,
+        updateServerCPUUsage: Function,
+        updateServerMemoryUsage: Function,
+        updateServerUptime: Function,
+        updateServerComputerInfo: Function,
+        updateVisualcronClientsList: Function,
+        updateVisualcronClientsCount: Function,
+        updateVisualcronVersion: Function,
+        updateVisualcronServerEvents: Function,
+        updateVisualcronRunningJobs: Function,
+        updateVisualcronNextRunJob: Function,
+        updateVisualcronJobRuns: Function,
+        updateVisualcronJobsRunning: Function,
+        updateVisualcronJobCount: Function,
+        updateVisualcronJobSuccessRatio: Function,
+        updateVisualcronNextExecution: Function,
+        updateVisualcronMFTServers: Function,
+        updateVisualcronMFTUsers: Function,
+        updateVisualcronServerHealth: Function,
+        updateVisualcronServerHealthChart: Function,
+        updateVisualcronServerHealthLog: Function,
+        updateVisualcronROIAmount: Function,
+        updateVisualcronROITime: Function,
+        updateVisualcronROIChartAmount: Function,
+        updateVisualcronROIChartTime: Function,
+        updateVisualcronCPUUsage: Function,
+        updateVisualcronMemoryUsage: Function,
+        updateVisualcronUptime: Function,
+        updateVisualcronDatabase: Function,
+        updateVisualcronMessages: Function,
+        updateVisualcronData: Function,
+        updateVisualcronRoles: Function,
+        updateVisualcronLicense: Function
+    }
+}

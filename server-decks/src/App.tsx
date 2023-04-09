@@ -1,6 +1,6 @@
-import React, { FC, ReactElement, useEffect, useRef, useState } from 'react'
-import { Carousel } from 'react-responsive-carousel'
-import Card from './components/card'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Slider from './components/slider'
+import { ICard, ICards } from './lib/decks'
 import {
 	DarkblueScrollTheme, DarkgreyScrollTheme, LightgreyScrollTheme
 } from './lib/scrollbar-style'
@@ -13,16 +13,9 @@ type ITheme = 'darkblue' | 'darkgrey' | 'lightgrey'
 interface Props {}
 
 const App: FC<Props> = (): ReactElement => {
-    const [theme, setTheme] = useState<ITheme>('darkblue'),
-        [selectedCard, _setSelectedCard] = useState(0),
-        [cards, setCards] = useState([{
-            pinned: [], unpinned: []
-        }]),
-        selectedCardRef = useRef(selectedCard),
-        setSelectedCard = (selectedCard: number) => {
-            selectedCardRef.current = selectedCard
-            _setSelectedCard(selectedCard)
-        }
+    const emptyCard: ICard = {pinned: [], unpinned: []},
+        [theme, setTheme] = useState<ITheme>('darkblue'),
+        [cards, setCards] = useState<ICards>([emptyCard])
 
     useEffect(() => {
 		let head = document.head, style = document.createElement('style')
@@ -37,10 +30,12 @@ const App: FC<Props> = (): ReactElement => {
     }, [theme])
 
     const addCard = () => {
-        cards.push({
-            pinned: [], unpinned: []
-        })
+        cards.push(emptyCard)
         setCards(Array.from(cards))
+    }
+
+    const onCardUpdate = (index: number, card: ICard) => {
+        cards[index] = card
     }
 
 	return (
@@ -53,30 +48,7 @@ const App: FC<Props> = (): ReactElement => {
                     <img src={IconSettings} alt="settings" /> Settings
                 </div>
             </div>
-
-            <Carousel autoPlay={false} dynamicHeight={true} showThumbs={false}
-                showIndicators={false} showStatus={false}
-                animationHandler={(props, state) => {
-                    const position = selectedCardRef.current * (400 + 5)
-                    return {
-                        itemListStyle: {
-                            left: `-${position}px`,
-                            transitionDuration: '350ms',
-                        }
-                    }
-                }}
-                onChange={(index: number) => setSelectedCard(index)}
-            >
-                {cards.map((card, index) => {
-                    return (
-                        <Card key={index}
-                            cardIndex={index}
-                            // card={card}
-                            // updateCard={card => cards[index] = card}
-                        />
-                    )
-                })}
-            </Carousel>
+            <Slider cards={cards} onUpdate={onCardUpdate} />
         </div>
 	)
 }
