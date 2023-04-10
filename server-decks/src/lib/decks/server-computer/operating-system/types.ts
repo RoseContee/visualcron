@@ -8,8 +8,8 @@ interface IServerOSInfoData {
 
 class ServerOSInfo extends Base {
     data: IServerOSInfoData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Operating system info'
         this.data = {
             os: '',

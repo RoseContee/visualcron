@@ -12,9 +12,10 @@ type IVisualcronMFTServersData = Array<{
 
 class VisualcronMFTServers extends Base {
     data: IVisualcronMFTServersData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Number of MFT Servers'
+        this.height = 90
         this.data = []
     }
 }
@@ -29,9 +30,10 @@ type IVisualcronMFTUsersData = Array<{
 
 class VisualcronMFTUsers extends Base {
     data: IVisualcronMFTUsersData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Number of Connnected users'
+        this.height = 90
         this.data = []
     }
 }

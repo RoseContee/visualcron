@@ -29,6 +29,7 @@ import {
     IVisualcronDatabaseData, IVisualcronMessagesData, IVisualcronDataData,
     IVisualcronRolesData, IVisualcronLicenseData
 } from './visualcron-server'
+import store from '../../store'
 
 const DeckClasses = {
     ServerOSInfo, ServerNetworkInfo, ServerCPUUsage, ServerMemoryUsage,
@@ -42,6 +43,15 @@ const DeckClasses = {
         VisualcronROIChartAmount, VisualcronROIChartTime, VisualcronCPUUsage,
         VisualcronMemoryUsage, VisualcronUptime, VisualcronDatabase,
         VisualcronMessages, VisualcronData, VisualcronRoles, VisualcronLicense
+}
+
+const newDeck = (type: IDeckType): IDeck => {
+    store.dispatch({
+        type: 'decks/increaseIndex'
+    })
+    const index = store.getState().decks.index,
+        control = new DeckClasses[type](index)
+    return control
 }
 
 type IDeckType = 'ServerOSInfo' | 'ServerNetworkInfo' | 'ServerCPUUsage'
@@ -96,7 +106,7 @@ interface IMenuItem {
     items?: Array<IMenuItem>
 }
 
-export { DeckClasses }
+export { DeckClasses, newDeck }
 export { type IDeckType, type IDeckData }
 export { type IViewProps }
 export { type IDeck, type IDecks, type ICard, type ICards }

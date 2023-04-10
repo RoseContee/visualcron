@@ -10,8 +10,8 @@ type IVisualcronServerEventsData = Array<{
 
 class VisualcronServerEvents extends Base {
     data: IVisualcronServerEventsData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Server events'
         this.height = 90
         this.data = []

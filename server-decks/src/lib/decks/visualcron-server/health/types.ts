@@ -5,8 +5,8 @@ type IVisualcronServerHealthData = number
 
 class VisualcronServerHealth extends Base {
     data: IVisualcronServerHealthData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Server health'
         this.data = 0
     }
@@ -20,8 +20,8 @@ type IVisualcronServerHealthChartData = Array<{
 
 class VisualcronServerHealthChart extends Base {
     data: IVisualcronServerHealthChartData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Server health chart'
         this.data = []
     }
@@ -37,8 +37,8 @@ type IVisualcronServerHealthLogData = Array<{
 
 class VisualcronServerHealthLog extends Base {
     data: IVisualcronServerHealthLogData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Server health log history'
         this.height = 90
         this.data = []

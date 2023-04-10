@@ -8,8 +8,8 @@ interface IServerNetworkInfoData {
 
 class ServerNetworkInfo extends Base {
     data: IServerNetworkInfoData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Network info'
         this.data = {
             address: '',

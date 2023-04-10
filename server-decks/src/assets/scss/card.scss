@@ -4,29 +4,28 @@
     margin-right: 5px;
     border: solid 1px var(--card-border);
     border-radius: 0;
+    & > * {
+        padding: .25rem !important;
+        border: none !important;
+        border-radius: 0 !important;
+    }
     .card-header {
-        padding: .25rem;
+        color: var(--card-header-text);
         background-color: var(--card-header-bg);
-        border-radius: 0;
         .card-title {
             text-align: center;
             margin: 0;
         }
     }
     .card-body {
-        padding: .25rem;
         background-color: var(--body-bg);
-        border: none;
-        border-radius: 0;
         overflow: auto;
     }
     .card-footer {
         display: flex;
         justify-content: flex-end;
         align-items: center;
-        padding: .25rem;
-        background-color: var(--card-header-bg);
-        border: none;
-        border-radius: 0;
+        padding: .25rem 1rem !important;
+        background-color: var(--card-footer-bg);
     }
 }

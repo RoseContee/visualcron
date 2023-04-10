@@ -2,7 +2,7 @@ import React, { FC, ReactElement, useState } from 'react'
 import DragDropArea from './drag-drop-area'
 import Menu from './menu'
 import {
-    DeckClasses, IDeckType, IDeck, IDecks, ICard,
+    newDeck, IDeckType, IDeck, IDecks, ICard,
     Menu as MainMenu
 } from '../lib/decks'
 
@@ -28,7 +28,7 @@ const Card: FC<Props> = (
         }
     }
 
-    const onDeckPin = (deck: IDeck, pin: boolean) => {
+    const onTogglePin = (deck: IDeck, pin: boolean) => {
         if (pin) {
             unpinned.push(deck)
         } else {
@@ -38,8 +38,7 @@ const Card: FC<Props> = (
     }
 
     const addDeck = (type: IDeckType) => {
-        const deck = new DeckClasses[type]()
-        unpinned.push(deck)
+        unpinned.push(newDeck(type))
         setUnpinned(Array.from(unpinned))
         onUpdate && onUpdate({pinned: pinned, unpinned: unpinned})
     }
@@ -47,18 +46,18 @@ const Card: FC<Props> = (
     return (
         <div className="card">
             <div className="card-header">
-                <p className="card-title">Server Decks</p>
+                <p className="card-title">Server Card Decks</p>
             </div>
             <div className="card-body">
                 <DragDropArea pinned={true}
                     decks={pinned}
                     onUpdate={onDecksUpdate}
-                    onPin={onDeckPin}
+                    onTogglePin={onTogglePin}
                 />
                 <DragDropArea pinned={false}
                     decks={unpinned}
                     onUpdate={onDecksUpdate}
-                    onPin={onDeckPin}
+                    onTogglePin={onTogglePin}
                 />
             </div>
             <div className="card-footer">

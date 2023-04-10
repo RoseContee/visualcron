@@ -8,8 +8,8 @@ interface IVisualcronRunningJobsData {
 
 class VisualcronRunningJobs extends Base {
     data: IVisualcronRunningJobsData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Running jobs'
         this.data = {
             running: 0,
@@ -27,8 +27,8 @@ type IVisualcronNextRunJobData = Array<IVisualcronNextRunJobItem>
 
 class VisualcronNextRunJob extends Base {
     data: IVisualcronNextRunJobData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Next run of Job'
         this.setting = true
         this.data = []
@@ -46,8 +46,8 @@ type IVisualcronJobRunsData = Array<IVisualcronJobRunsItem>
 
 class VisualcronJobRuns extends Base {
     data: IVisualcronJobRunsData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Job runs'
         this.setting = true
         this.data = []
@@ -62,8 +62,8 @@ interface IVisualcronJobsRunningData {
 
 class VisualcronJobsRunning extends Base {
     data: IVisualcronJobsRunningData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Jobs running'
         this.data = {
             running: 0,
@@ -77,8 +77,8 @@ type IVisualcronJobCountData = number
 
 class VisualcronJobCount extends Base {
     data: IVisualcronJobCountData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Jobs count'
         this.data = 0
     }
@@ -98,8 +98,8 @@ type IVisualcronJobSuccessRatioData = Array<IVisualcronJobSuccessRatioDataItem>
 
 class VisualcronJobSuccessRatio extends Base {
     data: IVisualcronJobSuccessRatioData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Job success ratio'
         this.setting = true
         this.data = []
@@ -114,8 +114,8 @@ type IVisualcronNextExecutionData = Array<{
 
 class VisualcronNextExecution extends Base {
     data: IVisualcronNextExecutionData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Next execution'
         this.height = 90
         this.data = []

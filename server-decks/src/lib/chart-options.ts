@@ -1,15 +1,15 @@
 export const CPUUsageChartOption = {
-    colors: ['#14ACED'],
+    colors: ['var(--chart-cpu-bg)'],
     fill: {
         type: 'solid',
-        colors: ['#14ACED']
+        colors: ['var(--chart-cpu-bg)']
     },
     plotOptions: {
         radialBar: {
             startAngle: -90,
             endAngle: 90,
             track: {
-                background: '#FFF',
+                background: 'var(--chart-cpu-track-bg)',
                 startAngle: -90,
                 endAngle: 90
             },
@@ -36,11 +36,11 @@ export const HealtChartOption = {
                 reset: false
             }
         },
-        // zoom: { type: 'x' }
+        zoom: { type: 'x' as 'x' }
     },
-    colors: ['#14ACED'],
+    colors: ['var(--chart-health-bg)'],
     grid: {
-        borderColor: '#fff',
+        borderColor: 'var(--chart-health-label)',
         yaxis: {
             lines: { show: true }
         }
@@ -48,10 +48,10 @@ export const HealtChartOption = {
     legend: { show: false },
     markers: {
         size: 3,
-        colors: '#1c3146',
-        strokeColors: '#14ACED',
+        colors: 'var(--chart-health-marker-bg)',
+        strokeColors: ['var(--chart-health-bg)'],
         strokeWidth: 2,
-        // shape: 'circle',
+        shape: ['circle'],
         hover: { size: 5 }
     },
     stroke: { width: 2 },
@@ -71,31 +71,23 @@ export const HealtChartOption = {
                 } else if (value === 4) {
                     text = 'Good'
                 }
-                return `<span style="color: ${color}">${text}</span>`
+                return `<span style="margin-left: -5px; color: ${color}">Health: ${text}</span>`
             },
             title: {
-                formatter: (name: string) => {
-                    console.log('name = ' + name)
-                    // const value = series[0][dataPointIndex]
-                    let color = '#38b879'
-                    // if (value === 1) color = '#ef4b4d'
-                    // else if (value === 2) color = '#f89b24'
-                    // else if (value === 3) color = '#f8ef2d'
-                    return `<span style="color: ${color}">Health:</span>`
-                }
+                formatter: () => ''
             }
         },
         marker: { show: false }
     },
     xaxis: {
         labels: {
-            style: { colors: '#fff' }
+            style: { colors: 'var(--chart-health-label)' }
         },
         tooltip: { enabled: false }
     },
     yaxis: {
         labels: {
-            style: { colors: '#fff' },
+            style: { colors: 'var(--chart-health-label)' },
             formatter: (value: number) => {
                 let text = 'Excellent'
                 if (value === 1) text = 'Very bad'
@@ -110,17 +102,19 @@ export const HealtChartOption = {
 }
 
 export const RatioChartOption = {
-    colors: ['#38b879', '#ef4b4d'],
+    colors: ['var(--chart-success-ratio-bg)', 'var(--chart-failed-ratio-bg)'],
     dataLabels: {
+        style: {
+            colors: ['var(--chart-ratio-label)'],
+        },
         formatter: (val: number, opts: any) => {
             const name = opts.w.globals.labels[opts.seriesIndex]
-            //return [name, val.toFixed(1) + '%']
-            return val.toFixed(1) + '%'
+            return `${name} (${val.toFixed(1)}%)`
         }
     },
     fill: {
         type: 'solid',
-        colors: ['#38b879', '#ef4b4d']
+        colors: ['var(--chart-success-ratio-bg)', 'var(--chart-failed-ratio-bg)']
     },
     labels: ['success', 'failed'],
     legend: { show: false },

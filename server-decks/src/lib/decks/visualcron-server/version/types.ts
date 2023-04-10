@@ -8,8 +8,8 @@ interface IVisualcronVersionData {
 
 class VisualcronVersion extends Base {
     data: IVisualcronVersionData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Server version'
         this.data = {
             version: '',

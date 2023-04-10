@@ -5,8 +5,8 @@ type IVisualcronROIChartAmountData = null
 
 class VisualcronROIChartAmount extends Base {
     data: IVisualcronROIChartAmountData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'ROI Amount chart'
         this.setting = true
         this.data = null
@@ -18,8 +18,8 @@ type IVisualcronROIChartTimeData = null
 
 class VisualcronROIChartTime extends Base {
     data: IVisualcronROIChartTimeData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'ROI Time chart'
         this.setting = true
         this.data = null

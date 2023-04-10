@@ -1,0 +1,66 @@
+.dialog {
+    text-align: left;
+    padding: 0;
+    border: solid 1px var(--dialog-border);
+    &:hover .dialog-header {
+        background-color: var(--dialog-header-hover-bg);
+    }
+    .dialog-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0;
+        color: var(--dialog-header-text);
+        background-color: var(--dialog-header-bg);
+        cursor: move;
+        .dialog-title {
+            padding-left: .5rem;
+            margin: 0;
+            word-break: break-all;
+        }
+        .dialog-tools {
+            display: flex;
+        }
+    }
+    .dialog-body {
+        background-color: var(--dialog-body-bg);
+        .main-area {
+            overflow: auto;
+            table {
+                border-color: var(--form-control-border);
+                th {
+                    text-align: center;
+                }
+                th, td {
+                    white-space: pre;
+                }
+            }
+            .roles {
+                display: inline-block;
+                padding: .25rem;
+                margin: .1rem;
+                border: 1px solid var(--form-control-border);
+            }
+            .apexcharts-tooltip {
+                color: var(--body-text);
+                background-color: var(--chart-tooltip-bg);
+                border-color: var(--chart-tooltip-border);
+                .apexcharts-tooltip-title {
+                    padding: .1rem;
+                    margin: 0;
+                    color: var(--body-text);
+                    background-color: var(--chart-tooltip-bg);
+                    border-bottom: none;
+                }
+                .apexcharts-tooltip-series-group {
+                    padding: .1rem;
+                    margin: 0;
+                    background: transparent !important;
+                    .apexcharts-tooltip-y-group {
+                        padding: 0;
+                    }
+                }
+            }
+        }
+    }
+}

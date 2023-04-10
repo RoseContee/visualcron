@@ -21,7 +21,7 @@ const Menu: FC<Props> = (
         <Dropdown className="dropdown" drop="end">
             <Dropdown.Toggle as={DropdownItem}
                 icon={icon || IconFolder} title={title}
-                className={title ? 'dropdown-item' : 'text-warning control m-0'}
+                className={title ? 'dropdown-item' : 'main-toggle'}
             />
             <Dropdown.Menu>
                 {

@@ -5,8 +5,8 @@ type IVisualcronCPUUsageData = number
 
 class VisualcronCPUUsage extends Base {
     data: IVisualcronCPUUsageData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Visualcron CPU usage'
         this.data = 0
     }
@@ -20,8 +20,8 @@ interface IVisualcronMemoryUsageData {
 
 class VisualcronMemoryUsage extends Base {
     data: IVisualcronMemoryUsageData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Visualcron memory usage'
         this.data = {
             used: 0,
@@ -35,8 +35,8 @@ type IVisualcronUptimeData = string
 
 class VisualcronUptime extends Base {
     data: IVisualcronUptimeData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Visualcron uptime'
         this.data = ''
     }
@@ -52,8 +52,8 @@ interface IVisualcronDatabaseData {
 
 class VisualcronDatabase extends Base {
     data: IVisualcronDatabaseData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Database statistics'
         this.data = {
             insert: { second: 0, minute: 0, hour: 0, day: 0 },
@@ -72,8 +72,8 @@ interface IVisualcronMessagesData {
 
 class VisualcronMessages extends Base {
     data: IVisualcronMessagesData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Message sent/received'
         this.data = {
             sent: { month: 0, day: 0, hour: 0, minute: 0, second: 0 },
@@ -90,8 +90,8 @@ interface IVisualcronDataData {
 
 class VisualcronData extends Base {
     data: IVisualcronDataData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Data sent/received'
         this.data = {
             sent: { month: 0, day: 0, hour: 0, minute: 0, second: 0 },
@@ -105,8 +105,8 @@ type IVisualcronRolesData = Array<string>
 
 class VisualcronRoles extends Base {
     data: IVisualcronRolesData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Roles'
         this.data = []
     }
@@ -122,8 +122,8 @@ interface IVisualcronLicenseData {
 
 class VisualcronLicense extends Base {
     data: IVisualcronLicenseData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Server license'
         this.data = {
             product: '',

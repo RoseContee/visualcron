@@ -5,8 +5,8 @@ type IServerCPUUsageData = number
 
 class ServerCPUUsage extends Base {
     data: IServerCPUUsageData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Operating system CPU usage'
         this.data = 0
     }
@@ -20,8 +20,8 @@ interface IServerMemoryUsageData {
 
 class ServerMemoryUsage extends Base {
     data: IServerMemoryUsageData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Computer memory usage'
         this.data = {
             used: 0,
@@ -35,8 +35,8 @@ type IServerUptimeData = string
 
 class ServerUptime extends Base {
     data: IServerUptimeData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Operating system uptime'
         this.data = ''
     }
@@ -50,8 +50,8 @@ interface IServerComputerInfoData {
 
 class ServerComputerInfo extends Base {
     data: IServerComputerInfoData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Computer info'
         this.data = {
             processor: '',

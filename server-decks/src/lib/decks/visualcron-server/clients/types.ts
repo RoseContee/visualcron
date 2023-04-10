@@ -12,9 +12,10 @@ type IVisualcronClientsListData = Array<{
 
 class VisualcronClientsList extends Base {
     data: IVisualcronClientsListData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Client connections'
+        this.height = 90
         this.data = []
     }
 }
@@ -27,8 +28,8 @@ interface IVisualcronClientsCountData {
 
 class VisualcronClientsCount extends Base {
     data: IVisualcronClientsCountData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'Client connections'
         this.data = {
             clients: 0,

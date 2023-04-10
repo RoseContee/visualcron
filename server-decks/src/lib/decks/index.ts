@@ -40,7 +40,7 @@ export {
     type IVisualcronNextRunJobItem, type IVisualcronJobRunsItem,
     type IVisualcronJobSuccessRatioField, type IVisualcronJobSuccessRatioDataItem
 } from './visualcron-server'
-export { DeckClasses } from './types'
+export { DeckClasses, newDeck } from './types'
 export { type IDeckType, type IDeckData } from './types'
 export { type IViewProps } from './types'
 export { type IDeck, type IDecks, type ICard, type ICards } from './types'

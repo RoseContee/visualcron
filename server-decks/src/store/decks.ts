@@ -3,6 +3,7 @@ import { createSlice } from '@reduxjs/toolkit'
 const decksSlice = createSlice({
     name: 'decks',
     initialState: {
+        index: 0,
         ServerOSInfo: {
             os: '',
             installed_at: ''
@@ -49,8 +50,8 @@ const decksSlice = createSlice({
         VisualcronServerHealth: 0,
         VisualcronServerHealthChart: [],
         VisualcronServerHealthLog: [],
-        VisualcronROIAmount: null,
-        VisualcronROITime: null,
+        VisualcronROIAmount: 0,
+        VisualcronROITime: 0,
         VisualcronROIChartAmount: null,
         VisualcronROIChartTime: null,
         VisualcronCPUUsage: 0,
@@ -82,6 +83,9 @@ const decksSlice = createSlice({
         }
     },
     reducers: {
+        increaseIndex(state) {
+            state.index++
+        },
         updateServerOSInfo(state, action) {
             state.ServerOSInfo = action.payload
         },

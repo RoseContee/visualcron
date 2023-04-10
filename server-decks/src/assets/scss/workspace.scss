@@ -1,0 +1,23 @@
+.workspace {
+    .workspace-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 30px;
+        margin-bottom: .5rem;
+        .form-button {
+            height: auto;
+        }
+    }
+    .carousel {
+        &.carousel-slider {
+            padding: 0 30px;
+        }
+        .slider-wrapper {
+            height: auto !important;
+            .slide {
+                min-width: auto;
+            }
+        }
+    }
+}

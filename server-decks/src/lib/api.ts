@@ -185,7 +185,7 @@ window['updateVisualcronJobSuccessRatio'] = (data: IVisualcronJobSuccessRatioDat
     data = [{
         job: 'Backup settings',
         today: {success: 0, total: 0},
-        week: {success: 1, total: 1},
+        week: {success: 1, total: 2},
         month: {success: 1, total: 1},
         year: {success: 1, total: 1},
         all: {success: 1, total: 1},
@@ -283,12 +283,14 @@ window['updateVisualcronServerHealthLog'] = (data: IVisualcronServerHealthLogDat
     })
 }
 window['updateVisualcronROIAmount'] = (data: IVisualcronROIAmountData) => {
+    data = 750
     store.dispatch({
         type: 'decks/updateVisualcronROIAmount',
         payload: data
     })
 }
 window['updateVisualcronROITime'] = (data: IVisualcronROITimeData) => {
+    data = 54000000
     store.dispatch({
         type: 'decks/updateVisualcronROITime',
         payload: data

@@ -1,28 +1,28 @@
 import Base from '../../base'
 
 
-type IVisualcronROIAmountData = null
+type IVisualcronROIAmountData = number
 
 class VisualcronROIAmount extends Base {
     data: IVisualcronROIAmountData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'ROI Total amount'
         this.setting = true
-        this.data = null
+        this.data = 0
     }
 }
 
 
-type IVisualcronROITimeData = null
+type IVisualcronROITimeData = number
 
 class VisualcronROITime extends Base {
     data: IVisualcronROITimeData
-    constructor() {
-        super()
+    constructor(index: number) {
+        super(index)
         this.title = 'ROI Total time'
         this.setting = true
-        this.data = null
+        this.data = 0
     }
 }
 
