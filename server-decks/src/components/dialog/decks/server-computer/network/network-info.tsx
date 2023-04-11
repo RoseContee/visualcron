@@ -1,7 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import store from '../../../../../store'
 import {
-    IViewProps, IServerNetworkInfoData, ServerNetworkInfo
+    IViewProps, ServerNetworkInfo
 } from '../../../../../lib/decks'
 
 
@@ -13,12 +13,18 @@ const NetworkInfo: FC<IViewProps> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            setData(store.getState().decks.ServerNetworkInfo as IServerNetworkInfoData)
+            _deck.data = store.getState().decks.ServerNetworkInfo
+            resetLayout()
         })
         return () => {
             unsubscribe()
         }
+        // eslint-disable-next-line
     }, [])
+
+    const resetLayout = () => {
+        setData(_deck.data)
+    }
 
     return (
         <div className="p-1">

@@ -1,67 +1,80 @@
-import React, { FC, ReactElement, useState } from 'react'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faXmark } from '@fortawesome/free-solid-svg-icons'
 import DragDropArea from './drag-drop-area'
 import Menu from './menu'
 import {
-    newDeck, IDeckType, IDeck, IDecks, ICard,
+    newDeck, IDeckType, IDeck, ICard,
     Menu as MainMenu
 } from '../lib/decks'
 
 
 interface Props {
+    width: number,
+    height: number,
     card: ICard,
-    onUpdate?: Function
+    onClose?: Function
 }
 
 const Card: FC<Props> = (
-    { card, onUpdate }: Props
+    { width, height, card, onClose }: Props
 ): ReactElement => {
     const [pinned, setPinned] = useState(card.pinned),
         [unpinned, setUnpinned] = useState(card.unpinned)
 
-    const onDecksUpdate = (decks: IDecks, pin: boolean) => {
-        if (pin) {
-            setPinned(decks)
-            onUpdate && onUpdate({pinned: decks, unpinned: unpinned})
-        } else {
-            setUnpinned(decks)
-            onUpdate && onUpdate({pinned: pinned, unpinned: decks})
-        }
+    useEffect(() => {
+        resetLayout()
+        // eslint-disable-next-line
+    }, [card])
+
+    const resetLayout = () => {
+        setPinned(card.pinned)
+        setUnpinned(card.unpinned)
     }
 
-    const onTogglePin = (deck: IDeck, pin: boolean) => {
-        if (pin) {
-            unpinned.push(deck)
+    const addDeck = (deck: IDeck, pinned: boolean) => {
+        if (pinned) {
+            card.pinned.push(deck)
+            card.pinned = Array.from(card.pinned)
         } else {
-            pinned.push(deck)
+            card.unpinned.push(deck)
+            card.unpinned = Array.from(card.unpinned)
         }
-        onUpdate && onUpdate({pinned: pinned, unpinned: unpinned})
+        resetLayout()
     }
 
-    const addDeck = (type: IDeckType) => {
-        unpinned.push(newDeck(type))
-        setUnpinned(Array.from(unpinned))
-        onUpdate && onUpdate({pinned: pinned, unpinned: unpinned})
+    const onMenuClick = (type: IDeckType) => {
+        addDeck(newDeck(type), true)
     }
 
     return (
-        <div className="card">
+        <div className="card" style={{width: width, height: height}}>
             <div className="card-header">
-                <p className="card-title">Server Card Decks</p>
+                <span className="card-title">
+                    Server Card Decks
+                </span>
+                <div className="card-tools">
+                    <span className="dialog-button close"
+                        onClick={() => onClose && onClose()}
+                    >
+                        <FontAwesomeIcon icon={faXmark} />
+                    </span>
+                </div>
             </div>
             <div className="card-body">
                 <DragDropArea pinned={true}
                     decks={pinned}
-                    onUpdate={onDecksUpdate}
-                    onTogglePin={onTogglePin}
+                    onTogglePin={(deck: IDeck) => addDeck(deck, false)}
                 />
                 <DragDropArea pinned={false}
                     decks={unpinned}
-                    onUpdate={onDecksUpdate}
-                    onTogglePin={onTogglePin}
+                    onTogglePin={(deck: IDeck) => addDeck(deck, true)}
                 />
             </div>
             <div className="card-footer">
-                <Menu menu={MainMenu} onMenuClick={addDeck} />
+                <Menu menu={MainMenu}
+                    onMenuClick={onMenuClick}
+                />
             </div>
         </div>
     )

@@ -1,7 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import store from '../../../../store'
 import {
-    IViewProps, VisualcronMessages, IVisualcronMessagesData
+    IViewProps, VisualcronMessages
 } from '../../../../lib/decks'
 import { numberFormat } from '../../../../lib/utils'
 
@@ -14,12 +14,18 @@ const MessageSetReceived: FC<IViewProps> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            setData(store.getState().decks.VisualcronMessages as IVisualcronMessagesData)
+            _deck.data = store.getState().decks.VisualcronMessages
+            resetLayout()
         })
         return () => {
             unsubscribe()
         }
+        // eslint-disable-next-line
     }, [])
+
+    const resetLayout = () => {
+        setData(_deck.data)
+    }
 
     return (
         <div className="main-area">

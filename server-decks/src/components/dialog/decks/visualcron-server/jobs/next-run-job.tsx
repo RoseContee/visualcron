@@ -2,60 +2,64 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../../components/select'
 import store from '../../../../../store'
 import {
-    IViewProps, VisualcronNextRunJob, IVisualcronNextRunJobData,
-    IVisualcronNextRunJobItem
+    IViewProps, VisualcronNextRunJob
 } from '../../../../../lib/decks'
 
 
 const NextRunJob: FC<IViewProps> = (
-    { deck, onUpdateTitle }: IViewProps
+    { deck, onTitleUpdate }: IViewProps
 ): ReactElement => {
     const _deck = deck as VisualcronNextRunJob,
         [data, setData] = useState(_deck.data),
-        [job, setJob] = useState<IVisualcronNextRunJobItem | undefined>(_deck.data[0]),
-        [jobOptions, setJobOptions] = useState<Array<string>>([]),
-        [selectedJob, setSelectedJob] = useState<string | null>(null)
+        [job, setJob] =  useState(_deck.settings.job),
+        [selectedJob, setSelectedJob] = useState(_deck.data.find(el => el.job === _deck.settings.job))
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const data = store.getState().decks.VisualcronNextRunJob as IVisualcronNextRunJobData
-            setData(data)
-            setJobOptions(data.map(option => option.job))
-            setJob(job => {
-                if (!job || !data.find(el => el.job === job?.job)) {
-                    job = data[0]
-                    setSelectedJob(job?.job)
-                }
-                return job
-            })
+            _deck.data = store.getState().decks.VisualcronNextRunJob
+            resetLayout()
         })
         return () => {
             unsubscribe()
         }
+        // eslint-disable-next-line
     }, [])
 
     useEffect(() => {
-        if (job && onUpdateTitle) onUpdateTitle(`Next run of Job '${job.job}'`)
+        _deck.title = `Next run of Job ${selectedJob ? `'${selectedJob.job}'` : ''}`
+        onTitleUpdate && onTitleUpdate(_deck.title)
         // eslint-disable-next-line
-    }, [job])
+    }, [selectedJob])
+
+    const resetLayout = () => {
+        setData(_deck.data)
+        let job = _deck.settings.job
+        if (!_deck.data.find(el => el.job === job)) {
+            job = _deck.settings.job = _deck.data[0]?.job
+        }
+        setJob(job)
+        console.log(job)
+        setSelectedJob(_deck.data.find(el => el.job === job))
+    }
 
     const onChange = (value: string) => {
-        setJob(data.find(el => el.job === value))
+        _deck.settings.job = value
+        resetLayout()
     }
 
     return (
         <div className="p-1">
-            <div id={`deck-setting-${deck.index}`} className="collapse pb-1">
+            <div id={`deck-setting-${deck.index}`} className="collapse">
                 <Select className="form-control border-0 p-0"
-                    options={jobOptions}
-                    value={selectedJob}
+                    options={data.map(option => option.job)}
+                    value={job}
                     onChange={(value: string) => onChange(value)}
                 />
             </div>
             <div className="main-area text-center">
-                <h5 className="fw-light">{ job?.job }</h5>
+                <h5 className="fw-light">{ selectedJob?.job }</h5>
                 <h5 className="fw-light">N/A</h5>
-                <p className="m-0">Next run: { job?.nextRun }</p>
+                <p className="m-0">Next run: { selectedJob?.nextRun }</p>
             </div>
         </div>
     )

@@ -37,11 +37,17 @@ export {
     type IVisualcronRolesData, type IVisualcronLicenseData
 } from './visualcron-server'
 export {
+    type IVisualcronNextRunJobSettings, type IVisualcronJobRunsSettings,
+    type IVisualcronJobSuccessRatioSettings, type IVisualcronROIAmountSettings,
+    type IVisualcronROITimeSettings, type IVisualcronROIChartAmountSettings,
+    type IVisualcronROIChartTimeSettings
+} from './visualcron-server'
+export {
     type IVisualcronNextRunJobItem, type IVisualcronJobRunsItem,
     type IVisualcronJobSuccessRatioField, type IVisualcronJobSuccessRatioDataItem
 } from './visualcron-server'
 export { DeckClasses, newDeck } from './types'
-export { type IDeckType, type IDeckData } from './types'
+export { type IDeckType, type IDeckData, type IDeckSettings } from './types'
 export { type IViewProps } from './types'
 export { type IDeck, type IDecks, type ICard, type ICards } from './types'
 export { type IMenuItem } from './types'

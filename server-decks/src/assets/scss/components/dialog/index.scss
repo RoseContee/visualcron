@@ -1,3 +1,5 @@
+@import './components/select.scss';
+
 .dialog {
     text-align: left;
     padding: 0;
@@ -24,6 +26,9 @@
     }
     .dialog-body {
         background-color: var(--dialog-body-bg);
+        .collapse {
+            padding-bottom: .25rem;
+        }
         .main-area {
             overflow: auto;
             table {

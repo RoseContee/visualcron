@@ -1,7 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import store from '../../../../store'
 import {
-    IViewProps, VisualcronData, IVisualcronDataData
+    IViewProps, VisualcronData
 } from '../../../../lib/decks'
 import { byteFormat } from '../../../../lib/utils'
 
@@ -14,12 +14,18 @@ const DataSentReceived: FC<IViewProps> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            setData(store.getState().decks.VisualcronData as IVisualcronDataData)
+            _deck.data = store.getState().decks.VisualcronData
+            resetLayout()
         })
         return () => {
             unsubscribe()
         }
+        // eslint-disable-next-line
     }, [])
+
+    const resetLayout = () => {
+        setData(_deck.data)
+    }
 
     return (
         <div className="main-area">

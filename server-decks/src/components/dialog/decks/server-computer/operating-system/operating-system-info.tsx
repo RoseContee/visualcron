@@ -1,7 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import store from '../../../../../store'
 import {
-    IViewProps, ServerOSInfo, IServerOSInfoData
+    IViewProps, ServerOSInfo
 } from '../../../../../lib/decks'
 
 
@@ -13,12 +13,18 @@ const OSInfo: FC<IViewProps> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            setData(store.getState().decks.ServerOSInfo as IServerOSInfoData)
+            _deck.data = store.getState().decks.ServerOSInfo
+            resetLayout()
         })
         return () => {
             unsubscribe()
         }
+        // eslint-disable-next-line
     }, [])
+
+    const resetLayout = () => {
+        setData(_deck.data)
+    }
 
     return (
         <div className="p-1">

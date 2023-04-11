@@ -59,6 +59,25 @@ select:focus, select:focus-visible {
     &.close:hover {
         background-color: var(--text-danger);
     }
+    &[data-bs-toggle="collapse"] {
+        &[aria-expanded="true"] {
+            background-color: var(--form-button-hover-bg);
+            .open {
+                display: inline-block;
+            }
+            .close {
+                display: none;
+            }
+        }
+        &[aria-expanded="false"] {
+            .open {
+                display: none;
+            }
+            .close {
+                display: inline-block;
+            }
+        }
+    }
 }
 .input-group-text {
     font-size: 12px;
@@ -123,7 +142,6 @@ select:focus, select:focus-visible {
         border-color: var(--form-control-border);
         float: none;
         margin: 2px 0 0 0;
-    
         &[type=checkbox] {
             border-radius: 0;
         }

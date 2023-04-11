@@ -11,6 +11,10 @@ export {
     type IVisualcronNextExecutionData
 } from './types'
 export {
+    type IVisualcronNextRunJobSettings, type IVisualcronJobRunsSettings,
+    type IVisualcronJobSuccessRatioSettings
+} from './types'
+export {
     type IVisualcronNextRunJobItem, type IVisualcronJobRunsItem,
     type IVisualcronJobSuccessRatioField, type IVisualcronJobSuccessRatioDataItem
 } from './types'

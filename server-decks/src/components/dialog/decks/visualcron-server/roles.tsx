@@ -1,7 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import store from '../../../../store'
 import {
-    IViewProps, VisualcronRoles, IVisualcronRolesData
+    IViewProps, VisualcronRoles
 } from '../../../../lib/decks'
 
 
@@ -13,12 +13,18 @@ const Roles: FC<IViewProps> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            setData(store.getState().decks.VisualcronRoles as IVisualcronRolesData)
+            _deck.data = store.getState().decks.VisualcronRoles
+            resetLayout()
         })
         return () => {
             unsubscribe()
         }
+        // eslint-disable-next-line
     }, [])
+
+    const resetLayout = () => {
+        setData(_deck.data)
+    }
 
     return (
         <div className="main-area">

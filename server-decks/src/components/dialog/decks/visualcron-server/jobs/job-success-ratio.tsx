@@ -5,8 +5,8 @@ import Chart from 'react-apexcharts'
 import Select from '../../../components/select'
 import store from '../../../../../store'
 import {
-    IViewProps, VisualcronJobSuccessRatio, IVisualcronJobSuccessRatioData,
-    IVisualcronJobSuccessRatioField, IVisualcronJobSuccessRatioDataItem
+    IViewProps, VisualcronJobSuccessRatio,
+    IVisualcronJobSuccessRatioField
 } from '../../../../../lib/decks'
 import { RatioChartOption } from '../../../../../lib/chart-options'
 
@@ -16,49 +16,60 @@ const JobSuccessRatio: FC<IViewProps> = (
 ): ReactElement => {
     const _deck = deck as VisualcronJobSuccessRatio,
         [data, setData] = useState(_deck.data),
-        [job, setJob] = useState<IVisualcronJobSuccessRatioDataItem | undefined>(_deck.data[0]),
-        [jobOptions, setJobOptions] = useState<Array<string>>([]),
-        [selectedJob, setSelectedJob] = useState<string | null>(null),
-        intervalOptions: Array<IVisualcronJobSuccessRatioField> = ['today', 'week', 'month', 'year', 'all'],
-        [interval, _setInterval] = useState<IVisualcronJobSuccessRatioField>('today')
+        [job, setJob] = useState(_deck.settings.job),
+        [selectedJob, setSelectedJob] = useState(_deck.data.find(el => el.job === _deck.settings.job)),
+        [interval, _setInterval] = useState(_deck.settings.interval)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const data = store.getState().decks.VisualcronJobSuccessRatio as IVisualcronJobSuccessRatioData
-            setData(data)
-            setJobOptions(data.map(option => option.job))
-            setJob(job => {
-                if (!job || !data.find(el => el.job === job?.job)) {
-                    job = data[0]
-                    setSelectedJob(job?.job)
-                }
-                return job
-            })
+            _deck.data = store.getState().decks.VisualcronJobSuccessRatio
+            resetLayout()
         })
         return () => {
             unsubscribe()
         }
-        // eslint-disable-next-line react-hooks/exhaustive-deps
+        // eslint-disable-next-line
     }, [])
 
+    const resetLayout = () => {
+        setData(_deck.data)
+        let job = _deck.settings.job
+        if (!_deck.data.find(el => el.job === job)) {
+            job = _deck.settings.job = _deck.data[0]?.job
+        }
+        setJob(job)
+        setSelectedJob(_deck.data.find(el => el.job === job))
+        _setInterval(_deck.settings.interval)
+    }
+
     const onJobChange = (value: string) => {
-        setJob(data.find(el => el.job === value))
+        _deck.settings.job = value
+        resetLayout()
     }
 
     const onIntervalChange = (value: string) => {
-        _setInterval(value as IVisualcronJobSuccessRatioField)
+        _deck.settings.interval = value as IVisualcronJobSuccessRatioField
+        resetLayout()
+    }
+
+    const successRatio = (total: number, success: number) => {
+        return total ? Math.floor(success / total * 100) : 0
+    }
+
+    const failedRatio = (total: number, success: number) => {
+        return total ? 100 - successRatio(total, success) : 0
     }
 
     return (
         <div className="p-1">
-            <div id={`deck-setting-${deck.index}`} className="collapse pb-1">
+            <div id={`deck-setting-${deck.index}`} className="collapse">
                 <div className="input-group w-50 mb-1">
                     <div className="input-group-text me-1">
                         Selected job:
                     </div>
                     <Select className="form-control border-0 p-0"
-                        options={jobOptions}
-                        value={selectedJob}
+                        options={data.map(option => option.job)}
+                        value={job}
                         onChange={(value: string) => onJobChange(value)}
                     />
                 </div>
@@ -67,7 +78,7 @@ const JobSuccessRatio: FC<IViewProps> = (
                         Interval:
                     </div>
                     <Select className="form-control border-0 p-0"
-                        options={intervalOptions}
+                        options={_deck.settings.intervalOptions}
                         value={interval}
                         onChange={(value: string) => onIntervalChange(value)}
                     />
@@ -75,23 +86,27 @@ const JobSuccessRatio: FC<IViewProps> = (
             </div>
             <div className="main-area">
                 {
-                    job ?
+                    selectedJob ?
                     <div className="d-flex align-items-center">
                         <div className="me-2">
                             <h6 className="fw-light">
-                                <span className="me-2">{ job[interval].success } / { job[interval].total } successful.</span>
-                                { job[interval].total ? Math.floor(job[interval].success / job[interval].total * 100) : 0 }%
+                                <span className="me-2">
+                                    { selectedJob[interval].success } / { selectedJob[interval].total } successful.
+                                </span>
+                                { successRatio(selectedJob[interval].total, selectedJob[interval].success) }%
                             </h6>
                             <h6 className="fw-light mb-0">
-                                <span className="me-2">{ job[interval].total - job[interval].success } / { job[interval].total } failed.</span>
-                                { job[interval].total ? 100 - (job[interval].total ? Math.floor(job[interval].success / job[interval].total * 100) : 0) : 0 }%
+                                <span className="me-2">
+                                    { selectedJob[interval].total - selectedJob[interval].success } / { selectedJob[interval].total } failed.
+                                </span>
+                                { failedRatio(selectedJob[interval].total, selectedJob[interval].success) }%
                             </h6>
                         </div>
                         <Chart type="pie" width={200}
                             options={RatioChartOption}
                             series={[
-                                job[interval].total ? Math.floor(job[interval].success / job[interval].total * 100) : 0,
-                                job[interval].total ? 100 - (job[interval].total ? Math.floor(job[interval].success / job[interval].total * 100) : 0) : 0
+                                successRatio(selectedJob[interval].total, selectedJob[interval].success),
+                                failedRatio(selectedJob[interval].total, selectedJob[interval].success)
                             ]}
                         />
                     </div>

@@ -1,7 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import store from '../../../../../store'
 import {
-    IViewProps, VisualcronJobCount, IVisualcronJobCountData
+    IViewProps, VisualcronJobCount
 } from '../../../../../lib/decks'
 
 
@@ -13,12 +13,18 @@ const JobCount: FC<IViewProps> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            setData(store.getState().decks.VisualcronJobCount as IVisualcronJobCountData)
+            _deck.data = store.getState().decks.VisualcronJobCount
+            resetLayout()
         })
         return () => {
             unsubscribe()
         }
+        // eslint-disable-next-line
     }, [])
+
+    const resetLayout = () => {
+        setData(_deck.data)
+    }
 
     return (
         <div className="p-1">

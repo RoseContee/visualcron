@@ -1,4 +1,4 @@
-import React, { FC, ReactElement, useState } from 'react'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGear, faThumbTack, faXmark } from '@fortawesome/free-solid-svg-icons'
 import DeckComponents from './decks'
@@ -16,10 +16,12 @@ const Deck: FC<Props> = (
     { pinned, deck, onTogglePin, onClose }: Props
 ): ReactElement => {
     const type = deck.constructor.name as IDeckType,
-        View = DeckComponents[type]
+        View = DeckComponents[type],
+        [title, setTitle] = useState(deck.title)
 
-    const [title, setTitle] = useState(deck.title),
-        [openSetting, setOpenSetting] = useState(false)
+    useEffect(() => {
+        setTitle(deck.title)
+    }, [deck])
 
     return (
         <div className="dialog" data-dialog={deck.index}>
@@ -27,15 +29,18 @@ const Deck: FC<Props> = (
                 <p className="dialog-title">{ title }</p>
                 <div className="dialog-tools">
                     {
-                        deck.setting &&
-                        <span className={`dialog-button ${openSetting ? 'active' : ''}`}
+                        deck.settings &&
+                        <span className="dialog-button"
                             data-bs-toggle="collapse"
                             data-bs-target={`#deck-setting-${deck.index}`}
-                            aria-expanded={openSetting}
-                            onClick={() => setOpenSetting(!openSetting)}
+                            aria-expanded="false"
                         >
                             <FontAwesomeIcon icon={faGear}
-                                transform={!openSetting ? {} : { rotate: 30 }}
+                                className="close"
+                            />
+                            <FontAwesomeIcon icon={faGear}
+                                transform={{ rotate: 30 }}
+                                className="open"
                             />
                         </span>
                     }
@@ -55,8 +60,7 @@ const Deck: FC<Props> = (
             </div>
             <div className="dialog-body" style={{minHeight: deck.height}}>
                 <View deck={deck}
-                    openSetting={openSetting}
-                    onUpdateTitle={(title: string) => setTitle(title)}
+                    onTitleUpdate={(title: string) => setTitle(title)}
                 />
             </div>
         </div>

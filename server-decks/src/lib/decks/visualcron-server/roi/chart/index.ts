@@ -5,3 +5,6 @@ export {
 export {
     type IVisualcronROIChartAmountData, type IVisualcronROIChartTimeData,
 } from './types'
+export {
+    type IVisualcronROIChartAmountSettings, type IVisualcronROIChartTimeSettings
+} from './types'

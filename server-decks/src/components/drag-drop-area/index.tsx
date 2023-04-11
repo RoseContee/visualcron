@@ -8,39 +8,38 @@ import { IDeck, IDecks } from '../../lib/decks'
 interface Props {
     pinned: boolean
     decks: IDecks,
-    onUpdate?: Function,
     onTogglePin?: Function
 }
 
 const DragDropArea: FC<Props> = (
-    { pinned, decks, onUpdate, onTogglePin }: Props
+    { pinned, decks, onTogglePin }: Props
 ): ReactElement => {
     const [_decks, _setDecks] = useState(decks)
 
     useEffect(() => {
-        _setDecks(decks)
+        resetLayout()
+        // eslint-disable-next-line
     }, [decks])
 
-    useEffect(() => {
-        onUpdate && onUpdate(_decks, pinned)
-        // eslint-disable-next-line
-    }, [_decks])
+    const resetLayout = () => {
+        _setDecks(Array.from(decks))
+    }
 
     const onDialogDragEnd = (result: DropResult) => {
         if (!result.destination) return
-        const [deck] = _decks.splice(result.source.index, 1)
-        _decks.splice(result.destination.index, 0, deck)
-        _setDecks(Array.from(_decks))
+        const [deck] = decks.splice(result.source.index, 1)
+        decks.splice(result.destination.index, 0, deck)
+        resetLayout()
     }
 
     const onToggleDialogPin = (index: number) => {
         const deck = onDialogClose(index)
-        onTogglePin && onTogglePin(deck, pinned)
+        onTogglePin && onTogglePin(deck)
     }
 
     const onDialogClose = (index: number): IDeck => {
-        const [deck] = _decks.splice(index, 1)
-        _setDecks(Array.from(_decks))
+        const [deck] = decks.splice(index, 1)
+        resetLayout()
         return deck
     }
 
@@ -56,7 +55,10 @@ const DragDropArea: FC<Props> = (
                             {
                                 _decks.map((deck, index) => {
                                     return (
-                                        <Draggable key={index} draggableId={index.toString()} index={index}>
+                                        <Draggable key={index}
+                                            draggableId={index.toString()}
+                                            index={index}
+                                        >
                                             {
                                                 provided => (
                                                     <div ref={provided.innerRef}

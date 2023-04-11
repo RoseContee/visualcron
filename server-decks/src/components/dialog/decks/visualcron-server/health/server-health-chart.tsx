@@ -2,7 +2,7 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Chart from 'react-apexcharts'
 import store from '../../../../../store'
 import {
-    IViewProps, VisualcronServerHealthChart, IVisualcronServerHealthChartData
+    IViewProps, VisualcronServerHealthChart
 } from '../../../../../lib/decks'
 import { HealtChartOption } from '../../../../../lib/chart-options'
 
@@ -15,12 +15,18 @@ const ServerHealthChart: FC<IViewProps> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            setData(store.getState().decks.VisualcronServerHealthChart as IVisualcronServerHealthChartData)
+            _deck.data = store.getState().decks.VisualcronServerHealthChart
+            resetLayout()
         })
         return () => {
             unsubscribe()
         }
+        // eslint-disable-next-line
     }, [])
+
+    const resetLayout = () => {
+        setData(_deck.data)
+    }
 
     return (
         <div className="main-area">

@@ -24,14 +24,20 @@ type IVisualcronNextRunJobItem = {
     nextRun: string
 }
 type IVisualcronNextRunJobData = Array<IVisualcronNextRunJobItem>
+interface IVisualcronNextRunJobSettings {
+    job: string | undefined
+}
 
 class VisualcronNextRunJob extends Base {
     data: IVisualcronNextRunJobData
+    settings: IVisualcronNextRunJobSettings
     constructor(index: number) {
         super(index)
         this.title = 'Next run of Job'
-        this.setting = true
         this.data = []
+        this.settings = {
+            job: undefined
+        }
     }
 }
 
@@ -43,14 +49,20 @@ type IVisualcronJobRunsItem = {
     lastMonth: number
 }
 type IVisualcronJobRunsData = Array<IVisualcronJobRunsItem>
+interface IVisualcronJobRunsSettings {
+    job: string | undefined
+}
 
 class VisualcronJobRuns extends Base {
     data: IVisualcronJobRunsData
+    settings: IVisualcronJobRunsSettings
     constructor(index: number) {
         super(index)
         this.title = 'Job runs'
-        this.setting = true
         this.data = []
+        this.settings = {
+            job: undefined
+        }
     }
 }
 
@@ -95,14 +107,24 @@ type IVisualcronJobSuccessRatioDataItem = {
     all: {success: number, total: number}
 }
 type IVisualcronJobSuccessRatioData = Array<IVisualcronJobSuccessRatioDataItem>
+interface IVisualcronJobSuccessRatioSettings {
+    job: string | undefined,
+    intervalOptions: Array<IVisualcronJobSuccessRatioField>,
+    interval: IVisualcronJobSuccessRatioField
+}
 
 class VisualcronJobSuccessRatio extends Base {
     data: IVisualcronJobSuccessRatioData
+    settings: IVisualcronJobSuccessRatioSettings
     constructor(index: number) {
         super(index)
         this.title = 'Job success ratio'
-        this.setting = true
         this.data = []
+        this.settings = {
+            job: undefined,
+            intervalOptions: ['today', 'week', 'month', 'year', 'all'],
+            interval: 'today'
+        }
     }
 }
 
@@ -133,6 +155,10 @@ export {
     type IVisualcronJobRunsData, type IVisualcronJobsRunningData,
     type IVisualcronJobCountData, type IVisualcronJobSuccessRatioData,
     type IVisualcronNextExecutionData
+}
+export {
+    type IVisualcronNextRunJobSettings, type IVisualcronJobRunsSettings,
+    type IVisualcronJobSuccessRatioSettings
 }
 export {
     type IVisualcronNextRunJobItem, type IVisualcronJobRunsItem,

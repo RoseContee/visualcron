@@ -1,7 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import store from '../../../../../store'
 import {
-    IViewProps, VisualcronServerHealthLog, IVisualcronServerHealthLogData
+    IViewProps, VisualcronServerHealthLog
 } from '../../../../../lib/decks'
 
 import Iconhealth1 from '../../../../../assets/icons/health_116.png'
@@ -19,12 +19,18 @@ const ServerHealthLog: FC<IViewProps> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            setData(store.getState().decks.VisualcronServerHealthLog as IVisualcronServerHealthLogData)
+            _deck.data = store.getState().decks.VisualcronServerHealthLog
+            resetLayout()
         })
         return () => {
             unsubscribe()
         }
+        // eslint-disable-next-line
     }, [])
+
+    const resetLayout = () => {
+        setData(_deck.data)
+    }
 
     return (
         <div className="main-area">

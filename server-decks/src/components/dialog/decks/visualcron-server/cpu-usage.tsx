@@ -2,7 +2,7 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Chart from 'react-apexcharts'
 import store from '../../../../store'
 import {
-    IViewProps, VisualcronCPUUsage, IVisualcronCPUUsageData
+    IViewProps, VisualcronCPUUsage
 } from '../../../../lib/decks'
 import { CPUUsageChartOption } from '../../../../lib/chart-options'
 
@@ -15,12 +15,18 @@ const CPUUsage: FC<IViewProps> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            setData(store.getState().decks.VisualcronCPUUsage as IVisualcronCPUUsageData)
+            _deck.data = store.getState().decks.VisualcronCPUUsage
+            resetLayout()
         })
         return () => {
             unsubscribe()
         }
+        // eslint-disable-next-line
     }, [])
+
+    const resetLayout = () => {
+        setData(_deck.data)
+    }
 
     return (
         <div className="p-1">

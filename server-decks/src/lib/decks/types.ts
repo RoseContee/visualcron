@@ -29,6 +29,12 @@ import {
     IVisualcronDatabaseData, IVisualcronMessagesData, IVisualcronDataData,
     IVisualcronRolesData, IVisualcronLicenseData
 } from './visualcron-server'
+import {
+    IVisualcronNextRunJobSettings, IVisualcronJobRunsSettings,
+    IVisualcronJobSuccessRatioSettings, IVisualcronROIAmountSettings,
+    IVisualcronROITimeSettings, IVisualcronROIChartAmountSettings,
+    IVisualcronROIChartTimeSettings
+} from './visualcron-server'
 import store from '../../store'
 
 const DeckClasses = {
@@ -85,10 +91,14 @@ type IDeckData = IServerOSInfoData | IServerNetworkInfoData | IServerCPUUsageDat
         | IVisualcronMessagesData | IVisualcronDataData | IVisualcronRolesData
         | IVisualcronLicenseData
 
+type IDeckSettings = IVisualcronNextRunJobSettings | IVisualcronJobRunsSettings
+        | IVisualcronJobSuccessRatioSettings | IVisualcronROIAmountSettings
+        | IVisualcronROITimeSettings | IVisualcronROIChartAmountSettings
+        | IVisualcronROIChartTimeSettings
+
 interface IViewProps {
     deck: Base,
-    openSetting?: boolean,
-    onUpdateTitle?: Function
+    onTitleUpdate?: Function
 }
 
 type IDeck = Base
@@ -107,7 +117,7 @@ interface IMenuItem {
 }
 
 export { DeckClasses, newDeck }
-export { type IDeckType, type IDeckData }
+export { type IDeckType, type IDeckData, type IDeckSettings }
 export { type IViewProps }
 export { type IDeck, type IDecks, type ICard, type ICards }
 export { type IMenuItem }

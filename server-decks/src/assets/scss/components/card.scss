@@ -1,6 +1,4 @@
 .card {
-    width: 400px;
-    height: 700px;
     margin-right: 5px;
     border: solid 1px var(--card-border);
     border-radius: 0;
@@ -10,11 +8,14 @@
         border-radius: 0 !important;
     }
     .card-header {
+        text-align: center;
         color: var(--card-header-text);
         background-color: var(--card-header-bg);
         .card-title {
-            text-align: center;
             margin: 0;
+        }
+        .card-tools {
+            float: right;
         }
     }
     .card-body {

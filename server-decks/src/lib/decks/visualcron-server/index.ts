@@ -21,6 +21,10 @@ export {
     type IVisualcronNextExecutionData
 } from './jobs'
 export {
+    type IVisualcronNextRunJobSettings, type IVisualcronJobRunsSettings,
+    type IVisualcronJobSuccessRatioSettings
+} from './jobs'
+export {
     type IVisualcronNextRunJobItem, type IVisualcronJobRunsItem,
     type IVisualcronJobSuccessRatioField, type IVisualcronJobSuccessRatioDataItem
 } from './jobs'
@@ -45,6 +49,10 @@ export {
 export {
     type IVisualcronROIAmountData, type IVisualcronROITimeData,
     type IVisualcronROIChartAmountData, type IVisualcronROIChartTimeData,
+} from './roi'
+export {
+    type IVisualcronROIAmountSettings, type IVisualcronROITimeSettings,
+    type IVisualcronROIChartAmountSettings, type IVisualcronROIChartTimeSettings
 } from './roi'
 export {
     VisualcronCPUUsage, VisualcronMemoryUsage, VisualcronUptime,

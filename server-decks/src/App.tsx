@@ -9,6 +9,7 @@ type ITheme = 'darkblue' | 'darkgrey' | 'lightgrey'
 interface Props {}
 
 const App: FC<Props> = (): ReactElement => {
+    // eslint-disable-next-line
     const [theme, setTheme] = useState<ITheme>('darkblue')
 
     useEffect(() => {

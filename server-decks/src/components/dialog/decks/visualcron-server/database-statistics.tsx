@@ -1,7 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import store from '../../../../store'
 import {
-    IViewProps, VisualcronDatabase, IVisualcronDatabaseData
+    IViewProps, VisualcronDatabase
 } from '../../../../lib/decks'
 
 
@@ -13,12 +13,18 @@ const DatabaseStatistics: FC<IViewProps> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            setData(store.getState().decks.VisualcronDatabase as IVisualcronDatabaseData)
+            _deck.data = store.getState().decks.VisualcronDatabase
+            resetLayout()
         })
         return () => {
             unsubscribe()
         }
+        // eslint-disable-next-line
     }, [])
+
+    const resetLayout = () => {
+        setData(_deck.data)
+    }
 
     return (
         <div className="main-area">

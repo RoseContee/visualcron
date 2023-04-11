@@ -2,8 +2,7 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Select from '../../../components/select'
 import store from '../../../../../store'
 import {
-    IViewProps, VisualcronJobRuns, IVisualcronJobRunsData,
-    IVisualcronJobRunsItem
+    IViewProps, VisualcronJobRuns
 } from '../../../../../lib/decks'
 
 
@@ -12,50 +11,53 @@ const JobRuns: FC<IViewProps> = (
 ): ReactElement => {
     const _deck = deck as VisualcronJobRuns,
         [data, setData] = useState(_deck.data),
-        [job, setJob] = useState<IVisualcronJobRunsItem | undefined>(_deck.data[0]),
-        [jobOptions, setJobOptions] = useState<Array<string>>([]),
-        [selectedJob, setSelectedJob] = useState<string | null>(null)
+        [job, setJob] = useState(_deck.settings.job),
+        [selectedJob, setSelectedJob] = useState(_deck.data.find(el => el.job === _deck.settings.job))
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const data = store.getState().decks.VisualcronJobRuns as IVisualcronJobRunsData
-            setData(data)
-            setJobOptions(data.map(option => option.job))
-            setJob(job => {
-                if (!job || !data.find(el => el.job === job?.job)) {
-                    job = data[0]
-                    setSelectedJob(job?.job)
-                }
-                return job
-            })
+            _deck.data = store.getState().decks.VisualcronJobRuns
+            resetLayout()
         })
         return () => {
             unsubscribe()
         }
+        // eslint-disable-next-line
     }, [])
 
+    const resetLayout = () => {
+        setData(_deck.data)
+        let job = _deck.settings.job
+        if (!_deck.data.find(el => el.job === job)) {
+            job = _deck.settings.job = _deck.data[0]?.job
+        }
+        setJob(job)
+        setSelectedJob(_deck.data.find(el => el.job === job))
+    }
+
     const onChange = (value: string) => {
-        setJob(data.find(el => el.job === value))
+        _deck.settings.job = value
+        resetLayout()
     }
 
     return (
         <div className="p-1">
-            <div id={`deck-setting-${deck.index}`} className="collapse pb-1">
+            <div id={`deck-setting-${deck.index}`} className="collapse">
                 <div className="input-group w-50">
                     <div className="input-group-text me-1">
                         Selected job:
                     </div>
                     <Select className="form-control border-0 p-0"
-                        options={jobOptions}
-                        value={selectedJob}
+                        options={data.map(option => option.job)}
+                        value={job}
                         onChange={(value: string) => onChange(value)}
                     />
                 </div>
             </div>
             <div className="main-area">
-                <h6 className="fw-light">Today: { job?.today }</h6>
-                <h6 className="fw-light">Last week: { job?.lastWeek }</h6>
-                <h6 className="fw-light m-0">Last month: { job?.lastMonth }</h6>
+                <h6 className="fw-light">Today: { selectedJob?.today }</h6>
+                <h6 className="fw-light">Last week: { selectedJob?.lastWeek }</h6>
+                <h6 className="fw-light m-0">Last month: { selectedJob?.lastMonth }</h6>
             </div>
         </div>
     )

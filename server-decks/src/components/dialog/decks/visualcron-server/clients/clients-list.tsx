@@ -1,7 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import store from '../../../../../store'
 import {
-    IViewProps, VisualcronClientsList, IVisualcronClientsListData
+    IViewProps, VisualcronClientsList
 } from '../../../../../lib/decks'
 
 
@@ -13,12 +13,18 @@ const ClientsList: FC<IViewProps> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            setData(store.getState().decks.VisualcronClientsList as IVisualcronClientsListData)
+            _deck.data = store.getState().decks.VisualcronClientsList
+            resetLayout()
         })
         return () => {
             unsubscribe()
         }
+        // eslint-disable-next-line
     }, [])
+
+    const resetLayout = () => {
+        setData(_deck.data)
+    }
 
     return (
         <div className="main-area">

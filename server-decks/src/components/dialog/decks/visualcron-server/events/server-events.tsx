@@ -1,7 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import store from '../../../../../store'
 import {
-    IViewProps, VisualcronServerEvents, IVisualcronServerEventsData
+    IViewProps, VisualcronServerEvents
 } from '../../../../../lib/decks'
 
 import IconFlag from '../../../../../assets/icons/event.png'
@@ -15,12 +15,18 @@ const ServerEvents: FC<IViewProps> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            setData(store.getState().decks.VisualcronServerEvents as IVisualcronServerEventsData)
+            _deck.data = store.getState().decks.VisualcronServerEvents
+            resetLayout()
         })
         return () => {
             unsubscribe()
         }
+        // eslint-disable-next-line
     }, [])
+
+    const resetLayout = () => {
+        setData(_deck.data)
+    }
 
     return (
         <div className="main-area">

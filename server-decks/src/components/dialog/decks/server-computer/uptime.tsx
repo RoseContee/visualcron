@@ -1,7 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import store from '../../../../store'
 import {
-    IViewProps, ServerUptime, IServerUptimeData
+    IViewProps, ServerUptime
 } from '../../../../lib/decks'
 
 
@@ -13,12 +13,18 @@ const Uptime: FC<IViewProps> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            setData(store.getState().decks.ServerUptime as IServerUptimeData)
+            _deck.data = store.getState().decks.ServerUptime
+            resetLayout()
         })
         return () => {
             unsubscribe()
         }
+        // eslint-disable-next-line
     }, [])
+
+    const resetLayout = () => {
+        setData(_deck.data)
+    }
 
     return (
         <div className="p-1">

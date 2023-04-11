@@ -1,7 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import store from '../../../../../store'
 import {
-    IViewProps, VisualcronVersion, IVisualcronVersionData
+    IViewProps, VisualcronVersion
 } from '../../../../../lib/decks'
 
 
@@ -13,12 +13,18 @@ const CurrentVersion: FC<IViewProps> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            setData(store.getState().decks.VisualcronVersion as IVisualcronVersionData)
+            _deck.data = store.getState().decks.VisualcronVersion
+            resetLayout()
         })
         return () => {
             unsubscribe()
         }
+        // eslint-disable-next-line
     }, [])
+
+    const resetLayout = () => {
+        setData(_deck.data)
+    }
 
     return (
         <div className="p-1">

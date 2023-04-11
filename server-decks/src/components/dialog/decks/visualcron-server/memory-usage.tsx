@@ -1,7 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import store from '../../../../store'
 import {
-    IViewProps, VisualcronMemoryUsage, IVisualcronMemoryUsageData
+    IViewProps, VisualcronMemoryUsage
 } from '../../../../lib/decks'
 
 
@@ -13,12 +13,18 @@ const MemoryUsage: FC<IViewProps> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            setData(store.getState().decks.VisualcronMemoryUsage as IVisualcronMemoryUsageData)
+            _deck.data = store.getState().decks.VisualcronMemoryUsage
+            resetLayout()
         })
         return () => {
             unsubscribe()
         }
+        // eslint-disable-next-line
     }, [])
+
+    const resetLayout = () => {
+        setData(_deck.data)
+    }
 
     return (
         <div className="p-1">
