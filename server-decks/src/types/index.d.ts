@@ -2,6 +2,7 @@ export {}
 
 declare global {
     interface Window {
+        setTheme: Function,
         updateServerOSInfo: Function,
         updateServerNetworkInfo: Function,
         updateServerCPUUsage: Function,

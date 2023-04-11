@@ -1,9 +1,11 @@
 import { configureStore } from '@reduxjs/toolkit'
+import settingsReducer from './settings'
 import dragReducer from './drag'
 import actionsReducer from './actions'
 
 const store = configureStore({
     reducer: {
+        settings: settingsReducer,
         drag: dragReducer,
         actions: actionsReducer
     }

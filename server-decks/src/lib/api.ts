@@ -16,7 +16,14 @@ import {
     IVisualcronDatabaseData, IVisualcronMessagesData, IVisualcronDataData,
     IVisualcronRolesData, IVisualcronLicenseData
 } from './decks'
+import { ITheme } from './utils'
 
+window['setTheme'] = (theme: ITheme) => {
+    store.dispatch({
+        type: 'settings/setTheme',
+        payload: theme
+    })
+}
 window['updateServerOSInfo'] = (data: IServerOSInfoData) => {
     data = {
         os: 'Microsoft Windows 10 Enterprise 64-bit',

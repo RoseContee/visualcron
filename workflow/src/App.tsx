@@ -2,7 +2,8 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import ActionsBox from './components/actions-box'
 import Workspace from './components/workspace'
 import PropertiesBox from './components/properties-box'
-
+import store from './store'
+import { ITheme } from './lib/utils'
 import {
 	DarkblueScrollTheme, DarkgreyScrollTheme, LightgreyScrollTheme
 } from './lib/scrollbar-style'
@@ -11,28 +12,41 @@ import IconLeft from './assets/icons/side-panel/left.png'
 import IconRight from './assets/icons/side-panel/right.png'
 
 
-type ITheme = 'darkblue' | 'darkgrey' | 'lightgrey'
 interface Props {}
 
 const App: FC<Props> = (): ReactElement => {
-    const [theme, setTheme] = useState<ITheme>('darkblue'),
-		[openActions, setOpenActions] = useState(true),
+    const [openActions, setOpenActions] = useState(true),
 		[openProperties, setOpenProperties] = useState(true)
 
 	useEffect(() => {
-		let head = document.head, style = document.createElement('style')
-		style.innerHTML = theme === 'darkblue' ? DarkblueScrollTheme
-					: theme === 'darkgrey' ? DarkgreyScrollTheme
-					: LightgreyScrollTheme
-		head.appendChild(style)
-
+		const unsubscribe = store.subscribe(() => {
+			resetTheme(store.getState().settings.theme as ITheme)
+		})
 		return () => {
-			head.removeChild(style)
+			unsubscribe()
 		}
-	}, [theme])
+		// eslint-disable-next-line
+	}, [])
+
+	const resetTheme = (theme: ITheme) => {
+		let themeStyle = document.querySelector('#theme')
+		if (!themeStyle) {
+			themeStyle = document.createElement('style')
+			themeStyle.id = 'theme'
+			document.head.appendChild(themeStyle)
+		}
+		themeStyle.innerHTML = theme === 'darkblue' ? DarkblueScrollTheme
+						: theme === 'darkgrey' ? DarkgreyScrollTheme
+						: LightgreyScrollTheme
+		const mainContainer = document.querySelector('.main-container')
+		if (mainContainer) {
+			mainContainer.className = `main-container ${theme}`
+		}
+	}
+	resetTheme(store.getState().settings.theme as ITheme)
 
 	return (
-		<div className={`main-container ${theme}`}>
+		<div className="main-container">
 			<div className="side-panel left-panel">
 				<div className="panel-area">
 					<p className="side-button"
