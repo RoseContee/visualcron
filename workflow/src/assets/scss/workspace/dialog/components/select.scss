@@ -11,6 +11,11 @@
                 background-color: var(--form-control-select-button-group-hover-bg) !important;
             }
         }
+        .form-control {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
         .input-group-text {
             padding: 0 .25rem !important;
             background-color: var(--form-control-select-button-bg) !important;
@@ -49,6 +54,9 @@
         li {
             list-style: none;
             padding: 0 .25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
             background-color: var(--form-control-option-bg);
             &:hover,
             &.selected {

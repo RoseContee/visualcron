@@ -41,6 +41,9 @@
         li {
             list-style: none;
             padding: 0 .25rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
             background-color: var(--form-control-option-bg);
             &.hover {
                 background-color: var(--form-control-option-hover-bg);

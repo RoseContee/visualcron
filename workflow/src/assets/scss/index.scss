@@ -1,12 +1,9 @@
 @import './color.scss';
-
-@import './components/drop-activity.scss';
-@import './components/select.scss';
-@import './components/combo-box.scss';
-
 @import './common.scss';
-@import './actions-box.scss';
-@import './workspace.scss';
-@import './context-menu.scss';
-@import './properites-box.scss';
 @import './side-panel.scss';
+
+@import './actions-box/index.scss';
+
+@import './workspace/index.scss';
+
+@import './properties-box/index.scss';

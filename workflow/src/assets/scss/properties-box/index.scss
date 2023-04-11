@@ -69,10 +69,13 @@
                                 border-right: 1px solid var(--primary-bg);
                             }
                             .col-6 {
+                                min-height: 20px;
                                 padding: 0;
                                 background-color: var(--body-bg);
                                 border-bottom: 1px solid var(--primary-bg);
-                                min-height: 20px;
+                                white-space: pre;
+                                text-overflow: ellipsis;
+                                overflow: hidden;
                             }
                         }
                     }

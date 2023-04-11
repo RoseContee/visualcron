@@ -91,7 +91,8 @@ hr {
 .input-group-text {
     font-size: 12px;
     color: var(--body-text);
-    background-color: var(--body-bg);
+    // background-color: var(--body-bg);
+    background-color: transparent;
     border: none;
     border-radius: 0;
     padding: 0;
