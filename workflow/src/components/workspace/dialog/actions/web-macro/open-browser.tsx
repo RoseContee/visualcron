@@ -6,6 +6,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const OpenBrowser: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -44,4 +45,5 @@ const OpenBrowser: FC<IViewProps> = (
         </>
     )
 }
+
 export default OpenBrowser

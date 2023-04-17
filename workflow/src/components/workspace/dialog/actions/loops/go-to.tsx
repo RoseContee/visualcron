@@ -5,6 +5,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const GoTo: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -37,4 +38,5 @@ const GoTo: FC<IViewProps> = (
         </div>
     )
 }
+
 export default GoTo

@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const ElementExists: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -13,4 +14,5 @@ const ElementExists: FC<IViewProps> = (
         </div>
     )
 }
+
 export default ElementExists

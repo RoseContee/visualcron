@@ -9,6 +9,7 @@ import { CASES } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
+
 const Switch: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -126,4 +127,5 @@ const Switch: FC<IViewProps> = (
         </>
     )
 }
+
 export default Switch

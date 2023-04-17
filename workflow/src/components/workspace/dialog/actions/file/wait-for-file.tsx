@@ -6,6 +6,7 @@ import {
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
+
 const WaitForFile: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -71,4 +72,5 @@ const WaitForFile: FC<IViewProps> = (
         </>
     )
 }
+
 export default WaitForFile

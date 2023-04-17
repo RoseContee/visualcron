@@ -6,6 +6,7 @@ import {
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
+
 const EmptyFolder: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -40,4 +41,5 @@ const EmptyFolder: FC<IViewProps> = (
         </div>
     )
 }
+
 export default EmptyFolder

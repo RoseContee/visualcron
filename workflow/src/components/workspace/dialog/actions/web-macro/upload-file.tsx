@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const UploadFile: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -11,4 +12,5 @@ const UploadFile: FC<IViewProps> = (
         <></>
     )
 }
+
 export default UploadFile

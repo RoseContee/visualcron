@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const CopyValue: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -11,4 +12,5 @@ const CopyValue: FC<IViewProps> = (
         <></>
     )
 }
+
 export default CopyValue

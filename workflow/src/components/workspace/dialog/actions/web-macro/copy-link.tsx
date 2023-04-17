@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const CopyLink: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -11,4 +12,5 @@ const CopyLink: FC<IViewProps> = (
         <></>
     )
 }
+
 export default CopyLink

@@ -6,6 +6,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const GetActiveWindow: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -44,4 +45,5 @@ const GetActiveWindow: FC<IViewProps> = (
         </>
     )
 }
+
 export default GetActiveWindow

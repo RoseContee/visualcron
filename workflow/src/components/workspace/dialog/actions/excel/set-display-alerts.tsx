@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const SetDisplayAlerts: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -37,4 +38,5 @@ const SetDisplayAlerts: FC<IViewProps> = (
         </div>
     )
 }
+
 export default SetDisplayAlerts

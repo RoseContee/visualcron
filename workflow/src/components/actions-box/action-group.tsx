@@ -30,4 +30,5 @@ const ActionGroup: FC<Props> = ({ group }: Props): ReactElement => {
         </li>
     )
 }
+
 export default ActionGroup

@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const SelectRow: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -41,4 +42,5 @@ const SelectRow: FC<IViewProps> = (
         </>
     )
 }
+
 export default SelectRow

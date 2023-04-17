@@ -6,6 +6,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const AttachWindow: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -47,4 +48,5 @@ const AttachWindow: FC<IViewProps> = (
         </>
     )
 }
+
 export default AttachWindow

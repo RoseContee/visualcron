@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const PrintPage: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -11,4 +12,5 @@ const PrintPage: FC<IViewProps> = (
         <></>
     )
 }
+
 export default PrintPage

@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const ListSort: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -24,4 +25,5 @@ const ListSort: FC<IViewProps> = (
         </div>
     )
 }
+
 export default ListSort

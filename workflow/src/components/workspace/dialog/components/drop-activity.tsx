@@ -79,4 +79,5 @@ const DropActivity: FC<Props> = (
         </div>
     )
 }
+
 export default DropActivity

@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const DeleteRow: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -41,4 +42,5 @@ const DeleteRow: FC<IViewProps> = (
         </>
     )
 }
+
 export default DeleteRow

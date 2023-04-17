@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const ShowSheet: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -41,4 +42,5 @@ const ShowSheet: FC<IViewProps> = (
         </>
     )
 }
+
 export default ShowSheet

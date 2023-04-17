@@ -6,6 +6,7 @@ import {
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
+
 const ResizeWindow: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -62,4 +63,5 @@ const ResizeWindow: FC<IViewProps> = (
         </>
     )
 }
+
 export default ResizeWindow

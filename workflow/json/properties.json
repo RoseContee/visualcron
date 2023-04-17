@@ -1,0 +1,58 @@
+{
+    "OtherSequence": {
+        "Misc": [{
+            "name": "displayName",
+            "title": "Display name",
+            "type": "string",
+            "default": "Sequence"
+        }]
+    },
+    "ConditionsIf": {
+        "Error handling": [{
+            "name": "errorSettings",
+            "title": "Error settings",
+            "type": "additional"
+        }],
+        "Misc": [{
+            "name": "displayName",
+            "title": "Display name",
+            "type": "string",
+            "default": "If (simple)"
+        }, {
+            "name": "leftOperand",
+            "title": "Left Operand",
+            "type": "string",
+            "default": "Value 1"
+        }, {
+            "name": "operatorType",
+            "title": "Operator Type",
+            "type": "enum",
+            "values": ["Equal", "Not Equal", "Contains", "Smaller", "Larger", "SmallerOrEqual", "LargerOrEqual", "NotContains", "NotCheck", "RegExMatch", "RegExNoMatch"],
+            "default": "Equal"
+        }, {
+            "name": "rightOperand",
+            "title": "Right Operand",
+            "type": "string",
+            "default": "Value 2"
+        }, {
+            "name": "valueType",
+            "title": "Value Type",
+            "type": "enum",
+            "values": ["Boolean", "Decimal", "Double", "Date Time", "Int16", "Int32", "Int64", "String"],
+            "default": "String"
+        }]
+    },
+    "ConditionsSwitch": {
+        "Misc": [{
+            "name": "displayName",
+            "title": "Display name",
+            "type": "string",
+            "default": "Switch"
+        }, {
+            "name": "expression",
+            "title": "Expression",
+            "type": "multiline",
+            "default": "\"value\""
+        }]
+    }
+}

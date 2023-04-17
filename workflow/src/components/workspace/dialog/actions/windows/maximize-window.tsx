@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const MaximizeWindow: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -24,4 +25,5 @@ const MaximizeWindow: FC<IViewProps> = (
         </div>
     )
 }
+
 export default MaximizeWindow

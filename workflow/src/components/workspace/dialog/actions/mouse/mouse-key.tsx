@@ -6,6 +6,7 @@ import {
 } from '../../../../../lib/actions'
 import { MOUSE_KEYS, KEY_STATUS } from '../../../../../lib/constants'
 
+
 const MouseKey: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -58,4 +59,5 @@ const MouseKey: FC<IViewProps> = (
         </>
     )
 }
+
 export default MouseKey

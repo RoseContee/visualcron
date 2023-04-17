@@ -6,6 +6,7 @@ import {
 } from '../../../../../lib/actions'
 import { SHEET_ORIENTATION } from '../../../../../lib/constants'
 
+
 const SetPageOrientation: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -58,4 +59,5 @@ const SetPageOrientation: FC<IViewProps> = (
         </>
     )
 }
+
 export default SetPageOrientation

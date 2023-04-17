@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const NavigateToURL: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -13,4 +14,5 @@ const NavigateToURL: FC<IViewProps> = (
         </div>
     )
 }
+
 export default NavigateToURL

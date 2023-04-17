@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const ColumnDelete: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -24,4 +25,5 @@ const ColumnDelete: FC<IViewProps> = (
         </div>
     )
 }
+
 export default ColumnDelete

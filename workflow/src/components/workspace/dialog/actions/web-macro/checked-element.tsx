@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const CheckedElement: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -11,4 +12,5 @@ const CheckedElement: FC<IViewProps> = (
         <></>
     )
 }
+
 export default CheckedElement

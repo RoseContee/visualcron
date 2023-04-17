@@ -6,6 +6,7 @@ import {
 } from '../../../../../lib/actions'
 import { VARIABLE_TYPE } from '../../../../../lib/constants'
 
+
 const GetClipboard: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -55,4 +56,5 @@ const GetClipboard: FC<IViewProps> = (
         </>
     )
 }
+
 export default GetClipboard

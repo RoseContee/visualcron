@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const ActivateCell: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -41,4 +42,5 @@ const ActivateCell: FC<IViewProps> = (
         </>
     )
 }
+
 export default ActivateCell

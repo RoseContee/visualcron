@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const ListUpdate: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -24,4 +25,5 @@ const ListUpdate: FC<IViewProps> = (
         </div>
     )
 }
+
 export default ListUpdate

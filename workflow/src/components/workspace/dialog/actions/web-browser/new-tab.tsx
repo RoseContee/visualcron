@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const NewTab: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -13,4 +14,5 @@ const NewTab: FC<IViewProps> = (
         </div>
     )
 }
+
 export default NewTab

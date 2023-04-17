@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const CutRow: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -56,4 +57,5 @@ const CutRow: FC<IViewProps> = (
         </>
     )
 }
+
 export default CutRow

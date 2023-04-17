@@ -6,6 +6,7 @@ import {
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
+
 const ArchiveExtract: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -59,4 +60,5 @@ const ArchiveExtract: FC<IViewProps> = (
         </>
     )
 }
+
 export default ArchiveExtract

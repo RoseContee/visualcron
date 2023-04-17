@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const RowInsert: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -24,4 +25,5 @@ const RowInsert: FC<IViewProps> = (
         </div>
     )
 }
+
 export default RowInsert

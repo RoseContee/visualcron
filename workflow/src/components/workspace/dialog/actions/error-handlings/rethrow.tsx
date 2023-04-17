@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const Rethrow: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -11,4 +12,5 @@ const Rethrow: FC<IViewProps> = (
         <></>
     )
 }
+
 export default Rethrow

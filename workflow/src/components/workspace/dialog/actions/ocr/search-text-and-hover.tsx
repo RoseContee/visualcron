@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const SearchTextAndHover: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -68,4 +69,5 @@ const SearchTextAndHover: FC<IViewProps> = (
         </>
     )
 }
+
 export default SearchTextAndHover

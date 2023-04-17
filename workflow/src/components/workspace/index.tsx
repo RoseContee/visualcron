@@ -18,4 +18,5 @@ const Workspace: FC<Props> = (): ReactElement => {
         </div>
     )
 }
+
 export default Workspace

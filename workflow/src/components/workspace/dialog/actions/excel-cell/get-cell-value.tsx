@@ -6,6 +6,7 @@ import {
 } from '../../../../../lib/actions'
 import { VARIABLE_TYPE } from '../../../../../lib/constants'
 
+
 const GetCellValue: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -74,4 +75,5 @@ const GetCellValue: FC<IViewProps> = (
         </>
     )
 }
+
 export default GetCellValue

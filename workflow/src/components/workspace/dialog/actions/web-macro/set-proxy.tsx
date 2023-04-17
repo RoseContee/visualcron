@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const SetProxy: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -11,4 +12,5 @@ const SetProxy: FC<IViewProps> = (
         <></>
     )
 }
+
 export default SetProxy

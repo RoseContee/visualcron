@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const SetVariable: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -51,4 +52,5 @@ const SetVariable: FC<IViewProps> = (
         </>
     )
 }
+
 export default SetVariable

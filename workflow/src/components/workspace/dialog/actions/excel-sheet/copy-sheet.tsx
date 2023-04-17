@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const CopySheet: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -56,4 +57,5 @@ const CopySheet: FC<IViewProps> = (
         </>
     )
 }
+
 export default CopySheet

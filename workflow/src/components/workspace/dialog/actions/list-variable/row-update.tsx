@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const RowUpdate: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -24,4 +25,5 @@ const RowUpdate: FC<IViewProps> = (
         </div>
     )
 }
+
 export default RowUpdate

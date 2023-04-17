@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const Wait: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -79,4 +80,5 @@ const Wait: FC<IViewProps> = (
         </>
     )
 }
+
 export default Wait

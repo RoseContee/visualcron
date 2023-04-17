@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const ListGetInfo: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -24,4 +25,5 @@ const ListGetInfo: FC<IViewProps> = (
         </div>
     )
 }
+
 export default ListGetInfo

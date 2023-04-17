@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const CopyRow: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -56,4 +57,5 @@ const CopyRow: FC<IViewProps> = (
         </>
     )
 }
+
 export default CopyRow

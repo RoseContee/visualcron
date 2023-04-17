@@ -4,6 +4,7 @@ import { Base } from '../../../../../lib/actions'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
+
 interface Props {
     action: Base, type: string, name?: string, activity: Base | null, active: boolean,
     onActivate?: Function, onUpdateName?: Function, onAddActivity?: Function
@@ -61,4 +62,5 @@ const TryCatchActivity: FC<Props> = (
         </div>
     )
 }
+
 export default TryCatchActivity

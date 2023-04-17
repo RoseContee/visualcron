@@ -63,4 +63,5 @@ const Properties: FC<Props> = (): ReactElement => {
         </div>
     )
 }
+
 export default Properties

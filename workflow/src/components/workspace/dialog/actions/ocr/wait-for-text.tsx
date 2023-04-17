@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const WaitForText: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -68,4 +69,5 @@ const WaitForText: FC<IViewProps> = (
         </>
     )
 }
+
 export default WaitForText

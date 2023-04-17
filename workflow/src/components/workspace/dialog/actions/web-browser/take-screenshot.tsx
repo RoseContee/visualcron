@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const TakeScreenshot: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -13,4 +14,5 @@ const TakeScreenshot: FC<IViewProps> = (
         </div>
     )
 }
+
 export default TakeScreenshot

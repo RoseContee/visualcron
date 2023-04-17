@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const RenameSheet: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -56,4 +57,5 @@ const RenameSheet: FC<IViewProps> = (
         </>
     )
 }
+
 export default RenameSheet

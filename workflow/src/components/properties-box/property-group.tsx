@@ -25,4 +25,5 @@ const PropertyGroup: FC<Props> = (): ReactElement => {
         </li>
     )
 }
+
 export default PropertyGroup

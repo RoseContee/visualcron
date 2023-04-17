@@ -5,6 +5,7 @@ import {
     IViewProps, IBlockAreaIndex
 } from '../../../../../lib/actions'
 
+
 const GetFolders: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -53,4 +54,5 @@ const GetFolders: FC<IViewProps> = (
         </>
     )
 }
+
 export default GetFolders

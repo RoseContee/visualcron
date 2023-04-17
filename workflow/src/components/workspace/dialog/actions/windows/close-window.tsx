@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const CloseWindow: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -24,4 +25,5 @@ const CloseWindow: FC<IViewProps> = (
         </div>
     )
 }
+
 export default CloseWindow

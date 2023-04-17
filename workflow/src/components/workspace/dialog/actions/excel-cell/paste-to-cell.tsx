@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const PasteToCell: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -41,4 +42,5 @@ const PasteToCell: FC<IViewProps> = (
         </>
     )
 }
+
 export default PasteToCell

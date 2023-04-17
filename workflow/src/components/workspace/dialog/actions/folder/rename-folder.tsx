@@ -6,6 +6,7 @@ import {
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
+
 const RenameFolder: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -56,4 +57,5 @@ const RenameFolder: FC<IViewProps> = (
         </>
     )
 }
+
 export default RenameFolder

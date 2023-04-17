@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const SetRowValue: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -55,4 +56,5 @@ const SetRowValue: FC<IViewProps> = (
         </>
     )
 }
+
 export default SetRowValue

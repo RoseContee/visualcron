@@ -87,4 +87,5 @@ const ActionsBox: FC<Props> = (): ReactElement => {
         </div>
     )
 }
+
 export default ActionsBox

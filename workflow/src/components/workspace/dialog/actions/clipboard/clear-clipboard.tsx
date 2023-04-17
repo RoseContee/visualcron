@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const ClearClipboard: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -11,4 +12,5 @@ const ClearClipboard: FC<IViewProps> = (
         <></>
     )
 }
+
 export default ClearClipboard

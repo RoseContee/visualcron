@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const UnmergeColumns: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -41,4 +42,5 @@ const UnmergeColumns: FC<IViewProps> = (
         </>
     )
 }
+
 export default UnmergeColumns

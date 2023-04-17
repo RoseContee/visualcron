@@ -57,4 +57,5 @@ const ResizeHandler: FC<Props> = (
         />
     )
 }
+
 export default ResizeHandler

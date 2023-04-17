@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const HideWindow: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -24,4 +25,5 @@ const HideWindow: FC<IViewProps> = (
         </div>
     )
 }
+
 export default HideWindow

@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const DownloadFile: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -13,4 +14,5 @@ const DownloadFile: FC<IViewProps> = (
         </div>
     )
 }
+
 export default DownloadFile

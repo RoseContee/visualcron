@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const ColumnDuplicate: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -24,4 +25,5 @@ const ColumnDuplicate: FC<IViewProps> = (
         </div>
     )
 }
+
 export default ColumnDuplicate

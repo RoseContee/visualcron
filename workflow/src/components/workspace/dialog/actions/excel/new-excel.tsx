@@ -6,6 +6,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const NewExcel: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -44,4 +45,5 @@ const NewExcel: FC<IViewProps> = (
         </>
     )
 }
+
 export default NewExcel

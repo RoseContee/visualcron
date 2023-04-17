@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const CloseTab: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -13,4 +14,5 @@ const CloseTab: FC<IViewProps> = (
         </div>
     )
 }
+
 export default CloseTab

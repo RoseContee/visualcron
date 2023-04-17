@@ -6,6 +6,7 @@ import {
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
+
 const ReadFile: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -40,4 +41,5 @@ const ReadFile: FC<IViewProps> = (
         </div>
     )
 }
+
 export default ReadFile

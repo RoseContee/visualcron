@@ -7,6 +7,7 @@ import {
 } from '../../../../../lib/actions'
 import { EXCEPTIONS } from '../../../../../lib/constants'
 
+
 const TryCatch: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -118,4 +119,5 @@ const TryCatch: FC<IViewProps> = (
         </>
     )
 }
+
 export default TryCatch

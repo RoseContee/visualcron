@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const ListDuplicate: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -24,4 +25,5 @@ const ListDuplicate: FC<IViewProps> = (
         </div>
     )
 }
+
 export default ListDuplicate

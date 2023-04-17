@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const ExtractTable: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -13,4 +14,5 @@ const ExtractTable: FC<IViewProps> = (
         </div>
     )
 }
+
 export default ExtractTable

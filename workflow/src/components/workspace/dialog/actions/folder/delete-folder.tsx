@@ -6,6 +6,7 @@ import {
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
+
 const DeleteFolder: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -56,4 +57,5 @@ const DeleteFolder: FC<IViewProps> = (
         </>
     )
 }
+
 export default DeleteFolder

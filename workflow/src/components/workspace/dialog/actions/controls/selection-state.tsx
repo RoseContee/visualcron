@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const SelectionState: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -24,4 +25,5 @@ const SelectionState: FC<IViewProps> = (
         </div>
     )
 }
+
 export default SelectionState

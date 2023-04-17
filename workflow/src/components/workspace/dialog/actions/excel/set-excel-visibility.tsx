@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const SetExcelVisibility: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -37,4 +38,5 @@ const SetExcelVisibility: FC<IViewProps> = (
         </div>
     )
 }
+
 export default SetExcelVisibility

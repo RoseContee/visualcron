@@ -5,6 +5,7 @@ import {
     IViewProps, IBlockAreaIndex
 } from '../../../../../lib/actions'
 
+
 const GetFiles: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -53,4 +54,5 @@ const GetFiles: FC<IViewProps> = (
         </>
     )
 }
+
 export default GetFiles

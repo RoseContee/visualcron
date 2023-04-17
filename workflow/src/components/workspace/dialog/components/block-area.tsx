@@ -50,4 +50,5 @@ const BlockArea: FC<Props> = (
         </div>
     )
 }
+
 export default BlockArea

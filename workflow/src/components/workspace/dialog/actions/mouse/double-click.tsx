@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const DoubleClick: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -24,4 +25,5 @@ const DoubleClick: FC<IViewProps> = (
         </div>
     )
 }
+
 export default DoubleClick

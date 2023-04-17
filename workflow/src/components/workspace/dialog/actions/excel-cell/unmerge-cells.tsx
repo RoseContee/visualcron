@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const UnmergeCells: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -41,4 +42,5 @@ const UnmergeCells: FC<IViewProps> = (
         </>
     )
 }
+
 export default UnmergeCells

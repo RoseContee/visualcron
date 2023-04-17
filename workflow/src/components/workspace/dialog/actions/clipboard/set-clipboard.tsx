@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const SetClipboard: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -35,4 +36,5 @@ const SetClipboard: FC<IViewProps> = (
         </div>
     )
 }
+
 export default SetClipboard

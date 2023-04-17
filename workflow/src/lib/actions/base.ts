@@ -6,6 +6,7 @@ import {
 } from './index'
 import { renderDialog } from '../../store'
 
+
 type INeedAction = 'Flow' | 'Excel' | 'Browser' | 'Instance' | undefined
 
 class Base {

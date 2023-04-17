@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const MergeCells: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -56,4 +57,5 @@ const MergeCells: FC<IViewProps> = (
         </>
     )
 }
+
 export default MergeCells

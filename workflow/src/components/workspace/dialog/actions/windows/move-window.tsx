@@ -6,6 +6,7 @@ import {
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
+
 const MoveWindow: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -62,4 +63,5 @@ const MoveWindow: FC<IViewProps> = (
         </>
     )
 }
+
 export default MoveWindow

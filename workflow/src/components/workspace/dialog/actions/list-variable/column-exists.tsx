@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const ColumnExists: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -24,4 +25,5 @@ const ColumnExists: FC<IViewProps> = (
         </div>
     )
 }
+
 export default ColumnExists

@@ -6,6 +6,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const Sequence: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -49,4 +50,5 @@ const Sequence: FC<IViewProps> = (
         </>
     )
 }
+
 export default Sequence

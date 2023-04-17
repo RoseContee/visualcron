@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const ClickElement: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -13,4 +14,5 @@ const ClickElement: FC<IViewProps> = (
         </div>
     )
 }
+
 export default ClickElement

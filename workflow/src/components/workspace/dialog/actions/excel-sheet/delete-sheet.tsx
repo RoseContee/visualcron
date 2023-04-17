@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const DeleteSheet: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -41,4 +42,5 @@ const DeleteSheet: FC<IViewProps> = (
         </>
     )
 }
+
 export default DeleteSheet

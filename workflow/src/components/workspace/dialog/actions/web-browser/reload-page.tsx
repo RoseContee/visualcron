@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const ReloadPage: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -11,4 +12,5 @@ const ReloadPage: FC<IViewProps> = (
         <></>
     )
 }
+
 export default ReloadPage

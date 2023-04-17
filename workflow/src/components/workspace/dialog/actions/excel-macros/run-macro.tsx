@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const RunMacro: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -69,4 +70,5 @@ const RunMacro: FC<IViewProps> = (
         </>
     )
 }
+
 export default RunMacro

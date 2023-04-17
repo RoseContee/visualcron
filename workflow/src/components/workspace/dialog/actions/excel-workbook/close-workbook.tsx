@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const CloseWorkbook: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -41,4 +42,5 @@ const CloseWorkbook: FC<IViewProps> = (
         </>
     )
 }
+
 export default CloseWorkbook

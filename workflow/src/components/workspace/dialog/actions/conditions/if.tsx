@@ -9,6 +9,7 @@ import { OPERATORS, TYPES } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
+
 const If: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -124,4 +125,5 @@ const If: FC<IViewProps> = (
         </div>
     )
 }
+
 export default If

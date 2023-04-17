@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const FreezeWorkbookPanes: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -41,4 +42,5 @@ const FreezeWorkbookPanes: FC<IViewProps> = (
         </>
     )
 }
+
 export default FreezeWorkbookPanes

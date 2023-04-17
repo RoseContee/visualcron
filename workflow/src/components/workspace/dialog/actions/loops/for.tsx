@@ -7,6 +7,7 @@ import {
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
+
 const For: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -99,4 +100,5 @@ const For: FC<IViewProps> = (
         </div>
     )
 }
+
 export default For

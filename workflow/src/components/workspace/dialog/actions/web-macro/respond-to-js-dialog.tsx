@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const RespondToJSDialog: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -11,4 +12,5 @@ const RespondToJSDialog: FC<IViewProps> = (
         <></>
     )
 }
+
 export default RespondToJSDialog

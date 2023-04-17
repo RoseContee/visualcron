@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const SetColumnValue: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -55,4 +56,5 @@ const SetColumnValue: FC<IViewProps> = (
         </>
     )
 }
+
 export default SetColumnValue

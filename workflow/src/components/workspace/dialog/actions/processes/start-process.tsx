@@ -6,6 +6,7 @@ import {
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
+
 const StartProcess: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -60,4 +61,5 @@ const StartProcess: FC<IViewProps> = (
         </>
     )
 }
+
 export default StartProcess

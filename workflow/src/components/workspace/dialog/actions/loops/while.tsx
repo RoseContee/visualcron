@@ -9,6 +9,7 @@ import { OPERATORS, TYPES } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
+
 const While: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -106,4 +107,5 @@ const While: FC<IViewProps> = (
         </div>
     )
 }
+
 export default While

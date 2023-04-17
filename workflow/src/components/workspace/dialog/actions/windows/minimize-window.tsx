@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const MinimizeWindow: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -24,4 +25,5 @@ const MinimizeWindow: FC<IViewProps> = (
         </div>
     )
 }
+
 export default MinimizeWindow

@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const DelectColumn: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -41,4 +42,5 @@ const DelectColumn: FC<IViewProps> = (
         </>
     )
 }
+
 export default DelectColumn

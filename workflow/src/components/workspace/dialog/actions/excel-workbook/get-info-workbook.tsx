@@ -6,6 +6,7 @@ import {
 } from '../../../../../lib/actions'
 import { VARIABLE_TYPE } from '../../../../../lib/constants'
 
+
 const GetInfoWorkbook: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -90,4 +91,5 @@ const GetInfoWorkbook: FC<IViewProps> = (
         </>
     )
 }
+
 export default GetInfoWorkbook

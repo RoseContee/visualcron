@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const ProtectSheet: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -55,4 +56,5 @@ const ProtectSheet: FC<IViewProps> = (
         </>
     )
 }
+
 export default ProtectSheet

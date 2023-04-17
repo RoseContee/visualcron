@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const InjectJSScript: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -11,4 +12,5 @@ const InjectJSScript: FC<IViewProps> = (
         <></>
     )
 }
+
 export default InjectJSScript

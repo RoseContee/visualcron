@@ -9,6 +9,7 @@ import { OPERATORS, TYPES } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
+
 const DoWhile: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -107,4 +108,5 @@ const DoWhile: FC<IViewProps> = (
         </div>
     )
 }
+
 export default DoWhile

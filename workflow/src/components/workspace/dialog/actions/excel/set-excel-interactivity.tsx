@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const SetExcelInteractivity: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -37,4 +38,5 @@ const SetExcelInteractivity: FC<IViewProps> = (
         </div>
     )
 }
+
 export default SetExcelInteractivity

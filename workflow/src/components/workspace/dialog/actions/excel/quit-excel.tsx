@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const QuitExcel: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -11,4 +12,5 @@ const QuitExcel: FC<IViewProps> = (
         <></>
     )
 }
+
 export default QuitExcel

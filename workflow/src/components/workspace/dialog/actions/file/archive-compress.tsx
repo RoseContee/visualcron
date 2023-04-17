@@ -6,6 +6,7 @@ import {
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
+
 const ArchiveCompress: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -48,4 +49,5 @@ const ArchiveCompress: FC<IViewProps> = (
         </>
     )
 }
+
 export default ArchiveCompress

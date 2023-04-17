@@ -6,6 +6,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const LaunchNewInstance: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -47,4 +48,5 @@ const LaunchNewInstance: FC<IViewProps> = (
         </>
     )
 }
+
 export default LaunchNewInstance

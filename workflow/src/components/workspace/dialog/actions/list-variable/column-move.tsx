@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const ColumnMove: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -24,4 +25,5 @@ const ColumnMove: FC<IViewProps> = (
         </div>
     )
 }
+
 export default ColumnMove

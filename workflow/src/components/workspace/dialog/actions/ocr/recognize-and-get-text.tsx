@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const RecognizeAndGetText: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -68,4 +69,5 @@ const RecognizeAndGetText: FC<IViewProps> = (
         </>
     )
 }
+
 export default RecognizeAndGetText

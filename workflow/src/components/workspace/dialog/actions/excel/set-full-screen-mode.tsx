@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const SetFullScreenMode: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -37,4 +38,5 @@ const SetFullScreenMode: FC<IViewProps> = (
         </div>
     )
 }
+
 export default SetFullScreenMode

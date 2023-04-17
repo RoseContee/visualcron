@@ -29,4 +29,5 @@ const Action: FC<Props> = ({ type, action }: Props): ReactElement => {
         </li>
     )
 }
+
 export default Action

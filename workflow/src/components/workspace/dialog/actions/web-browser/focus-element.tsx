@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const FocusElement: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -13,4 +14,5 @@ const FocusElement: FC<IViewProps> = (
         </div>
     )
 }
+
 export default FocusElement

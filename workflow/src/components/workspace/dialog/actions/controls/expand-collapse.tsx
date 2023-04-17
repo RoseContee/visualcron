@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const ExpandCollapse: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -24,4 +25,5 @@ const ExpandCollapse: FC<IViewProps> = (
         </div>
     )
 }
+
 export default ExpandCollapse

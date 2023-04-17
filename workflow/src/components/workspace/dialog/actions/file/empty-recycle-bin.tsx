@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const CreateShortcut: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -11,4 +12,5 @@ const CreateShortcut: FC<IViewProps> = (
         <></>
     )
 }
+
 export default CreateShortcut

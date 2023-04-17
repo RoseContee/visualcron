@@ -169,4 +169,5 @@ const Dialog: FC<Props> = ({ action, root }: Props): ReactElement => {
         </div>
     )
 }
+
 export default Dialog

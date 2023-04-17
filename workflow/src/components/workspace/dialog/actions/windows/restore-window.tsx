@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const RestoreWindow: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -24,4 +25,5 @@ const RestoreWindow: FC<IViewProps> = (
         </div>
     )
 }
+
 export default RestoreWindow

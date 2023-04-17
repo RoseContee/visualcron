@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const ColumnRename: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -24,4 +25,5 @@ const ColumnRename: FC<IViewProps> = (
         </div>
     )
 }
+
 export default ColumnRename

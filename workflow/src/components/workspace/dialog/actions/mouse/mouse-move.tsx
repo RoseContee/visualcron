@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const MouseMove: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -24,4 +25,5 @@ const MouseMove: FC<IViewProps> = (
         </div>
     )
 }
+
 export default MouseMove

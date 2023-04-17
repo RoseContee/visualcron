@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const EndLoop: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -11,4 +12,5 @@ const EndLoop: FC<IViewProps> = (
         <></>
     )
 }
+
 export default EndLoop

@@ -6,6 +6,7 @@ import {
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
+
 const DownloadFile: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -55,4 +56,5 @@ const DownloadFile: FC<IViewProps> = (
         </>
     )
 }
+
 export default DownloadFile

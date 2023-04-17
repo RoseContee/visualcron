@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const ActivateSheet: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -41,4 +42,5 @@ const ActivateSheet: FC<IViewProps> = (
         </>
     )
 }
+
 export default ActivateSheet

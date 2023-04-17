@@ -9,6 +9,7 @@ import { FIELD_SEPARATORS, LINE_BREAKS } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
+
 const ForEach: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -156,4 +157,5 @@ const ForEach: FC<IViewProps> = (
         </div>
     )
 }
+
 export default ForEach

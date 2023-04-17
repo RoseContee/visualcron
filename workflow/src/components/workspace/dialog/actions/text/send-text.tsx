@@ -6,6 +6,7 @@ import {
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
+
 const SendText: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -45,4 +46,5 @@ const SendText: FC<IViewProps> = (
         </>
     )
 }
+
 export default SendText

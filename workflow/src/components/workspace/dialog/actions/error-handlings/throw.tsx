@@ -12,4 +12,5 @@ const Throw: FC<IViewProps> = (
         <></>
     )
 }
+
 export default Throw

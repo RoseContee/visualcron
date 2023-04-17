@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const HideSheet: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -41,4 +42,5 @@ const HideSheet: FC<IViewProps> = (
         </>
     )
 }
+
 export default HideSheet

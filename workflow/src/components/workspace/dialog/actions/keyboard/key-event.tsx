@@ -6,6 +6,7 @@ import {
 } from '../../../../../lib/actions'
 import { KEYBOARD_KEYS, KEY_STATUS } from '../../../../../lib/constants'
 
+
 const KeyEvent: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -55,4 +56,5 @@ const KeyEvent: FC<IViewProps> = (
         </>
     )
 }
+
 export default KeyEvent

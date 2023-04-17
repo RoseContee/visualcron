@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const MergeColumns: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -56,4 +57,5 @@ const MergeColumns: FC<IViewProps> = (
         </>
     )
 }
+
 export default MergeColumns

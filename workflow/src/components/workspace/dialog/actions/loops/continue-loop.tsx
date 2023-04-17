@@ -4,6 +4,7 @@ import {
     IViewProps
 } from '../../../../../lib/actions'
 
+
 const ContinueLoop: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -11,4 +12,5 @@ const ContinueLoop: FC<IViewProps> = (
         <></>
     )
 }
+
 export default ContinueLoop

@@ -6,6 +6,7 @@ import {
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
+
 const TouchFolder: FC<IViewProps> = (
     { action }: IViewProps
 ): ReactElement => {
@@ -40,4 +41,5 @@ const TouchFolder: FC<IViewProps> = (
         </div>
     )
 }
+
 export default TouchFolder
