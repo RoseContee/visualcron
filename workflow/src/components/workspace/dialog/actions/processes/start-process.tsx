@@ -12,7 +12,7 @@ const StartProcess: FC<IViewProps> = (
 ): ReactElement => {
     const act = action as ProcessesStartProcess,
         data = act.data,
-        [filename, setFilename] = useState(data.filename),
+        [fileName, setFileName] = useState(data.fileName),
         [argument, setArgument] = useState(data.argument)
 
     useEffect(() => {
@@ -21,12 +21,12 @@ const StartProcess: FC<IViewProps> = (
     }, [data])
 
     const resetLayout = () => {
-        setFilename(data.filename)
+        setFileName(data.fileName)
         setArgument(data.argument)
     }
 
     const onFileNameChange = (value: string) => {
-        data.filename = value
+        data.fileName = value
         act.ForceRedering()
         resetLayout()
     }
@@ -41,7 +41,7 @@ const StartProcess: FC<IViewProps> = (
             <div className="input-group mb-2">
                 <span className="input-group-text w-30">File name:</span>
                 <input type="text" className="form-control"
-                    value={filename}
+                    value={fileName}
                     onChange={e => onFileNameChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">

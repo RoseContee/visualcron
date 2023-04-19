@@ -112,8 +112,8 @@ class LoopsDoWhile extends Loops {
 
 
 interface ILoopsForData {
-    x: number,
-    y: number,
+    from: number,
+    to: number,
     step: number,
     body: Base | null
 }
@@ -124,8 +124,8 @@ class LoopsFor extends Loops {
         super(index)
         this.width = 440
         this.data = {
-            x: 1,
-            y: 3,
+            from: 1,
+            to: 3,
             step: 1,
             body: null
         }

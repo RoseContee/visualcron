@@ -1,58 +1,588 @@
 {
-    "OtherSequence": {
-        "Misc": [{
-            "name": "displayName",
-            "title": "Display name",
-            "type": "string",
-            "default": "Sequence"
+    "activities": [{
+        "type": "ConditionsIf",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display name",
+                "type": "string",
+                "default": "If (simple)"
+            }, {
+                "name": "leftOperand",
+                "title": "Left Operand",
+                "type": "string",
+                "default": "Value 1"
+            }, {
+                "name": "operatorType",
+                "title": "Operator Type",
+                "type": "enum",
+                "values": [
+                    "Equal", "Not Equal", "Contains", "Smaller", "Larger",
+                    "SmallerOrEqual", "LargerOrEqual", "NotContains",
+                    "NotCheck", "RegExMatch", "RegExNoMatch"
+                ],
+                "default": "Equal"
+            }, {
+                "name": "rightOperand",
+                "title": "Right Operand",
+                "type": "string",
+                "default": "Value 2"
+            }, {
+                "name": "valueType",
+                "title": "Value Type",
+                "type": "enum",
+                "values": [
+                    "Boolean", "Decimal", "Double", "Date Time",
+                    "Int16", "Int32", "Int64", "String"
+                ],
+                "default": "String"
+            }]
         }]
-    },
-    "ConditionsIf": {
-        "Error handling": [{
-            "name": "errorSettings",
-            "title": "Error settings",
-            "type": "additional"
-        }],
-        "Misc": [{
-            "name": "displayName",
-            "title": "Display name",
-            "type": "string",
-            "default": "If (simple)"
-        }, {
-            "name": "leftOperand",
-            "title": "Left Operand",
-            "type": "string",
-            "default": "Value 1"
-        }, {
-            "name": "operatorType",
-            "title": "Operator Type",
-            "type": "enum",
-            "values": ["Equal", "Not Equal", "Contains", "Smaller", "Larger", "SmallerOrEqual", "LargerOrEqual", "NotContains", "NotCheck", "RegExMatch", "RegExNoMatch"],
-            "default": "Equal"
-        }, {
-            "name": "rightOperand",
-            "title": "Right Operand",
-            "type": "string",
-            "default": "Value 2"
-        }, {
-            "name": "valueType",
-            "title": "Value Type",
-            "type": "enum",
-            "values": ["Boolean", "Decimal", "Double", "Date Time", "Int16", "Int32", "Int64", "String"],
-            "default": "String"
+    }, {
+        "type": "ConditionsSwitch",
+        "propertyGroups": [{
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display name",
+                "type": "string",
+                "default": "Switch"
+            }, {
+                "name": "expression",
+                "title": "Expression",
+                "type": "multiline",
+                "default": "\"value\""
+            }]
         }]
-    },
-    "ConditionsSwitch": {
-        "Misc": [{
-            "name": "displayName",
-            "title": "Display name",
-            "type": "string",
-            "default": "Switch"
-        }, {
-            "name": "expression",
-            "title": "Expression",
-            "type": "multiline",
-            "default": "\"value\""
+    }, {
+        "type": "ErrorHandlingTryCatch",
+        "propertyGroups": [{
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "TryCatch"
+            }]
         }]
-    }
+    }, {
+        "type": "ErrorHandlingRethrow",
+        "propertyGroups": [{
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Rethrow"
+            }]
+        }]
+    }, {
+        "type": "ErrorHandlingThrow",
+        "propertyGroups": [{
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Throw"
+            }, {
+                "name": "exception",
+                "title": "Exception",
+                "type": "multiline"
+            }]
+        }]
+    }, {
+        "type": "LoopsWhile",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "While"
+            }, {
+                "name": "leftOperand",
+                "title": "Left Operand",
+                "type": "string",
+                "default": "Value 1"
+            }, {
+                "name": "loopId",
+                "title": "Loop Id",
+                "type": "string",
+                "default": "bf78"
+            }, {
+                "name": "maxIterations",
+                "title": "Max Iterations",
+                "type": "number",
+                "default": 1000
+            }, {
+                "name": "operatorType",
+                "title": "Operator Type",
+                "type": "enum",
+                "values": [
+                    "Equal", "Not Equal", "Contains", "Smaller", "Larger",
+                    "SmallerOrEqual", "LargerOrEqual", "NotContains",
+                    "NotCheck", "RegExMatch", "RegExNoMatch"
+                ],
+                "default": "Equal"
+            }, {
+                "name": "rightOperand",
+                "title": "Right Operand",
+                "type": "string",
+                "default": "Value 2"
+            }, {
+                "name": "valueType",
+                "title": "Value Type",
+                "type": "enum",
+                "values": [
+                    "Boolean", "Decimal", "Double", "Date Time",
+                    "Int16", "Int32", "Int64", "String"
+                ],
+                "default": "String"
+            }]
+        }]
+    }, {
+        "type": "LoopsDoWhile",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Do While"
+            }, {
+                "name": "leftOperand",
+                "title": "Left Operand",
+                "type": "string",
+                "default": "Value 1"
+            }, {
+                "name": "loopId",
+                "title": "Loop Id",
+                "type": "string",
+                "default": "8433"
+            }, {
+                "name": "maxIterations",
+                "title": "Max Iterations",
+                "type": "number",
+                "default": 1000
+            }, {
+                "name": "operatorType",
+                "title": "Operator Type",
+                "type": "enum",
+                "values": [
+                    "Equal", "Not Equal", "Contains", "Smaller", "Larger",
+                    "SmallerOrEqual", "LargerOrEqual", "NotContains",
+                    "NotCheck", "RegExMatch", "RegExNoMatch"
+                ],
+                "default": "Equal"
+            }, {
+                "name": "rightOperand",
+                "title": "Right Operand",
+                "type": "string",
+                "default": "Value 2"
+            }, {
+                "name": "valueType",
+                "title": "Value Type",
+                "type": "enum",
+                "values": [
+                    "Boolean", "Decimal", "Double", "Date Time",
+                    "Int16", "Int32", "Int64", "String"
+                ],
+                "default": "String"
+            }]
+        }]
+    }, {
+        "type": "LoopsFor",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "For"
+            }, {
+                "name": "from",
+                "title": "From",
+                "type": "number",
+                "default": 1
+            }, {
+                "name": "loopId",
+                "title": "Loop Id",
+                "type": "string",
+                "default": "b85d"
+            }, {
+                "name": "step",
+                "title": "Step",
+                "type": "number",
+                "default": 1
+            }, {
+                "name": "to",
+                "title": "To",
+                "type": "number",
+                "default": 3
+            }]
+        }]
+    }, {
+        "type": "LoopsForEach",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "column",
+                "title": "Column",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "For Each"
+            }, {
+                "name": "fieldSeparator",
+                "title": "Field Separator",
+                "type": "enum",
+                "values": [
+                    "Colon", "Semicolon", "Comma", "Pipe", "Tab", "Blankspace",
+                    "Tilde", "None", "Equal", "Cr", "CrLF", "Lf"
+                ],
+                "default": "Tab"
+            }, {
+                "name": "lineBreak",
+                "title": "Line Break",
+                "type": "enum",
+                "values": [
+                    "Cr", "CrLf", "Lf", "Comma", "SemiColon", "Pipe", "Tab",
+                    "NoLineBreak"
+                ],
+                "default": "CrLf"
+            }, {
+                "name": "loopId",
+                "title": "Loop Id",
+                "type": "string",
+                "default": "9b90"
+            }, {
+                "name": "startRow",
+                "title": "Start Row",
+                "type": "number",
+                "default": 1
+            }, {
+                "name": "textQualifier",
+                "title": "Text Qualifier",
+                "type": "string"
+            }, {
+                "name": "values",
+                "title": "Values",
+                "type": "string"
+            }]
+        }]
+    }, {
+        "type": "LoopsFlow",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Flow"
+            }]
+        }]
+    }, {
+        "type": "LoopsLabel",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Label"
+            }]
+        }]
+    }, {
+        "type": "LoopsGoTo",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Go to"
+            }, {
+                "name": "labelName",
+                "title": "Label Name",
+                "type": "string"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "LoopsEndLoop",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "End Loop"
+            }]
+        }]
+    }, {
+        "type": "LoopsContinueLoop",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Continue Loop"
+            }]
+        }]
+    }, {
+        "type": "OtherAssign",
+        "propertyGroups": [{
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Assign"
+            }, {
+                "name": "to",
+                "title": "To",
+                "type": "multiline"
+            }, {
+                "name": "value",
+                "title": "Value",
+                "type": "multiline"
+            }]
+        }]
+    }, {
+        "type": "OtherSequence",
+        "propertyGroups": [{
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display name",
+                "type": "string",
+                "default": "Sequence"
+            }]
+        }]
+    }, {
+        "type": "OtherWait",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Wait"
+            }, {
+                "name": "hours",
+                "title": "Hours",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "milliseconds",
+                "title": "Milliseconds",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "minutes",
+                "title": "Minutes",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "seconds",
+                "title": "Seconds",
+                "type": "number",
+                "default": 0
+            }]
+        }]
+    }, {
+        "type": "ProcessesStartProcess",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "arguments",
+                "title": "Arguments",
+                "type": "string"
+            }, {
+                "name": "fileName",
+                "title": "File Name",
+                "type": "string"
+            }, {
+                "name": "priority",
+                "title": "Priority",
+                "type": "enum",
+                "values": [
+                    "Normal", "Idle", "High", "RealTime", "BelowNormal", "AboveNormal"
+                ],
+                "default": "Normal"
+            }, {
+                "name": "waitingForExit",
+                "title": "Waiting For Exit",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "workingDirectory",
+                "title": "Working Directory",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Start Process"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ProcessesCloseProcess",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "timeoutToKill",
+                "title": "Timeout To Kill",
+                "type": "number",
+                "default": 30000
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Close Process"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }]
 }

@@ -20,7 +20,7 @@ class Other extends Base {
 
 interface IOtherAssignData {
     to: string,
-    expression: string
+    value: string
 }
 
 class OtherAssign extends Other {
@@ -31,7 +31,7 @@ class OtherAssign extends Other {
         this.type = 'Assign'
         this.data = {
             to: '',
-            expression: ''
+            value: ''
         }
     }
 }

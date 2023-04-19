@@ -13,8 +13,8 @@ const For: FC<IViewProps> = (
 ): ReactElement => {
     const act = action as LoopsFor,
         data = act.data,
-        [x, setX] = useState(data.x),
-        [y, setY] = useState(data.y),
+        [from, setFrom] = useState(data.from),
+        [to, setTo] = useState(data.to),
         [step, setStep] = useState(data.step),
         [bodyActivity, setBodyActivity] = useState(data.body)
 
@@ -24,19 +24,19 @@ const For: FC<IViewProps> = (
     }, [data, data.body])
 
     const resetLayout = () => {
-        setX(data.x)
-        setY(data.y)
+        setFrom(data.from)
+        setTo(data.to)
         setStep(data.step)
         setBodyActivity(data.body)
     }
 
-    const onXChange = (value: number) => {
-        data.x = value
+    const onFromChange = (value: number) => {
+        data.from = value
         resetLayout()
     }
 
-    const onYChange = (value: number) => {
-        data.y = value
+    const onToChange = (value: number) => {
+        data.to = value
         resetLayout()
     }
 
@@ -56,8 +56,8 @@ const For: FC<IViewProps> = (
                     <div className="input-group mb-2">
                         <span className="input-group-text w-20">For X:</span>
                         <input type="number" className="form-control"
-                            value={x}
-                            onChange={e => onXChange(+e.target.value)}
+                            value={from}
+                            onChange={e => onFromChange(+e.target.value)}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />
@@ -68,8 +68,8 @@ const For: FC<IViewProps> = (
                     <div className="input-group mb-2">
                         <span className="input-group-text w-20">For Y:</span>
                         <input type="number" className="form-control"
-                            value={y}
-                            onChange={e => onYChange(+e.target.value)}
+                            value={to}
+                            onChange={e => onToChange(+e.target.value)}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />

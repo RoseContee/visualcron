@@ -13,7 +13,7 @@ class Processes extends Base {
 
 
 interface IProcessesStartProcessData {
-    filename: string,
+    fileName: string,
     argument: string
 }
 
@@ -23,12 +23,12 @@ class ProcessesStartProcess extends Processes {
         super(index)
         this.width = 260
         this.data = {
-            filename: '',
+            fileName: '',
             argument: ''
         }
     }
     GetError(): string {
-        return this.data.filename ? ''
+        return this.data.fileName ? ''
                 : `The 'FileName' field must be filled.`
     }
 }

@@ -13,7 +13,7 @@ const Assign: FC<IViewProps> = (
     const act = action as OtherAssign,
         data = act.data,
         [to, setTo] = useState(data.to),
-        [expression, setExpression] = useState(data.expression)
+        [value, setValue] = useState(data.value)
 
     useEffect(() => {
         resetLayout()
@@ -22,7 +22,7 @@ const Assign: FC<IViewProps> = (
 
     const resetLayout = () => {
         setTo(data.to)
-        setExpression(data.expression)
+        setValue(data.value)
     }
 
     const onToChange = (value: string) => {
@@ -30,8 +30,8 @@ const Assign: FC<IViewProps> = (
         resetLayout()
     }
 
-    const onExpressionChange = (value: string) => {
-        data.expression = value
+    const onValueChange = (value: string) => {
+        data.value = value
         resetLayout()
     }
 
@@ -48,8 +48,8 @@ const Assign: FC<IViewProps> = (
             <span className="input-group-text mx-1">=</span>
             <input type="text" className="form-control"
                 placeholder="Enter a VB expression"
-                value={expression}
-                onChange={e => onExpressionChange(e.target.value)}
+                value={value}
+                onChange={e => onValueChange(e.target.value)}
             />
             <div className="input-group-text form-button ms-1">
                 <img src={IconVariables} className="icon" alt="Variables" />
