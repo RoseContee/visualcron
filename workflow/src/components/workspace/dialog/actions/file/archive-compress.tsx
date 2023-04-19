@@ -12,7 +12,7 @@ const ArchiveCompress: FC<IViewProps> = (
 ): ReactElement => {
     const act = action as FileArchiveCompress,
         data = act.data,
-        [path, setPath] = useState(data.path)
+        [compressedFilePath, setCompressedFilePath] = useState(data.compressedFilePath)
 
     useEffect(() => {
         resetLayout()
@@ -20,11 +20,11 @@ const ArchiveCompress: FC<IViewProps> = (
     }, [data])
 
     const resetLayout = () => {
-        setPath(data.path)
+        setCompressedFilePath(data.compressedFilePath)
     }
 
-    const onPathChange = (value: string) => {
-        data.path = value
+    const onCompressedFilePathChange = (value: string) => {
+        data.compressedFilePath = value
         resetLayout()
     }
 
@@ -39,8 +39,8 @@ const ArchiveCompress: FC<IViewProps> = (
             <div className="input-group">
                 <span className="input-group-text me-1">Compressed file path:</span>
                 <input className="form-control"
-                    value={path}
-                    onChange={e => onPathChange(e.target.value)}
+                    value={compressedFilePath}
+                    onChange={e => onCompressedFilePathChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

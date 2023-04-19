@@ -12,7 +12,7 @@ const ReadFile: FC<IViewProps> = (
 ): ReactElement => {
     const act = action as FileReadFile,
         data = act.data,
-        [path, setPath] = useState(data.path)
+        [filePath, setFilePath] = useState(data.filePath)
 
     useEffect(() => {
         resetLayout()
@@ -20,11 +20,11 @@ const ReadFile: FC<IViewProps> = (
     }, [data])
 
     const resetLayout = () => {
-        setPath(data.path)
+        setFilePath(data.filePath)
     }
 
-    const onPathChange = (value: string) => {
-        data.path = value
+    const onFilePathChange = (value: string) => {
+        data.filePath = value
         resetLayout()
     }
 
@@ -32,8 +32,8 @@ const ReadFile: FC<IViewProps> = (
         <div className="input-group">
             <span className="input-group-text me-1">File path:</span>
             <input className="form-control"
-                value={path}
-                onChange={e => onPathChange(e.target.value)}
+                value={filePath}
+                onChange={e => onFilePathChange(e.target.value)}
             />
             <div className="input-group-text form-button ms-1">
                 <img src={IconVariables} className="icon" alt="Variables" />

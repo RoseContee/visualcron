@@ -47,7 +47,7 @@ class ControlsSetValue extends Controls {
 
 interface IControlsGetValueData {
     variableType: string,
-    variable: string
+    variableName: string
 }
 
 class ControlsGetValue extends Controls {
@@ -56,7 +56,7 @@ class ControlsGetValue extends Controls {
         super(index)
         this.data = {
             variableType: 'User',
-            variable: ''
+            variableName: ''
         }
     }
     GetError(): string {

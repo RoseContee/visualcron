@@ -15,8 +15,8 @@ class Folder extends Base {
 
 
 interface IFolderCopyFolderData {
-    source: string,
-    destination: string
+    sourceFolder: string,
+    destinationFolder: string
 }
 
 class FolderCopyFolder extends Folder {
@@ -24,15 +24,15 @@ class FolderCopyFolder extends Folder {
     constructor(index: number) {
         super(index)
         this.data = {
-            source: '',
-            destination: ''
+            sourceFolder: '',
+            destinationFolder: ''
         }
     }
 }
 
 
 interface IFolderCreateFolderData {
-    path: string
+    folderPath: string
 }
 
 class FolderCreateFolder extends Folder {
@@ -40,14 +40,14 @@ class FolderCreateFolder extends Folder {
     constructor(index: number) {
         super(index)
         this.data = {
-            path: ''
+            folderPath: ''
         }
     }
 }
 
 
 interface IFolderDeleteFolderData {
-    path: string,
+    folderPath: string,
     recursive: boolean
 }
 
@@ -56,7 +56,7 @@ class FolderDeleteFolder extends Folder {
     constructor(index: number) {
         super(index)
         this.data = {
-            path: '',
+            folderPath: '',
             recursive: true
         }
     }
@@ -64,7 +64,7 @@ class FolderDeleteFolder extends Folder {
 
 
 interface IFolderEmptyFolderData {
-    path: string
+    folderPath: string
 }
 
 class FolderEmptyFolder extends Folder {
@@ -72,14 +72,14 @@ class FolderEmptyFolder extends Folder {
     constructor(index: number) {
         super(index)
         this.data = {
-            path: ''
+            folderPath: ''
         }
     }
 }
 
 
 interface IFolderFolderExistsData {
-    path: string
+    folderPath: string
 }
 
 class FolderFolderExists extends Folder {
@@ -87,15 +87,15 @@ class FolderFolderExists extends Folder {
     constructor(index: number) {
         super(index)
         this.data = {
-            path: ''
+            folderPath: ''
         }
     }
 }
 
 
 interface IFolderMoveFolderData {
-    source: string,
-    destination: string
+    sourceFolder: string,
+    destinationFolder: string
 }
 
 class FolderMoveFolder extends Folder {
@@ -103,15 +103,15 @@ class FolderMoveFolder extends Folder {
     constructor(index: number) {
         super(index)
         this.data = {
-            source: '',
-            destination: ''
+            sourceFolder: '',
+            destinationFolder: ''
         }
     }
 }
 
 
 interface IFolderOpenFolderData {
-    path: string
+    folderPath: string
 }
 
 class FolderOpenFolder extends Folder {
@@ -119,14 +119,14 @@ class FolderOpenFolder extends Folder {
     constructor(index: number) {
         super(index)
         this.data = {
-            path: ''
+            folderPath: ''
         }
     }
 }
 
 
 interface IFolderRenameFolderData {
-    path: string,
+    folderPath: string,
     newName: string
 }
 
@@ -135,7 +135,7 @@ class FolderRenameFolder extends Folder {
     constructor(index: number) {
         super(index)
         this.data = {
-            path: '',
+            folderPath: '',
             newName: '',
         }
     }
@@ -143,7 +143,7 @@ class FolderRenameFolder extends Folder {
 
 
 interface IFolderTouchFolderData {
-    path: string
+    folderPath: string
 }
 
 class FolderTouchFolder extends Folder {
@@ -151,14 +151,14 @@ class FolderTouchFolder extends Folder {
     constructor(index: number) {
         super(index)
         this.data = {
-            path: ''
+            folderPath: ''
         }
     }
 }
 
 
 interface IFolderGetFoldersData {
-    name: string,
+    folderPath: string,
     body: Base | null
 }
 
@@ -167,7 +167,7 @@ class FolderGetFolders extends Folder {
     constructor(index: number) {
         super(index)
         this.data = {
-            name: '',
+            folderPath: '',
             body: null
         }
     }
@@ -189,8 +189,8 @@ class FolderGetFolders extends Folder {
 
 
 interface IFolderWaitForFolderData {
-    path: string,
-    wait: number,
+    folderPath: string,
+    waitForFolder: number,
     throwException: boolean
 }
 
@@ -199,8 +199,8 @@ class FolderWaitForFolder extends Folder {
     constructor(index: number) {
         super(index)
         this.data = {
-            path: '',
-            wait: 10000,
+            folderPath: '',
+            waitForFolder: 10000,
             throwException: true
         }
     }

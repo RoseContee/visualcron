@@ -12,8 +12,8 @@ const CreateShortcut: FC<IViewProps> = (
 ): ReactElement => {
     const act = action as FileCreateShortcut,
         data = act.data,
-        [source, setSource] = useState(data.source),
-        [destination, setDestination] = useState(data.destination)
+        [sourceFilePath, setSourceFilePath] = useState(data.sourceFilePath),
+        [destinationFilePath, setDestinationFilePath] = useState(data.destinationFilePath)
 
     useEffect(() => {
         resetLayout()
@@ -21,17 +21,17 @@ const CreateShortcut: FC<IViewProps> = (
     }, [data])
 
     const resetLayout = () => {
-        setSource(data.source)
-        setDestination(data.destination)
+        setSourceFilePath(data.sourceFilePath)
+        setDestinationFilePath(data.destinationFilePath)
     }
 
-    const onSourceChange = (value: string) => {
-        data.source = value
+    const onSourceFilePathChange = (value: string) => {
+        data.sourceFilePath = value
         resetLayout()
     }
 
-    const onDestinationChange = (value: string) => {
-        data.destination = value
+    const onDestinationFilePathChange = (value: string) => {
+        data.destinationFilePath = value
         resetLayout()
     }
 
@@ -40,8 +40,8 @@ const CreateShortcut: FC<IViewProps> = (
             <div className="input-group mb-2">
                 <span className="input-group-text w-45">Source file path:</span>
                 <input className="form-control"
-                    value={source}
-                    onChange={e => onSourceChange(e.target.value)}
+                    value={sourceFilePath}
+                    onChange={e => onSourceFilePathChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -50,8 +50,8 @@ const CreateShortcut: FC<IViewProps> = (
             <div className="input-group">
                 <span className="input-group-text w-45">Destination folder path:</span>
                 <input className="form-control"
-                    value={destination}
-                    onChange={e => onDestinationChange(e.target.value)}
+                    value={destinationFilePath}
+                    onChange={e => onDestinationFilePathChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

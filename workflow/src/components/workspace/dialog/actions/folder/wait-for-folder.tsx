@@ -12,8 +12,8 @@ const WaitForFolder: FC<IViewProps> = (
 ): ReactElement => {
     const act = action as FolderWaitForFolder,
         data = act.data,
-        [path, setPath] = useState(data.path),
-        [wait, setWait] = useState(data.wait),
+        [folderPath, setFolderPath] = useState(data.folderPath),
+        [waitForFolder, setWaitForFolder] = useState(data.waitForFolder),
         [throwException, setThrowException] = useState(data.throwException)
 
     useEffect(() => {
@@ -22,18 +22,18 @@ const WaitForFolder: FC<IViewProps> = (
     }, [data])
 
     const resetLayout = () => {
-        setPath(data.path)
-        setWait(data.wait)
+        setFolderPath(data.folderPath)
+        setWaitForFolder(data.waitForFolder)
         setThrowException(data.throwException)
     }
 
-    const onPathChange = (value: string) => {
-        data.path = value
+    const onFolderPathChange = (value: string) => {
+        data.folderPath = value
         resetLayout()
     }
 
-    const onWaitChange = (value: number) => {
-        data.wait = value
+    const onWaitForFolderChange = (value: number) => {
+        data.waitForFolder = value
         resetLayout()
     }
 
@@ -47,8 +47,8 @@ const WaitForFolder: FC<IViewProps> = (
             <div className="input-group mb-2">
                 <span className="input-group-text w-30">Folder path:</span>
                 <input type="text" className="form-control"
-                    value={path}
-                    onChange={e => onPathChange(e.target.value)}
+                    value={folderPath}
+                    onChange={e => onFolderPathChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -57,8 +57,8 @@ const WaitForFolder: FC<IViewProps> = (
             <div className="input-group mb-2">
                 <span className="input-group-text w-30">Wait for folder:</span>
                 <input type="number" className="form-control"
-                    value={wait}
-                    onChange={e => onWaitChange(+e.target.value)}
+                    value={waitForFolder}
+                    onChange={e => onWaitForFolderChange(+e.target.value)}
                 />
                 <span className="input-group-text ms-1">ms</span>
             </div>

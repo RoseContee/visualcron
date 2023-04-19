@@ -12,8 +12,8 @@ const MoveFolder: FC<IViewProps> = (
 ): ReactElement => {
     const act = action as FolderMoveFolder,
         data = act.data,
-        [source, setSource] = useState(data.source),
-        [destination, setDestination] = useState(data.destination)
+        [sourceFolder, setSourceFolder] = useState(data.sourceFolder),
+        [destinationFolder, setDestinationFolder] = useState(data.destinationFolder)
 
     useEffect(() => {
         resetLayout()
@@ -21,17 +21,17 @@ const MoveFolder: FC<IViewProps> = (
     }, [data])
 
     const resetLayout = () => {
-        setSource(data.source)
-        setDestination(data.destination)
+        setSourceFolder(data.sourceFolder)
+        setDestinationFolder(data.destinationFolder)
     }
 
-    const onSourceChange = (value: string) => {
-        data.source = value
+    const onSourceFolderChange = (value: string) => {
+        data.sourceFolder = value
         resetLayout()
     }
 
-    const onDestinationChange = (value: string) => {
-        data.destination = value
+    const onDestinationFolderChange = (value: string) => {
+        data.destinationFolder = value
         resetLayout()
     }
 
@@ -40,8 +40,8 @@ const MoveFolder: FC<IViewProps> = (
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Source folder:</span>
                 <input className="form-control"
-                    value={source}
-                    onChange={e => onSourceChange(e.target.value)}
+                    value={sourceFolder}
+                    onChange={e => onSourceFolderChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -50,8 +50,8 @@ const MoveFolder: FC<IViewProps> = (
             <div className="input-group">
                 <span className="input-group-text w-35">Destination folder:</span>
                 <input className="form-control"
-                    value={destination}
-                    onChange={e => onDestinationChange(e.target.value)}
+                    value={destinationFolder}
+                    onChange={e => onDestinationFolderChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

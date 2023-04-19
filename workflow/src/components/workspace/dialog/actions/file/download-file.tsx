@@ -13,7 +13,7 @@ const DownloadFile: FC<IViewProps> = (
     const act = action as FileDownloadFile,
         data = act.data,
         [url, setURL] = useState(data.url),
-        [path, setPath] = useState(data.path)
+        [filePath, setFilePath] = useState(data.filePath)
 
     useEffect(() => {
         resetLayout()
@@ -22,7 +22,7 @@ const DownloadFile: FC<IViewProps> = (
 
     const resetLayout = () => {
         setURL(data.url)
-        setPath(data.path)
+        setFilePath(data.filePath)
     }
 
     const onURLChange = (value: string) => {
@@ -30,8 +30,8 @@ const DownloadFile: FC<IViewProps> = (
         resetLayout()
     }
 
-    const onPathChange = (value: string) => {
-        data.path = value
+    const onFilePathChange = (value: string) => {
+        data.filePath = value
     }
 
     return (
@@ -46,8 +46,8 @@ const DownloadFile: FC<IViewProps> = (
             <div className="input-group">
                 <span className="input-group-text w-25">File path:</span>
                 <input className="form-control"
-                    value={path}
-                    onChange={e => onPathChange(e.target.value)}
+                    value={filePath}
+                    onChange={e => onFilePathChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

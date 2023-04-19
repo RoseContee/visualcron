@@ -11,7 +11,7 @@ const GetFolders: FC<IViewProps> = (
 ): ReactElement => {
     const act = action as FolderGetFolders,
         data = act.data,
-        [name, setName] = useState(data.name),
+        [folderPath, setFolderPath] = useState(data.folderPath),
         [body, setBody] = useState(data.body)
 
     useEffect(() => {
@@ -20,12 +20,12 @@ const GetFolders: FC<IViewProps> = (
     }, [data, data.body])
 
     const resetLayout = () => {
-        setName(data.name)
+        setFolderPath(data.folderPath)
         setBody(data.body)
     }
 
-    const onNameChange = (value: string) => {
-        data.name = value
+    const onFolderPathChange = (value: string) => {
+        data.folderPath = value
         resetLayout()
     }
 
@@ -38,8 +38,8 @@ const GetFolders: FC<IViewProps> = (
             <div className="input-group mb-2">
                 <span className="input-group-text me-1">Folder path variable name:</span>
                 <input className="form-control"
-                    value={name}
-                    onChange={e => onNameChange(e.target.value)}
+                    value={folderPath}
+                    onChange={e => onFolderPathChange(e.target.value)}
                 />
                 <div className="input-group-text form-button px-1 ms-1">
                     Folder filter

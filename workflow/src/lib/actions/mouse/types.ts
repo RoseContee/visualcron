@@ -56,7 +56,7 @@ class MouseMouseMove extends Mouse {
 
 
 interface IMouseMouseKeyData {
-    key: string,
+    mouseButton: string,
     status: string
 }
 
@@ -65,7 +65,7 @@ class MouseMouseKey extends Mouse {
     constructor(index: number) {
         super(index)
         this.data = {
-            key: 'Left',
+            mouseButton: 'Left',
             status: 'Down'
         }
     }

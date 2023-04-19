@@ -584,5 +584,3802 @@
                 "type": "number"
             }]
         }]
+    }, {
+        "type": "WindowsAttachWindow",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }, {
+                "name": "title",
+                "title": "Title",
+                "type": "string"
+            }, {
+                "name": "windowHandle",
+                "title": "Window Handle",
+                "type": "number",
+                "default": 0
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "window",
+                "title": "Window",
+                "type": "multiline"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Attach Window"
+            }]
+        }, {
+            "name": "Output",
+            "properties": [{
+                "name": "attachedWindow",
+                "title": "Attached Window",
+                "type": "multiline"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "setFocus",
+                "title": "Set Focus",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }, {
+                "name": "waitForWindow",
+                "title": "Wait For Window",
+                "type": "number",
+                "default": 10000
+            }]
+        }]
+    }, {
+        "type": "WindowsGetActiveWindow",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Get Active Window"
+            }]
+        }, {
+            "name": "Output",
+            "properties": [{
+                "name": "activeWindow",
+                "title": "Active Window",
+                "type": "multiline"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "setFocus",
+                "title": "Set Focus",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WindowsCloseWindow",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }, {
+                "name": "title",
+                "title": "Title",
+                "type": "string"
+            }, {
+                "name": "windowHandle",
+                "title": "Window Handle",
+                "type": "number",
+                "default": 0
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "window",
+                "title": "Window",
+                "type": "multiline"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Close Window"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "setFocus",
+                "title": "Set Focus",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }, {
+                "name": "waitForWindow",
+                "title": "Wait For Window",
+                "type": "number",
+                "default": 10000
+            }]
+        }]
+    }, {
+        "type": "WindowsHideWindow",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }, {
+                "name": "title",
+                "title": "Title",
+                "type": "string"
+            }, {
+                "name": "windowHandle",
+                "title": "Window Handle",
+                "type": "number",
+                "default": 0
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "window",
+                "title": "Window",
+                "type": "multiline"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Hide Window"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "setFocus",
+                "title": "Set Focus",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }, {
+                "name": "waitForWindow",
+                "title": "Wait For Window",
+                "type": "number",
+                "default": 10000
+            }]
+        }]
+    }, {
+        "type": "WindowsShowWindow",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }, {
+                "name": "title",
+                "title": "Title",
+                "type": "string"
+            }, {
+                "name": "windowHandle",
+                "title": "Window Handle",
+                "type": "number",
+                "default": 0
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "window",
+                "title": "Window",
+                "type": "multiline"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Show Window"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "setFocus",
+                "title": "Set Focus",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }, {
+                "name": "waitForWindow",
+                "title": "Wait For Window",
+                "type": "number",
+                "default": 10000
+            }]
+        }]
+    }, {
+        "type": "WindowsMaximizeWindow",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }, {
+                "name": "title",
+                "title": "Title",
+                "type": "string"
+            }, {
+                "name": "windowHandle",
+                "title": "Window Handle",
+                "type": "number",
+                "default": 0
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "window",
+                "title": "Window",
+                "type": "multiline"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Maximize Window"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "setFocus",
+                "title": "Set Focus",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }, {
+                "name": "waitForWindow",
+                "title": "Wait For Window",
+                "type": "number",
+                "default": 10000
+            }]
+        }]
+    }, {
+        "type": "WindowsMinimizeWindow",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }, {
+                "name": "title",
+                "title": "Title",
+                "type": "string"
+            }, {
+                "name": "windowHandle",
+                "title": "Window Handle",
+                "type": "number",
+                "default": 0
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "window",
+                "title": "Window",
+                "type": "multiline"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Minimize Window"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "setFocus",
+                "title": "Set Focus",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }, {
+                "name": "waitForWindow",
+                "title": "Wait For Window",
+                "type": "number",
+                "default": 10000
+            }]
+        }]
+    }, {
+        "type": "WindowsRestoreWindow",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }, {
+                "name": "title",
+                "title": "Title",
+                "type": "string"
+            }, {
+                "name": "windowHandle",
+                "title": "Window Handle",
+                "type": "number",
+                "default": 0
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "window",
+                "title": "Window",
+                "type": "multiline"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Restore Window"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "setFocus",
+                "title": "Set Focus",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }, {
+                "name": "waitForWindow",
+                "title": "Wait For Window",
+                "type": "number",
+                "default": 10000
+            }]
+        }]
+    }, {
+        "type": "WindowsResizeWindow",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }, {
+                "name": "title",
+                "title": "Title",
+                "type": "string"
+            }, {
+                "name": "windowHandle",
+                "title": "Window Handle",
+                "type": "number",
+                "default": 0
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "window",
+                "title": "Window",
+                "type": "multiline"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Resize Window"
+            }]
+        }, {
+            "name": "Resize",
+            "properties": [{
+                "name": "height",
+                "title": "Height",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "width",
+                "title": "Width",
+                "type": "number",
+                "default": 0
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "setFocus",
+                "title": "Set Focus",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }, {
+                "name": "waitForWindow",
+                "title": "Wait For Window",
+                "type": "number",
+                "default": 10000
+            }]
+        }]
+    }, {
+        "type": "WindowsMoveWindow",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }, {
+                "name": "title",
+                "title": "Title",
+                "type": "string"
+            }, {
+                "name": "windowHandle",
+                "title": "Window Handle",
+                "type": "number",
+                "default": 0
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "window",
+                "title": "Window",
+                "type": "multiline"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Move Window"
+            }]
+        }, {
+            "name": "Move",
+            "properties": [{
+                "name": "x",
+                "title": "X",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "y",
+                "title": "Y",
+                "type": "number",
+                "default": 0
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "setFocus",
+                "title": "Set Focus",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }, {
+                "name": "waitForWindow",
+                "title": "Wait For Window",
+                "type": "number",
+                "default": 10000
+            }]
+        }]
+    }, {
+        "type": "TextSendText",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "automationId",
+                "title": "Automation Id",
+                "type": "string"
+            }, {
+                "name": "className",
+                "title": "Class Name",
+                "type": "string"
+            }, {
+                "name": "name",
+                "title": "Name",
+                "type": "string"
+            }, {
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }, {
+                "name": "text",
+                "title": "Text",
+                "type": "string"
+            }, {
+                "name": "windowHandle",
+                "title": "Window Handle",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "windowTitle",
+                "title": "Window Title",
+                "type": "string",
+                "default": "*"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "case",
+                "title": "Case",
+                "type": "enum",
+                "values": ["None", "UpperCase", "LowerCase"],
+                "default": "None"
+            }, {
+                "name": "inputText",
+                "title": "Input Text",
+                "type": "string"
+            }, {
+                "name": "mode",
+                "title": "Mode",
+                "type": "enum",
+                "values": ["None", "Overwrite", "Append", "InsertInFront"],
+                "default": "None"
+            }, {
+                "name": "typingDelay",
+                "title": "Typing Delay",
+                "type": "number",
+                "default": 100
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Send Text"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }, {
+                "name": "waitForWindow",
+                "title": "Wait For Window",
+                "type": "number",
+                "default": 10000
+            }]
+        }]
+    }, {
+        "type": "ImageTakeScreenshot",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "screenshotSettings",
+                "title": "Screenshot Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Take Screenshot"
+            }]
+        }, {
+            "name": "Output",
+            "properties": [{
+                "name": "filePath",
+                "title": "File Path",
+                "type": "string"
+            }, {
+                "name": "saveToClipboard",
+                "title": "Save To Clipboard",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "saveToFile",
+                "title": "Save To File",
+                "type": "checkbox",
+                "default": true
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ControlsInvoke",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "automationId",
+                "title": "Automation Id",
+                "type": "string"
+            }, {
+                "name": "className",
+                "title": "Class Name",
+                "type": "string"
+            }, {
+                "name": "name",
+                "title": "Name",
+                "type": "string"
+            }, {
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }, {
+                "name": "text",
+                "title": "Text",
+                "type": "string"
+            }, {
+                "name": "windowHandle",
+                "title": "Window Handle",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "windowTitle",
+                "title": "Window Title",
+                "type": "string",
+                "default": "*"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Invoke"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }, {
+                "name": "waitForElement",
+                "title": "Wait For Element",
+                "type": "number",
+                "default": 10000
+            }]
+        }]
+    }, {
+        "type": "ControlsSetValue",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "automationId",
+                "title": "Automation Id",
+                "type": "string"
+            }, {
+                "name": "className",
+                "title": "Class Name",
+                "type": "string"
+            }, {
+                "name": "name",
+                "title": "Name",
+                "type": "string"
+            }, {
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }, {
+                "name": "text",
+                "title": "Text",
+                "type": "string"
+            }, {
+                "name": "windowHandle",
+                "title": "Window Handle",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "windowTitle",
+                "title": "Window Title",
+                "type": "string",
+                "default": "*"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Set Value"
+            }, {
+                "name": "value",
+                "title": "Value",
+                "type": "string"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }, {
+                "name": "waitForElement",
+                "title": "Wait For Element",
+                "type": "number",
+                "default": 10000
+            }]
+        }]
+    }, {
+        "type": "ControlsGetValue",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "automationId",
+                "title": "Automation Id",
+                "type": "string"
+            }, {
+                "name": "className",
+                "title": "Class Name",
+                "type": "string"
+            }, {
+                "name": "name",
+                "title": "Name",
+                "type": "string"
+            }, {
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }, {
+                "name": "text",
+                "title": "Text",
+                "type": "string"
+            }, {
+                "name": "windowHandle",
+                "title": "Window Handle",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "windowTitle",
+                "title": "Window Title",
+                "type": "string",
+                "default": "*"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Get Value"
+            }, {
+                "name": "variableName",
+                "title": "Variable Name",
+                "type": "string"
+            }, {
+                "name": "variableType",
+                "title": "Variable Type",
+                "type": "enum",
+                "values": ["User", "Job"],
+                "default": "User"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }, {
+                "name": "waitForElement",
+                "title": "Wait For Element",
+                "type": "number",
+                "default": 10000
+            }]
+        }]
+    }, {
+        "type": "ControlsSelectionState",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "automationId",
+                "title": "Automation Id",
+                "type": "string"
+            }, {
+                "name": "className",
+                "title": "Class Name",
+                "type": "string"
+            }, {
+                "name": "name",
+                "title": "Name",
+                "type": "string"
+            }, {
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }, {
+                "name": "text",
+                "title": "Text",
+                "type": "string"
+            }, {
+                "name": "windowHandle",
+                "title": "Window Handle",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "windowTitle",
+                "title": "Window Title",
+                "type": "string",
+                "default": "*"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Selection State"
+            }]
+        }, {
+            "name": "Selection",
+            "properties": [{
+                "name": "selectionType",
+                "title": "Selection Type",
+                "type": "enum",
+                "values": ["Single", "Append", "Deselect"],
+                "default": "Single"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }, {
+                "name": "waitForElement",
+                "title": "Wait For Element",
+                "type": "number",
+                "default": 10000
+            }]
+        }]
+    }, {
+        "type": "ControlsExpandCollapse",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "automationId",
+                "title": "Automation Id",
+                "type": "string"
+            }, {
+                "name": "className",
+                "title": "Class Name",
+                "type": "string"
+            }, {
+                "name": "name",
+                "title": "Name",
+                "type": "string"
+            }, {
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }, {
+                "name": "text",
+                "title": "Text",
+                "type": "string"
+            }, {
+                "name": "windowHandle",
+                "title": "Window Handle",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "windowTitle",
+                "title": "Window Title",
+                "type": "string",
+                "default": "*"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "state",
+                "title": "State",
+                "type": "enum",
+                "values": ["Expand", "Collapse"],
+                "default": "Expand"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Set Expand or Collapse"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }, {
+                "name": "waitForElement",
+                "title": "Wait For Element",
+                "type": "number",
+                "default": 10000
+            }]
+        }]
+    }, {
+        "type": "ControlsSetFocus",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Set Focus"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "MouseClick",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "automationId",
+                "title": "Automation Id",
+                "type": "string"
+            }, {
+                "name": "className",
+                "title": "Class Name",
+                "type": "string"
+            }, {
+                "name": "name",
+                "title": "Name",
+                "type": "string"
+            }, {
+                "name": "offsetX",
+                "title": "Offset X",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "offsetY",
+                "title": "Offset Y",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }, {
+                "name": "text",
+                "title": "Text",
+                "type": "string"
+            }, {
+                "name": "windowHandle",
+                "title": "Window Handle",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "windowTitle",
+                "title": "Window Title",
+                "type": "string",
+                "default": "*"
+            }]
+        }, {
+            "name": "Key",
+            "properties": [{
+                "name": "pressedKeys",
+                "title": "Pressed Keys",
+                "type": "string"
+            }]
+        }, {
+            "name": "Manually",
+            "properties": [{
+                "name": "clickManually",
+                "title": "Click Manually",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "cursorPointX",
+                "title": "Cursor Point X",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "cursorPointY",
+                "title": "Cursor Point Y",
+                "type": "number",
+                "default": 0
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Click"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }, {
+                "name": "waitForElement",
+                "title": "Wait For Element",
+                "type": "number",
+                "default": 10000
+            }]
+        }]
+    }, {
+        "type": "MouseDoubleClick",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "automationId",
+                "title": "Automation Id",
+                "type": "string"
+            }, {
+                "name": "className",
+                "title": "Class Name",
+                "type": "string"
+            }, {
+                "name": "name",
+                "title": "Name",
+                "type": "string"
+            }, {
+                "name": "offsetX",
+                "title": "Offset X",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "offsetY",
+                "title": "Offset Y",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }, {
+                "name": "text",
+                "title": "Text",
+                "type": "string"
+            }, {
+                "name": "windowHandle",
+                "title": "Window Handle",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "windowTitle",
+                "title": "Window Title",
+                "type": "string",
+                "default": "*"
+            }]
+        }, {
+            "name": "Key",
+            "properties": [{
+                "name": "pressedKeys",
+                "title": "Pressed Keys",
+                "type": "string"
+            }]
+        }, {
+            "name": "Manually",
+            "properties": [{
+                "name": "clickManually",
+                "title": "Click Manually",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "cursorPointX",
+                "title": "Cursor Point X",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "cursorPointY",
+                "title": "Cursor Point Y",
+                "type": "number",
+                "default": 0
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Double Click"
+            }]
+        }, {
+            "name": "Mouse",
+            "properties": [{
+                "name": "mouseButton",
+                "title": "Mouse Button",
+                "type": "enum",
+                "values": [
+                    "None", "Left", "Right", "Middle", "XButton1",
+                    "XButton2", "HScroll", "VScroll"
+                ],
+                "default": "Left"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }, {
+                "name": "waitForElement",
+                "title": "Wait For Element",
+                "type": "number",
+                "default": 10000
+            }]
+        }]
+    }, {
+        "type": "MouseMouseMove",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "automationId",
+                "title": "Automation Id",
+                "type": "string"
+            }, {
+                "name": "className",
+                "title": "Class Name",
+                "type": "string"
+            }, {
+                "name": "name",
+                "title": "Name",
+                "type": "string"
+            }, {
+                "name": "offsetX",
+                "title": "Offset X",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "offsetY",
+                "title": "Offset Y",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }, {
+                "name": "text",
+                "title": "Text",
+                "type": "string"
+            }, {
+                "name": "windowHandle",
+                "title": "Window Handle",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "windowTitle",
+                "title": "Window Title",
+                "type": "string",
+                "default": "*"
+            }]
+        }, {
+            "name": "Hover",
+            "properties": [{
+                "name": "hoverTime",
+                "title": "Hover Time",
+                "type": "number",
+                "default": 300
+            }]
+        }, {
+            "name": "Manually",
+            "properties": [{
+                "name": "cursorPointX",
+                "title": "Cursor Point X",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "cursorPointY",
+                "title": "Cursor Point Y",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "userManual",
+                "title": "User Manual",
+                "type": "checkbox",
+                "default": false
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Mouse Move"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }, {
+                "name": "waitForElement",
+                "title": "Wait For Element",
+                "type": "number",
+                "default": 10000
+            }]
+        }]
+    }, {
+        "type": "MouseMouseKey",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "automationId",
+                "title": "Automation Id",
+                "type": "string"
+            }, {
+                "name": "className",
+                "title": "Class Name",
+                "type": "string"
+            }, {
+                "name": "name",
+                "title": "Name",
+                "type": "string"
+            }, {
+                "name": "offsetX",
+                "title": "Offset X",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "offsetY",
+                "title": "Offset Y",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }, {
+                "name": "text",
+                "title": "Text",
+                "type": "string"
+            }, {
+                "name": "windowHandle",
+                "title": "Window Handle",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "windowTitle",
+                "title": "Window Title",
+                "type": "string",
+                "default": "*"
+            }]
+        }, {
+            "name": "Key",
+            "properties": [{
+                "name": "pressedKeys",
+                "title": "Pressed Keys",
+                "type": "string"
+            }]
+        }, {
+            "name": "Manually",
+            "properties": [{
+                "name": "clickManually",
+                "title": "Click Manually",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "cursorPointX",
+                "title": "Cursor Point X",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "cursorPointY",
+                "title": "Cursor Point Y",
+                "type": "number",
+                "default": 0
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Mouse Key"
+            }]
+        }, {
+            "name": "Mouse",
+            "properties": [{
+                "name": "mouseButton",
+                "title": "Mouse Button",
+                "type": "enum",
+                "values": [
+                    "None", "Left", "Right", "Middle", "XButton1",
+                    "XButton2", "HScroll", "VScroll"
+                ],
+                "default": "Left"
+            }, {
+                "name": "status",
+                "title": "Status",
+                "type": "enum",
+                "values": ["Up", "Down"],
+                "default": "Down"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }, {
+                "name": "waitForElement",
+                "title": "Wait For Element",
+                "type": "number",
+                "default": 10000
+            }]
+        }]
+    }, {
+        "type": "MouseMouseKey",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "automationId",
+                "title": "Automation Id",
+                "type": "string"
+            }, {
+                "name": "className",
+                "title": "Class Name",
+                "type": "string"
+            }, {
+                "name": "name",
+                "title": "Name",
+                "type": "string"
+            }, {
+                "name": "offsetX",
+                "title": "Offset X",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "offsetY",
+                "title": "Offset Y",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }, {
+                "name": "text",
+                "title": "Text",
+                "type": "string"
+            }, {
+                "name": "windowHandle",
+                "title": "Window Handle",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "windowTitle",
+                "title": "Window Title",
+                "type": "string",
+                "default": "*"
+            }]
+        }, {
+            "name": "Key",
+            "properties": [{
+                "name": "pressedKeys",
+                "title": "Pressed Keys",
+                "type": "string"
+            }]
+        }, {
+            "name": "Manually",
+            "properties": [{
+                "name": "clickManually",
+                "title": "Click Manually",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "cursorPointX",
+                "title": "Cursor Point X",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "cursorPointY",
+                "title": "Cursor Point Y",
+                "type": "number",
+                "default": 0
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Mouse Key"
+            }]
+        }, {
+            "name": "Mouse",
+            "properties": [{
+                "name": "mouseButton",
+                "title": "Mouse Button",
+                "type": "enum",
+                "values": [
+                    "None", "Left", "Right", "Middle", "XButton1",
+                    "XButton2", "HScroll", "VScroll"
+                ],
+                "default": "Left"
+            }, {
+                "name": "status",
+                "title": "Status",
+                "type": "enum",
+                "values": ["Up", "Down"],
+                "default": "Down"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }, {
+                "name": "waitForElement",
+                "title": "Wait For Element",
+                "type": "number",
+                "default": 10000
+            }]
+        }]
+    }, {
+        "type": "OCRSearchTextAndClick",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "automationId",
+                "title": "Automation Id",
+                "type": "string"
+            }, {
+                "name": "className",
+                "title": "Class Name",
+                "type": "string"
+            }, {
+                "name": "name",
+                "title": "Name",
+                "type": "string"
+            }, {
+                "name": "offsetX",
+                "title": "Offset X",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "offsetY",
+                "title": "Offset Y",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }, {
+                "name": "text",
+                "title": "Text",
+                "type": "string"
+            }, {
+                "name": "windowHandle",
+                "title": "Window Handle",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "windowTitle",
+                "title": "Window Title",
+                "type": "string",
+                "default": "*"
+            }]
+        }, {
+            "name": "Key",
+            "properties": [{
+                "name": "pressedKeys",
+                "title": "Pressed Keys",
+                "type": "string"
+            }]
+        }, {
+            "name": "Manually",
+            "properties": [{
+                "name": "clickManually",
+                "title": "Click Manually",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "cursorPointX",
+                "title": "Cursor Point X",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "cursorPointY",
+                "title": "Cursor Point Y",
+                "type": "number",
+                "default": 0
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Search Text and Click"
+            }]
+        }, {
+            "name": "Mouse",
+            "properties": [{
+                "name": "mouseButton",
+                "title": "Mouse Button",
+                "type": "enum",
+                "values": [
+                    "None", "Left", "Right", "Middle", "XButton1",
+                    "XButton2", "HScroll", "VScroll"
+                ],
+                "default": "Left"
+            }]
+        }, {
+            "name": "OCR",
+            "properties": [{
+                "name": "clickOnIndex",
+                "title": "Click On Index",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "isCaseSensitive",
+                "title": "Is Case Sensitive",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "ocrLang",
+                "title": "OCR Lang",
+                "type": "string",
+                "default": "eng"
+            }, {
+                "name": "searchString",
+                "title": "Search String",
+                "type": "string"
+            }, {
+                "name": "textAreaRectangleHeight",
+                "title": "TextArea Rectangle Height",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "textAreaRectangleWidth",
+                "title": "TextArea Rectangle Width",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "textAreaRectangleX",
+                "title": "TextArea Rectangle X",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "textAreaRectangleY",
+                "title": "TextArea Rectangle Y",
+                "type": "number",
+                "default": 0
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }, {
+                "name": "waitForElement",
+                "title": "Wait For Element",
+                "type": "number",
+                "default": 10000
+            }]
+        }]
+    }, {
+        "type": "OCRSearchTextAndHover",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "automationId",
+                "title": "Automation Id",
+                "type": "string"
+            }, {
+                "name": "className",
+                "title": "Class Name",
+                "type": "string"
+            }, {
+                "name": "name",
+                "title": "Name",
+                "type": "string"
+            }, {
+                "name": "offsetX",
+                "title": "Offset X",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "offsetY",
+                "title": "Offset Y",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }, {
+                "name": "text",
+                "title": "Text",
+                "type": "string"
+            }, {
+                "name": "windowHandle",
+                "title": "Window Handle",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "windowTitle",
+                "title": "Window Title",
+                "type": "string",
+                "default": "*"
+            }]
+        }, {
+            "name": "Key",
+            "properties": [{
+                "name": "pressedKeys",
+                "title": "Pressed Keys",
+                "type": "string"
+            }]
+        }, {
+            "name": "Manually",
+            "properties": [{
+                "name": "clickManually",
+                "title": "Click Manually",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "cursorPointX",
+                "title": "Cursor Point X",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "cursorPointY",
+                "title": "Cursor Point Y",
+                "type": "number",
+                "default": 0
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Search Text and Hover"
+            }]
+        }, {
+            "name": "Mouse",
+            "properties": [{
+                "name": "mouseButton",
+                "title": "Mouse Button",
+                "type": "enum",
+                "values": [
+                    "None", "Left", "Right", "Middle", "XButton1",
+                    "XButton2", "HScroll", "VScroll"
+                ],
+                "default": "Left"
+            }]
+        }, {
+            "name": "OCR",
+            "properties": [{
+                "name": "clickOnIndex",
+                "title": "Click On Index",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "isCaseSensitive",
+                "title": "Is Case Sensitive",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "ocrLang",
+                "title": "OCR Lang",
+                "type": "string",
+                "default": "eng"
+            }, {
+                "name": "searchString",
+                "title": "Search String",
+                "type": "string"
+            }, {
+                "name": "textAreaRectangleHeight",
+                "title": "TextArea Rectangle Height",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "textAreaRectangleWidth",
+                "title": "TextArea Rectangle Width",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "textAreaRectangleX",
+                "title": "TextArea Rectangle X",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "textAreaRectangleY",
+                "title": "TextArea Rectangle Y",
+                "type": "number",
+                "default": 0
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }, {
+                "name": "waitForElement",
+                "title": "Wait For Element",
+                "type": "number",
+                "default": 10000
+            }]
+        }]
+    }, {
+        "type": "OCRRecognizeAndGetText",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "automationId",
+                "title": "Automation Id",
+                "type": "string"
+            }, {
+                "name": "className",
+                "title": "Class Name",
+                "type": "string"
+            }, {
+                "name": "name",
+                "title": "Name",
+                "type": "string"
+            }, {
+                "name": "offsetX",
+                "title": "Offset X",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "offsetY",
+                "title": "Offset Y",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }, {
+                "name": "text",
+                "title": "Text",
+                "type": "string"
+            }, {
+                "name": "windowHandle",
+                "title": "Window Handle",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "windowTitle",
+                "title": "Window Title",
+                "type": "string",
+                "default": "*"
+            }]
+        }, {
+            "name": "Key",
+            "properties": [{
+                "name": "pressedKeys",
+                "title": "Pressed Keys",
+                "type": "string"
+            }]
+        }, {
+            "name": "Manually",
+            "properties": [{
+                "name": "clickManually",
+                "title": "Click Manually",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "cursorPointX",
+                "title": "Cursor Point X",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "cursorPointY",
+                "title": "Cursor Point Y",
+                "type": "number",
+                "default": 0
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Recognize and Get Text"
+            }]
+        }, {
+            "name": "Mouse",
+            "properties": [{
+                "name": "mouseButton",
+                "title": "Mouse Button",
+                "type": "enum",
+                "values": [
+                    "None", "Left", "Right", "Middle", "XButton1",
+                    "XButton2", "HScroll", "VScroll"
+                ],
+                "default": "Left"
+            }]
+        }, {
+            "name": "OCR",
+            "properties": [{
+                "name": "clickOnIndex",
+                "title": "Click On Index",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "isCaseSensitive",
+                "title": "Is Case Sensitive",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "ocrLang",
+                "title": "OCR Lang",
+                "type": "string",
+                "default": "eng"
+            }, {
+                "name": "searchString",
+                "title": "Search String",
+                "type": "string"
+            }, {
+                "name": "textAreaRectangleHeight",
+                "title": "TextArea Rectangle Height",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "textAreaRectangleWidth",
+                "title": "TextArea Rectangle Width",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "textAreaRectangleX",
+                "title": "TextArea Rectangle X",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "textAreaRectangleY",
+                "title": "TextArea Rectangle Y",
+                "type": "number",
+                "default": 0
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }, {
+                "name": "waitForElement",
+                "title": "Wait For Element",
+                "type": "number",
+                "default": 10000
+            }]
+        }, {
+            "name": "Variable",
+            "properties": [{
+                "name": "saveToVariableType",
+                "title": "Save To Variable Type",
+                "type": "enum",
+                "values": ["User", "Job"],
+                "default": "User"
+            }, {
+                "name": "variableToSave",
+                "title": "Variable To Save",
+                "type": "string"
+            }]
+        }]
+    }, {
+        "type": "OCRWaitForText",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Find Element",
+            "properties": [{
+                "name": "automationId",
+                "title": "Automation Id",
+                "type": "string"
+            }, {
+                "name": "className",
+                "title": "Class Name",
+                "type": "string"
+            }, {
+                "name": "name",
+                "title": "Name",
+                "type": "string"
+            }, {
+                "name": "offsetX",
+                "title": "Offset X",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "offsetY",
+                "title": "Offset Y",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "processName",
+                "title": "Process Name",
+                "type": "string"
+            }, {
+                "name": "text",
+                "title": "Text",
+                "type": "string"
+            }, {
+                "name": "windowHandle",
+                "title": "Window Handle",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "windowTitle",
+                "title": "Window Title",
+                "type": "string",
+                "default": "*"
+            }]
+        }, {
+            "name": "Key",
+            "properties": [{
+                "name": "pressedKeys",
+                "title": "Pressed Keys",
+                "type": "string"
+            }]
+        }, {
+            "name": "Manually",
+            "properties": [{
+                "name": "clickManually",
+                "title": "Click Manually",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "cursorPointX",
+                "title": "Cursor Point X",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "cursorPointY",
+                "title": "Cursor Point Y",
+                "type": "number",
+                "default": 0
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Wait For Text"
+            }]
+        }, {
+            "name": "Mouse",
+            "properties": [{
+                "name": "mouseButton",
+                "title": "Mouse Button",
+                "type": "enum",
+                "values": [
+                    "None", "Left", "Right", "Middle", "XButton1",
+                    "XButton2", "HScroll", "VScroll"
+                ],
+                "default": "Left"
+            }]
+        }, {
+            "name": "OCR",
+            "properties": [{
+                "name": "clickOnIndex",
+                "title": "Click On Index",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "isCaseSensitive",
+                "title": "Is Case Sensitive",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "ocrLang",
+                "title": "OCR Lang",
+                "type": "string",
+                "default": "eng"
+            }, {
+                "name": "poolingInterval",
+                "title": "Pooling Interval",
+                "type": "number",
+                "default": 300
+            }, {
+                "name": "searchString",
+                "title": "Search String",
+                "type": "string"
+            }, {
+                "name": "textAreaRectangleHeight",
+                "title": "TextArea Rectangle Height",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "textAreaRectangleWidth",
+                "title": "TextArea Rectangle Width",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "textAreaRectangleX",
+                "title": "TextArea Rectangle X",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "textAreaRectangleY",
+                "title": "TextArea Rectangle Y",
+                "type": "number",
+                "default": 0
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }, {
+                "name": "waitForElement",
+                "title": "Wait For Element",
+                "type": "number",
+                "default": 10000
+            }]
+        }]
+    }, {
+        "type": "VariablesSetVariable",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "General",
+            "properties": [{
+                "name": "typeOfVR",
+                "title": "Type Of VR",
+                "type": "enum",
+                "values": ["Job", "User"],
+                "default": "Job"
+            }, {
+                "name": "value",
+                "title": "Value",
+                "type": "string"
+            }, {
+                "name": "variable",
+                "title": "Variable",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Set Variable"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "KeyboardKeyEvent",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Key",
+            "properties": [{
+                "name": "key",
+                "title": "Key",
+                "type": "enum",
+                "values": [
+                    "None", "LButton", "RButton", "Cancel", "MButton",
+                    "XButton1", "XButton2", "Backspace", "Tab", "LineFeed",
+                    "Clear", "Return", "LShiftKey", "Control", "Alt",
+                    "Pause", "Capital", "HanguelMode", "JunjaMode",
+                    "FinalMode", "HanjsMode", "Escape", "IMEConvert",
+                    "IMENonconvert", "IMEAccept", "IMEModeChange", "Space",
+                    "PageUp", "PageDown", "End", "Home", "Left", "Up",
+                    "Right", "Down", "Select", "Print", "Execute",
+                    "PrintScreen", "Insert", "Delete", "Help", "D0", "D1",
+                    "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "A",
+                    "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L",
+                    "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W",
+                    "X", "Y", "Z", "LWin", "RWin", "Apps", "Sleep",
+                    "NumPad0", "NumPad1", "NumPad2", "NumPad3", "NumPad4",
+                    "NumPad5", "NumPad6", "NumPad7", "NumPad8", "NumPad9",
+                    "Multiply", "Add", "Separator", "Subtract", "Decimal",
+                    "Divide", "F1", "F2", "F3", "F4", "F5", "F6", "F7",
+                    "F8", "F9", "F10", "F11", "F12", "F13", "F14", "F15",
+                    "F16", "F17", "F18", "F19", "F20", "F21", "F22", "F23",
+                    "F24", "NumLock", "Scroll", "LShift", "RShift", "LControlKey",
+                    "RControl", "LAlt", "RMenu", "BrowserBack", "BrowserForward",
+                    "BrowserRefresh", "BrowserStop", "BrowserSeach",
+                    "BrowserFavorites", "BrowserHome", "VolumnMute", "VolumnDown",
+                    "VolumnUp", "MediaNextTrack", "MediaPreviousTrack",
+                    "MediaStop", "MediaPlayPause", "LaunchMail", "SelectMedia",
+                    "LaunchApplication1", "LaunchApplication2", "OemSemicolon",
+                    "Oemplus", "Oemcomma", "OemMinus", "OemPeriod", "Oem2",
+                    "Oemtilde", "OemOpenBrackets", "Oem5", "OemCloseBrackets",
+                    "OemQuotes", "Oem8", "OemBackslash", "ProcessKey", "Packets",
+                    "Attn", "Crsel", "Exsel", "EraseEof", "Play", "Zoom",
+                    "NoName", "Pa1", "OemClear"
+                ],
+                "default": "None"
+            }, {
+                "name": "status",
+                "title": "Status",
+                "type": "enum",
+                "values": ["Up", "Down"],
+                "default": "Down"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Key Event"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "KeyboardPressKey",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "keyPressDelay",
+                "title": "Key Press Delay",
+                "type": "number",
+                "default": 100
+            }]
+        }, {
+            "name": "Key",
+            "properties": [{
+                "name": "isCombination",
+                "title": "Is Combination",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "keys",
+                "title": "Keys",
+                "type": "keys"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Press Key"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ClipboardSetClipboard",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Set Clipboard"
+            }, {
+                "name": "value",
+                "title": "Value",
+                "type": "string"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ClipboardGetClipboard",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Get Clipboard"
+            }, {
+                "name": "variableName",
+                "title": "Variable Name",
+                "type": "string"
+            }, {
+                "name": "variableType",
+                "title": "Variable Type",
+                "type": "enum",
+                "values": ["User", "Job"],
+                "default": "User"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ClipboardClearClipboard",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Clear Clipboard"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FileWriteFile",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "filePath",
+                "title": "File Path",
+                "type": "additional"
+            }, {
+                "name": "text",
+                "title": "Text",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Write File"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FileAppendFile",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "filePath",
+                "title": "File Path",
+                "type": "additional"
+            }, {
+                "name": "text",
+                "title": "Text",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Append File"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FileDeleteFile",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "filePath",
+                "title": "File Path",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Delete File"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FileCopyFile",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "destinationFilePath",
+                "title": "Destination File Path",
+                "type": "additional"
+            }, {
+                "name": "sourceFilePath",
+                "title": "Source File Path",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Copy File"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FileMoveFile",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "destinationFilePath",
+                "title": "Destination File Path",
+                "type": "additional"
+            }, {
+                "name": "sourceFilePath",
+                "title": "Source File Path",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Move File"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FileFileExists",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "filePath",
+                "title": "File Path",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "File Exists"
+            }]
+        }, {
+            "name": "Output",
+            "properties": [{
+                "name": "result",
+                "title": "Result",
+                "type": "string"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FileDownloadFile",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "filePath",
+                "title": "File Path",
+                "type": "additional"
+            }, {
+                "name": "url",
+                "title": "URL",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Download File"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FileReadFile",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "filePath",
+                "title": "File Path",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Read File"
+            }]
+        }, {
+            "name": "Output",
+            "properties": [{
+                "name": "result",
+                "title": "Result",
+                "type": "string"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FileOpenFile",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "filePath",
+                "title": "File Path",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Open File"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FileRenameFile",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "filePath",
+                "title": "File Path",
+                "type": "additional"
+            }, {
+                "name": "newName",
+                "title": "New Name",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Rename File"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FileTouchFile",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "filePath",
+                "title": "File Path",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Touch File"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FileGetFiles",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "fileFilter",
+                "title": "File Filter",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Get Files"
+            }]
+        }, {
+            "name": "Output",
+            "properties": [{
+                "name": "filePath",
+                "title": "File Path",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FileArchiveCompress",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "compressedFilePath",
+                "title": "Compressed File Path",
+                "type": "additional"
+            }, {
+                "name": "fileFilter",
+                "title": "File Filter",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Archive - Compress"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FileArchiveExtract",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "destinationFolder",
+                "title": "Destination Folder",
+                "type": "additional"
+            }, {
+                "name": "fileToExtract",
+                "title": "File To Extract",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Archive - Extract"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FileWaitForFile",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "filePath",
+                "title": "File Path",
+                "type": "additional"
+            }, {
+                "name": "throwException",
+                "title": "Throw Exception",
+                "type": "checkbox",
+                "default": true
+            }, {
+                "name": "waitForFile",
+                "title": "Wait For File",
+                "type": "number",
+                "default": 10000
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Wait For File"
+            }]
+        }, {
+            "name": "Output",
+            "properties": [{
+                "name": "result",
+                "title": "Result",
+                "type": "string"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FileCreateShortcut",
+        "propertyGroups": [{
+            "name": "Additional",
+            "properties": [{
+                "name": "arguments",
+                "title": "Arguments",
+                "type": "string"
+            }, {
+                "name": "description",
+                "title": "Description",
+                "type": "string"
+            }, {
+                "name": "hotKey",
+                "title": "Hot Key",
+                "type": "string"
+            }, {
+                "name": "iconLocation",
+                "title": "Icon Location",
+                "type": "string"
+            }, {
+                "name": "relativePath",
+                "title": "Relative Path",
+                "type": "string"
+            }, {
+                "name": "windowStyle",
+                "title": "Window Style",
+                "type": "enum",
+                "values": [
+                    "None", "SingleBorderWindow", "ThreeDBorderWindow",
+                    "ToolWindow"
+                ],
+                "default": "None"
+            }, {
+                "name": "workingDirectory",
+                "title": "Working Directory",
+                "type": "string"
+            }]
+        }, {
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "destinationFilePath",
+                "title": "Destination File Path",
+                "type": "additional"
+            }, {
+                "name": "sourceFilePath",
+                "title": "Source File Path",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Create Shortcut"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FileEmptyRecycleBin",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Empty Recycle Bin"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FolderCopyFolder",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "destinationFolder",
+                "title": "Destination Folder",
+                "type": "additional"
+            }, {
+                "name": "sourceFolder",
+                "title": "Source Folder",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Copy Folder"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FolderCreateFolder",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "folderPath",
+                "title": "Folder Path",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Create Folder"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FolderDeleteFolder",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "folderPath",
+                "title": "Folder Path",
+                "type": "additional"
+            }, {
+                "name": "recursive",
+                "title": "Recursive",
+                "type": "checkbox",
+                "default": false
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Delete Folder"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FolderEmptyFolder",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "folderPath",
+                "title": "Folder Path",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Empty Folder"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FolderFolderExists",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "folderPath",
+                "title": "Folder Path",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Folder Exists"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FolderMoveFolder",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "destinationFolder",
+                "title": "Destination Folder",
+                "type": "additional"
+            }, {
+                "name": "sourceFolder",
+                "title": "Source Folder",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Move Folder"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FolderOpenFolder",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "folderPath",
+                "title": "Folder Path",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Open Folder"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FolderRenameFolder",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "folderPath",
+                "title": "Folder Path",
+                "type": "additional"
+            }, {
+                "name": "newName",
+                "title": "New Name",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Rename Folder"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FolderTouchFolder",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "folderPath",
+                "title": "Folder Path",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Touch Folder"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FolderGetFolders",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "folderFilter",
+                "title": "Folder Filter",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Get Folders"
+            }]
+        }, {
+            "name": "Output",
+            "properties": [{
+                "name": "folderPath",
+                "title": "Folder Path",
+                "type": "string"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "FolderWaitForFolder",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "folderPath",
+                "title": "Folder Path",
+                "type": "additional"
+            }, {
+                "name": "throwException",
+                "title": "Throw Exception",
+                "type": "checkbox",
+                "default": true
+            }, {
+                "name": "waitForFolder",
+                "title": "Wait For Folder",
+                "type": "number",
+                "default": 10000
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Wait For Folder"
+            }]
+        }, {
+            "name": "Output",
+            "properties": [{
+                "name": "result",
+                "title": "Result",
+                "type": "string"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
     }]
 }

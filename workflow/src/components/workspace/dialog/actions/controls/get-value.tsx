@@ -13,7 +13,7 @@ const GetValue: FC<IViewProps> = (
     const act = action as ControlsGetValue,
         data = act.data,
         [variableType, setVariableType] = useState(data.variableType),
-        [variable, setVariable] = useState(data.variable)
+        [variableName, setVariable] = useState(data.variableName)
 
     useEffect(() => {
         resetLayout()
@@ -22,7 +22,7 @@ const GetValue: FC<IViewProps> = (
 
     const resetLayout = () => {
         setVariableType(data.variableType)
-        setVariable(data.variable)
+        setVariable(data.variableName)
     }
 
     const onVariableTypeChange = (value: string) => {
@@ -30,8 +30,8 @@ const GetValue: FC<IViewProps> = (
         resetLayout()
     }
 
-    const onVariableChange = (value: string) => {
-        data.variable = value
+    const onVariableNameChange = (value: string) => {
+        data.variableName = value
         resetLayout()
     }
 
@@ -52,8 +52,8 @@ const GetValue: FC<IViewProps> = (
                 <span className="input-group-text w-40">Variable:</span>
                 <Select className="form-control border-0 p-0"
                     options={[]}
-                    value={variable}
-                    onChange={onVariableChange}
+                    value={variableName}
+                    onChange={onVariableNameChange}
                 />
             </div>
         </>

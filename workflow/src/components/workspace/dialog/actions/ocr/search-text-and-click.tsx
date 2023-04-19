@@ -10,9 +10,9 @@ const SearchTextAndClick: FC<IViewProps> = (
 ): ReactElement => {
     const act = action as OCRSearchTextAndClick,
         data = act.data,
-        [text, setText] = useState(data.text),
-        [language, setLanguage] = useState(data.language),
-        [caseSensitive, setCaseSensitive] = useState(data.caseSensitive)
+        [searchString, setSearchString] = useState(data.searchString),
+        [ocrLang, setOCRLang] = useState(data.ocrLang),
+        [isCaseSensitive, setIsCaseSensitive] = useState(data.isCaseSensitive)
 
     useEffect(() => {
         resetLayout()
@@ -20,23 +20,23 @@ const SearchTextAndClick: FC<IViewProps> = (
     }, [data])
 
     const resetLayout = () => {
-        setText(data.text)
-        setLanguage(data.language)
-        setCaseSensitive(data.caseSensitive)
+        setSearchString(data.searchString)
+        setOCRLang(data.ocrLang)
+        setIsCaseSensitive(data.isCaseSensitive)
     }
 
-    const onTextChange = (value: string) => {
-        data.text = value
+    const onSearchStringChange = (value: string) => {
+        data.searchString = value
         resetLayout()
     }
 
-    const onLanguageChange = (value: string) => {
-        data.language = value
+    const onOCRLangChange = (value: string) => {
+        data.ocrLang = value
         resetLayout()
     }
 
-    const onCaseSensitiveChange = (value: boolean) => {
-        data.caseSensitive = value
+    const onIsCaseSensitiveChange = (value: boolean) => {
+        data.isCaseSensitive = value
         resetLayout()
     }
 
@@ -48,21 +48,21 @@ const SearchTextAndClick: FC<IViewProps> = (
             <div className="input-group mb-2">
                 <span className="input-group-text w-30">Search text:</span>
                 <input type="text" className="form-control"
-                    value={text}
-                    onChange={e => onTextChange(e.target.value)}
+                    value={searchString}
+                    onChange={e => onSearchStringChange(e.target.value)}
                 />
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-30">OCR language:</span>
                 <input type="text" className="form-control"
-                    value={language}
-                    onChange={e => onLanguageChange(e.target.value)}
+                    value={ocrLang}
+                    onChange={e => onOCRLangChange(e.target.value)}
                 />
             </div>
             <label className="form-check">
                 <input type="checkbox" className="form-check-input"
-                    checked={caseSensitive}
-                    onChange={e => onCaseSensitiveChange(e.target.checked)}
+                    checked={isCaseSensitive}
+                    onChange={e => onIsCaseSensitiveChange(e.target.checked)}
                 />
                 <span className="form-check-label ms-1">Is Case Sensitive</span>
             </label>

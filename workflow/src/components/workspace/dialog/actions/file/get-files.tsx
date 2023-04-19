@@ -11,7 +11,7 @@ const GetFiles: FC<IViewProps> = (
 ): ReactElement => {
     const act = action as FileGetFiles,
         data = act.data,
-        [name, setName] = useState(data.name),
+        [filePath, setFilePath] = useState(data.filePath),
         [body, setBody] = useState(data.body)
 
     useEffect(() => {
@@ -20,12 +20,12 @@ const GetFiles: FC<IViewProps> = (
     }, [data, data.body])
 
     const resetLayout = () => {
-        setName(data.name)
+        setFilePath(data.filePath)
         setBody(data.body)
     }
 
-    const onNameChange = (value: string) => {
-        data.name = value
+    const onFilePathChange = (value: string) => {
+        data.filePath = value
         resetLayout()
     }
 
@@ -38,8 +38,8 @@ const GetFiles: FC<IViewProps> = (
             <div className="input-group mb-2">
                 <span className="input-group-text me-1">File path variable name:</span>
                 <input className="form-control"
-                    value={name}
-                    onChange={e => onNameChange(e.target.value)}
+                    value={filePath}
+                    onChange={e => onFilePathChange(e.target.value)}
                 />
                 <div className="input-group-text form-button px-1 ms-1">
                     File filter

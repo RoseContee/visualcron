@@ -12,8 +12,8 @@ const WaitForFile: FC<IViewProps> = (
 ): ReactElement => {
     const act = action as FileWaitForFile,
         data = act.data,
-        [path, setPath] = useState(data.path),
-        [wait, setWait] = useState(data.wait),
+        [filePath, setFilePath] = useState(data.filePath),
+        [waitForFile, setWaitForFile] = useState(data.waitForFile),
         [throwException, setThrowException] = useState(data.throwException)
 
     useEffect(() => {
@@ -22,18 +22,18 @@ const WaitForFile: FC<IViewProps> = (
     }, [data])
 
     const resetLayout = () => {
-        setPath(data.path)
-        setWait(data.wait)
+        setFilePath(data.filePath)
+        setWaitForFile(data.waitForFile)
         setThrowException(data.throwException)
     }
 
-    const onPathChange = (value: string) => {
-        data.path = value
+    const onFilePathChange = (value: string) => {
+        data.filePath = value
         resetLayout()
     }
     
-    const onWaitChange = (value: number) => {
-        data.wait = value
+    const onWaitForFileChange = (value: number) => {
+        data.waitForFile = value
         resetLayout()
     }
 
@@ -47,8 +47,8 @@ const WaitForFile: FC<IViewProps> = (
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">File path:</span>
                 <input type="text" className="form-control"
-                    value={path}
-                    onChange={e => onPathChange(e.target.value)}
+                    value={filePath}
+                    onChange={e => onFilePathChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -57,8 +57,8 @@ const WaitForFile: FC<IViewProps> = (
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Wait for file:</span>
                 <input type="number" className="form-control"
-                    value={wait}
-                    onChange={e => onWaitChange(+e.target.value)}
+                    value={waitForFile}
+                    onChange={e => onWaitForFileChange(+e.target.value)}
                 />
                 <span className="input-group-text ms-1">ms</span>
             </div>

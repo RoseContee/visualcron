@@ -12,7 +12,7 @@ const OpenFolder: FC<IViewProps> = (
 ): ReactElement => {
     const act = action as FolderOpenFolder,
         data = act.data,
-        [path, setPath] = useState(data.path)
+        [folderPath, setFolderPath] = useState(data.folderPath)
 
     useEffect(() => {
         resetLayout()
@@ -20,11 +20,11 @@ const OpenFolder: FC<IViewProps> = (
     }, [data])
 
     const resetLayout = () => {
-        setPath(data.path)
+        setFolderPath(data.folderPath)
     }
 
-    const onPathChange = (value: string) => {
-        data.path = value
+    const onFolderPathChange = (value: string) => {
+        data.folderPath = value
         resetLayout()
     }
 
@@ -32,8 +32,8 @@ const OpenFolder: FC<IViewProps> = (
         <div className="input-group">
             <span className="input-group-text me-1">Folder path:</span>
             <input className="form-control"
-                value={path}
-                onChange={e => onPathChange(e.target.value)}
+                value={folderPath}
+                onChange={e => onFolderPathChange(e.target.value)}
             />
             <div className="input-group-text form-button ms-1">
                 <img src={IconVariables} className="icon" alt="Variables" />

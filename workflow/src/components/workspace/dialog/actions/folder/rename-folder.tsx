@@ -12,7 +12,7 @@ const RenameFolder: FC<IViewProps> = (
 ): ReactElement => {
     const act = action as FolderRenameFolder,
         data = act.data,
-        [path, setPath] = useState(data.path),
+        [folderPath, setFolderPath] = useState(data.folderPath),
         [newName, setNewName] = useState(data.newName)
 
     useEffect(() => {
@@ -21,12 +21,12 @@ const RenameFolder: FC<IViewProps> = (
     }, [data])
 
     const resetLayout = () => {
-        setPath(data.path)
+        setFolderPath(data.folderPath)
         setNewName(data.newName)
     }
 
-    const onPathChange = (value: string) => {
-        data.path = value
+    const onFolderPathChange = (value: string) => {
+        data.folderPath = value
         resetLayout()
     }
 
@@ -40,8 +40,8 @@ const RenameFolder: FC<IViewProps> = (
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Folder path:</span>
                 <input className="form-control"
-                    value={path}
-                    onChange={e => onPathChange(e.target.value)}
+                    value={folderPath}
+                    onChange={e => onFolderPathChange(e.target.value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

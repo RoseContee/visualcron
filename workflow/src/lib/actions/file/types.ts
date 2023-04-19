@@ -15,7 +15,7 @@ class File extends Base {
 
 
 interface IFileWriteFileData {
-    path: string,
+    filePath: string,
     text: string
 }
 
@@ -24,7 +24,7 @@ class FileWriteFile extends File {
     constructor(index: number) {
         super(index)
         this.data = {
-            path: '',
+            filePath: '',
             text: ''
         }
     }
@@ -32,7 +32,7 @@ class FileWriteFile extends File {
 
 
 interface IFileAppendFileData {
-    path: string,
+    filePath: string,
     text: string
 }
 
@@ -41,7 +41,7 @@ class FileAppendFile extends File {
     constructor(index: number) {
         super(index)
         this.data = {
-            path: '',
+            filePath: '',
             text: ''
         }
     }
@@ -49,7 +49,7 @@ class FileAppendFile extends File {
 
 
 interface IFileDeleteFileData {
-    path: string
+    filePath: string
 }
 
 class FileDeleteFile extends File {
@@ -57,15 +57,15 @@ class FileDeleteFile extends File {
     constructor(index: number) {
         super(index)
         this.data = {
-            path: ''
+            filePath: ''
         }
     }
 }
 
 
 interface IFileCopyFileData {
-    source: string,
-    destination: string
+    sourceFilePath: string,
+    destinationFilePath: string
 }
 
 class FileCopyFile extends File {
@@ -73,16 +73,16 @@ class FileCopyFile extends File {
     constructor(index: number) {
         super(index)
         this.data = {
-            source: '',
-            destination: ''
+            sourceFilePath: '',
+            destinationFilePath: ''
         }
     }
 }
 
 
 interface IFileMoveFileData {
-    source: string,
-    destination: string
+    sourceFilePath: string,
+    destinationFilePath: string
 }
 
 class FileMoveFile extends File {
@@ -90,15 +90,15 @@ class FileMoveFile extends File {
     constructor(index: number) {
         super(index)
         this.data = {
-            source: '',
-            destination: ''
+            sourceFilePath: '',
+            destinationFilePath: ''
         }
     }
 }
 
 
 interface IFileFileExistsData {
-    path: string
+    filePath: string
 }
 
 class FileFileExists extends File {
@@ -106,7 +106,7 @@ class FileFileExists extends File {
     constructor(index: number) {
         super(index)
         this.data = {
-            path: ''
+            filePath: ''
         }
     }
 }
@@ -114,7 +114,7 @@ class FileFileExists extends File {
 
 interface IFileDownloadFileData {
     url: string,
-    path: string
+    filePath: string
 }
 
 class FileDownloadFile extends File {
@@ -123,14 +123,14 @@ class FileDownloadFile extends File {
         super(index)
         this.data = {
             url: '',
-            path: ''
+            filePath: ''
         }
     }
 }
 
 
 interface IFileReadFileData {
-    path: string
+    filePath: string
 }
 
 class FileReadFile extends File {
@@ -138,14 +138,14 @@ class FileReadFile extends File {
     constructor(index: number) {
         super(index)
         this.data = {
-            path: ''
+            filePath: ''
         }
     }
 }
 
 
 interface IFileOpenFileData {
-    path: string
+    filePath: string
 }
 
 class FileOpenFile extends File {
@@ -153,14 +153,14 @@ class FileOpenFile extends File {
     constructor(index: number) {
         super(index)
         this.data = {
-            path: ''
+            filePath: ''
         }
     }
 }
 
 
 interface IFileRenameFileData {
-    path: string,
+    filePath: string,
     newName: string
 }
 
@@ -169,7 +169,7 @@ class FileRenameFile extends File {
     constructor(index: number) {
         super(index)
         this.data = {
-            path: '',
+            filePath: '',
             newName: '',
         }
     }
@@ -177,7 +177,7 @@ class FileRenameFile extends File {
 
 
 interface IFileTouchFileData {
-    path: string
+    filePath: string
 }
 
 class FileTouchFile extends File {
@@ -185,14 +185,14 @@ class FileTouchFile extends File {
     constructor(index: number) {
         super(index)
         this.data = {
-            path: ''
+            filePath: ''
         }
     }
 }
 
 
 interface IFileGetFilesData {
-    name: string,
+    filePath: string,
     body: Base | null
 }
 
@@ -201,7 +201,7 @@ class FileGetFiles extends File {
     constructor(index: number) {
         super(index)
         this.data = {
-            name: '',
+            filePath: '',
             body: null
         }
     }
@@ -223,7 +223,7 @@ class FileGetFiles extends File {
 
 
 interface IFileArchiveCompressData {
-    path: string
+    compressedFilePath: string
 }
 
 class FileArchiveCompress extends File {
@@ -231,15 +231,15 @@ class FileArchiveCompress extends File {
     constructor(index: number) {
         super(index)
         this.data = {
-            path: ''
+            compressedFilePath: ''
         }
     }
 }
 
 
 interface IFileArchiveExtractData {
-    source: string,
-    destination: string
+    fileToExtract: string,
+    destinationFolder: string
 }
 
 class FileArchiveExtract extends File {
@@ -247,16 +247,16 @@ class FileArchiveExtract extends File {
     constructor(index: number) {
         super(index)
         this.data = {
-            source: '',
-            destination: ''
+            fileToExtract: '',
+            destinationFolder: ''
         }
     }
 }
 
 
 interface IFileWaitForFileData {
-    path: string,
-    wait: number,
+    filePath: string,
+    waitForFile: number,
     throwException: boolean
 }
 
@@ -265,8 +265,8 @@ class FileWaitForFile extends File {
     constructor(index: number) {
         super(index)
         this.data = {
-            path: '',
-            wait: 10000,
+            filePath: '',
+            waitForFile: 10000,
             throwException: true
         }
     }
@@ -274,8 +274,8 @@ class FileWaitForFile extends File {
 
 
 interface IFileCreateShortcutData {
-    source: string,
-    destination: string
+    sourceFilePath: string,
+    destinationFilePath: string
 }
 
 class FileCreateShortcut extends File {
@@ -283,8 +283,8 @@ class FileCreateShortcut extends File {
     constructor(index: number) {
         super(index)
         this.data = {
-            source: '',
-            destination: ''
+            sourceFilePath: '',
+            destinationFilePath: ''
         }
     }
 }

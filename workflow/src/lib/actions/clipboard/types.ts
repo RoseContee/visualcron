@@ -29,7 +29,7 @@ class ClipboardSetClipboard extends Clipboard {
 
 interface IClipboardGetClipboardData {
     variableType: string,
-    variable: string
+    variableName: string
 }
 
 class ClipboardGetClipboard extends Clipboard {
@@ -38,7 +38,7 @@ class ClipboardGetClipboard extends Clipboard {
         super(index)
         this.data = {
             variableType: 'User',
-            variable: ''
+            variableName: ''
         }
     }
 }

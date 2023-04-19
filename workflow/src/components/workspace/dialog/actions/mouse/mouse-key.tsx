@@ -12,7 +12,7 @@ const MouseKey: FC<IViewProps> = (
 ): ReactElement => {
     const act = action as MouseMouseKey,
         data = act.data,
-        [key, setKey] = useState(data.key),
+        [mouseButton, setMouseButton] = useState(data.mouseButton),
         [status, setStatus] = useState(data.status)
 
     useEffect(() => {
@@ -21,12 +21,12 @@ const MouseKey: FC<IViewProps> = (
     }, [data])
 
     const resetLayout = () => {
-        setKey(data.key)
+        setMouseButton(data.mouseButton)
         setStatus(data.status)
     }
 
-    const onKeyChange = (value: string) => {
-        data.key = value
+    const onMouseButtonChange = (value: string) => {
+        data.mouseButton = value
         resetLayout()
     }
 
@@ -44,8 +44,8 @@ const MouseKey: FC<IViewProps> = (
                 <span className="input-group-text w-10">Key:</span>
                 <Select className="form-control border-0 p-0"
                     options={MOUSE_KEYS}
-                    value={key}
-                    onChange={onKeyChange}
+                    value={mouseButton}
+                    onChange={onMouseButtonChange}
                 />
             </div>
             <div className="input-group">

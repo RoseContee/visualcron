@@ -14,9 +14,9 @@ class OCR extends Base {
 
 
 interface IOCRSearchTextAndClickData {
-    text: string,
-    language: string,
-    caseSensitive: boolean
+    searchString: string,
+    ocrLang: string,
+    isCaseSensitive: boolean
 }
 
 class OCRSearchTextAndClick extends OCR {
@@ -24,9 +24,9 @@ class OCRSearchTextAndClick extends OCR {
     constructor(index: number) {
         super(index)
         this.data = {
-            text: '',
-            language: 'eng',
-            caseSensitive: false
+            searchString: '',
+            ocrLang: 'eng',
+            isCaseSensitive: false
         }
     }
     GetError(): string {
@@ -36,9 +36,9 @@ class OCRSearchTextAndClick extends OCR {
 
 
 interface IOCRSearchTextAndHoverData {
-    text: string,
-    language: string,
-    caseSensitive: boolean
+    searchString: string,
+    ocrLang: string,
+    isCaseSensitive: boolean
 }
 
 class OCRSearchTextAndHover extends OCR {
@@ -46,9 +46,9 @@ class OCRSearchTextAndHover extends OCR {
     constructor(index: number) {
         super(index)
         this.data = {
-            text: '',
-            language: 'eng',
-            caseSensitive: false
+            searchString: '',
+            ocrLang: 'eng',
+            isCaseSensitive: false
         }
     }
     GetError(): string {
@@ -58,9 +58,9 @@ class OCRSearchTextAndHover extends OCR {
 
 
 interface IOCRRecognizeAndGetTextData {
-    text: string,
-    language: string,
-    caseSensitive: boolean
+    searchString: string,
+    ocrLang: string,
+    isCaseSensitive: boolean
 }
 
 class OCRRecognizeAndGetText extends OCR {
@@ -68,9 +68,9 @@ class OCRRecognizeAndGetText extends OCR {
     constructor(index: number) {
         super(index)
         this.data = {
-            text: '',
-            language: 'eng',
-            caseSensitive: false
+            searchString: '',
+            ocrLang: 'eng',
+            isCaseSensitive: false
         }
     }
     GetError(): string {
@@ -80,9 +80,9 @@ class OCRRecognizeAndGetText extends OCR {
 
 
 interface IOCRWaitForTextData {
-    text: string,
-    language: string,
-    caseSensitive: boolean
+    searchString: string,
+    ocrLang: string,
+    isCaseSensitive: boolean
 }
 
 class OCRWaitForText extends OCR {
@@ -90,9 +90,9 @@ class OCRWaitForText extends OCR {
     constructor(index: number) {
         super(index)
         this.data = {
-            text: '',
-            language: 'eng',
-            caseSensitive: false
+            searchString: '',
+            ocrLang: 'eng',
+            isCaseSensitive: false
         }
     }
     GetError(): string {
