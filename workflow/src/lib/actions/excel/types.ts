@@ -97,7 +97,7 @@ class ExcelQuitExcel extends Excel {
 
 
 interface IExcelSetExcelVisibilityData {
-    visible: boolean
+    isVisible: boolean
 }
 
 class ExcelSetExcelVisibility extends Excel {
@@ -106,7 +106,7 @@ class ExcelSetExcelVisibility extends Excel {
         super(index)
         this.needAction = 'Excel'
         this.data = {
-            visible: false
+            isVisible: false
         }
     }
     GetError(): string {
@@ -116,7 +116,7 @@ class ExcelSetExcelVisibility extends Excel {
 
 
 interface IExcelSetExcelInteractivityData {
-    interactive: boolean
+    isInteractive: boolean
 }
 
 class ExcelSetExcelInteractivity extends Excel {
@@ -125,7 +125,7 @@ class ExcelSetExcelInteractivity extends Excel {
         super(index)
         this.needAction = 'Excel'
         this.data = {
-            interactive: false
+            isInteractive: false
         }
     }
     GetError(): string {
@@ -154,7 +154,7 @@ class ExcelSetDisplayAlerts extends Excel {
 
 
 interface IExcelSetFullScreenModeData {
-    fullscreen: boolean
+    fullScreen: boolean
 }
 
 class ExcelSetFullScreenMode extends Excel {
@@ -163,7 +163,7 @@ class ExcelSetFullScreenMode extends Excel {
         super(index)
         this.needAction = 'Excel'
         this.data = {
-            fullscreen: false
+            fullScreen: false
         }
     }
     GetError(): string {

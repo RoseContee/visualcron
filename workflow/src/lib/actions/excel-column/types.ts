@@ -121,8 +121,8 @@ class ExcelColumnInsertColumn extends ExcelColumn {
 
 
 interface IExcelColumnCopyColumnData {
-    source: string,
-    destination: string
+    sourceColumn: string,
+    destColumn: string
 }
 
 class ExcelColumnCopyColumn extends ExcelColumn {
@@ -131,14 +131,14 @@ class ExcelColumnCopyColumn extends ExcelColumn {
         super(index)
         this.needAction = 'Excel'
         this.data = {
-            source: '',
-            destination: ''
+            sourceColumn: '',
+            destColumn: ''
         }
     }
     GetError(): string {
-        const error1 = this.data.source ? ''
+        const error1 = this.data.sourceColumn ? ''
             : `The 'SourceColumn' field must be filled.`
-        const error2 = this.data.source ? ''
+        const error2 = this.data.destColumn ? ''
             : `The 'DestinationColumn' field must be filled.`
         return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
@@ -146,8 +146,8 @@ class ExcelColumnCopyColumn extends ExcelColumn {
 
 
 interface IExcelColumnCutColumnData {
-    source: string,
-    destination: string
+    sourceColumn: string,
+    destColumn: string
 }
 
 class ExcelColumnCutColumn extends ExcelColumn {
@@ -156,14 +156,14 @@ class ExcelColumnCutColumn extends ExcelColumn {
         super(index)
         this.needAction = 'Excel'
         this.data = {
-            source: '',
-            destination: ''
+            sourceColumn: '',
+            destColumn: ''
         }
     }
     GetError(): string {
-        const error1 = this.data.source ? ''
+        const error1 = this.data.sourceColumn ? ''
             : `The 'SourceColumn' field must be filled.`
-        const error2 = this.data.source ? ''
+        const error2 = this.data.destColumn ? ''
             : `The 'DestinationColumn' field must be filled.`
         return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
@@ -171,8 +171,8 @@ class ExcelColumnCutColumn extends ExcelColumn {
 
 
 interface IExcelColumnMergeColumnsData {
-    source: string,
-    destination: string
+    sourceColumn: string,
+    destColumn: string
 }
 
 class ExcelColumnMergeColumns extends ExcelColumn {
@@ -181,14 +181,14 @@ class ExcelColumnMergeColumns extends ExcelColumn {
         super(index)
         this.needAction = 'Excel'
         this.data = {
-            source: '',
-            destination: ''
+            sourceColumn: '',
+            destColumn: ''
         }
     }
     GetError(): string {
-        const error1 = this.data.source ? ''
+        const error1 = this.data.sourceColumn ? ''
             : `The 'SourceColumn' field must be filled.`
-        const error2 = this.data.source ? ''
+        const error2 = this.data.destColumn ? ''
             : `The 'DestinationColumn' field must be filled.`
         return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }

@@ -121,8 +121,8 @@ class ExcelRowInsertRow extends ExcelRow {
 
 
 interface IExcelRowCopyRowData {
-    source: string,
-    destination: string
+    sourceRow: string,
+    destRow: string
 }
 
 class ExcelRowCopyRow extends ExcelRow {
@@ -131,14 +131,14 @@ class ExcelRowCopyRow extends ExcelRow {
         super(index)
         this.needAction = 'Excel'
         this.data = {
-            source: '',
-            destination: ''
+            sourceRow: '',
+            destRow: ''
         }
     }
     GetError(): string {
-        const error1 = this.data.source ? ''
+        const error1 = this.data.sourceRow ? ''
             : `The 'SourceRow' field must be filled.`
-        const error2 = this.data.source ? ''
+        const error2 = this.data.destRow ? ''
             : `The 'DestinationRow' field must be filled.`
         return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
@@ -146,8 +146,8 @@ class ExcelRowCopyRow extends ExcelRow {
 
 
 interface IExcelRowCutRowData {
-    source: string,
-    destination: string
+    sourceRow: string,
+    destRow: string
 }
 
 class ExcelRowCutRow extends ExcelRow {
@@ -156,14 +156,14 @@ class ExcelRowCutRow extends ExcelRow {
         super(index)
         this.needAction = 'Excel'
         this.data = {
-            source: '',
-            destination: ''
+            sourceRow: '',
+            destRow: ''
         }
     }
     GetError(): string {
-        const error1 = this.data.source ? ''
+        const error1 = this.data.sourceRow ? ''
             : `The 'SourceRow' field must be filled.`
-        const error2 = this.data.source ? ''
+        const error2 = this.data.destRow ? ''
             : `The 'DestinationRow' field must be filled.`
         return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
@@ -171,8 +171,8 @@ class ExcelRowCutRow extends ExcelRow {
 
 
 interface IExcelRowMergeRowsData {
-    source: string,
-    destination: string
+    sourceRow: string,
+    destRow: string
 }
 
 class ExcelRowMergeRows extends ExcelRow {
@@ -181,14 +181,14 @@ class ExcelRowMergeRows extends ExcelRow {
         super(index)
         this.needAction = 'Excel'
         this.data = {
-            source: '',
-            destination: ''
+            sourceRow: '',
+            destRow: ''
         }
     }
     GetError(): string {
-        const error1 = this.data.source ? ''
+        const error1 = this.data.sourceRow ? ''
             : `The 'SourceRow' field must be filled.`
-        const error2 = this.data.source ? ''
+        const error2 = this.data.destRow ? ''
             : `The 'DestinationRow' field must be filled.`
         return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }

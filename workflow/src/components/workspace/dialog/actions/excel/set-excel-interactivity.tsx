@@ -10,7 +10,7 @@ const SetExcelInteractivity: FC<IViewProps> = (
 ): ReactElement => {
     const act = action as ExcelSetExcelInteractivity,
         data = act.data,
-        [interactive, setInteractive] = useState(data.interactive)
+        [isInteractive, setIsInteractive] = useState(data.isInteractive)
 
     useEffect(() => {
         resetLayout()
@@ -18,11 +18,11 @@ const SetExcelInteractivity: FC<IViewProps> = (
     }, [data])
 
     const resetLayout = () => {
-        setInteractive(data.interactive)
+        setIsInteractive(data.isInteractive)
     }
 
-    const onInteractiveChange = (value: boolean) => {
-        data.interactive = value
+    const onIsInteractiveChange = (value: boolean) => {
+        data.isInteractive = value
         resetLayout()
     }
 
@@ -31,8 +31,8 @@ const SetExcelInteractivity: FC<IViewProps> = (
             <label className="form-check">
                 <span className="form-check-label me-1">Is interactive:</span>
                 <input type="checkbox" className="form-check-input"
-                    checked={interactive}
-                    onChange={e => onInteractiveChange(e.target.checked)}
+                    checked={isInteractive}
+                    onChange={e => onIsInteractiveChange(e.target.checked)}
                 />
             </label>
         </div>

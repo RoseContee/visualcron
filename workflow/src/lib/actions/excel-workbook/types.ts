@@ -35,7 +35,7 @@ class ExcelWorkbookActivateWorkbook extends ExcelWorkbook {
 
 
 interface IExcelWorkbookOpenWorkbookData {
-    filename: string
+    fileName: string
 }
 
 class ExcelWorkbookOpenWorkbook extends ExcelWorkbook {
@@ -44,11 +44,11 @@ class ExcelWorkbookOpenWorkbook extends ExcelWorkbook {
         super(index)
         this.needAction = 'Excel'
         this.data = {
-            filename: ''
+            fileName: ''
         }
     }
     GetError(): string {
-        const error = this.data.filename ? ''
+        const error = this.data.fileName ? ''
             : `The 'Filename' field must be filled.`
         return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
@@ -133,7 +133,7 @@ class ExcelWorkbookSaveWorkbook extends ExcelWorkbook {
 
 interface IExcelWorkbookSaveAsWorkbookData {
     workbook: string,
-    filename: string
+    fileName: string
 }
 
 class ExcelWorkbookSaveAsWorkbook extends ExcelWorkbook {
@@ -143,13 +143,13 @@ class ExcelWorkbookSaveAsWorkbook extends ExcelWorkbook {
         this.needAction = 'Excel'
         this.data = {
             workbook: '',
-            filename: ''
+            fileName: ''
         }
     }
     GetError(): string {
         const error1 = this.data.workbook ? ''
             : `The 'Workbook' field must be filled.`
-        const error2 = this.data.filename ? ''
+        const error2 = this.data.fileName ? ''
             : `The 'Filename' field must be filled.`
         return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
@@ -158,7 +158,7 @@ class ExcelWorkbookSaveAsWorkbook extends ExcelWorkbook {
 
 interface IExcelWorkbookSaveCopyAsWorkbookData {
     workbook: string,
-    filename: string
+    fileName: string
 }
 
 class ExcelWorkbookSaveCopyAsWorkbook extends ExcelWorkbook {
@@ -168,13 +168,13 @@ class ExcelWorkbookSaveCopyAsWorkbook extends ExcelWorkbook {
         this.needAction = 'Excel'
         this.data = {
             workbook: '',
-            filename: ''
+            fileName: ''
         }
     }
     GetError(): string {
         const error1 = this.data.workbook ? ''
             : `The 'Workbook' field must be filled.`
-        const error2 = this.data.filename ? ''
+        const error2 = this.data.fileName ? ''
             : `The 'Filename' field must be filled.`
         return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
@@ -317,7 +317,7 @@ interface IExcelWorkbookGetInfoWorkbookData {
     workbook: string,
     info: string,
     variableType: string,
-    variable: string
+    variableName: string
 }
 
 class ExcelWorkbookGetInfoWorkbook extends ExcelWorkbook {
@@ -329,7 +329,7 @@ class ExcelWorkbookGetInfoWorkbook extends ExcelWorkbook {
             workbook: '',
             info: '',
             variableType: 'User',
-            variable: ''
+            variableName: ''
         }
     }
     GetError(): string {

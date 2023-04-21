@@ -15,7 +15,7 @@ const GetInfoWorkbook: FC<IViewProps> = (
         [workbook, setWorkbook] = useState(data.workbook),
         [info, setInfo] = useState(data.info),
         [variableType, setVariableType] = useState(data.variableType),
-        [variable, setVariable] = useState(data.variable)
+        [variableName, setVariableName] = useState(data.variableName)
 
     useEffect(() => {
         resetLayout()
@@ -26,7 +26,7 @@ const GetInfoWorkbook: FC<IViewProps> = (
         setWorkbook(data.workbook)
         setInfo(data.info)
         setVariableType(data.variableType)
-        setVariable(data.variable)
+        setVariableName(data.variableName)
     }
 
     const onWorkbookChange = (value: string) => {
@@ -45,8 +45,8 @@ const GetInfoWorkbook: FC<IViewProps> = (
         resetLayout()
     }
 
-    const onVariableChange = (value: string) => {
-        data.variable = value
+    const onVariableNameChange = (value: string) => {
+        data.variableName = value
         resetLayout()
     }
 
@@ -84,8 +84,8 @@ const GetInfoWorkbook: FC<IViewProps> = (
                 <span className="input-group-text w-25">Variable:</span>
                 <Select className="form-control border-0 p-0"
                     options={[]}
-                    value={variable}
-                    onChange={onVariableChange}
+                    value={variableName}
+                    onChange={onVariableNameChange}
                 />
             </div>
         </>

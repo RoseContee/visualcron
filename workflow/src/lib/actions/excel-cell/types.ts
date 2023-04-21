@@ -97,7 +97,7 @@ class ExcelCellSetCellValue extends ExcelCell {
 interface IExcelCellGetCellValueData {
     address: string,
     variableType: string,
-    variable: string
+    variableName: string
 }
 
 class ExcelCellGetCellValue extends ExcelCell {
@@ -108,13 +108,13 @@ class ExcelCellGetCellValue extends ExcelCell {
         this.data = {
             address: '',
             variableType: 'User',
-            variable: ''
+            variableName: ''
         }
     }
     GetError(): string {
         const error1 = this.data.address ? ''
             : `The 'Address' field must be filled.`
-        const error2 = this.data.variable ? ''
+        const error2 = this.data.variableName ? ''
             : `The 'VariableName' field must be filled.`
         return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
@@ -185,8 +185,8 @@ class ExcelCellInsertCell extends ExcelCell {
 
 
 interface IExcelCellCopyCellData {
-    source: string,
-    destination: string
+    sourceAddress: string,
+    destAddress: string
 }
 
 class ExcelCellCopyCell extends ExcelCell {
@@ -195,14 +195,14 @@ class ExcelCellCopyCell extends ExcelCell {
         super(index)
         this.needAction = 'Excel'
         this.data = {
-            source: '',
-            destination: ''
+            sourceAddress: '',
+            destAddress: ''
         }
     }
     GetError(): string {
-        const error1 = this.data.source ? ''
+        const error1 = this.data.sourceAddress ? ''
             : `The 'SourceAddress' field must be filled.`
-        const error2 = this.data.destination ? ''
+        const error2 = this.data.destAddress ? ''
             : `The 'DestinationAddress' field must be filled.`
         return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
@@ -210,8 +210,8 @@ class ExcelCellCopyCell extends ExcelCell {
 
 
 interface IExcelCellCutCellData {
-    source: string,
-    destination: string
+    sourceAddress: string,
+    destAddress: string
 }
 
 class ExcelCellCutCell extends ExcelCell {
@@ -220,14 +220,14 @@ class ExcelCellCutCell extends ExcelCell {
         super(index)
         this.needAction = 'Excel'
         this.data = {
-            source: '',
-            destination: ''
+            sourceAddress: '',
+            destAddress: ''
         }
     }
     GetError(): string {
-        const error1 = this.data.source ? ''
+        const error1 = this.data.sourceAddress ? ''
             : `The 'SourceAddress' field must be filled.`
-        const error2 = this.data.destination ? ''
+        const error2 = this.data.destAddress ? ''
             : `The 'DestinationAddress' field must be filled.`
         return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
@@ -235,8 +235,8 @@ class ExcelCellCutCell extends ExcelCell {
 
 
 interface IExcelCellMergeCellsData {
-    source: string,
-    destination: string
+    sourceAddress: string,
+    destAddress: string
 }
 
 class ExcelCellMergeCells extends ExcelCell {
@@ -245,14 +245,14 @@ class ExcelCellMergeCells extends ExcelCell {
         super(index)
         this.needAction = 'Excel'
         this.data = {
-            source: '',
-            destination: ''
+            sourceAddress: '',
+            destAddress: ''
         }
     }
     GetError(): string {
-        const error1 = this.data.source ? ''
+        const error1 = this.data.sourceAddress ? ''
             : `The 'SourceAddress' field must be filled.`
-        const error2 = this.data.destination ? ''
+        const error2 = this.data.destAddress ? ''
             : `The 'DestinationAddress' field must be filled.`
         return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }

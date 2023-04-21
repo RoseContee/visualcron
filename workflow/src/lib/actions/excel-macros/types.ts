@@ -15,8 +15,8 @@ class ExcelMacros extends Base {
 
 interface IExcelMacrosRunMacroData {
     macroName: string,
-    args: string,
-    delimiter: string
+    arguments: string,
+    argumentDelimiter: string
 }
 
 class ExcelMacrosRunMacro extends ExcelMacros {
@@ -26,8 +26,8 @@ class ExcelMacrosRunMacro extends ExcelMacros {
         this.needAction = 'Excel'
         this.data = {
             macroName: '',
-            args: '',
-            delimiter: ','
+            arguments: '',
+            argumentDelimiter: ','
         }
     }
     GetError(): string {

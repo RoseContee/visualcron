@@ -156,8 +156,8 @@ class ExcelSheetShowSheet extends ExcelSheet {
 
 
 interface IExcelSheetCopySheetData {
-    source: string,
-    destination: string
+    sourceSheet: string,
+    destSheet: string
 }
 
 class ExcelSheetCopySheet extends ExcelSheet {
@@ -166,14 +166,14 @@ class ExcelSheetCopySheet extends ExcelSheet {
         super(index)
         this.needAction = 'Excel'
         this.data = {
-            source: '',
-            destination: ''
+            sourceSheet: '',
+            destSheet: ''
         }
     }
     GetError(): string {
-        const error1 = this.data.source ? ''
+        const error1 = this.data.sourceSheet ? ''
             : `The 'SourceSheet' field must be filled.`
-        const error2 = this.data.destination ? ''
+        const error2 = this.data.destSheet ? ''
             : `The 'DestinationSheet' field must be filled.`
         return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }

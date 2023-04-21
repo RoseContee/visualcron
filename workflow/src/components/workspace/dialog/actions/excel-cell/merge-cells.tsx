@@ -10,8 +10,8 @@ const MergeCells: FC<IViewProps> = (
 ): ReactElement => {
     const act = action as ExcelCellMergeCells,
         data = act.data,
-        [source, setSource] = useState(data.source),
-        [destination, setDestination] = useState(data.destination)
+        [sourceAddress, setSourceAddress] = useState(data.sourceAddress),
+        [destAddress, setDestAddress] = useState(data.destAddress)
 
     useEffect(() => {
         resetLayout()
@@ -19,18 +19,18 @@ const MergeCells: FC<IViewProps> = (
     }, [data])
 
     const resetLayout = () => {
-        setSource(data.source)
-        setDestination(data.destination)
+        setSourceAddress(data.sourceAddress)
+        setDestAddress(data.destAddress)
     }
 
-    const onSourceChange = (value: string) => {
-        data.source = value
+    const onSourceAddressChange = (value: string) => {
+        data.sourceAddress = value
         act.ForceRedering()
         resetLayout()
     }
 
-    const onDestinationChange = (value: string) => {
-        data.destination = value
+    const onDestAddressChange = (value: string) => {
+        data.destAddress = value
         act.ForceRedering()
         resetLayout()
     }
@@ -43,15 +43,15 @@ const MergeCells: FC<IViewProps> = (
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Source:</span>
                 <input type="text" className="form-control"
-                    value={source}
-                    onChange={e => onSourceChange(e.target.value)}
+                    value={sourceAddress}
+                    onChange={e => onSourceAddressChange(e.target.value)}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-25">Destination:</span>
                 <input type="text" className="form-control"
-                    value={destination}
-                    onChange={e => onDestinationChange(e.target.value)}
+                    value={destAddress}
+                    onChange={e => onDestAddressChange(e.target.value)}
                 />
             </div>
         </>

@@ -10,7 +10,7 @@ const SetExcelVisibility: FC<IViewProps> = (
 ): ReactElement => {
     const act = action as ExcelSetExcelVisibility,
         data = act.data,
-        [visible, setVisible] = useState(data.visible)
+        [isVisible, setIsVisible] = useState(data.isVisible)
 
     useEffect(() => {
         resetLayout()
@@ -18,11 +18,11 @@ const SetExcelVisibility: FC<IViewProps> = (
     }, [data])
 
     const resetLayout = () => {
-        setVisible(data.visible)
+        setIsVisible(data.isVisible)
     }
 
-    const onVisibleChange = (value: boolean) => {
-        data.visible = value
+    const onIsVisibleChange = (value: boolean) => {
+        data.isVisible = value
         resetLayout()
     }
 
@@ -31,8 +31,8 @@ const SetExcelVisibility: FC<IViewProps> = (
             <label className="form-check">
                 <span className="form-check-label me-1">Is visible:</span>
                 <input type="checkbox" className="form-check-input"
-                    checked={visible}
-                    onChange={e => onVisibleChange(e.target.checked)}
+                    checked={isVisible}
+                    onChange={e => onIsVisibleChange(e.target.checked)}
                 />
             </label>
         </div>

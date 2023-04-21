@@ -10,8 +10,8 @@ const CopySheet: FC<IViewProps> = (
 ): ReactElement => {
     const act = action as ExcelSheetCopySheet,
         data = act.data,
-        [source, setSource] = useState(data.source),
-        [destination, setDestination] = useState(data.destination)
+        [sourceSheet, setSourceSheet] = useState(data.sourceSheet),
+        [destSheet, setDestSheet] = useState(data.destSheet)
 
     useEffect(() => {
         resetLayout()
@@ -19,18 +19,18 @@ const CopySheet: FC<IViewProps> = (
     }, [data])
 
     const resetLayout = () => {
-        setSource(data.source)
-        setDestination(data.destination)
+        setSourceSheet(data.sourceSheet)
+        setDestSheet(data.destSheet)
     }
 
-    const onSourceChange = (value: string) => {
-        data.source = value
+    const onSourceSheetChange = (value: string) => {
+        data.sourceSheet = value
         act.ForceRedering()
         resetLayout()
     }
 
-    const onDestinationChange = (value: string) => {
-        data.destination = value
+    const onDestSheetChange = (value: string) => {
+        data.destSheet = value
         act.ForceRedering()
         resetLayout()
     }
@@ -43,15 +43,15 @@ const CopySheet: FC<IViewProps> = (
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Source:</span>
                 <input type="text" className="form-control"
-                    value={source}
-                    onChange={e => onSourceChange(e.target.value)}
+                    value={sourceSheet}
+                    onChange={e => onSourceSheetChange(e.target.value)}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-25">Destination:</span>
                 <input type="text" className="form-control"
-                    value={destination}
-                    onChange={e => onDestinationChange(e.target.value)}
+                    value={destSheet}
+                    onChange={e => onDestSheetChange(e.target.value)}
                 />
             </div>
         </>

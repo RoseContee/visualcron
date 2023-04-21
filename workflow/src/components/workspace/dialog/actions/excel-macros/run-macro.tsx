@@ -11,8 +11,8 @@ const RunMacro: FC<IViewProps> = (
     const act = action as ExcelMacrosRunMacro,
         data = act.data,
         [macroName, setMacroName] = useState(data.macroName),
-        [args, setArgs] = useState(data.args),
-        [delimiter, setDelimiter] = useState(data.delimiter)
+        [args, setArgs] = useState(data.arguments),
+        [argumentDelimiter, setArgumentDelimiter] = useState(data.argumentDelimiter)
 
     useEffect(() => {
         resetLayout()
@@ -21,8 +21,8 @@ const RunMacro: FC<IViewProps> = (
 
     const resetLayout = () => {
         setMacroName(data.macroName)
-        setArgs(data.args)
-        setDelimiter(data.delimiter)
+        setArgs(data.arguments)
+        setArgumentDelimiter(data.argumentDelimiter)
     }
 
     const onMacroNameChange = (value: string) => {
@@ -32,12 +32,12 @@ const RunMacro: FC<IViewProps> = (
     }
 
     const onArgsChange = (value: string) => {
-        data.args = value
+        data.arguments = value
         resetLayout()
     }
 
-    const onDelimiterChange = (value: string) => {
-        data.delimiter = value
+    const onArgumentDelimiterChange = (value: string) => {
+        data.argumentDelimiter = value
         resetLayout()
     }
 
@@ -63,8 +63,8 @@ const RunMacro: FC<IViewProps> = (
             <div className="input-group">
                 <span className="input-group-text w-40">Argument delimiter:</span>
                 <input type="text" className="form-control"
-                    value={delimiter}
-                    onChange={e => onDelimiterChange(e.target.value)}
+                    value={argumentDelimiter}
+                    onChange={e => onArgumentDelimiterChange(e.target.value)}
                 />
             </div>
         </>

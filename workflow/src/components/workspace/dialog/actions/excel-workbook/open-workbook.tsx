@@ -10,7 +10,7 @@ const OpenWorkbook: FC<IViewProps> = (
 ): ReactElement => {
     const act = action as ExcelWorkbookOpenWorkbook,
         data = act.data,
-        [filename, setFilename] = useState(data.filename)
+        [fileName, setFileName] = useState(data.fileName)
 
     useEffect(() => {
         resetLayout()
@@ -18,28 +18,23 @@ const OpenWorkbook: FC<IViewProps> = (
     }, [data])
 
     const resetLayout = () => {
-        setFilename(data.filename)
+        setFileName(data.fileName)
     }
 
-    const onFilenameChange = (value: string) => {
-        data.filename = value
+    const onFileNameChange = (value: string) => {
+        data.fileName = value
         act.ForceRedering()
         resetLayout()
     }
 
     return (
-        <>
-            <div className="text-center mb-2">
-                <span className="text-link">Click to select Excel element</span>
-            </div>
-            <div className="input-group">
-                <span className="input-group-text me-1">Workbook:</span>
-                <input type="text" className="form-control"
-                    value={filename}
-                    onChange={e => onFilenameChange(e.target.value)}
-                />
-            </div>
-        </>
+        <div className="input-group">
+            <span className="input-group-text me-1">File name:</span>
+            <input type="text" className="form-control"
+                value={fileName}
+                onChange={e => onFileNameChange(e.target.value)}
+            />
+        </div>
     )
 }
 

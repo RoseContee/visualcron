@@ -10,8 +10,8 @@ const CutColumn: FC<IViewProps> = (
 ): ReactElement => {
     const act = action as ExcelColumnCutColumn,
         data = act.data,
-        [source, setSource] = useState(data.source),
-        [destination, setDestination] = useState(data.destination)
+        [sourceColumn, setSourceColumn] = useState(data.sourceColumn),
+        [destColumn, setDestColumn] = useState(data.destColumn)
 
     useEffect(() => {
         resetLayout()
@@ -19,18 +19,18 @@ const CutColumn: FC<IViewProps> = (
     }, [data])
 
     const resetLayout = () => {
-        setSource(data.source)
-        setDestination(data.destination)
+        setSourceColumn(data.sourceColumn)
+        setDestColumn(data.destColumn)
     }
 
-    const onSourceChange = (value: string) => {
-        data.source = value
+    const onSourceColumnChange = (value: string) => {
+        data.sourceColumn = value
         act.ForceRedering()
         resetLayout()
     }
 
-    const onDestinationChange = (value: string) => {
-        data.destination = value
+    const onDestColumnChange = (value: string) => {
+        data.destColumn = value
         act.ForceRedering()
         resetLayout()
     }
@@ -43,15 +43,15 @@ const CutColumn: FC<IViewProps> = (
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Source:</span>
                 <input type="text" className="form-control"
-                    value={source}
-                    onChange={e => onSourceChange(e.target.value)}
+                    value={sourceColumn}
+                    onChange={e => onSourceColumnChange(e.target.value)}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-25">Destination:</span>
                 <input type="text" className="form-control"
-                    value={destination}
-                    onChange={e => onDestinationChange(e.target.value)}
+                    value={destColumn}
+                    onChange={e => onDestColumnChange(e.target.value)}
                 />
             </div>
         </>

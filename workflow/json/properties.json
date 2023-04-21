@@ -3485,7 +3485,7 @@
                 "type": "additional"
             }, {
                 "name": "url",
-                "title": "URL",
+                "title": "Url",
                 "type": "string"
             }]
         }, {
@@ -4368,6 +4368,5589 @@
                 "name": "result",
                 "title": "Result",
                 "type": "string"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListCreate",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Create"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListUpdate",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Update"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListDelete",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Delete"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListClear",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Clear"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListSetValue",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Set Value"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListExists",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Exists"
+            }]
+        }, {
+            "name": "Output",
+            "properties": [{
+                "name": "result",
+                "title": "Result",
+                "type": "string"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListDuplicate",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Duplicate"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListMerge",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Merge"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListRename",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Rename"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListReverse",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Reverse"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListShuffle",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Shuffle"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListSort",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Sort"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListSubtract",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Subtract"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListDistinct",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Distinct"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListSave",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Save"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListGetInfo",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Get Info"
+            }]
+        }, {
+            "name": "Output",
+            "properties": [{
+                "name": "result",
+                "title": "Result",
+                "type": "string"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListColumnCreate",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Create Column"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListColumnDelete",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Delete Column"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListColumnDuplicate",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Duplicate Column"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListColumnClear",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Clear Column"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListColumnExists",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Column Exists"
+            }]
+        }, {
+            "name": "Output",
+            "properties": [{
+                "name": "result",
+                "title": "Result",
+                "type": "string"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListColumnMove",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Move Column"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListColumnRename",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Rename Column"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListRowAdd",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Add Row"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListRowInsert",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Insert Row"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListRowUpdate",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Update Row"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListRowDelete",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Delete Row"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListRowClear",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Clear Row"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ListRowMove",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "List Variable Move Row"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelNewExcel",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "New Excel"
+            }]
+        }, {
+            "name": "Settings",
+            "properties": [{
+                "name": "displayAlerts",
+                "title": "Display Alerts",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "isInteractive",
+                "title": "Is Interactive",
+                "type": "checkbox",
+                "default": true
+            }, {
+                "name": "isVisible",
+                "title": "Is Visible",
+                "type": "checkbox",
+                "default": true
+            }, {
+                "name": "waitForReady",
+                "title": "Wait For Ready",
+                "type": "number",
+                "default": 120
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelAttachToExcel",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Attach to Excel"
+            }]
+        }, {
+            "name": "Settings",
+            "properties": [{
+                "name": "displayAlerts",
+                "title": "Display Alerts",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "isInteractive",
+                "title": "Is Interactive",
+                "type": "checkbox",
+                "default": true
+            }, {
+                "name": "isVisible",
+                "title": "Is Visible",
+                "type": "checkbox",
+                "default": true
+            }, {
+                "name": "waitForReady",
+                "title": "Wait For Ready",
+                "type": "number",
+                "default": 120
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelQuitExcel",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Quit Excel"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelSetExcelVisibility",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "isVisible",
+                "title": "Is Visible",
+                "type": "checkbox",
+                "default": false
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Set Excel Visibility"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelSetExcelInteractivity",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "isInteractive",
+                "title": "Is Interactive",
+                "type": "checkbox",
+                "default": false
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Set Excel Interactivity"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelSetDisplayAlerts",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "displayAlerts",
+                "title": "Display Alerts",
+                "type": "checkbox",
+                "default": false
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Set Display Alerts"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelSetFullScreenMode",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "fullScreen",
+                "title": "Full Screen",
+                "type": "checkbox",
+                "default": false
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Set Full Screen Mode"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelCellActivateCell",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "address",
+                "title": "Address",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Activate Cell"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelCellSelectAddress",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "address",
+                "title": "Address",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Select Address"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelCellSelectAllCells",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Select all Cells"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelCellSetCellValue",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "address",
+                "title": "Address",
+                "type": "string"
+            }, {
+                "name": "value",
+                "title": "Value",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Set Cell value"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelCellGetCellValue",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "address",
+                "title": "Address",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Get Cell value"
+            }, {
+                "name": "variableName",
+                "title": "Variable Name",
+                "type": "string"
+            }]
+        }, {
+            "name": "Output",
+            "properties": [{
+                "name": "variableType",
+                "title": "Variable Type",
+                "type": "enum",
+                "values": ["User", "Job"],
+                "default": "User"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelCellClearCell",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "address",
+                "title": "Address",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Clear Cell"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelCellDeleteCell",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "address",
+                "title": "Address",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Delete Cell"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelCellInsertCell",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "address",
+                "title": "Address",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Insert Cell"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelCellCopyCell",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "destAddress",
+                "title": "Dest Address",
+                "type": "string"
+            }, {
+                "name": "sourceAddress",
+                "title": "Source Address",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Copy Cell"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelCellCutCell",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "destAddress",
+                "title": "Dest Address",
+                "type": "string"
+            }, {
+                "name": "sourceAddress",
+                "title": "Source Address",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Cut Cell"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelCellMergeCells",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "destAddress",
+                "title": "Dest Address",
+                "type": "string"
+            }, {
+                "name": "sourceAddress",
+                "title": "Source Address",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Merge Cells"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelCellUnmergeCells",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "address",
+                "title": "Address",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Unmerge Cells"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelCellPasteToCell",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "address",
+                "title": "Address",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Paste to Cell"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelRowSelectRow",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "row",
+                "title": "Row",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Select Row"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelRowSetRowValue",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "row",
+                "title": "Row",
+                "type": "string"
+            }, {
+                "name": "value",
+                "title": "Value",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Set Row value"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelRowClearRow",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "row",
+                "title": "Row",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Clear Row"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelRowDeleteRow",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "row",
+                "title": "Row",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Delete Row"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelRowInsertRow",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "row",
+                "title": "Row",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Insert Row"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelRowCopyRow",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "destRow",
+                "title": "Dest Row",
+                "type": "string"
+            }, {
+                "name": "sourceRow",
+                "title": "Source Row",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Copy Row"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelRowCutRow",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "destRow",
+                "title": "Dest Row",
+                "type": "string"
+            }, {
+                "name": "sourceRow",
+                "title": "Source Row",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Cut Row"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelRowMergeRows",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "destRow",
+                "title": "Dest Row",
+                "type": "string"
+            }, {
+                "name": "sourceRow",
+                "title": "Source Row",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Merge Rows"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelRowUnmergeRows",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "row",
+                "title": "Row",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Unmerge Rows"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelColumnSelectColumn",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "column",
+                "title": "Column",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Select Column"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelColumnSetColumnValue",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "column",
+                "title": "Column",
+                "type": "string"
+            }, {
+                "name": "value",
+                "title": "Value",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Set Column value"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelColumnClearColumn",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "column",
+                "title": "Column",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Clear Column"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelColumnDeleteColumn",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "column",
+                "title": "Column",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Delete Column"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelColumnInsertColumn",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "column",
+                "title": "Column",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Insert Column"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelColumnCopyColumn",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "destColumn",
+                "title": "Dest Column",
+                "type": "string"
+            }, {
+                "name": "sourceColumn",
+                "title": "Source Column",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Copy Column"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelColumnCutColumn",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "destColumn",
+                "title": "Dest Column",
+                "type": "string"
+            }, {
+                "name": "sourceColumn",
+                "title": "Source Column",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Cut Column"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelColumnMergeColumns",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "destColumn",
+                "title": "Dest Column",
+                "type": "string"
+            }, {
+                "name": "sourceColumn",
+                "title": "Source Column",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Merge Columns"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelColumnUnmergeColumns",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "column",
+                "title": "Column",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Unmerge Columns"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelSheetActivateSheet",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "sheet",
+                "title": "Sheet",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Activate Sheet"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelSheetSelectAllSheets",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Select all Sheets"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelSheetSelectSheet",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "sheet",
+                "title": "Sheet",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Select Sheet"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelSheetCreateSheet",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "sheet",
+                "title": "Sheet",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Create Sheet"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelSheetDeleteSheet",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "sheet",
+                "title": "Sheet",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Delete Sheet"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelSheetHideSheet",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "sheet",
+                "title": "Sheet",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Hide Sheet"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelSheetShowSheet",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "sheet",
+                "title": "Sheet",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Show Sheet"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelSheetCopySheet",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "destSheet",
+                "title": "Dest Sheet",
+                "type": "string"
+            }, {
+                "name": "sourceSheet",
+                "title": "Source Sheet",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Copy Sheet"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelSheetMoveSheet",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "afterSheet",
+                "title": "After Sheet",
+                "type": "string"
+            }, {
+                "name": "sheet",
+                "title": "Sheet",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Move Sheet"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelSheetRenameSheet",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "newName",
+                "title": "New Name",
+                "type": "string"
+            }, {
+                "name": "sheet",
+                "title": "Sheet",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Rename Sheet"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelSheetProtectSheet",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "password",
+                "title": "Password",
+                "type": "string"
+            }, {
+                "name": "sheet",
+                "title": "Sheet",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Protect Sheet"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelSheetUnprotectSheet",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "password",
+                "title": "Password",
+                "type": "string"
+            }, {
+                "name": "sheet",
+                "title": "Sheet",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Unprotect Sheet"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelSheetSetPageOrientation",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "orientation",
+                "title": "Orientation",
+                "type": "string"
+            }, {
+                "name": "sheet",
+                "title": "Sheet",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Set page orientation"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelWorkbookActivateWorkbook",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "workbook",
+                "title": "Workbook",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Activate Workbook"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelWorkbookOpenWorkbook",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "fileName",
+                "title": "fileName",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Open Workbook"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelWorkbookCloseWorkbook",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "workbook",
+                "title": "Workbook",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Close Workbook"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelWorkbookCloseWorkbooks",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Close Workbooks"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelWorkbookCreateWorkbook",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Create Workbook"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelWorkbookSaveWorkbook",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "workbook",
+                "title": "Workbook",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Save Workbook"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelWorkbookSaveAsWorkbook",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "fileName",
+                "title": "File Name",
+                "type": "string"
+            }, {
+                "name": "workbook",
+                "title": "Workbook",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Save as Workbook"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelWorkbookSaveCopyAsWorkbook",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "fileName",
+                "title": "File Name",
+                "type": "string"
+            }, {
+                "name": "workbook",
+                "title": "Workbook",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Save copy as Workbook"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelWorkbookProtectWorkbook",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "password",
+                "title": "Password",
+                "type": "string"
+            }, {
+                "name": "workbook",
+                "title": "Workbook",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Protect Workbook"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelWorkbookUnprotectWorkbook",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "password",
+                "title": "Password",
+                "type": "string"
+            }, {
+                "name": "workbook",
+                "title": "Workbook",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Unprotect Workbook"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelWorkbookPrintWorkbook",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "workbook",
+                "title": "Workbook",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Print Workbook"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelWorkbookZoomWorkbook",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "workbook",
+                "title": "Workbook",
+                "type": "string"
+            }, {
+                "name": "zoom",
+                "title": "Zoom",
+                "type": "number",
+                "default": 100
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Zoom Workbook"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelWorkbookFreezeWorkbookPanes",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "workbook",
+                "title": "Workbook",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Freeze Workbook"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelWorkbookUnfreezeWorkbookPanes",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "workbook",
+                "title": "Workbook",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Unfreeze Workbook"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelWorkbookGetInfoWorkbook",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "info",
+                "title": "Info",
+                "type": "string"
+            }, {
+                "name": "workbook",
+                "title": "Workbook",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Get Info Workbook"
+            }, {
+                "name": "variableName",
+                "title": "Variable Name",
+                "type": "string"
+            }]
+        }, {
+            "name": "Output",
+            "properties": [{
+                "name": "variableType",
+                "title": "Variable Type",
+                "type": "enum",
+                "values": ["User", "Job"],
+                "default": "User"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "ExcelMacrosRunMacro",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "argumentDelimiter",
+                "title": "Argument Delimiter",
+                "type": "string",
+                "default": ","
+            }, {
+                "name": "arguments",
+                "title": "Arguments",
+                "type": "string"
+            }, {
+                "name": "macroName",
+                "title": "Macro Name",
+                "type": "string"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Run Macro"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebMacroOpenBrowser",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Open browser"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebMacroLaunchNewInstance",
+        "propertyGroups": [{
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Launch new instance"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number",
+                "default": 0
+            }]
+        }]
+    }, {
+        "type": "WebMacroCheckedElement",
+        "propertyGroups": [{
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Check element"
+            }, {
+                "name": "path",
+                "title": "Path",
+                "type": "string"
+            }, {
+                "name": "pathType",
+                "title": "Path Type",
+                "type": "enum",
+                "values": ["Relative", "Search", "Position"],
+                "default": "Relative"
+            }, {
+                "name": "searchAttribute",
+                "title": "Search Attribute",
+                "type": "string"
+            }, {
+                "name": "searchPosition",
+                "title": "Search Position",
+                "type": "string"
+            }, {
+                "name": "searchSelector",
+                "title": "Search Selector",
+                "type": "string"
+            }, {
+                "name": "searchText",
+                "title": "Search Text",
+                "type": "string"
+            }, {
+                "name": "state",
+                "title": "State",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "waitElement",
+                "title": "Wait Element",
+                "type": "checkbox",
+                "default": true
+            }, {
+                "name": "waitTimeout",
+                "title": "Wait Timeout",
+                "type": "number",
+                "default": 60
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number",
+                "default": 0
+            }]
+        }]
+    }, {
+        "type": "WebMacroClickElement",
+        "propertyGroups": [{
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Click element"
+            }, {
+                "name": "path",
+                "title": "Path",
+                "type": "string"
+            }, {
+                "name": "pathType",
+                "title": "Path Type",
+                "type": "enum",
+                "values": ["Relative", "Search", "Position"],
+                "default": "Relative"
+            }, {
+                "name": "searchAttribute",
+                "title": "Search Attribute",
+                "type": "string"
+            }, {
+                "name": "searchPosition",
+                "title": "Search Position",
+                "type": "string"
+            }, {
+                "name": "searchSelector",
+                "title": "Search Selector",
+                "type": "string"
+            }, {
+                "name": "searchText",
+                "title": "Search Text",
+                "type": "string"
+            }, {
+                "name": "waitElement",
+                "title": "Wait Element",
+                "type": "checkbox",
+                "default": true
+            }, {
+                "name": "waitTimeout",
+                "title": "Wait Timeout",
+                "type": "number",
+                "default": 60
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number",
+                "default": 0
+            }]
+        }]
+    }, {
+        "type": "WebMacroCopyLink",
+        "propertyGroups": [{
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Copy link"
+            }, {
+                "name": "path",
+                "title": "Path",
+                "type": "string"
+            }, {
+                "name": "pathType",
+                "title": "Path Type",
+                "type": "enum",
+                "values": ["Relative", "Search", "Position"],
+                "default": "Relative"
+            }, {
+                "name": "searchAttribute",
+                "title": "Search Attribute",
+                "type": "string"
+            }, {
+                "name": "searchPosition",
+                "title": "Search Position",
+                "type": "string"
+            }, {
+                "name": "searchSelector",
+                "title": "Search Selector",
+                "type": "string"
+            }, {
+                "name": "searchText",
+                "title": "Search Text",
+                "type": "string"
+            }, {
+                "name": "waitElement",
+                "title": "Wait Element",
+                "type": "checkbox",
+                "default": true
+            }, {
+                "name": "waitTimeout",
+                "title": "Wait Timeout",
+                "type": "number",
+                "default": 60
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number",
+                "default": 0
+            }]
+        }]
+    }, {
+        "type": "WebMacroCopyValue",
+        "propertyGroups": [{
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Copy value"
+            }, {
+                "name": "path",
+                "title": "Path",
+                "type": "string"
+            }, {
+                "name": "pathType",
+                "title": "Path Type",
+                "type": "enum",
+                "values": ["Relative", "Search", "Position"],
+                "default": "Relative"
+            }, {
+                "name": "searchAttribute",
+                "title": "Search Attribute",
+                "type": "string"
+            }, {
+                "name": "searchPosition",
+                "title": "Search Position",
+                "type": "string"
+            }, {
+                "name": "searchSelector",
+                "title": "Search Selector",
+                "type": "string"
+            }, {
+                "name": "searchText",
+                "title": "Search Text",
+                "type": "string"
+            }, {
+                "name": "waitElement",
+                "title": "Wait Element",
+                "type": "checkbox",
+                "default": true
+            }, {
+                "name": "waitTimeout",
+                "title": "Wait Timeout",
+                "type": "number",
+                "default": 60
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number",
+                "default": 0
+            }]
+        }]
+    }, {
+        "type": "WebMacroDownloadFile",
+        "propertyGroups": [{
+            "name": "Misc",
+            "properties": [{
+                "name": "destinationFileMask",
+                "title": "Destination File Mask",
+                "type": "string",
+                "default": "*"
+            }, {
+                "name": "destinationFolder",
+                "title": "Destination Folder",
+                "type": "string",
+                "default": "C:\\Users\\MyCom\\Downloads"
+            }, {
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Download"
+            }, {
+                "name": "forceDownload",
+                "title": "Force Download",
+                "type": "checkbox",
+                "default": true
+            }, {
+                "name": "path",
+                "title": "Path",
+                "type": "string"
+            }, {
+                "name": "pathType",
+                "title": "Path Type",
+                "type": "enum",
+                "values": ["Relative", "Search", "Position"],
+                "default": "Relative"
+            }, {
+                "name": "searchAttribute",
+                "title": "Search Attribute",
+                "type": "string"
+            }, {
+                "name": "searchPosition",
+                "title": "Search Position",
+                "type": "string"
+            }, {
+                "name": "searchSelector",
+                "title": "Search Selector",
+                "type": "string"
+            }, {
+                "name": "searchText",
+                "title": "Search Text",
+                "type": "string"
+            }, {
+                "name": "url",
+                "title": "Url",
+                "type": "string"
+            }, {
+                "name": "waitElement",
+                "title": "Wait Element",
+                "type": "checkbox",
+                "default": true
+            }, {
+                "name": "waitTimeout",
+                "title": "Wait Timeout",
+                "type": "number",
+                "default": 60
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number",
+                "default": 500
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number",
+                "default": 500
+            }]
+        }]
+    }, {
+        "type": "WebMacroExtractData",
+        "propertyGroups": [{
+            "name": "Misc",
+            "properties": [{
+                "name": "attributeName",
+                "title": "Attribute Name",
+                "type": "string"
+            }, {
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Extract data"
+            }, {
+                "name": "elementPath",
+                "title": "Element Path",
+                "type": "string"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number",
+                "default": 500
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number",
+                "default": 500
+            }]
+        }]
+    }, {
+        "type": "WebMacroInjectJSScript",
+        "propertyGroups": [{
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Inject JS code"
+            }, {
+                "name": "path",
+                "title": "Path",
+                "type": "string"
+            }, {
+                "name": "pathType",
+                "title": "Path Type",
+                "type": "enum",
+                "values": ["Relative", "Search", "Position"],
+                "default": "Relative"
+            }, {
+                "name": "script",
+                "title": "Script",
+                "type": "string"
+            }, {
+                "name": "searchAttribute",
+                "title": "Search Attribute",
+                "type": "string"
+            }, {
+                "name": "searchPosition",
+                "title": "Search Position",
+                "type": "string"
+            }, {
+                "name": "searchSelector",
+                "title": "Search Selector",
+                "type": "string"
+            }, {
+                "name": "searchText",
+                "title": "Search Text",
+                "type": "string"
+            }, {
+                "name": "waitElement",
+                "title": "Wait Element",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "waitTimeout",
+                "title": "Wait Timeout",
+                "type": "number",
+                "default": 60
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number",
+                "default": 500
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number",
+                "default": 500
+            }]
+        }]
+    }, {
+        "type": "WebMacroRespondToJSDialog",
+        "propertyGroups": [{
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Respond to JS dialog"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number",
+                "default": 2000
+            }]
+        }]
+    }, {
+        "type": "WebMacroPopulateField",
+        "propertyGroups": [{
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Populate Field"
+            }, {
+                "name": "emulateTyping",
+                "title": "Emulate Typing",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "hideValue",
+                "title": "Hide Value",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "isEnter",
+                "title": "Is Enter",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "path",
+                "title": "Path",
+                "type": "string"
+            }, {
+                "name": "pathType",
+                "title": "Path Type",
+                "type": "enum",
+                "values": ["Relative", "Search", "Position"],
+                "default": "Relative"
+            }, {
+                "name": "populateText",
+                "title": "Populate Text",
+                "type": "string"
+            }, {
+                "name": "searchAttribute",
+                "title": "Search Attribute",
+                "type": "string"
+            }, {
+                "name": "searchPosition",
+                "title": "Search Position",
+                "type": "string"
+            }, {
+                "name": "searchSelector",
+                "title": "Search Selector",
+                "type": "string"
+            }, {
+                "name": "searchText",
+                "title": "Search Text",
+                "type": "string"
+            }, {
+                "name": "waitElement",
+                "title": "Wait Element",
+                "type": "checkbox",
+                "default": true
+            }, {
+                "name": "waitTimeout",
+                "title": "Wait Timeout",
+                "type": "number",
+                "default": 60
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number",
+                "default": 0
+            }]
+        }]
+    }, {
+        "type": "WebMacroPrintPage",
+        "propertyGroups": [{
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Print Page"
+            }, {
+                "name": "duplex",
+                "title": "Duplex",
+                "type": "checkbox",
+                "default": false
+            }, {
+                "name": "numOfCopies",
+                "title": "Num Of Copies",
+                "type": "string"
+            }, {
+                "name": "orientation",
+                "title": "Orientation",
+                "type": "enum",
+                "values": ["Landscape", "Portrait", "RotateBy_180", "Auto"],
+                "default": "Portrait"
+            }, {
+                "name": "pages",
+                "title": "Pages",
+                "type": "number",
+                "default": 1
+            }, {
+                "name": "printerName",
+                "title": "Printer Name",
+                "type": "string"
+            }, {
+                "name": "printRange",
+                "title": "Print Range",
+                "type": "enum",
+                "values": ["AllPages", "CurrentPage", "Selection", "SomePages"],
+                "default": "AllPages"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number",
+                "default": 500
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number",
+                "default": 500
+            }]
+        }]
+    }, {
+        "type": "WebMacroSavePageSource",
+        "propertyGroups": [{
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Save page source"
+            }, {
+                "name": "jobVariableKey",
+                "title": "Job Variable Key",
+                "type": "string"
+            }, {
+                "name": "objectType",
+                "title": "Object Type",
+                "type": "enum",
+                "values": [
+                    "Empty", "Object", "DBNull", "Boolean", "Char",
+                    "SByte", "Byte", "Int16", "UInt16", "Int32",
+                    "UInt32", "Int64", "UInt64", "Single", "Double",
+                    "Decimal", "DateTime", "String"
+                ],
+                "default": "String"
+            }, {
+                "name": "saveToVariableType",
+                "title": "Save To Variable Type",
+                "type": "enum",
+                "values": ["User", "Job"],
+                "default": "Job"
+            }, {
+                "name": "userVariableKey",
+                "title": "User Variable Key",
+                "type": "string"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number",
+                "default": 0
+            }]
+        }]
+    }, {
+        "type": "WebMacroNavigateToURL",
+        "propertyGroups": [{
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Navigate to URL"
+            }, {
+                "name": "url",
+                "title": "Url",
+                "type": "string"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number",
+                "default": 500
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number",
+                "default": 500
+            }]
+        }]
+    }, {
+        "type": "WebMacroCreateTab",
+        "propertyGroups": [{
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Create tab"
+            }, {
+                "name": "url",
+                "title": "Url",
+                "type": "string"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number",
+                "default": 0
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number",
+                "default": 2000
+            }]
+        }]
+    }, {
+        "type": "WebMacroTakeScreenshot",
+        "propertyGroups": [{
+            "name": "Misc",
+            "properties": [{
+                "name": "destinationFileMask",
+                "title": "Destination File Mask",
+                "type": "string"
+            }, {
+                "name": "destinationFolder",
+                "title": "Destination Folder",
+                "type": "string"
+            }, {
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Take a screenshot"
+            }, {
+                "name": "screenshotType",
+                "title": "Screenshot Type",
+                "type": "enum",
+                "values": ["Window", "Page"],
+                "default": "Window"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number",
+                "default": 500
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number",
+                "default": 500
+            }]
+        }]
+    }, {
+        "type": "WebMacroUploadFile",
+        "propertyGroups": [{
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Upload file"
+            }, {
+                "name": "path",
+                "title": "Path",
+                "type": "string"
+            }, {
+                "name": "pathType",
+                "title": "Path Type",
+                "type": "enum",
+                "values": ["Relative", "Search", "Position"],
+                "default": "Relative"
+            }, {
+                "name": "searchAttribute",
+                "title": "Search Attribute",
+                "type": "string"
+            }, {
+                "name": "searchPosition",
+                "title": "Search Position",
+                "type": "string"
+            }, {
+                "name": "searchSelector",
+                "title": "Search Selector",
+                "type": "string"
+            }, {
+                "name": "searchText",
+                "title": "Search Text",
+                "type": "string"
+            }, {
+                "name": "waitElement",
+                "title": "Wait Element",
+                "type": "checkbox",
+                "default": true
+            }, {
+                "name": "waitTimeout",
+                "title": "Wait Timeout",
+                "type": "number",
+                "default": 60
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number",
+                "default": 500
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number",
+                "default": 500
+            }]
+        }]
+    }, {
+        "type": "WebMacroSetProxy",
+        "propertyGroups": [{
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Set proxy setting"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number",
+                "default": 500
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number",
+                "default": 500
+            }]
+        }]
+    }, {
+        "type": "WebBrowserNewTab",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }, {
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Open New Tab"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserChangeTab",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }, {
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Change Tab"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserCloseTab",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }, {
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Close Tab"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserNavigateToURL",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }, {
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Navigate to URL"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserClickElement",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }, {
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Click to element"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserCheckElement",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }, {
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Check element"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserPopulateField",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }, {
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Populate Field"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserDownloadFile",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }, {
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Download file"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserExtractData",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }, {
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Extract data"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserTakeScreenshot",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }, {
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Take screenshot"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserFocusElement",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }, {
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Focus element"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserElementExists",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }, {
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Is element exists"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserExtractTable",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }, {
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Extract table"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserSelectElement",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }, {
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Select element"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserSavePageSource",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }, {
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Save page source"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserPrintPage",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }, {
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Print page"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserSetProxy",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }, {
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Set proxy"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserWaitElement",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }, {
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Wait for element"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserWaitAttributeChange",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "settings",
+                "title": "Settings",
+                "type": "additional"
+            }, {
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Wait attribute to change"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserGoBack",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Go back"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserGoForward",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Go forward"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserReloadPage",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Reload page"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserSelectText",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Select text"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserCopy",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Copy"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserCut",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Cut"
+            }]
+        }, {
+            "name": "Utils",
+            "properties": [{
+                "name": "waitAfter",
+                "title": "Wait After",
+                "type": "number"
+            }, {
+                "name": "waitBefore",
+                "title": "Wait Before",
+                "type": "number"
+            }]
+        }]
+    }, {
+        "type": "WebBrowserPaste",
+        "propertyGroups": [{
+            "name": "Error handling",
+            "properties": [{
+                "name": "errorSettings",
+                "title": "Error settings",
+                "type": "additional"
+            }]
+        }, {
+            "name": "Input",
+            "properties": [{
+                "name": "webBrowser",
+                "title": "Web Browser",
+                "type": "enum",
+                "values": [
+                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
+                ],
+                "default": "VCBrowser"
+            }]
+        }, {
+            "name": "Misc",
+            "properties": [{
+                "name": "displayName",
+                "title": "Display Name",
+                "type": "string",
+                "default": "Paste"
             }]
         }, {
             "name": "Utils",

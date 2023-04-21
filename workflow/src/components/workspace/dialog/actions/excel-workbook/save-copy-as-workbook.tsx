@@ -11,7 +11,7 @@ const SaveCopyAsWorkbook: FC<IViewProps> = (
     const act = action as ExcelWorkbookSaveCopyAsWorkbook,
         data = act.data,
         [workbook, setWorkbook] = useState(data.workbook),
-        [filename, setFilename] = useState(data.filename)
+        [fileName, setFileName] = useState(data.fileName)
 
     useEffect(() => {
         resetLayout()
@@ -20,7 +20,7 @@ const SaveCopyAsWorkbook: FC<IViewProps> = (
 
     const resetLayout = () => {
         setWorkbook(data.workbook)
-        setFilename(data.filename)
+        setFileName(data.fileName)
     }
 
     const onWorkbookChange = (value: string) => {
@@ -29,8 +29,8 @@ const SaveCopyAsWorkbook: FC<IViewProps> = (
         resetLayout()
     }
 
-    const onFilenameChange = (value: string) => {
-        data.filename = value
+    const onFileNameChange = (value: string) => {
+        data.fileName = value
         act.ForceRedering()
         resetLayout()
     }
@@ -50,8 +50,8 @@ const SaveCopyAsWorkbook: FC<IViewProps> = (
             <div className="input-group">
                 <span className="input-group-text w-20">File name:</span>
                 <input type="text" className="form-control"
-                    value={filename}
-                    onChange={e => onFilenameChange(e.target.value)}
+                    value={fileName}
+                    onChange={e => onFileNameChange(e.target.value)}
                 />
             </div>
         </>
