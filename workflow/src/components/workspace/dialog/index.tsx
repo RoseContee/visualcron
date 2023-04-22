@@ -4,7 +4,11 @@ import { faAnglesUp, faAnglesDown, faTimes } from '@fortawesome/free-solid-svg-i
 import ActionsComponent from './actions'
 import ContextMenu from '../context-menu'
 
-import store, { setContextMenu, clearContextMenu } from '../../../store'
+import store, {
+    setSelectingAction, unsetSelectingAction,
+    selectAction,
+    setContextMenu, clearContextMenu
+} from '../../../store'
 import { Base, IActionType, IOtherSequenceData } from '../../../lib/actions'
 import { DIALOG } from '../../../lib/constants'
 import { setDragStart, setDragEnd } from '../../../lib/utils'
@@ -22,6 +26,7 @@ const Dialog: FC<Props> = ({ action, root }: Props): ReactElement => {
     const actionType = action.constructor.name as IActionType,
         View = ActionsComponent[actionType as keyof typeof ActionsComponent],
         {icon, index, width: w, type, emptyBody, data} = action,
+        [active, setActive] = useState(!!root),
         [menuPos, setMenuPos] = useState<IContextMenuPos>(null),
         [collapsed, setCollapsed] = useState(action.collapsed),
         [title, setTitle] = useState(action.title),
@@ -32,6 +37,7 @@ const Dialog: FC<Props> = ({ action, root }: Props): ReactElement => {
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
             setRendering(store.getState().actions.rendering)
+            setActive(store.getState().actions.selected == index)
         })
         return () => {
             unsubscribe()
@@ -47,6 +53,17 @@ const Dialog: FC<Props> = ({ action, root }: Props): ReactElement => {
         setCollapsed(action.collapsed)
         setTitle(action.title)
         setError(action.error)
+    }
+
+    const onSelect = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+        if (store.getState().actions.selecting) return
+        setSelectingAction()
+        selectAction(index)
+        console.log(index, action)
+    }
+
+    const onSelected = () => {
+        unsetSelectingAction()
     }
 
     const onDragStart = (e: React.DragEvent<HTMLDivElement>) => {
@@ -89,12 +106,13 @@ const Dialog: FC<Props> = ({ action, root }: Props): ReactElement => {
     }
 
     return (
-        <div className={`dialog ${collapsed ? 'collapsed' : ''} ${emptyBody ? 'empty' : ''} ${root ? 'active' : ''}`}
+        <div className={`dialog ${collapsed ? 'collapsed' : ''} ${emptyBody ? 'empty' : ''} ${active ? 'active' : ''}`}
             style={{
                 minWidth: root && (data as IOtherSequenceData).activities.length ? 'auto'
                             : collapsed ? undefined : w
             }}
             data-dialog={index} draggable={!root}
+            onMouseDown={onSelect} onMouseUp={onSelected}
             onDragStart={onDragStart} onDragEnd={onDragEnd}
             onContextMenu={onContextMenu}
         >

@@ -7,6 +7,8 @@ const actionsSlice = createSlice({
     initialState: {
         index: 0,
         rendering: 0,
+        selecting: false,
+        selected: 1,
         contextMenu: 0,
         copying: 0,
     },
@@ -16,6 +18,15 @@ const actionsSlice = createSlice({
         },
         Rendering(state) {
             state.rendering = (state.rendering + 1) % MAX_LIMIT
+        },
+        SetSelecting(state) {
+            state.selecting = true
+        },
+        UnsetSelecting(state) {
+            state.selecting = false
+        },
+        SetSelected(state, action) {
+            state.selected = action.payload
         },
         OpenContextMenu(state, action) {
             state.contextMenu = action.payload

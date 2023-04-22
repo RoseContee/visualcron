@@ -25,15 +25,34 @@ export const dragEnd = () => {
     })
 }
 
+export const generateActionIndex = () => {
+    store.dispatch({
+        type: 'actions/IncreaseIndex'
+    })
+}
+
 export const renderDialog = () => {
     store.dispatch({
         type: 'actions/Rendering'
     })
 }
 
-export const generateActionIndex = () => {
+export const setSelectingAction = () => {
     store.dispatch({
-        type: 'actions/IncreaseIndex'
+        type: 'actions/SetSelecting'
+    })
+}
+
+export const unsetSelectingAction = () => {
+    store.dispatch({
+        type: 'actions/UnsetSelecting'
+    })
+}
+
+export const selectAction = (index: number) => {
+    store.dispatch({
+        type: 'actions/SetSelected',
+        payload: index
     })
 }
 
