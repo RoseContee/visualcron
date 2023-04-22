@@ -38,6 +38,7 @@ const Dialog: FC<Props> = ({ action, root }: Props): ReactElement => {
         const unsubscribe = store.subscribe(() => {
             setRendering(store.getState().actions.rendering)
             setActive(store.getState().actions.selected == index)
+            console.log('selected', index, action)
         })
         return () => {
             unsubscribe()
