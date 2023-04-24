@@ -38,7 +38,6 @@ const Dialog: FC<Props> = ({ action, root }: Props): ReactElement => {
         const unsubscribe = store.subscribe(() => {
             setRendering(store.getState().actions.rendering)
             setActive(store.getState().actions.selected == index)
-            console.log('selected', index, action)
         })
         return () => {
             unsubscribe()
@@ -60,7 +59,6 @@ const Dialog: FC<Props> = ({ action, root }: Props): ReactElement => {
         if (store.getState().actions.selecting) return
         setSelectingAction()
         selectAction(index)
-        console.log(index, action)
     }
 
     const onSelected = () => {
@@ -107,7 +105,7 @@ const Dialog: FC<Props> = ({ action, root }: Props): ReactElement => {
     }
 
     return (
-        <div className={`dialog ${collapsed ? 'collapsed' : ''} ${emptyBody ? 'empty' : ''} ${active ? 'active' : ''}`}
+        <div className={`dialog ${collapsed ? 'collapsed' : ''} ${emptyBody ? 'empty' : ''}`} //${active ? 'active' : ''}
             style={{
                 minWidth: root && (data as IOtherSequenceData).activities.length ? 'auto'
                             : collapsed ? undefined : w

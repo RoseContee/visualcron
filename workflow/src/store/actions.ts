@@ -1,17 +1,31 @@
 import { createSlice } from '@reduxjs/toolkit'
+import { IActionPropertyBox } from '../lib/actions'
 
 const MAX_LIMIT = 32767
 
-const actionsSlice = createSlice({
-    name: 'actions',
-    initialState: {
+interface IState {
+    index: number,
+    rendering: number,
+    selecting: boolean,
+    selected: number,
+    contextMenu: number,
+    copying: number,
+    propertyBox: IActionPropertyBox | null
+}
+
+const initialState: IState = {
         index: 0,
         rendering: 0,
         selecting: false,
         selected: 1,
         contextMenu: 0,
         copying: 0,
-    },
+        propertyBox: null
+}
+
+const actionsSlice = createSlice({
+    name: 'actions',
+    initialState,
     reducers: {
         IncreaseIndex(state) {
             state.index++
@@ -36,6 +50,9 @@ const actionsSlice = createSlice({
         },
         CopyAction(state, action) {
             state.copying = action.payload
+        },
+        LoadPropertyBox(state, action) {
+            state.propertyBox = action.payload
         }
     }
 })

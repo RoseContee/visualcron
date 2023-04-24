@@ -1,14 +1,27 @@
-export {}
+import { IActionType } from './types'
 
-class Property {
-    name: string
-    title: string
-    type: string
+interface IActionProperty {
+    name: string,
+    title: string,
+    type: string,
     default: string
-    constructor() {
-        this.name = ''
-        this.title = ''
-        this.type = ''
-        this.default = ''
-    }
+}
+
+type IActionProperties = Array<IActionProperty>
+
+interface IActionPropertyGroup {
+    name: string,
+    properties: IActionProperties
+}
+
+type IActionPropertyGroups = Array<IActionPropertyGroup>
+
+type IActionPropertyBox = {
+    [type in IActionType]: IActionPropertyGroups
+}
+
+export {
+    type IActionProperty, type IActionProperties,
+    type IActionPropertyGroup, type IActionPropertyGroups,
+    type IActionPropertyBox
 }

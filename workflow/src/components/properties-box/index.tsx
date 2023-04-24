@@ -1,6 +1,7 @@
-import React, { FC, ReactElement, useRef, useState } from 'react'
+import React, { FC, ReactElement, useEffect, useRef, useState } from 'react'
 import PropertyGroup from './property-group'
 import ResizeHandler from '../resize-handler'
+import store from '../../store'
 
 import IconCategorized from '../../assets/icons/categorized.png'
 import IconAlphabetical from '../../assets/icons/alphabetical.png'
@@ -10,13 +11,26 @@ import IconClear from '../../assets/icons/clear.png'
 interface Props {}
 
 const Properties: FC<Props> = (): ReactElement => {
-    const [width, _setWidth] = useState(245),
+    const propertyBox = store.getState().actions.propertyBox,
+        [width, _setWidth] = useState(245),
         [sortByCategorized, setSortByCategorized] = useState(true),
         widthRef = useRef(width),
         setWidth = (width: number) => {
             widthRef.current = width
             _setWidth(width)
         }
+    
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            //store.getState().actions.selected
+        })
+        return () => {
+            unsubscribe()
+        }
+    }, [])
+
+    useEffect(() => {
+    }, [sortByCategorized])
 
     const onResize = (step: number) => {
         let width = widthRef.current + step

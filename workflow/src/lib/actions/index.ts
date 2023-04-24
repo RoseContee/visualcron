@@ -288,3 +288,8 @@ export {
     type IActionItem, type IActionMenu,
     type IActionGroup, type IActionsBoxMenu
 } from './types'
+export {
+    type IActionProperty, type IActionProperties,
+    type IActionPropertyGroup, type IActionPropertyGroups,
+    type IActionPropertyBox
+} from './property'

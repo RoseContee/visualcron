@@ -53,7 +53,6 @@ const DropActivity: FC<Props> = (
             if (activity) {
                 onAdd(activity)
                 selectAction(activity.index)
-                console.log(activity.index)
             }
             setDragEnd(e)
         }
