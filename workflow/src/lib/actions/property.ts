@@ -4,6 +4,7 @@ interface IActionProperty {
     name: string,
     title: string,
     type: string,
+    values?: Array<{value: string, text: string}>
     default: string
 }
 

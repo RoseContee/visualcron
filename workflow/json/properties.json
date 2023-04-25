@@ -24,11 +24,40 @@
                 "name": "operatorType",
                 "title": "Operator Type",
                 "type": "enum",
-                "values": [
-                    "Equal", "Not Equal", "Contains", "Smaller", "Larger",
-                    "SmallerOrEqual", "LargerOrEqual", "NotContains",
-                    "NotCheck", "RegExMatch", "RegExNoMatch"
-                ],
+                "values": [{
+                    "value": "Equal",
+                    "text": "Equal"
+                }, {
+                    "value": "NotEqual",
+                    "text": "Not equal"
+                }, {
+                    "value": "Contains",
+                    "text": "Contains"
+                }, {
+                    "value": "Smaller",
+                    "text": "Smaller"
+                }, {
+                    "value": "Larger",
+                    "text": "Larger"
+                }, {
+                    "value": "SmallerOrEqual",
+                    "text": "Smaller or equal"
+                }, {
+                    "value": "LargerOrEqual",
+                    "text": "Larger or equal"
+                }, {
+                    "value": "NotContains",
+                    "text": "Not contains"
+                }, {
+                    "value": "NotCheck",
+                    "text": "Not check"
+                }, {
+                    "value": "RegexMatch",
+                    "text": "Regex match"
+                }, {
+                    "value": "RegexNoMatch",
+                    "text": "Regex no match"
+                }],
                 "default": "Equal"
             }, {
                 "name": "rightOperand",
@@ -39,10 +68,28 @@
                 "name": "valueType",
                 "title": "Value Type",
                 "type": "enum",
-                "values": [
-                    "Boolean", "Decimal", "Double", "Date Time",
-                    "Int16", "Int32", "Int64", "String"
-                ],
+                "values": [{
+                    "value": "Boolean",
+                    "text": "Boolean"
+                }, {
+                    "value": "Decimal",
+                    "text": "Decimal"
+                }, {
+                    "value": "DateTime",
+                    "text": "Date Time"
+                }, {
+                    "value": "Int16",
+                    "text": "Int16"
+                }, {
+                    "value": "Int32",
+                    "text": "Int32"
+                }, {
+                    "value": "Int64",
+                    "text": "Int64"
+                }, {
+                    "value": "String",
+                    "text": "String"
+                }],
                 "default": "String"
             }]
         }]
@@ -134,11 +181,40 @@
                 "name": "operatorType",
                 "title": "Operator Type",
                 "type": "enum",
-                "values": [
-                    "Equal", "Not Equal", "Contains", "Smaller", "Larger",
-                    "SmallerOrEqual", "LargerOrEqual", "NotContains",
-                    "NotCheck", "RegExMatch", "RegExNoMatch"
-                ],
+                "values": [{
+                    "value": "Equal",
+                    "text": "Equal"
+                }, {
+                    "value": "NotEqual",
+                    "text": "Not equal"
+                }, {
+                    "value": "Contains",
+                    "text": "Contains"
+                }, {
+                    "value": "Smaller",
+                    "text": "Smaller"
+                }, {
+                    "value": "Larger",
+                    "text": "Larger"
+                }, {
+                    "value": "SmallerOrEqual",
+                    "text": "Smaller or equal"
+                }, {
+                    "value": "LargerOrEqual",
+                    "text": "Larger or equal"
+                }, {
+                    "value": "NotContains",
+                    "text": "Not contains"
+                }, {
+                    "value": "NotCheck",
+                    "text": "Not check"
+                }, {
+                    "value": "RegexMatch",
+                    "text": "Regex match"
+                }, {
+                    "value": "RegexNoMatch",
+                    "text": "Regex no match"
+                }],
                 "default": "Equal"
             }, {
                 "name": "rightOperand",
@@ -149,10 +225,28 @@
                 "name": "valueType",
                 "title": "Value Type",
                 "type": "enum",
-                "values": [
-                    "Boolean", "Decimal", "Double", "Date Time",
-                    "Int16", "Int32", "Int64", "String"
-                ],
+                "values": [{
+                    "value": "Boolean",
+                    "text": "Boolean"
+                }, {
+                    "value": "Decimal",
+                    "text": "Decimal"
+                }, {
+                    "value": "DateTime",
+                    "text": "Date Time"
+                }, {
+                    "value": "Int16",
+                    "text": "Int16"
+                }, {
+                    "value": "Int32",
+                    "text": "Int32"
+                }, {
+                    "value": "Int64",
+                    "text": "Int64"
+                }, {
+                    "value": "String",
+                    "text": "String"
+                }],
                 "default": "String"
             }]
         }]
@@ -191,11 +285,40 @@
                 "name": "operatorType",
                 "title": "Operator Type",
                 "type": "enum",
-                "values": [
-                    "Equal", "Not Equal", "Contains", "Smaller", "Larger",
-                    "SmallerOrEqual", "LargerOrEqual", "NotContains",
-                    "NotCheck", "RegExMatch", "RegExNoMatch"
-                ],
+                "values": [{
+                    "value": "Equal",
+                    "text": "Equal"
+                }, {
+                    "value": "NotEqual",
+                    "text": "Not equal"
+                }, {
+                    "value": "Contains",
+                    "text": "Contains"
+                }, {
+                    "value": "Smaller",
+                    "text": "Smaller"
+                }, {
+                    "value": "Larger",
+                    "text": "Larger"
+                }, {
+                    "value": "SmallerOrEqual",
+                    "text": "Smaller or equal"
+                }, {
+                    "value": "LargerOrEqual",
+                    "text": "Larger or equal"
+                }, {
+                    "value": "NotContains",
+                    "text": "Not contains"
+                }, {
+                    "value": "NotCheck",
+                    "text": "Not check"
+                }, {
+                    "value": "RegexMatch",
+                    "text": "Regex match"
+                }, {
+                    "value": "RegexNoMatch",
+                    "text": "Regex no match"
+                }],
                 "default": "Equal"
             }, {
                 "name": "rightOperand",
@@ -206,10 +329,28 @@
                 "name": "valueType",
                 "title": "Value Type",
                 "type": "enum",
-                "values": [
-                    "Boolean", "Decimal", "Double", "Date Time",
-                    "Int16", "Int32", "Int64", "String"
-                ],
+                "values": [{
+                    "value": "Boolean",
+                    "text": "Boolean"
+                }, {
+                    "value": "Decimal",
+                    "text": "Decimal"
+                }, {
+                    "value": "DateTime",
+                    "text": "Date Time"
+                }, {
+                    "value": "Int16",
+                    "text": "Int16"
+                }, {
+                    "value": "Int32",
+                    "text": "Int32"
+                }, {
+                    "value": "Int64",
+                    "text": "Int64"
+                }, {
+                    "value": "String",
+                    "text": "String"
+                }],
                 "default": "String"
             }]
         }]
@@ -276,19 +417,73 @@
                 "name": "fieldSeparator",
                 "title": "Field Separator",
                 "type": "enum",
-                "values": [
-                    "Colon", "Semicolon", "Comma", "Pipe", "Tab", "Blankspace",
-                    "Tilde", "None", "Equal", "Cr", "CrLF", "Lf"
-                ],
+                "values": [{
+                    "value": "Colon",
+                    "text": "Colon"
+                }, {
+                    "value": "Semicolon",
+                    "text": "Semicolon"
+                }, {
+                    "value": "Comma",
+                    "text": "Comma"
+                }, {
+                    "value": "Pipe",
+                    "text": "Pipe"
+                }, {
+                    "value": "Tab",
+                    "text": "Tab"
+                }, {
+                    "value": "Blankspace",
+                    "text": "Blankspace"
+                }, {
+                    "value": "Tilde",
+                    "text": "Tilde"
+                }, {
+                    "value": "None",
+                    "text": "None"
+                }, {
+                    "value": "Equal",
+                    "text": "Equal"
+                }, {
+                    "value": "Cr",
+                    "text": "Cr"
+                }, {
+                    "value": "CrLF",
+                    "text": "CrLF"
+                }, {
+                    "value": "Lf",
+                    "text": "Lf"
+                }],
                 "default": "Tab"
             }, {
                 "name": "lineBreak",
                 "title": "Line Break",
                 "type": "enum",
-                "values": [
-                    "Cr", "CrLf", "Lf", "Comma", "SemiColon", "Pipe", "Tab",
-                    "NoLineBreak"
-                ],
+                "values": [{
+                    "value": "Cr",
+                    "text": "Cr"
+                }, {
+                    "value": "CrLf",
+                    "text": "CrLf"
+                }, {
+                    "value": "Lf",
+                    "text": "Lf"
+                }, {
+                    "value": "Comma",
+                    "text": "Comma"
+                }, {
+                    "value": "SemiColon",
+                    "text": "SemiColon"
+                }, {
+                    "value": "Pipe",
+                    "text": "Pipe"
+                }, {
+                    "value": "Tab",
+                    "text": "Tab"
+                }, {
+                    "value": "NoLineBreak",
+                    "text": "NoLineBreak"
+                }],
                 "default": "CrLf"
             }, {
                 "name": "loopId",
@@ -506,9 +701,25 @@
                 "name": "priority",
                 "title": "Priority",
                 "type": "enum",
-                "values": [
-                    "Normal", "Idle", "High", "RealTime", "BelowNormal", "AboveNormal"
-                ],
+                "values": [{
+                    "value": "Normal",
+                    "text": "Normal"
+                }, {
+                    "value": "Idle",
+                    "text": "Idle"
+                }, {
+                    "value": "High",
+                    "text": "High"
+                }, {
+                    "value": "RealTime",
+                    "text": "RealTime"
+                }, {
+                    "value": "BelowNormal",
+                    "text": "BelowNormal"
+                }, {
+                    "value": "AboveNormal",
+                    "text": "AboveNormal"
+                }],
                 "default": "Normal"
             }, {
                 "name": "waitingForExit",
@@ -1264,7 +1475,16 @@
                 "name": "case",
                 "title": "Case",
                 "type": "enum",
-                "values": ["None", "UpperCase", "LowerCase"],
+                "values": [{
+                    "value": "None",
+                    "text": "None"
+                }, {
+                    "value": "UpperCase",
+                    "text": "UpperCase"
+                }, {
+                    "value": "LowerCase",
+                    "text": "LowerCase"
+                }],
                 "default": "None"
             }, {
                 "name": "inputText",
@@ -1274,7 +1494,19 @@
                 "name": "mode",
                 "title": "Mode",
                 "type": "enum",
-                "values": ["None", "Overwrite", "Append", "InsertInFront"],
+                "values": [{
+                    "value": "None",
+                    "text": "None"
+                }, {
+                    "value": "Overwrite",
+                    "text": "Overwrite"
+                }, {
+                    "value": "Append",
+                    "text": "Append"
+                }, {
+                    "value": "InsertInFront",
+                    "text": "InsertInFront"
+                }],
                 "default": "None"
             }, {
                 "name": "typingDelay",
@@ -1555,7 +1787,13 @@
                 "name": "variableType",
                 "title": "Variable Type",
                 "type": "enum",
-                "values": ["User", "Job"],
+                "values": [{
+                    "value": "User",
+                    "text": "User"
+                }, {
+                    "value": "Job",
+                    "text": "Job"
+                }],
                 "default": "User"
             }]
         }, {
@@ -1631,7 +1869,16 @@
                 "name": "selectionType",
                 "title": "Selection Type",
                 "type": "enum",
-                "values": ["Single", "Append", "Deselect"],
+                "values": [{
+                    "value": "Single",
+                    "text": "Single"
+                }, {
+                    "value": "Append",
+                    "text": "Append"
+                }, {
+                    "value": "Deselect",
+                    "text": "Deselect"
+                }],
                 "default": "Single"
             }]
         }, {
@@ -1699,7 +1946,13 @@
                 "name": "state",
                 "title": "State",
                 "type": "enum",
-                "values": ["Expand", "Collapse"],
+                "values": [{
+                    "value": "Expand",
+                    "text": "Expand"
+                }, {
+                    "value": "Collapse",
+                    "text": "Collapse"
+                }],
                 "default": "Expand"
             }]
         }, {
@@ -1949,10 +2202,31 @@
                 "name": "mouseButton",
                 "title": "Mouse Button",
                 "type": "enum",
-                "values": [
-                    "None", "Left", "Right", "Middle", "XButton1",
-                    "XButton2", "HScroll", "VScroll"
-                ],
+                "values": [{
+                    "value": "None",
+                    "text": "None"
+                }, {
+                    "value": "Left",
+                    "text": "Left"
+                }, {
+                    "value": "Right",
+                    "text": "Right"
+                }, {
+                    "value": "Middle",
+                    "text": "Middle"
+                }, {
+                    "value": "XButton1",
+                    "text": "XButton1"
+                }, {
+                    "value": "XButton2",
+                    "text": "XButton2"
+                }, {
+                    "value": "HScroll",
+                    "text": "HScroll"
+                }, {
+                    "value": "VScroll",
+                    "text": "VScroll"
+                }],
                 "default": "Left"
             }]
         }, {
@@ -2166,16 +2440,43 @@
                 "name": "mouseButton",
                 "title": "Mouse Button",
                 "type": "enum",
-                "values": [
-                    "None", "Left", "Right", "Middle", "XButton1",
-                    "XButton2", "HScroll", "VScroll"
-                ],
+                "values": [{
+                    "value": "None",
+                    "text": "None"
+                }, {
+                    "value": "Left",
+                    "text": "Left"
+                }, {
+                    "value": "Right",
+                    "text": "Right"
+                }, {
+                    "value": "Middle",
+                    "text": "Middle"
+                }, {
+                    "value": "XButton1",
+                    "text": "XButton1"
+                }, {
+                    "value": "XButton2",
+                    "text": "XButton2"
+                }, {
+                    "value": "HScroll",
+                    "text": "HScroll"
+                }, {
+                    "value": "VScroll",
+                    "text": "VScroll"
+                }],
                 "default": "Left"
             }, {
                 "name": "status",
                 "title": "Status",
                 "type": "enum",
-                "values": ["Up", "Down"],
+                "values": [{
+                    "value": "Up",
+                    "text": "Up"
+                }, {
+                    "value": "Down",
+                    "text": "Down"
+                }],
                 "default": "Down"
             }]
         }, {
@@ -2286,16 +2587,43 @@
                 "name": "mouseButton",
                 "title": "Mouse Button",
                 "type": "enum",
-                "values": [
-                    "None", "Left", "Right", "Middle", "XButton1",
-                    "XButton2", "HScroll", "VScroll"
-                ],
+                "values": [{
+                    "value": "None",
+                    "text": "None"
+                }, {
+                    "value": "Left",
+                    "text": "Left"
+                }, {
+                    "value": "Right",
+                    "text": "Right"
+                }, {
+                    "value": "Middle",
+                    "text": "Middle"
+                }, {
+                    "value": "XButton1",
+                    "text": "XButton1"
+                }, {
+                    "value": "XButton2",
+                    "text": "XButton2"
+                }, {
+                    "value": "HScroll",
+                    "text": "HScroll"
+                }, {
+                    "value": "VScroll",
+                    "text": "VScroll"
+                }],
                 "default": "Left"
             }, {
                 "name": "status",
                 "title": "Status",
                 "type": "enum",
-                "values": ["Up", "Down"],
+                "values": [{
+                    "value": "Up",
+                    "text": "Up"
+                }, {
+                    "value": "Down",
+                    "text": "Down"
+                }],
                 "default": "Down"
             }]
         }, {
@@ -2406,10 +2734,31 @@
                 "name": "mouseButton",
                 "title": "Mouse Button",
                 "type": "enum",
-                "values": [
-                    "None", "Left", "Right", "Middle", "XButton1",
-                    "XButton2", "HScroll", "VScroll"
-                ],
+                "values": [{
+                    "value": "None",
+                    "text": "None"
+                }, {
+                    "value": "Left",
+                    "text": "Left"
+                }, {
+                    "value": "Right",
+                    "text": "Right"
+                }, {
+                    "value": "Middle",
+                    "text": "Middle"
+                }, {
+                    "value": "XButton1",
+                    "text": "XButton1"
+                }, {
+                    "value": "XButton2",
+                    "text": "XButton2"
+                }, {
+                    "value": "HScroll",
+                    "text": "HScroll"
+                }, {
+                    "value": "VScroll",
+                    "text": "VScroll"
+                }],
                 "default": "Left"
             }]
         }, {
@@ -2562,10 +2911,31 @@
                 "name": "mouseButton",
                 "title": "Mouse Button",
                 "type": "enum",
-                "values": [
-                    "None", "Left", "Right", "Middle", "XButton1",
-                    "XButton2", "HScroll", "VScroll"
-                ],
+                "values": [{
+                    "value": "None",
+                    "text": "None"
+                }, {
+                    "value": "Left",
+                    "text": "Left"
+                }, {
+                    "value": "Right",
+                    "text": "Right"
+                }, {
+                    "value": "Middle",
+                    "text": "Middle"
+                }, {
+                    "value": "XButton1",
+                    "text": "XButton1"
+                }, {
+                    "value": "XButton2",
+                    "text": "XButton2"
+                }, {
+                    "value": "HScroll",
+                    "text": "HScroll"
+                }, {
+                    "value": "VScroll",
+                    "text": "VScroll"
+                }],
                 "default": "Left"
             }]
         }, {
@@ -2718,10 +3088,31 @@
                 "name": "mouseButton",
                 "title": "Mouse Button",
                 "type": "enum",
-                "values": [
-                    "None", "Left", "Right", "Middle", "XButton1",
-                    "XButton2", "HScroll", "VScroll"
-                ],
+                "values": [{
+                    "value": "None",
+                    "text": "None"
+                }, {
+                    "value": "Left",
+                    "text": "Left"
+                }, {
+                    "value": "Right",
+                    "text": "Right"
+                }, {
+                    "value": "Middle",
+                    "text": "Middle"
+                }, {
+                    "value": "XButton1",
+                    "text": "XButton1"
+                }, {
+                    "value": "XButton2",
+                    "text": "XButton2"
+                }, {
+                    "value": "HScroll",
+                    "text": "HScroll"
+                }, {
+                    "value": "VScroll",
+                    "text": "VScroll"
+                }],
                 "default": "Left"
             }]
         }, {
@@ -2788,7 +3179,13 @@
                 "name": "saveToVariableType",
                 "title": "Save To Variable Type",
                 "type": "enum",
-                "values": ["User", "Job"],
+                "values": [{
+                    "value": "User",
+                    "text": "User"
+                }, {
+                    "value": "Job",
+                    "text": "Job"
+                }],
                 "default": "User"
             }, {
                 "name": "variableToSave",
@@ -2887,10 +3284,31 @@
                 "name": "mouseButton",
                 "title": "Mouse Button",
                 "type": "enum",
-                "values": [
-                    "None", "Left", "Right", "Middle", "XButton1",
-                    "XButton2", "HScroll", "VScroll"
-                ],
+                "values": [{
+                    "value": "None",
+                    "text": "None"
+                }, {
+                    "value": "Left",
+                    "text": "Left"
+                }, {
+                    "value": "Right",
+                    "text": "Right"
+                }, {
+                    "value": "Middle",
+                    "text": "Middle"
+                }, {
+                    "value": "XButton1",
+                    "text": "XButton1"
+                }, {
+                    "value": "XButton2",
+                    "text": "XButton2"
+                }, {
+                    "value": "HScroll",
+                    "text": "HScroll"
+                }, {
+                    "value": "VScroll",
+                    "text": "VScroll"
+                }],
                 "default": "Left"
             }]
         }, {
@@ -2972,7 +3390,13 @@
                 "name": "typeOfVR",
                 "title": "Type Of VR",
                 "type": "enum",
-                "values": ["Job", "User"],
+                "values": [{
+                    "value": "User",
+                    "text": "User"
+                }, {
+                    "value": "Job",
+                    "text": "Job"
+                }],
                 "default": "Job"
             }, {
                 "name": "value",
@@ -3018,45 +3442,127 @@
                 "name": "key",
                 "title": "Key",
                 "type": "enum",
-                "values": [
-                    "None", "LButton", "RButton", "Cancel", "MButton",
-                    "XButton1", "XButton2", "Backspace", "Tab", "LineFeed",
-                    "Clear", "Return", "LShiftKey", "Control", "Alt",
-                    "Pause", "Capital", "HanguelMode", "JunjaMode",
-                    "FinalMode", "HanjsMode", "Escape", "IMEConvert",
-                    "IMENonconvert", "IMEAccept", "IMEModeChange", "Space",
-                    "PageUp", "PageDown", "End", "Home", "Left", "Up",
-                    "Right", "Down", "Select", "Print", "Execute",
-                    "PrintScreen", "Insert", "Delete", "Help", "D0", "D1",
-                    "D2", "D3", "D4", "D5", "D6", "D7", "D8", "D9", "A",
-                    "B", "C", "D", "E", "F", "G", "H", "I", "J", "K", "L",
-                    "M", "N", "O", "P", "Q", "R", "S", "T", "U", "V", "W",
-                    "X", "Y", "Z", "LWin", "RWin", "Apps", "Sleep",
-                    "NumPad0", "NumPad1", "NumPad2", "NumPad3", "NumPad4",
-                    "NumPad5", "NumPad6", "NumPad7", "NumPad8", "NumPad9",
-                    "Multiply", "Add", "Separator", "Subtract", "Decimal",
-                    "Divide", "F1", "F2", "F3", "F4", "F5", "F6", "F7",
-                    "F8", "F9", "F10", "F11", "F12", "F13", "F14", "F15",
-                    "F16", "F17", "F18", "F19", "F20", "F21", "F22", "F23",
-                    "F24", "NumLock", "Scroll", "LShift", "RShift", "LControlKey",
-                    "RControl", "LAlt", "RMenu", "BrowserBack", "BrowserForward",
-                    "BrowserRefresh", "BrowserStop", "BrowserSeach",
-                    "BrowserFavorites", "BrowserHome", "VolumnMute", "VolumnDown",
-                    "VolumnUp", "MediaNextTrack", "MediaPreviousTrack",
-                    "MediaStop", "MediaPlayPause", "LaunchMail", "SelectMedia",
-                    "LaunchApplication1", "LaunchApplication2", "OemSemicolon",
-                    "Oemplus", "Oemcomma", "OemMinus", "OemPeriod", "Oem2",
-                    "Oemtilde", "OemOpenBrackets", "Oem5", "OemCloseBrackets",
-                    "OemQuotes", "Oem8", "OemBackslash", "ProcessKey", "Packets",
-                    "Attn", "Crsel", "Exsel", "EraseEof", "Play", "Zoom",
-                    "NoName", "Pa1", "OemClear"
-                ],
+                "values": [{
+                    "value": "None",
+                    "text": "None"
+                }, {
+                    "value": "LButton",
+                    "text": "LButton"
+                }, {
+                    "value": "RButton",
+                    "text": "RButton"
+                }, {
+                    "value": "Cancel",
+                    "text": "Cancel"
+                }, {
+                    "value": "MButton",
+                    "text": "MButton"
+                }, {
+                    "value": "XButton1",
+                    "text": "XButton1"
+                }, {
+                    "value": "XButton2",
+                    "text": "XButton2"
+                }, {
+                    "value": "Backspace",
+                    "text": "Backspace"
+                }, {
+                    "value": "Tab",
+                    "text": "Tab"
+                }, {
+                    "value": "LineFeed",
+                    "text": "LineFeed"
+                }, {
+                    "value": "Clear",
+                    "text": "Clear"
+                }, {
+                    "value": "Return",
+                    "text": "Return"
+                }, {
+                    "value": "LShiftKey",
+                    "text": "LShiftKey"
+                }, {
+                    "value": "Control",
+                    "text": "Control"
+                }, {
+                    "value": "Alt",
+                    "text": "Alt"
+                }, {
+                    "value": "Pause",
+                    "text": "Pause"
+                }, {
+                    "value": "Capital",
+                    "text": "Capital"
+                }, {
+                    "value": "HanguelMode",
+                    "text": "HanguelMode"
+                }, {
+                    "value": "JunjaMode",
+                    "text": "JunjaMode"
+                }, {
+                    "value": "FinalMode",
+                    "text": "FinalMode"
+                }, {
+                    "value": "HanjsMode",
+                    "text": "HanjsMode"
+                }, {
+                    "value": "Escape",
+                    "text": "Escape"
+                }, {
+                    "value": "IMEConvert",
+                    "text": "IMEConvert"
+                }, {
+                    "value": "IMENonconvert",
+                    "text": "IMENonconvert"
+                }, {
+                    "value": "IMEAccept",
+                    "text": "IMEAccept"
+                }, {
+                    "value": "IMEModeChange",
+                    "text": "IMEModeChange"
+                }, {
+                    "value": "Space",
+                    "text": "Space"
+                }, {
+                    "value": "PageUp",
+                    "text": "PageUp"
+                }, {
+                    "value": "PageDown",
+                    "text": "PageDown"
+                }, {
+                    "value": "End",
+                    "text": "End"
+                }, {
+                    "value": "Home",
+                    "text": "Home"
+                }, {
+                    "value": "Left",
+                    "text": "Left"
+                }, {
+                    "value": "Up",
+                    "text": "Up"
+                }, {
+                    "value": "Right",
+                    "text": "Right"
+                }, {
+                    "value": "Down",
+                    "text": "Down"
+                }, {
+                    "value": "Select",
+                    "text": "Select"
+                }],
                 "default": "None"
             }, {
                 "name": "status",
                 "title": "Status",
                 "type": "enum",
-                "values": ["Up", "Down"],
+                "values": [{
+                    "value": "Up",
+                    "text": "Up"
+                }, {
+                    "value": "Down",
+                    "text": "Down"
+                }],
                 "default": "Down"
             }]
         }, {
@@ -3185,7 +3691,13 @@
                 "name": "variableType",
                 "title": "Variable Type",
                 "type": "enum",
-                "values": ["User", "Job"],
+                "values": [{
+                    "value": "User",
+                    "text": "User"
+                }, {
+                    "value": "Job",
+                    "text": "Job"
+                }],
                 "default": "User"
             }]
         }, {
@@ -3867,10 +4379,19 @@
                 "name": "windowStyle",
                 "title": "Window Style",
                 "type": "enum",
-                "values": [
-                    "None", "SingleBorderWindow", "ThreeDBorderWindow",
-                    "ToolWindow"
-                ],
+                "values": [{
+                    "value": "None",
+                    "text": "None"
+                }, {
+                    "value": "SingleBorderWindow",
+                    "text": "SingleBorderWindow"
+                }, {
+                    "value": "ThreeDBorderWindow",
+                    "text": "ThreeDBorderWindow"
+                }, {
+                    "value": "ToolWindow",
+                    "text": "ToolWindow"
+                }],
                 "default": "None"
             }, {
                 "name": "workingDirectory",
@@ -5902,7 +6423,13 @@
                 "name": "variableType",
                 "title": "Variable Type",
                 "type": "enum",
-                "values": ["User", "Job"],
+                "values": [{
+                    "value": "User",
+                    "text": "User"
+                }, {
+                    "value": "Job",
+                    "text": "Job"
+                }],
                 "default": "User"
             }]
         }, {
@@ -7931,7 +8458,13 @@
                 "name": "variableType",
                 "title": "Variable Type",
                 "type": "enum",
-                "values": ["User", "Job"],
+                "values": [{
+                    "value": "User",
+                    "text": "User"
+                }, {
+                    "value": "Job",
+                    "text": "Job"
+                }],
                 "default": "User"
             }]
         }, {
@@ -8061,7 +8594,16 @@
                 "name": "pathType",
                 "title": "Path Type",
                 "type": "enum",
-                "values": ["Relative", "Search", "Position"],
+                "values": [{
+                    "value": "Relative",
+                    "text": "Relative"
+                }, {
+                    "value": "Search",
+                    "text": "Search"
+                }, {
+                    "value": "Position",
+                    "text": "Position"
+                }],
                 "default": "Relative"
             }, {
                 "name": "searchAttribute",
@@ -8126,7 +8668,16 @@
                 "name": "pathType",
                 "title": "Path Type",
                 "type": "enum",
-                "values": ["Relative", "Search", "Position"],
+                "values": [{
+                    "value": "Relative",
+                    "text": "Relative"
+                }, {
+                    "value": "Search",
+                    "text": "Search"
+                }, {
+                    "value": "Position",
+                    "text": "Position"
+                }],
                 "default": "Relative"
             }, {
                 "name": "searchAttribute",
@@ -8186,7 +8737,16 @@
                 "name": "pathType",
                 "title": "Path Type",
                 "type": "enum",
-                "values": ["Relative", "Search", "Position"],
+                "values": [{
+                    "value": "Relative",
+                    "text": "Relative"
+                }, {
+                    "value": "Search",
+                    "text": "Search"
+                }, {
+                    "value": "Position",
+                    "text": "Position"
+                }],
                 "default": "Relative"
             }, {
                 "name": "searchAttribute",
@@ -8246,7 +8806,16 @@
                 "name": "pathType",
                 "title": "Path Type",
                 "type": "enum",
-                "values": ["Relative", "Search", "Position"],
+                "values": [{
+                    "value": "Relative",
+                    "text": "Relative"
+                }, {
+                    "value": "Search",
+                    "text": "Search"
+                }, {
+                    "value": "Position",
+                    "text": "Position"
+                }],
                 "default": "Relative"
             }, {
                 "name": "searchAttribute",
@@ -8321,7 +8890,16 @@
                 "name": "pathType",
                 "title": "Path Type",
                 "type": "enum",
-                "values": ["Relative", "Search", "Position"],
+                "values": [{
+                    "value": "Relative",
+                    "text": "Relative"
+                }, {
+                    "value": "Search",
+                    "text": "Search"
+                }, {
+                    "value": "Position",
+                    "text": "Position"
+                }],
                 "default": "Relative"
             }, {
                 "name": "searchAttribute",
@@ -8417,7 +8995,16 @@
                 "name": "pathType",
                 "title": "Path Type",
                 "type": "enum",
-                "values": ["Relative", "Search", "Position"],
+                "values": [{
+                    "value": "Relative",
+                    "text": "Relative"
+                }, {
+                    "value": "Search",
+                    "text": "Search"
+                }, {
+                    "value": "Position",
+                    "text": "Position"
+                }],
                 "default": "Relative"
             }, {
                 "name": "script",
@@ -8520,7 +9107,16 @@
                 "name": "pathType",
                 "title": "Path Type",
                 "type": "enum",
-                "values": ["Relative", "Search", "Position"],
+                "values": [{
+                    "value": "Relative",
+                    "text": "Relative"
+                }, {
+                    "value": "Search",
+                    "text": "Search"
+                }, {
+                    "value": "Position",
+                    "text": "Position"
+                }],
                 "default": "Relative"
             }, {
                 "name": "populateText",
@@ -8589,7 +9185,19 @@
                 "name": "orientation",
                 "title": "Orientation",
                 "type": "enum",
-                "values": ["Landscape", "Portrait", "RotateBy_180", "Auto"],
+                "values": [{
+                    "value": "Landscape",
+                    "text": "Landscape"
+                }, {
+                    "value": "Portrait",
+                    "text": "Portrait"
+                }, {
+                    "value": "RotateBy_180",
+                    "text": "Rotate by 180"
+                }, {
+                    "value": "Auto",
+                    "text": "Auto"
+                }],
                 "default": "Portrait"
             }, {
                 "name": "pages",
@@ -8604,7 +9212,19 @@
                 "name": "printRange",
                 "title": "Print Range",
                 "type": "enum",
-                "values": ["AllPages", "CurrentPage", "Selection", "SomePages"],
+                "values": [{
+                    "value": "AllPages",
+                    "text": "All pages"
+                }, {
+                    "value": "CurrentPage",
+                    "text": "Current page"
+                }, {
+                    "value": "Selection",
+                    "text": "Selection"
+                }, {
+                    "value": "SomePages",
+                    "text": "Some pages"
+                }],
                 "default": "AllPages"
             }]
         }, {
@@ -8638,12 +9258,61 @@
                 "name": "objectType",
                 "title": "Object Type",
                 "type": "enum",
-                "values": [
-                    "Empty", "Object", "DBNull", "Boolean", "Char",
-                    "SByte", "Byte", "Int16", "UInt16", "Int32",
-                    "UInt32", "Int64", "UInt64", "Single", "Double",
-                    "Decimal", "DateTime", "String"
-                ],
+                "values": [{
+                    "value": "Empty",
+                    "text": "Empty"
+                }, {
+                    "value": "Object",
+                    "text": "Object"
+                }, {
+                    "value": "DBNull",
+                    "text": "DB null"
+                }, {
+                    "value": "Boolean",
+                    "text": "Boolean"
+                }, {
+                    "value": "Char",
+                    "text": "Char"
+                }, {
+                    "value": "SByte",
+                    "text": "SByte"
+                }, {
+                    "value": "Byte",
+                    "text": "Byte"
+                }, {
+                    "value": "Int16",
+                    "text": "Int16"
+                }, {
+                    "value": "UInt16",
+                    "text": "UInt16"
+                }, {
+                    "value": "Int32",
+                    "text": "Int32"
+                }, {
+                    "value": "UInt32",
+                    "text": "UInt32"
+                }, {
+                    "value": "Int64",
+                    "text": "Int64"
+                }, {
+                    "value": "UInt64",
+                    "text": "UInt64"
+                }, {
+                    "value": "Single",
+                    "text": "Single"
+                }, {
+                    "value": "Double",
+                    "text": "Double"
+                }, {
+                    "value": "Decimal",
+                    "text": "Decimal"
+                }, {
+                    "value": "DateTime",
+                    "text": "Date Time"
+                }, {
+                    "value": "String",
+                    "text": "String"
+                }],
                 "default": "String"
             }, {
                 "name": "saveToVariableType",
@@ -8747,7 +9416,13 @@
                 "name": "screenshotType",
                 "title": "Screenshot Type",
                 "type": "enum",
-                "values": ["Window", "Page"],
+                "values": [{
+                    "value": "Window",
+                    "text": "Window"
+                }, {
+                    "value": "Page",
+                    "text": "Page"
+                }],
                 "default": "Window"
             }]
         }, {
@@ -8781,7 +9456,16 @@
                 "name": "pathType",
                 "title": "Path Type",
                 "type": "enum",
-                "values": ["Relative", "Search", "Position"],
+                "values": [{
+                    "value": "Relative",
+                    "text": "Relative"
+                }, {
+                    "value": "Search",
+                    "text": "Search"
+                }, {
+                    "value": "Position",
+                    "text": "Position"
+                }],
                 "default": "Relative"
             }, {
                 "name": "searchAttribute",
@@ -8867,9 +9551,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -8911,9 +9608,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -8955,9 +9665,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -8999,9 +9722,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -9043,9 +9779,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -9087,9 +9836,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -9131,9 +9893,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -9175,9 +9950,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -9219,9 +10007,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -9263,9 +10064,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -9307,9 +10121,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -9351,9 +10178,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -9395,9 +10235,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -9439,9 +10292,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -9483,9 +10349,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -9527,9 +10406,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -9571,9 +10463,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -9615,9 +10520,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -9659,9 +10577,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -9699,9 +10630,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -9739,9 +10683,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -9779,9 +10736,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -9819,9 +10789,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -9859,9 +10842,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -9899,9 +10895,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
@@ -9939,9 +10948,22 @@
                 "name": "webBrowser",
                 "title": "Web Browser",
                 "type": "enum",
-                "values": [
-                    "Chrome", "Opera", "Edge", "Firefox", "VCBrowser"
-                ],
+                "values": [{
+                    "value": "Chrome",
+                    "text": "Chrome"
+                }, {
+                    "value": "Opera",
+                    "text": "Opera"
+                }, {
+                    "value": "Edge",
+                    "text": "Edge"
+                }, {
+                    "value": "Firefox",
+                    "text": "Firefox"
+                }, {
+                    "value": "VCBrowser",
+                    "text": "VCBrowser"
+                }],
                 "default": "VCBrowser"
             }]
         }, {
