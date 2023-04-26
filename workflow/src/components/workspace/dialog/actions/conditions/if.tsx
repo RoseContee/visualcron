@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Select from '../../components/select'
 import BlockArea from '../../components/block-area'
+import { String, Select } from '../../../../form'
 import {
     Base, ConditionsIf, IConditionsIfBodyField,
     IViewProps, IBlockAreaIndex
@@ -66,9 +66,8 @@ const If: FC<IViewProps> = (
         <div className="py-2">
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Left operand:</span>
-                <input type="text" className="form-control"
-                    value={leftOp}
-                    onChange={e => onLeftOpChange(e.target.value)}
+                <String value={leftOp}
+                    onChange={onLeftOpChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -85,9 +84,8 @@ const If: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Right operand:</span>
-                <input type="text" className="form-control"
-                    value={rightOp}
-                    onChange={e => onRightOpChange(e.target.value)}
+                <String value={rightOp}
+                    onChange={onRightOpChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

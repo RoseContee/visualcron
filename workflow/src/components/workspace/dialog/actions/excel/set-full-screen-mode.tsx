@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { Checkbox } from '../../../../form'
 import {
     ExcelSetFullScreenMode,
     IViewProps
@@ -30,9 +31,8 @@ const SetFullScreenMode: FC<IViewProps> = (
         <div>
             <label className="form-check">
                 <span className="form-check-label me-1">Full screen:</span>
-                <input type="checkbox" className="form-check-input"
-                    checked={fullScreen}
-                    onChange={e => onFullScreenChange(e.target.checked)}
+                <Checkbox checked={fullScreen}
+                    onChange={onFullScreenChange}
                 />
             </label>
         </div>

@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Select from '../../components/select'
+import { String, Select } from '../../../../form'
 import {
     ExcelSheetSetPageOrientation,
     IViewProps
@@ -43,9 +43,8 @@ const SetPageOrientation: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-20">Sheet:</span>
-                <input type="text" className="form-control"
-                    value={sheet}
-                    onChange={e => onSheetChange(e.target.value)}
+                <String value={sheet}
+                    onChange={onSheetChange}
                 />
             </div>
             <div className="input-group">

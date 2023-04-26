@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { String } from '../../../../form'
 import {
     ControlsSetValue,
     IViewProps
@@ -35,9 +36,8 @@ const SetValue: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text me-1">Value:</span>
-                <input type="text" className="form-control"
-                    value={value}
-                    onChange={e => onValueChange(e.target.value)}
+                <String value={value}
+                    onChange={onValueChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

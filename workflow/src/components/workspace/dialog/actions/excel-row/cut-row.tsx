@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { String } from '../../../../form'
 import {
     ExcelRowCutRow,
     IViewProps
@@ -42,16 +43,14 @@ const CutRow: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Source:</span>
-                <input type="text" className="form-control"
-                    value={sourceRow}
-                    onChange={e => onSourceRowChange(e.target.value)}
+                <String value={sourceRow}
+                    onChange={onSourceRowChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-25">Destination:</span>
-                <input type="text" className="form-control"
-                    value={destRow}
-                    onChange={e => onDestRowChange(e.target.value)}
+                <String value={destRow}
+                    onChange={onDestRowChange}
                 />
             </div>
         </>

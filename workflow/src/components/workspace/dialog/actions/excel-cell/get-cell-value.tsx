@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Select from '../../components/select'
+import { String, Select } from '../../../../form'
 import {
     ExcelCellGetCellValue,
     IViewProps
@@ -51,9 +51,8 @@ const GetCellValue: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Address:</span>
-                <input type="text" className="form-control"
-                    value={address}
-                    onChange={e => onAddressChange(e.target.value)}
+                <String value={address}
+                    onChange={onAddressChange}
                 />
             </div>
             <div className="input-group mb-2">

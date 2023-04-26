@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { String } from '../../../../form'
 import {
     ExcelSheetProtectSheet,
     IViewProps
@@ -41,16 +42,14 @@ const ProtectSheet: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-20">Sheet:</span>
-                <input type="text" className="form-control"
-                    value={sheet}
-                    onChange={e => onSheetChange(e.target.value)}
+                <String value={sheet}
+                    onChange={onSheetChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-20">Password:</span>
-                <input type="text" className="form-control"
-                    value={password}
-                    onChange={e => onPasswordChange(e.target.value)}
+                <String value={password}
+                    onChange={onPasswordChange}
                 />
             </div>
         </>

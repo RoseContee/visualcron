@@ -2,7 +2,10 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import ActionsBox from './components/actions-box'
 import Workspace from './components/workspace'
 import PropertiesBox from './components/properties-box'
-import store from './store'
+import {
+    OtherSequence, IActionType, newAction
+} from './lib/actions'
+import store, { selectAction } from './store'
 import { ITheme } from './lib/utils'
 import {
 	DarkblueScrollTheme, DarkgreyScrollTheme, LightgreyScrollTheme
@@ -15,6 +18,9 @@ import IconRight from './assets/icons/side-panel/right.png'
 interface Props {}
 
 const App: FC<Props> = (): ReactElement => {
+    const action = newAction(OtherSequence.name as IActionType)
+    selectAction(action.index)
+
     const [openActions, setOpenActions] = useState(true),
 		[openProperties, setOpenProperties] = useState(true)
 
@@ -61,10 +67,10 @@ const App: FC<Props> = (): ReactElement => {
 				openActions &&
 				<ActionsBox />
 			}
-			<Workspace />
+			<Workspace action={action} />
 			{
 				openProperties &&
-				<PropertiesBox />
+				<PropertiesBox action={action} />
 			}
 			<div className="side-panel right-panel">
 				<div className="panel-area">

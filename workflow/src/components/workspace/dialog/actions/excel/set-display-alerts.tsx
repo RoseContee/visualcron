@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { Checkbox } from '../../../../form'
 import {
     ExcelSetDisplayAlerts,
     IViewProps
@@ -30,9 +31,8 @@ const SetDisplayAlerts: FC<IViewProps> = (
         <div>
             <label className="form-check">
                 <span className="form-check-label me-1">Display alerts:</span>
-                <input type="checkbox" className="form-check-input"
-                    checked={displayAlerts}
-                    onChange={e => onDisplayAlertsChange(e.target.checked)}
+                <Checkbox checked={displayAlerts}
+                    onChange={onDisplayAlertsChange}
                 />
             </label>
         </div>

@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { String } from '../../../../form'
 import {
     ExcelRowSetRowValue,
     IViewProps
@@ -41,16 +42,14 @@ const SetRowValue: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-15">Row:</span>
-                <input type="text" className="form-control"
-                    value={row}
-                    onChange={e => onRowChange(e.target.value)}
+                <String value={row}
+                    onChange={onRowChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-15">Value:</span>
-                <input type="text" className="form-control"
-                    value={value}
-                    onChange={e => onValueChange(e.target.value)}
+                <String value={value}
+                    onChange={onValueChange}
                 />
             </div>
         </>

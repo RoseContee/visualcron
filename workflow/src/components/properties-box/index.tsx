@@ -1,6 +1,7 @@
 import React, { FC, ReactElement, useEffect, useRef, useState } from 'react'
 import PropertyGroup from './property-group'
 import ResizeHandler from '../resize-handler'
+import { Base } from '../../lib/actions'
 import store from '../../store'
 
 import IconCategorized from '../../assets/icons/categorized.png'
@@ -8,10 +9,15 @@ import IconAlphabetical from '../../assets/icons/alphabetical.png'
 import IconClear from '../../assets/icons/clear.png'
 
 
-interface Props {}
+interface Props {
+    action: Base
+}
 
-const Properties: FC<Props> = (): ReactElement => {
-    const propertyBox = store.getState().actions.propertyBox,
+const Properties: FC<Props> = (
+    { action }: Props
+): ReactElement => {
+    const [propertyBox, setPropertyBox] = useState(store.getState().actions.propertyBox),
+        [selected, setSelected] = useState(store.getState().actions.selected),
         [width, _setWidth] = useState(245),
         [sortByCategorized, setSortByCategorized] = useState(true),
         widthRef = useRef(width),
@@ -19,10 +25,11 @@ const Properties: FC<Props> = (): ReactElement => {
             widthRef.current = width
             _setWidth(width)
         }
-    
+
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            //store.getState().actions.selected
+            setPropertyBox(store.getState().actions.propertyBox)
+            setSelected(store.getState().actions.selected)
         })
         return () => {
             unsubscribe()
@@ -30,7 +37,10 @@ const Properties: FC<Props> = (): ReactElement => {
     }, [])
 
     useEffect(() => {
-    }, [sortByCategorized])
+        const control = action.Search(selected)
+        if (propertyBox && control) {
+        }
+    }, [propertyBox, selected, sortByCategorized])
 
     const onResize = (step: number) => {
         let width = widthRef.current + step

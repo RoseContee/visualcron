@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { String } from '../../../../form'
 import {
     ExcelSheetMoveSheet,
     IViewProps
@@ -42,16 +43,14 @@ const MoveSheet: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Sheet:</span>
-                <input type="text" className="form-control"
-                    value={sheet}
-                    onChange={e => onSheetChange(e.target.value)}
+                <String value={sheet}
+                    onChange={onSheetChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-25">After Sheet:</span>
-                <input type="text" className="form-control"
-                    value={afterSheet}
-                    onChange={e => onAfterSheetChange(e.target.value)}
+                <String value={afterSheet}
+                    onChange={onAfterSheetChange}
                 />
             </div>
         </>

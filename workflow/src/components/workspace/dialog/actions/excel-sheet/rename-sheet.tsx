@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { String } from '../../../../form'
 import {
     ExcelSheetRenameSheet,
     IViewProps
@@ -42,16 +43,14 @@ const RenameSheet: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-20">Sheet:</span>
-                <input type="text" className="form-control"
-                    value={sheet}
-                    onChange={e => onSheetChange(e.target.value)}
+                <String value={sheet}
+                    onChange={onSheetChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-20">New name:</span>
-                <input type="text" className="form-control"
-                    value={newName}
-                    onChange={e => onNewNameChange(e.target.value)}
+                <String value={newName}
+                    onChange={onNewNameChange}
                 />
             </div>
         </>

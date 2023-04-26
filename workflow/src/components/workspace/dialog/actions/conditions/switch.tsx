@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import ComboBox from '../../components/combo-box'
+import { String, ComboBox } from '../../../../form'
 import Activity from './switch-case-activity'
 import {
     Base, ConditionsSwitch,
@@ -75,9 +75,9 @@ const Switch: FC<IViewProps> = (
         <>
             <div className="input-group mb-3">
                 <span className="input-group-text me-1">Expression:</span>
-                <input type="text" className="form-control" placeholder="Enter a VB expression"
+                <String placeholder="Enter a VB expression"
                     value={expression}
-                    onChange={e => onExpressionChange(e.target.value)}
+                    onChange={onExpressionChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

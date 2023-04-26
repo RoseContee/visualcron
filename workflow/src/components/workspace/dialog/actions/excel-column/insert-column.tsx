@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { String } from '../../../../form'
 import {
     ExcelColumnInsertColumn,
     IViewProps
@@ -34,9 +35,8 @@ const InsertColumn: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text me-1">Column:</span>
-                <input type="text" className="form-control"
-                    value={column}
-                    onChange={e => onColumnChange(e.target.value)}
+                <String value={column}
+                    onChange={onColumnChange}
                 />
             </div>
         </>

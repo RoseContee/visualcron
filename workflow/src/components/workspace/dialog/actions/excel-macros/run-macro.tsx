@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { String } from '../../../../form'
 import {
     ExcelMacrosRunMacro,
     IViewProps
@@ -48,23 +49,20 @@ const RunMacro: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-40">Macro name:</span>
-                <input type="text" className="form-control"
-                    value={macroName}
-                    onChange={e => onMacroNameChange(e.target.value)}
+                <String value={macroName}
+                    onChange={onMacroNameChange}
                 />
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-40">Arguments:</span>
-                <input type="text" className="form-control"
-                    value={args}
-                    onChange={e => onArgsChange(e.target.value)}
+                <String value={args}
+                    onChange={onArgsChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-40">Argument delimiter:</span>
-                <input type="text" className="form-control"
-                    value={argumentDelimiter}
-                    onChange={e => onArgumentDelimiterChange(e.target.value)}
+                <String value={argumentDelimiter}
+                    onChange={onArgumentDelimiterChange}
                 />
             </div>
         </>

@@ -1,16 +1,15 @@
 import React, { FC, ReactElement } from 'react'
 import Dialog from './dialog'
-import {
-    OtherSequence, IActionType, newAction
-} from '../../lib/actions'
-import { selectAction } from '../../store'
+import { Base } from '../../lib/actions'
 
 
-interface Props {}
+interface Props {
+    action: Base
+}
 
-const Workspace: FC<Props> = (): ReactElement => {
-    const action = newAction(OtherSequence.name as IActionType)
-    selectAction(action.index)
+const Workspace: FC<Props> = (
+    { action }: Props
+): ReactElement => {
 
     return (
         <div className="workspace">

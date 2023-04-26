@@ -10,17 +10,148 @@ interface IState {
     selected: number,
     contextMenu: number,
     copying: number,
-    propertyBox: IActionPropertyBox | null
+    propertyBox: IActionPropertyBox | null | any
 }
 
 const initialState: IState = {
         index: 0,
         rendering: 0,
         selecting: false,
-        selected: 1,
+        selected: 0,
         contextMenu: 0,
         copying: 0,
-        propertyBox: null
+        propertyBox: {
+            "ConditionsIf": [{
+                "name": "isActivityDisabled",
+                "groupName": "Activity",
+                "title": "Is activity disabled",
+                "type": "checkbox"
+            }, {
+                "name": "displayName",
+                "groupName": "Activity",
+                "title": "Display name",
+                "type": "string",
+                "default": "If (simple)"
+            }, {
+                "name": "errorSettings",
+                "groupName": "Error handling",
+                "title": "Error settings",
+                "type": "additional"
+            }, {
+                "name": "leftOperand",
+                "groupName": "Input",
+                "title": "Left operand",
+                "type": "string",
+                "default": "Value 1"
+            }, {
+                "name": "rightOperand",
+                "groupName": "Input",
+                "title": "Right operand",
+                "type": "string",
+                "default": "Value 2"
+            }, {
+                "name": "operatorType",
+                "groupName": "Input",
+                "title": "Operator type",
+                "type": "enum",
+                "values": [{
+                    "value": "Equal",
+                    "text": "Equal"
+                }, {
+                    "value": "NotEqual",
+                    "text": "Not equal"
+                }, {
+                    "value": "Contains",
+                    "text": "Contains"
+                }, {
+                    "value": "Smaller",
+                    "text": "Smaller"
+                }, {
+                    "value": "Larger",
+                    "text": "Larger"
+                }, {
+                    "value": "SmallerOrEqual",
+                    "text": "Smaller or equal"
+                }, {
+                    "value": "LargerOrEqual",
+                    "text": "Larger or equal"
+                }, {
+                    "value": "NotContains",
+                    "text": "Not contains"
+                }, {
+                    "value": "NotCheck",
+                    "text": "Do not check"
+                }, {
+                    "value": "RegExMatch",
+                    "text": "RegEx match"
+                }, {
+                    "value": "RegExNoMatch",
+                    "text": "RegEx no match"
+                }],
+                "default": "Equal"
+            }, {
+                "name": "valueType",
+                "groupName": "Input",
+                "title": "Value type",
+                "type": "enum",
+                "values": [{
+                    "value": "Boolean",
+                    "text": "Boolean"
+                }, {
+                    "value": "Decimal",
+                    "text": "Decimal"
+                }, {
+                    "value": "Double",
+                    "text": "Double"
+                }, {
+                    "value": "DateTime",
+                    "text": "Date time"
+                }, {
+                    "value": "Int16",
+                    "text": "Int16"
+                }, {
+                    "value": "Int32",
+                    "text": "Int32"
+                }, {
+                    "value": "Int64",
+                    "text": "Int64"
+                }, {
+                    "value": "String",
+                    "text": "String"
+                }],
+                "default": "String"
+            }],
+            "ConditionsSwitch": [{
+                "name": "isActivityDisabled",
+                "groupName": "Activity",
+                "title": "Is activity disabled",
+                "type": "checkbox"
+            }, {
+                "name": "displayName",
+                "groupName": "Activity",
+                "title": "Display name",
+                "type": "string",
+                "default": "Switch"
+            }, {
+                "name": "expression",
+                "groupName": "Input",
+                "title": "Value",
+                "type": "multiline",
+                "default": "\"value\""
+            }],
+            "OtherSequence": [{
+                "name": "isActivityDisabled",
+                "groupName": "Activity",
+                "title": "Is activity disabled",
+                "type": "checkbox"
+            }, {
+                "name": "displayName",
+                "groupName": "Activity",
+                "title": "Display name",
+                "type": "string",
+                "default": "Sequence"
+            }]
+        }
 }
 
 const actionsSlice = createSlice({

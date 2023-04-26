@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { Checkbox } from '../../../../form'
 import {
     ExcelSetExcelInteractivity,
     IViewProps
@@ -30,9 +31,8 @@ const SetExcelInteractivity: FC<IViewProps> = (
         <div>
             <label className="form-check">
                 <span className="form-check-label me-1">Is interactive:</span>
-                <input type="checkbox" className="form-check-input"
-                    checked={isInteractive}
-                    onChange={e => onIsInteractiveChange(e.target.checked)}
+                <Checkbox checked={isInteractive}
+                    onChange={onIsInteractiveChange}
                 />
             </label>
         </div>

@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { String } from '../../../../form'
 import {
     ExcelCellInsertCell,
     IViewProps
@@ -34,9 +35,8 @@ const InsertCell: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text me-1">Address:</span>
-                <input type="text" className="form-control"
-                    value={address}
-                    onChange={e => onAddressChange(e.target.value)}
+                <String value={address}
+                    onChange={onAddressChange}
                 />
             </div>
         </>

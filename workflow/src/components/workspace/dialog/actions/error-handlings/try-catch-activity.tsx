@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useState } from 'react'
+import { String } from '../../../../form'
 import BlockArea from '../../components/block-area'
 import { Base } from '../../../../../lib/actions'
 
@@ -36,9 +37,8 @@ const TryCatchActivity: FC<Props> = (
                         {
                             !['Try', 'Finally'].includes(type) &&
                             <div className="input-group">
-                                <input type="text" className="form-control"
-                                    value={exceptionName}
-                                    onChange={e => onExceptionNameChange(e.target.value)}
+                                <String value={exceptionName}
+                                    onChange={onExceptionNameChange}
                                 />
                                 <div className="input-group-text form-button ms-1">
                                     <img src={IconVariables} className="icon" alt="Variables" />

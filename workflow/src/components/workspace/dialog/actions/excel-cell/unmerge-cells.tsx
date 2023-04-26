@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { String } from '../../../../form'
 import {
     ExcelCellUnmergeCells,
     IViewProps
@@ -34,9 +35,8 @@ const UnmergeCells: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text me-1">Source:</span>
-                <input type="text" className="form-control"
-                    value={source}
-                    onChange={e => onSourceChange(e.target.value)}
+                <String value={source}
+                    onChange={onSourceChange}
                 />
             </div>
         </>

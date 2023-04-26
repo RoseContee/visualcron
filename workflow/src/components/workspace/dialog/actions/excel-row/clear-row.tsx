@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { String } from '../../../../form'
 import {
     ExcelRowClearRow,
     IViewProps
@@ -34,9 +35,8 @@ const ClearRow: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text me-1">Row:</span>
-                <input type="text" className="form-control"
-                    value={row}
-                    onChange={e => onRowChange(e.target.value)}
+                <String value={row}
+                    onChange={onRowChange}
                 />
             </div>
         </>

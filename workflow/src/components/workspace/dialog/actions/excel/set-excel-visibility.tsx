@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { Checkbox } from '../../../../form'
 import {
     ExcelSetExcelVisibility,
     IViewProps
@@ -30,9 +31,8 @@ const SetExcelVisibility: FC<IViewProps> = (
         <div>
             <label className="form-check">
                 <span className="form-check-label me-1">Is visible:</span>
-                <input type="checkbox" className="form-check-input"
-                    checked={isVisible}
-                    onChange={e => onIsVisibleChange(e.target.checked)}
+                <Checkbox checked={isVisible}
+                    onChange={onIsVisibleChange}
                 />
             </label>
         </div>

@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { String } from '../../../../form'
 import {
     ExcelSheetDeleteSheet,
     IViewProps
@@ -34,9 +35,8 @@ const DeleteSheet: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text me-1">Sheet:</span>
-                <input type="text" className="form-control"
-                    value={sheet}
-                    onChange={e => onSheetChange(e.target.value)}
+                <String value={sheet}
+                    onChange={onSheetChange}
                 />
             </div>
         </>

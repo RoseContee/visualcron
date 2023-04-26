@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Select from '../../components/select'
+import { Select } from '../../../../form'
 import {
     ControlsGetValue,
     IViewProps

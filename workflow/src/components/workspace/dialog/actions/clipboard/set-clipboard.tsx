@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { String } from '../../../../form'
 import {
     ClipboardSetClipboard,
     IViewProps
@@ -29,9 +30,8 @@ const SetClipboard: FC<IViewProps> = (
     return (
         <div className="input-group">
             <span className="input-group-text me-1">Value:</span>
-            <input className="form-control"
-                value={value}
-                onChange={e => onValueChange(e.target.value)}
+            <String value={value}
+                onChange={onValueChange}
             />
         </div>
     )

@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { String } from '../../../../form'
 import {
     ExcelColumnCopyColumn,
     IViewProps
@@ -42,16 +43,14 @@ const CopyColumn: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Source:</span>
-                <input type="text" className="form-control"
-                    value={sourceColumn}
-                    onChange={e => onSourceColumnChange(e.target.value)}
+                <String value={sourceColumn}
+                    onChange={onSourceColumnChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-25">Destination:</span>
-                <input type="text" className="form-control"
-                    value={destColumn}
-                    onChange={e => onDestColumnChange(e.target.value)}
+                <String value={destColumn}
+                    onChange={onDestColumnChange}
                 />
             </div>
         </>
