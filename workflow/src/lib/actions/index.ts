@@ -290,6 +290,5 @@ export {
 } from './types'
 export {
     type IActionProperty, type IActionProperties,
-    type IActionPropertyGroup, type IActionPropertyGroups,
-    type IActionPropertyBox
+    type IActionPropertyGroup, type IActionPropertyBox
 } from './property'

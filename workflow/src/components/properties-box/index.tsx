@@ -1,7 +1,9 @@
 import React, { FC, ReactElement, useEffect, useRef, useState } from 'react'
 import PropertyGroup from './property-group'
 import ResizeHandler from '../resize-handler'
-import { Base } from '../../lib/actions'
+import {
+    Base, IActionProperty, IActionProperties, IActionPropertyGroup
+} from '../../lib/actions'
 import store from '../../store'
 
 import IconCategorized from '../../assets/icons/categorized.png'
@@ -17,9 +19,10 @@ const Properties: FC<Props> = (
     { action }: Props
 ): ReactElement => {
     const [propertyBox, setPropertyBox] = useState(store.getState().actions.propertyBox),
-        [selected, setSelected] = useState(store.getState().actions.selected),
         [width, _setWidth] = useState(245),
         [sortByCategorized, setSortByCategorized] = useState(true),
+        [control, setControl] = useState(action),
+        [propertyGroup, setPropertyGroup] = useState<IActionPropertyGroup>({}),
         widthRef = useRef(width),
         setWidth = (width: number) => {
             widthRef.current = width
@@ -29,7 +32,8 @@ const Properties: FC<Props> = (
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
             setPropertyBox(store.getState().actions.propertyBox)
-            setSelected(store.getState().actions.selected)
+            const control = action.Search(store.getState().actions.selected)
+            setControl(control as Base)
         })
         return () => {
             unsubscribe()
@@ -37,10 +41,28 @@ const Properties: FC<Props> = (
     }, [])
 
     useEffect(() => {
-        const control = action.Search(selected)
         if (propertyBox && control) {
+            const type = control.constructor.name,
+                box: IActionProperties = Array.from(propertyBox[type]),
+                propertyGroup = {} as IActionPropertyGroup
+            box.sort((a: IActionProperty, b: IActionProperty) => {
+                let result: number
+                if (sortByCategorized) {
+                    result = a.groupName.localeCompare(b.groupName)
+                    if (!result) result = a.name.localeCompare(b.name)
+                } else {
+                    result = a.name.localeCompare(b.name)
+                }
+                return result
+            })
+            box.forEach((property: IActionProperty) => {
+                const key = sortByCategorized ? property.groupName : ''
+                if (!propertyGroup[key]) propertyGroup[key] = []
+                propertyGroup[key].push(property)
+            })
+            setPropertyGroup(propertyGroup)
         }
-    }, [propertyBox, selected, sortByCategorized])
+    }, [propertyBox, control, sortByCategorized])
 
     const onResize = (step: number) => {
         let width = widthRef.current + step
@@ -80,7 +102,15 @@ const Properties: FC<Props> = (
                     </div>
                     <hr className="my-1" />
                     <ul>
-                        <PropertyGroup />
+                        {
+                            Object.keys(propertyGroup).map((key, index) => (
+                                <PropertyGroup key={index}
+                                    action={control}
+                                    name={key}
+                                    properties={Array.from(propertyGroup[key])}
+                                />
+                            ))
+                        }
                     </ul>
                 </div>
             </div>

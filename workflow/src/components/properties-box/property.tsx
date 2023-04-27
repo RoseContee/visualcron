@@ -1,18 +1,35 @@
-import React, { FC, ReactElement, useState } from 'react'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Form from '../form'
+import { Base, IActionProperty } from '../../lib/actions'
 
 
-interface Props {}
+interface Props {
+    action: Base,
+    property: IActionProperty
+}
 
-const Property: FC<Props> = (): ReactElement => {
-    const [value, setValue] = useState('Sequence')
+const Property: FC<Props> = (
+    { action, property }: Props
+): ReactElement => {
+    const [value, setValue] = useState(property.default)
+
+    useEffect(() => {
+        setValue(property.default)
+    }, [action, property])
+
+    const onChange = (value: any) => {
+        setValue(value)
+    }
 
     return (
         <div className="row">
-            <div className="col-6">Display name</div>
             <div className="col-6">
-                <input type="text" className="form-control"
+                { property.title }
+            </div>
+            <div className="col-6">
+                <Form property={property}
                     value={value}
-                    onChange={e => setValue(e.target.value)}
+                    onChange={onChange}
                 />
             </div>
         </div>

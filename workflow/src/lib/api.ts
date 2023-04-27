@@ -1,6 +1,6 @@
 import store from '../store'
 import {
-    IActionType, IActionPropertyGroups, IActionPropertyBox
+    IActionType, IActionProperties, IActionPropertyBox
 } from './actions'
 import { ITheme } from './utils'
 
@@ -13,7 +13,7 @@ window['setTheme'] = (theme: ITheme) => {
 
 interface IProperty {
     type: IActionType,
-    propertyGroups: IActionPropertyGroups
+    properties: IActionProperties
 }
 interface IPropertyBox {
     activities: Array<IProperty>
@@ -22,7 +22,7 @@ interface IPropertyBox {
 window['loadPropertyBox'] = (properties: IPropertyBox) => {
     const activities = properties.activities, propertyBox = {} as IActionPropertyBox
     activities.forEach(activity => {
-        propertyBox[activity.type] = activity.propertyGroups
+        propertyBox[activity.type] = activity.properties
     })
     store.dispatch({
         type: 'actions/LoadPropertyBox',

@@ -38,7 +38,7 @@ const Select: FC<Props> = (
     }, [])
 
     useEffect(() => {
-        const index = options.findIndex((el: SelectOption) => {
+        const index = options.findIndex(el => {
             return (!el || typeof el === 'string' ? el : el.value) === value
         })
         setSelectedIndex(index)

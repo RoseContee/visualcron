@@ -3,8 +3,9 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 
 
+type SelectOption = {text: string, value: string} | string
 interface Props {
-    className?: string, autoFocus?: boolean, forceFocus?: boolean, datalist?: Array<string>, value?: string,
+    className?: string, autoFocus?: boolean, forceFocus?: boolean, datalist?: Array<SelectOption>, value?: string,
     onChange?: Function, onForceFocused?: Function
 }
 
@@ -17,7 +18,9 @@ const ComboBox: FC<Props> = (
         [val, setVal] = useState(value || ''),
         [selectFrom, setSelectFrom] = useState(-1),
         [open, setOpen] = useState(false),
-        [dataIndex, setDataIndex] = useState((datalist || []).findIndex((el: string) => el === value)),
+        [dataIndex, setDataIndex] = useState((datalist || []).findIndex(el => {
+                                        return (!el || typeof el === 'string' ? el : el.value) === value
+                                    })),
         [hover, setHover] = useState(-1),
         focusRef = useRef(focus),
         _setFocus = (focus: boolean) => {
@@ -102,7 +105,9 @@ const ComboBox: FC<Props> = (
         let i, selected = null, selectFrom = -1, index = -1
         if (val && !['deleteContentBackward', 'deleteContentForward'].includes(key) && datalist) {
             for (i = 0; i < datalist.length; i++) {
-                if (datalist[i].toLowerCase().startsWith(val.toLowerCase())) {
+                const data = datalist[i],
+                    value = !data || typeof data === 'string' ? data : data.value
+                if (value.toLowerCase().startsWith(val.toLowerCase())) {
                     index = i
                     selected = datalist[index]
                     selectFrom = val.length
@@ -129,8 +134,8 @@ const ComboBox: FC<Props> = (
         }
     }
 
-    const setValAndSelectFrom = (val: string | null = null, selectFrom: number | null = null) => {
-        if (val != null) setVal(val)
+    const setValAndSelectFrom = (val: SelectOption | null = null, selectFrom: number | null = null) => {
+        if (val != null) setVal(!val || typeof val === 'string' ? val : val.value)
         if (selectFrom != null) setSelectFrom(selectFrom)
     }
 
@@ -162,7 +167,7 @@ const ComboBox: FC<Props> = (
                                 onMouseEnter={() => setHover(index)}
                                 onClick={() => onSelectData(index)}
                             >
-                                { data }
+                                { (!data || typeof data === 'string' ? data : data.text) || '\u00A0' }
                             </li>
                         )
                     })
