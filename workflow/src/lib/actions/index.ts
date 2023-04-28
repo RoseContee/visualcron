@@ -289,6 +289,5 @@ export {
     type IActionGroup, type IActionsBoxMenu
 } from './types'
 export {
-    type IActionProperty, type IActionProperties,
-    type IActionPropertyGroup, type IActionPropertyBox
+    type IActionProperty, type IActionProperties
 } from './property'

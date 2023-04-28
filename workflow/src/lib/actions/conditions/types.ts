@@ -14,10 +14,10 @@ class Conditions extends Base {
 
 
 interface IConditionsIfData {
-    leftOp: string,
-    operator: string,
-    rightOp: string,
-    type: string,
+    leftOperand: string,
+    operatorType: string,
+    rightOperand: string,
+    valueType: string,
     then: Base | null
     else: Base | null
 }
@@ -29,10 +29,10 @@ class ConditionsIf extends Conditions {
         super(index)
         this.width = 275
         this.data = {
-            leftOp: 'Value 1',
-            operator: 'Equal',
-            rightOp: 'Value 2',
-            type: 'String',
+            leftOperand: 'Value 1',
+            operatorType: 'Equal',
+            rightOperand: 'Value 2',
+            valueType: 'String',
             then: null,
             else: null
         }

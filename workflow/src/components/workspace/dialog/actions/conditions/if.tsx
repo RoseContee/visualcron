@@ -15,10 +15,10 @@ const If: FC<IViewProps> = (
 ): ReactElement => {
     const act = action as ConditionsIf,
         data = act.data,
-        [leftOp, setLeftOp] = useState(data.leftOp),
-        [operator, setOperator] = useState(data.operator),
-        [rightOp, setRightOp] = useState(data.rightOp),
-        [type, setType] = useState(data.type),
+        [leftOperand, setLeftOperand] = useState(data.leftOperand),
+        [operatorType, setOperatorType] = useState(data.operatorType),
+        [rightOperand, setRightOperand] = useState(data.rightOperand),
+        [valueType, setValueType] = useState(data.valueType),
         [thenActivity, setThenActivity] = useState(data.then),
         [elseActivity, setElseActivity] = useState(data.else),
         [hasChild, setHasChild] = useState(data.then || data.else)
@@ -29,32 +29,32 @@ const If: FC<IViewProps> = (
     }, [data, data.then, data.else])
 
     const resetLayout = () => {
-        setLeftOp(data.leftOp)
-        setOperator(data.operator)
-        setRightOp(data.rightOp)
-        setType(data.type)
+        setLeftOperand(data.leftOperand)
+        setOperatorType(data.operatorType)
+        setRightOperand(data.rightOperand)
+        setValueType(data.valueType)
         setThenActivity(data.then)
         setElseActivity(data.else)
         setHasChild(data.then || data.else)
     }
 
-    const onLeftOpChange = (value: string) => {
-        data.leftOp = value
+    const onLeftOperandChange = (value: string) => {
+        data.leftOperand = value
         resetLayout()
     }
 
-    const onOperatorChange = (value: string) => {
-        data.operator = value
+    const onOperatorTypeChange = (value: string) => {
+        data.operatorType = value
         resetLayout()
     }
 
-    const onRightOpChange = (value: string) => {
-        data.rightOp = value
+    const onRightOperandChange = (value: string) => {
+        data.rightOperand = value
         resetLayout()
     }
 
-    const onTypeChange = (value: string) => {
-        data.type = value
+    const onValueTypeChange = (value: string) => {
+        data.valueType = value
         resetLayout()
     }
 
@@ -66,8 +66,8 @@ const If: FC<IViewProps> = (
         <div className="py-2">
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Left operand:</span>
-                <String value={leftOp}
-                    onChange={onLeftOpChange}
+                <String value={leftOperand}
+                    onChange={onLeftOperandChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -77,15 +77,15 @@ const If: FC<IViewProps> = (
                 <span className="input-group-text w-35">Operator:</span>
                 <Select className="form-control border-0 p-0"
                     options={OPERATORS}
-                    value={operator}
-                    onChange={onOperatorChange}
+                    value={operatorType}
+                    onChange={onOperatorTypeChange}
                 />
                 <div className="input-group-text form-button ms-1 invisible" />
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Right operand:</span>
-                <String value={rightOp}
-                    onChange={onRightOpChange}
+                <String value={rightOperand}
+                    onChange={onRightOperandChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -95,8 +95,8 @@ const If: FC<IViewProps> = (
                 <span className="input-group-text w-35">Type:</span>
                 <Select className="form-control border-0 p-0"
                     options={TYPES}
-                    value={type}
-                    onChange={onTypeChange}
+                    value={valueType}
+                    onChange={onValueTypeChange}
                 />
                 <div className="input-group-text form-button ms-1 invisible" />
             </div>

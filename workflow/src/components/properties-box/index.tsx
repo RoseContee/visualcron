@@ -2,7 +2,7 @@ import React, { FC, ReactElement, useEffect, useRef, useState } from 'react'
 import PropertyGroup from './property-group'
 import ResizeHandler from '../resize-handler'
 import {
-    Base, IActionProperty, IActionProperties, IActionPropertyGroup
+    Base, IActionProperty, IActionProperties, IActionType
 } from '../../lib/actions'
 import store from '../../store'
 
@@ -11,6 +11,9 @@ import IconAlphabetical from '../../assets/icons/alphabetical.png'
 import IconClear from '../../assets/icons/clear.png'
 
 
+interface IActionPropertyGroup {
+    [name: string]: Array<IActionProperty>
+}
 interface Props {
     action: Base
 }
@@ -18,7 +21,7 @@ interface Props {
 const Properties: FC<Props> = (
     { action }: Props
 ): ReactElement => {
-    const [propertyBox, setPropertyBox] = useState(store.getState().actions.propertyBox),
+    const [properties, setProperties] = useState<IActionProperties>(store.getState().actions.properties),
         [width, _setWidth] = useState(245),
         [sortByCategorized, setSortByCategorized] = useState(true),
         [control, setControl] = useState(action),
@@ -31,9 +34,9 @@ const Properties: FC<Props> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            setPropertyBox(store.getState().actions.propertyBox)
-            const control = action.Search(store.getState().actions.selected)
-            setControl(control as Base)
+            setProperties(store.getState().actions.properties)
+            const control = action.Search(store.getState().actions.selected) as Base
+            setControl(control)
         })
         return () => {
             unsubscribe()
@@ -41,28 +44,30 @@ const Properties: FC<Props> = (
     }, [])
 
     useEffect(() => {
-        if (propertyBox && control) {
-            const type = control.constructor.name,
-                box: IActionProperties = Array.from(propertyBox[type]),
+        if (properties && control) {
+            const type = control.constructor.name as IActionType,
                 propertyGroup = {} as IActionPropertyGroup
-            box.sort((a: IActionProperty, b: IActionProperty) => {
-                let result: number
-                if (sortByCategorized) {
-                    result = a.groupName.localeCompare(b.groupName)
-                    if (!result) result = a.name.localeCompare(b.name)
-                } else {
-                    result = a.name.localeCompare(b.name)
-                }
-                return result
-            })
-            box.forEach((property: IActionProperty) => {
-                const key = sortByCategorized ? property.groupName : ''
-                if (!propertyGroup[key]) propertyGroup[key] = []
-                propertyGroup[key].push(property)
-            })
+            if (properties[type]) {
+                const box = Array.from(properties[type])
+                box.sort((a, b) => {
+                    let result
+                    if (sortByCategorized) {
+                        result = a.groupName.localeCompare(b.groupName)
+                        if (!result) result = a.name.localeCompare(b.name)
+                    } else {
+                        result = a.name.localeCompare(b.name)
+                    }
+                    return result
+                })
+                box.forEach(property => {
+                    const key = sortByCategorized ? property.groupName : ''
+                    if (!propertyGroup[key]) propertyGroup[key] = []
+                    propertyGroup[key].push(property)
+                })
+            }
             setPropertyGroup(propertyGroup)
         }
-    }, [propertyBox, control, sortByCategorized])
+    }, [properties, control, sortByCategorized])
 
     const onResize = (step: number) => {
         let width = widthRef.current + step
@@ -107,7 +112,7 @@ const Properties: FC<Props> = (
                                 <PropertyGroup key={index}
                                     action={control}
                                     name={key}
-                                    properties={Array.from(propertyGroup[key])}
+                                    properties={propertyGroup[key]}
                                 />
                             ))
                         }

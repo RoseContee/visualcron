@@ -1,4 +1,4 @@
-import React, { FC, ReactElement, useState } from 'react'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Modal from 'react-bootstrap/Modal'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faTimes } from '@fortawesome/free-solid-svg-icons'
@@ -16,24 +16,28 @@ interface Props {
 const Multiline: FC<Props> = (
     { className, placeholder, value, onChange }: Props
 ): ReactElement => {
-    const [val, setVal] = useState(value),
-        [text, setText] = useState(value),
+    const [val, setVal] = useState(value || ''),
+        [text, setText] = useState(value || ''),
         [open, setOpen] = useState(false)
+
+    useEffect(() => {
+        onChange && onChange(val)
+        // eslint-disable-next-line
+    }, [val])
 
     const onValChange = (value: string) => {
         setVal(value)
         setText(value)
-        onChange && onChange(value)
+    }
+
+    const onOKClick = () => {
+        setVal(text)
+        setOpen(false)
     }
 
     const onModalClose = () => {
-        setOpen(false)
         setText(val)
-    }
-
-    const onOK = () => {
         setOpen(false)
-        setVal(text)
     }
 
     return (
@@ -78,7 +82,7 @@ const Multiline: FC<Props> = (
                     <div className="form-button" onClick={onModalClose}>
                         Cancel
                     </div>
-                    <div className="form-button ms-2" onClick={onOK}>
+                    <div className="form-button ms-2" onClick={onOKClick}>
                         OK
                     </div>
                 </Modal.Footer>
