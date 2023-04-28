@@ -4,14 +4,14 @@ import React, { FC, ReactElement, useState } from 'react'
 interface Props {
     className?: string,
     placeholder?: string,
-    checked?: boolean,
+    value?: boolean,
     onChange?: Function
 }
 
 const Checkbox: FC<Props> = (
-    { className, placeholder, checked, onChange }: Props
+    { className, placeholder, value, onChange }: Props
 ): ReactElement => {
-    const [val, setVal] = useState(checked)
+    const [val, setVal] = useState(value)
 
     const onValChange = (value: boolean) => {
         setVal(value)
@@ -19,12 +19,14 @@ const Checkbox: FC<Props> = (
     }
 
     return (
-        <input type="checkbox"
-            className={`form-check-input ${className || ''}`}
-            placeholder={placeholder}
-            checked={val}
-            onChange={e => onValChange(e.target.checked)}
-        />
+        <div className={`form-check justify-content-center ${className || ''}`}>
+            <input type="checkbox"
+                className="form-check-input"
+                placeholder={placeholder}
+                checked={val}
+                onChange={e => onValChange(e.target.checked)}
+            />
+        </div>
     )
 }
 

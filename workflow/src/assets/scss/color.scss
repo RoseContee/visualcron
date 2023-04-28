@@ -1,6 +1,6 @@
 /* Define Theme Color */
-.main-container,
-.main-container.darkblue {
+body,
+body.darkblue {
     --body-bg: #1c3146;
     --body-text: #c4c4c4;
 
@@ -40,8 +40,11 @@
     --menu-item-hover-bg1: #4f7ca8;
     --menu-item-hover-bg2: #4f7ca8;
     --menu-item-hover-border: #2c4d6d;
+
+    --modal-border: #20374f;
+    --modal-header-bg: #041527;
 }
-.main-container.darkgrey {
+body.darkgrey {
     --body-bg: #303030;
     --body-text: #c4c4c4;
 
@@ -78,8 +81,11 @@
     --menu-item-hover-bg1: #434343;
     --menu-item-hover-bg2: #434343;
     --menu-item-hover-border: #252525;
+
+    --modal-border: #363636;
+    --modal-header-bg: #0a0a0a;
 }
-.main-container.lightgrey {
+body.lightgrey {
     --body-bg: #ffffff;
     --body-text: #000000;
 
@@ -116,5 +122,8 @@
     --menu-item-hover-bg1: #fffcf2;
     --menu-item-hover-bg2: #ffecb5;
     --menu-item-hover-border: #e5c365;
+
+    --modal-border: #b1b1b1;
+    --modal-header-bg: #444e5a;
 }
 /* End Define Color */

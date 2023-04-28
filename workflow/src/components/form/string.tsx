@@ -11,7 +11,7 @@ interface Props {
 const String: FC<Props> = (
     { className, placeholder, value, onChange }: Props
 ): ReactElement => {
-    const [val, setVal] = useState(value || '')
+    const [val, setVal] = useState(value)
 
     const onValChange = (value: string) => {
         setVal(value)

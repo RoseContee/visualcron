@@ -31,7 +31,7 @@ const SetDisplayAlerts: FC<IViewProps> = (
         <div>
             <label className="form-check">
                 <span className="form-check-label me-1">Display alerts:</span>
-                <Checkbox checked={displayAlerts}
+                <Checkbox value={displayAlerts}
                     onChange={onDisplayAlertsChange}
                 />
             </label>

@@ -5,7 +5,7 @@ interface IActionProperty {
     groupName: string,
     title: string,
     type: string,
-    values?: Array<{value: string, text: string}>
+    values?: Array<{value: string, text: string} | string>
     default: string | number | boolean
 }
 

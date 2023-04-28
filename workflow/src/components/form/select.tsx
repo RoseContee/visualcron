@@ -93,7 +93,7 @@ const Select: FC<Props> = (
                     <FontAwesomeIcon icon={faCaretDown} />
                 </div>
             </div>
-            <ul className="custom-select-options">
+            <ul className="custom-select-options" style={{width: thisRef.current?.clientWidth}}>
                 {
                     options.length ?
                         options.map((option, index) => {

@@ -120,10 +120,15 @@ hr {
         color: var(--body-text);
         background-color: var(--form-control-bg);
         border-color: var(--form-control-border);
+        box-shadow: none;
         &:hover {
             border-color: var(--form-control-hover-border);
         }
     }
+}
+textarea.form-control {
+    min-height: 20px;
+    resize: none;
 }
 .form-button {
     min-width: 20px;
@@ -157,4 +162,7 @@ hr {
             border-radius: 0;
         }
     }
+}
+.form-label {
+    margin-bottom: .25rem;
 }

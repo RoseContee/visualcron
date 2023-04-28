@@ -31,7 +31,7 @@ const SetFullScreenMode: FC<IViewProps> = (
         <div>
             <label className="form-check">
                 <span className="form-check-label me-1">Full screen:</span>
-                <Checkbox checked={fullScreen}
+                <Checkbox value={fullScreen}
                     onChange={onFullScreenChange}
                 />
             </label>

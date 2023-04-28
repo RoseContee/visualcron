@@ -44,10 +44,13 @@ const App: FC<Props> = (): ReactElement => {
 		themeStyle.innerHTML = theme === 'darkblue' ? DarkblueScrollTheme
 						: theme === 'darkgrey' ? DarkgreyScrollTheme
 						: LightgreyScrollTheme
-		const mainContainer = document.querySelector('.main-container')
-		if (mainContainer) {
-			mainContainer.className = `main-container ${theme}`
-		}
+		// const mainContainer = document.querySelector('.main-container')
+		// if (mainContainer) {
+		// 	mainContainer.className = `main-container ${theme}`
+		// }
+		const body = document.body
+		body.classList.remove('darkblue', 'darkgrey', 'lightgrey')
+		body.classList.add(theme)
 	}
 	resetTheme(store.getState().settings.theme as ITheme)
 

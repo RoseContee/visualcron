@@ -31,7 +31,7 @@ const SetExcelInteractivity: FC<IViewProps> = (
         <div>
             <label className="form-check">
                 <span className="form-check-label me-1">Is interactive:</span>
-                <Checkbox checked={isInteractive}
+                <Checkbox value={isInteractive}
                     onChange={onIsInteractiveChange}
                 />
             </label>

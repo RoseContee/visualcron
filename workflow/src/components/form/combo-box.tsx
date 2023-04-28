@@ -129,9 +129,9 @@ const ComboBox: FC<Props> = (
     const onSelectData = (index: number) => {
         if (datalist) {
             setValAndSelectFrom(datalist[index], 0)
-            setOpen(false)
             setDataIndexAndHover(index)
         }
+        setOpen(false)
     }
 
     const setValAndSelectFrom = (val: SelectOption | null = null, selectFrom: number | null = null) => {
@@ -159,18 +159,26 @@ const ComboBox: FC<Props> = (
                     <FontAwesomeIcon icon={faCaretDown} />
                 </div>
             </div>
-            <ul className={`datalist ${open ? 'open' : ''}`}>
+            <ul className={`datalist ${open ? 'open' : ''}`} style={{width: thisRef.current?.clientWidth}}>
                 {
-                    (datalist || []).map((data, index) => {
-                        return (
-                            <li key={index} className={hover === index ? 'hover' : undefined}
-                                onMouseEnter={() => setHover(index)}
-                                onClick={() => onSelectData(index)}
-                            >
-                                { (!data || typeof data === 'string' ? data : data.text) || '\u00A0' }
-                            </li>
-                        )
-                    })
+                    (datalist || []).length ?
+                        (datalist || []).map((data, index) => {
+                            return (
+                                <li key={index} className={hover === index ? 'hover' : undefined}
+                                    onMouseEnter={() => setHover(index)}
+                                    onClick={() => onSelectData(index)}
+                                >
+                                    { (!data || typeof data === 'string' ? data : data.text) || '\u00A0' }
+                                </li>
+                            )
+                        })
+                    :
+                    <li className={!hover ? 'hover' : undefined}
+                        onMouseEnter={() => setHover(0)}
+                        onClick={() => onSelectData(-1)}
+                    >
+                        &nbsp;
+                    </li>
                 }
             </ul>
         </div>

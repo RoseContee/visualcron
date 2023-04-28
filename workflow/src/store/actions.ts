@@ -21,7 +21,7 @@ const initialState: IState = {
         contextMenu: 0,
         copying: 0,
         propertyBox: {
-            "ConditionsIf": [{
+            "OtherSequence": [{
                 "name": "isActivityDisabled",
                 "groupName": "Activity",
                 "title": "Is activity disabled",
@@ -31,24 +31,33 @@ const initialState: IState = {
                 "groupName": "Activity",
                 "title": "Display name",
                 "type": "string",
-                "default": "If (simple)"
+                "default": "Sequence"
             }, {
                 "name": "errorSettings",
                 "groupName": "Error handling",
                 "title": "Error settings",
                 "type": "additional"
             }, {
-                "name": "leftOperand",
-                "groupName": "Input",
-                "title": "Left operand",
-                "type": "string",
-                "default": "Value 1"
+                "name": "waitTimeout",
+                "groupName": "Misc",
+                "title": "Wait timeout",
+                "type": "number"
             }, {
-                "name": "rightOperand",
+                "name": "attributesList",
+                "groupName": "Misc",
+                "title": "Attributes list",
+                "type": "keys"
+            }, {
+                "name": "label",
                 "groupName": "Input",
-                "title": "Right operand",
-                "type": "string",
-                "default": "Value 2"
+                "title": "Label name",
+                "type": "combobox"
+            }, {
+                "name": "expression",
+                "groupName": "Input",
+                "title": "Expression",
+                "type": "multiline",
+                "default": "\"value\""
             }, {
                 "name": "operatorType",
                 "groupName": "Input",
@@ -89,67 +98,6 @@ const initialState: IState = {
                     "text": "RegEx no match"
                 }],
                 "default": "Equal"
-            }, {
-                "name": "valueType",
-                "groupName": "Input",
-                "title": "Value type",
-                "type": "enum",
-                "values": [{
-                    "value": "Boolean",
-                    "text": "Boolean"
-                }, {
-                    "value": "Decimal",
-                    "text": "Decimal"
-                }, {
-                    "value": "Double",
-                    "text": "Double"
-                }, {
-                    "value": "DateTime",
-                    "text": "Date time"
-                }, {
-                    "value": "Int16",
-                    "text": "Int16"
-                }, {
-                    "value": "Int32",
-                    "text": "Int32"
-                }, {
-                    "value": "Int64",
-                    "text": "Int64"
-                }, {
-                    "value": "String",
-                    "text": "String"
-                }],
-                "default": "String"
-            }],
-            "ConditionsSwitch": [{
-                "name": "isActivityDisabled",
-                "groupName": "Activity",
-                "title": "Is activity disabled",
-                "type": "checkbox"
-            }, {
-                "name": "displayName",
-                "groupName": "Activity",
-                "title": "Display name",
-                "type": "string",
-                "default": "Switch"
-            }, {
-                "name": "expression",
-                "groupName": "Input",
-                "title": "Value",
-                "type": "multiline",
-                "default": "\"value\""
-            }],
-            "OtherSequence": [{
-                "name": "isActivityDisabled",
-                "groupName": "Activity",
-                "title": "Is activity disabled",
-                "type": "checkbox"
-            }, {
-                "name": "displayName",
-                "groupName": "Activity",
-                "title": "Display name",
-                "type": "string",
-                "default": "Sequence"
             }]
         }
 }

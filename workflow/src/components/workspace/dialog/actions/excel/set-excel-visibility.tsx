@@ -31,7 +31,7 @@ const SetExcelVisibility: FC<IViewProps> = (
         <div>
             <label className="form-check">
                 <span className="form-check-label me-1">Is visible:</span>
-                <Checkbox checked={isVisible}
+                <Checkbox value={isVisible}
                     onChange={onIsVisibleChange}
                 />
             </label>
