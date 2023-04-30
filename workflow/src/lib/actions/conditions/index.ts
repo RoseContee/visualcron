@@ -3,7 +3,7 @@ export {
     ConditionsIf, ConditionsSwitch
 } from './types'
 export {
-    type IConditionsIfData, type IConditionsSwitchData
+    type IConditionsIfProperties, type IConditionsSwitchData
 } from './types'
 export {
     type IConditionsIfBodyField

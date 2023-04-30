@@ -1,11 +1,11 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../form'
-import { Base, IActionProperty } from '../../lib/actions'
+import { Base, IPropertyType } from '../../lib/actions'
 
 
 interface Props {
     action: Base,
-    property: IActionProperty
+    property: IPropertyType
 }
 
 const Property: FC<Props> = (

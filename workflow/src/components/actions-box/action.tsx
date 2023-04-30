@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
-import { IActionType, IActionItem } from '../../lib/actions'
+import { IActionType, IActionMenuItem } from '../../lib/actions'
 import { ACTIONSBOX } from '../../lib/constants'
 import { setDragStart, setDragEnd } from '../../lib/utils'
 
 
 interface Props {
     type: IActionType,
-    action: IActionItem
+    action: IActionMenuItem
 }
 
 const Action: FC<Props> = ({ type, action }: Props): ReactElement => {

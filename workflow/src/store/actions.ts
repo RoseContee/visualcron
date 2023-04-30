@@ -1,5 +1,5 @@
 import { createSlice } from '@reduxjs/toolkit'
-import { IActionProperties } from '../lib/actions'
+import { IPropertyTypes } from '../lib/actions'
 
 const MAX_LIMIT = 32767
 
@@ -10,7 +10,7 @@ interface IState {
     selected: number,
     contextMenu: number,
     copying: number,
-    properties: IActionProperties | null | any
+    properties: IPropertyTypes | null | any
 }
 
 const initialState: IState = {

@@ -4,39 +4,42 @@ import Data from './data'
 class Clipboard extends Base {
     constructor(index: number) {
         super(index)
-        const type = this.constructor.name,
-            data = Data[type as keyof typeof Data]
-        this.icon = data!.icon
-        this.title = data!.title
     }
 }
 
 
-interface IClipboardSetClipboardData {
+interface IClipboardSetClipboardProperties {
+    displayName: string,
     value: string
 }
 
 class ClipboardSetClipboard extends Clipboard {
-    data: IClipboardSetClipboardData
+    properties: IClipboardSetClipboardProperties
     constructor(index: number) {
         super(index)
-        this.data = {
+        const type = this.constructor.name,
+            data = Data[type as keyof typeof Data]
+        this.icon = data!.icon
+        this.properties = {
+            displayName: data!.title,
             value: ''
         }
     }
 }
 
 
-interface IClipboardGetClipboardData {
+interface IClipboardGetClipboardProperties {
+    displayName: string,
     variableType: string,
     variableName: string
 }
 
 class ClipboardGetClipboard extends Clipboard {
-    data: IClipboardGetClipboardData
+    properties: IClipboardGetClipboardProperties
     constructor(index: number) {
         super(index)
-        this.data = {
+        this.properties = {
+            displayName: '',
             variableType: 'User',
             variableName: ''
         }
@@ -44,19 +47,23 @@ class ClipboardGetClipboard extends Clipboard {
 }
 
 
-type IClipboardClearClipboardData = null
+type IClipboardClearClipboardProperties = {
+    displayName: string
+}
 
 class ClipboardClearClipboard extends Clipboard {
-    data: IClipboardClearClipboardData
+    properties: IClipboardClearClipboardProperties
     constructor(index: number) {
         super(index)
-        this.data = null
+        this.properties = {
+            displayName: ''
+        }
     }
 }
 
 
 export { ClipboardSetClipboard, ClipboardGetClipboard, ClipboardClearClipboard }
 export {
-    type IClipboardSetClipboardData, type IClipboardGetClipboardData,
-    type IClipboardClearClipboardData
+    type IClipboardSetClipboardProperties, type IClipboardGetClipboardProperties,
+    type IClipboardClearClipboardProperties
 }

@@ -1,6 +1,6 @@
 import React, { FC, ReactElement, useState } from 'react'
 import Action from './action'
-import { IActionGroup, IActionType, IActionItem } from '../../lib/actions'
+import { IActionGroup, IActionType, IActionMenuItem } from '../../lib/actions'
 
 
 interface Props {
@@ -22,7 +22,7 @@ const ActionGroup: FC<Props> = ({ group }: Props): ReactElement => {
                     Object.keys(group.actions).map((type, index) => (
                         <Action key={index}
                             type={type as IActionType}
-                            action={group.actions[type as IActionType] as IActionItem}
+                            action={group.actions[type as IActionType] as IActionMenuItem}
                         />
                     ))
                 }

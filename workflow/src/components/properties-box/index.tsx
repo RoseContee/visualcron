@@ -2,7 +2,7 @@ import React, { FC, ReactElement, useEffect, useRef, useState } from 'react'
 import PropertyGroup from './property-group'
 import ResizeHandler from '../resize-handler'
 import {
-    Base, IActionProperty, IActionProperties, IActionType
+    Base, IPropertyType, IPropertyTypes, IActionType
 } from '../../lib/actions'
 import store from '../../store'
 
@@ -12,7 +12,7 @@ import IconClear from '../../assets/icons/clear.png'
 
 
 interface IActionPropertyGroup {
-    [name: string]: Array<IActionProperty>
+    [name: string]: Array<IPropertyType>
 }
 interface Props {
     action: Base
@@ -21,7 +21,7 @@ interface Props {
 const Properties: FC<Props> = (
     { action }: Props
 ): ReactElement => {
-    const [properties, setProperties] = useState<IActionProperties>(store.getState().actions.properties),
+    const [properties, setProperties] = useState<IPropertyTypes | null>(store.getState().actions.properties),
         [width, _setWidth] = useState(245),
         [sortByCategorized, setSortByCategorized] = useState(true),
         [control, setControl] = useState(action),
@@ -41,6 +41,7 @@ const Properties: FC<Props> = (
         return () => {
             unsubscribe()
         }
+        // eslint-disable-next-line
     }, [])
 
     useEffect(() => {

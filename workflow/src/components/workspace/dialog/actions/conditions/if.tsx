@@ -45,6 +45,7 @@ const If: FC<IViewProps> = (
 
     const onOperatorTypeChange = (value: string) => {
         data.operatorType = value
+        action.updated = true
         resetLayout()
     }
 

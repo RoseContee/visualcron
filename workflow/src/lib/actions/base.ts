@@ -1,7 +1,7 @@
 import {
     OtherSequence, ExcelNewExcel, ExcelAttachToExcel,
     newAction,
-    IActionType, IActionParent, IActionData,
+    IActionType, IActionParent, IActionProperties,
     IBlockAreaIndex
 } from './index'
 import { renderDialog } from '../../store'
@@ -11,7 +11,6 @@ type INeedAction = 'Flow' | 'Excel' | 'Browser' | 'Instance' | undefined
 
 class Base {
     icon: string
-    title: string
     parent: IActionParent | null
     index: number //Unique number
     width?: number //Minimum width of dialog
@@ -20,14 +19,16 @@ class Base {
     collapsed: boolean
     error: string
     needAction: INeedAction //need additional action(parent) only when drop in Sequence
-    data: IActionData
+    updated: boolean
+    properties: IActionProperties
     constructor(index: number) {
-        this.icon =  this.title = ''
+        this.icon = ''
         this.parent = null
         this.index = index
         this.collapsed = false
         this.error = ''
-        this.data = null
+        this.updated = false
+        this.properties = null
     }
     Root(): Base {
         return this.parent ? this.parent.Root() : this
@@ -44,8 +45,8 @@ class Base {
         if (oldActivity) {
             const newSequence = newAction(OtherSequence.name as IActionType) as OtherSequence
             action.parent = oldActivity.parent = newSequence
-            if (where) newSequence.data.activities.push(oldActivity, action)
-            else newSequence.data.activities.push(action, oldActivity)
+            if (where) newSequence.properties.activities.push(oldActivity, action)
+            else newSequence.properties.activities.push(action, oldActivity)
             newActivity = newSequence
         }
         newActivity.parent = this as unknown as IActionParent

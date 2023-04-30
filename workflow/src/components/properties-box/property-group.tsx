@@ -2,13 +2,13 @@ import React, { FC, ReactElement, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faSquarePlus, faSquareMinus } from '@fortawesome/free-solid-svg-icons'
 import Property from './property'
-import { Base, IActionProperty } from '../../lib/actions'
+import { Base, IPropertyType } from '../../lib/actions'
 
 
 interface Props {
     action: Base
     name: string,
-    properties: Array<IActionProperty>
+    properties: Array<IPropertyType>
 }
 
 const PropertyGroup: FC<Props> = (

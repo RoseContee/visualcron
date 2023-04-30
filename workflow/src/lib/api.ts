@@ -1,6 +1,6 @@
 import store from '../store'
 import {
-    IActionType, IActionProperty, IActionProperties
+    IActionType, IPropertyType, IPropertyTypes
 } from './actions'
 import { ITheme } from './utils'
 
@@ -14,11 +14,11 @@ window['setTheme'] = (theme: ITheme) => {
 interface IProperties {
     activities: Array<{
         type: IActionType,
-        properties: Array<IActionProperty>
+        properties: Array<IPropertyType>
     }>
 }
 window['loadProperties'] = ({ activities }: IProperties) => {
-    const properties = {} as IActionProperties
+    const properties = {} as IPropertyTypes
     activities.forEach(activity => {
         properties[activity.type] = activity.properties
     })

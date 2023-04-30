@@ -13,22 +13,32 @@ class Conditions extends Base {
 }
 
 
-interface IConditionsIfData {
+interface IConditionsIfProperties {
     leftOperand: string,
     operatorType: string,
     rightOperand: string,
     valueType: string,
-    then: Base | null
-    else: Base | null
+    then: Base | null,
+    else: Base | null,
+    [key: string]: any
 }
 type IConditionsIfBodyField = 'then' | 'else'
 
 class ConditionsIf extends Conditions {
-    data: IConditionsIfData
+    data: IConditionsIfProperties
+    properties: IConditionsIfProperties
     constructor(index: number) {
         super(index)
         this.width = 275
         this.data = {
+            leftOperand: 'Value 1',
+            operatorType: 'Equal',
+            rightOperand: 'Value 2',
+            valueType: 'String',
+            then: null,
+            else: null
+        }
+        this.properties = {
             leftOperand: 'Value 1',
             operatorType: 'Equal',
             rightOperand: 'Value 2',
@@ -131,7 +141,7 @@ class ConditionsSwitch extends Conditions {
 
 export { ConditionsIf, ConditionsSwitch }
 export {
-    type IConditionsIfData, type IConditionsSwitchData
+    type IConditionsIfProperties, type IConditionsSwitchData
 }
 export {
     type IConditionsIfBodyField

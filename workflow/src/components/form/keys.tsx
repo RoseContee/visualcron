@@ -6,30 +6,6 @@ import { faTimes } from '@fortawesome/free-solid-svg-icons'
 import IconModal from '../../assets/icons/modal.png'
 
 
-interface KeyButtonProps {
-    col?: number,
-    keyboard?: string,
-    onClick?: Function
-}
-
-const KeyButton = (
-    { col, keyboard, onClick }: KeyButtonProps
-) => {
-    return (
-        <div className={`col${col || 1}`}>
-            {
-                keyboard &&
-                <span className="key-button"
-                    onClick={() => onClick && onClick()}
-                >
-                    { keyboard }
-                </span>
-            }
-        </div>
-    )
-}
-
-
 interface Props {
     className?: string,
     placeholder?: string,
@@ -209,6 +185,30 @@ const Keys: FC<Props> = (
                 </Modal.Footer>
             </Modal>
         </>
+    )
+}
+
+
+interface KeyButtonProps {
+    col?: number,
+    keyboard?: string,
+    onClick?: Function
+}
+
+const KeyButton = (
+    { col, keyboard, onClick }: KeyButtonProps
+) => {
+    return (
+        <div className={`col${col || 1}`}>
+            {
+                keyboard &&
+                <span className="key-button"
+                    onClick={() => onClick && onClick()}
+                >
+                    { keyboard }
+                </span>
+            }
+        </div>
     )
 }
 

@@ -7,10 +7,10 @@ import Multiline from './multiline'
 import Number from './number'
 import Select from './select'
 import String from './string'
-import { IActionProperty } from '../../lib/actions'
+import { IPropertyType } from '../../lib/actions'
 
 interface Props {
-    property: IActionProperty,
+    property: IPropertyType,
     value?: any,
     onChange?: Function
 }

@@ -3,7 +3,7 @@ export {
     ConditionsIf, ConditionsSwitch
 } from './conditions'
 export {
-    type IConditionsIfData, type IConditionsSwitchData
+    type IConditionsIfProperties, type IConditionsSwitchData
 } from './conditions'
 export {
     type IConditionsIfBodyField
@@ -89,8 +89,8 @@ export {
     ClipboardSetClipboard, ClipboardGetClipboard, ClipboardClearClipboard
 } from './clipboard'
 export {
-    type IClipboardSetClipboardData, type IClipboardGetClipboardData,
-    type IClipboardClearClipboardData
+    type IClipboardSetClipboardProperties, type IClipboardGetClipboardProperties,
+    type IClipboardClearClipboardProperties
 } from './clipboard'
 export {
     FileWriteFile, FileAppendFile, FileDeleteFile, FileCopyFile, FileMoveFile,
@@ -279,15 +279,15 @@ export {
 } from './types'
 export {
     type IActionParent, type IActionType,
-    type IActionData
+    type IActionProperties
 } from './types'
 export {
     type IViewProps, type IBlockAreaIndex
 } from './types'
 export {
-    type IActionItem, type IActionMenu,
+    type IActionMenuItem, type IActionMenu,
     type IActionGroup, type IActionsBoxMenu
 } from './types'
 export {
-    type IActionProperty, type IActionProperties
-} from './property'
+    type IPropertyType, type IPropertyTypes
+} from './types'

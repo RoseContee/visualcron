@@ -1,7 +1,7 @@
 import { Base } from './base'
 import {
     ConditionsIf, ConditionsSwitch,
-    IConditionsIfData, IConditionsSwitchData
+    IConditionsIfProperties, IConditionsSwitchData
 } from './conditions'
 import {
     ErrorHandlingTryCatch, ErrorHandlingRethrow, ErrorHandlingThrow,
@@ -68,8 +68,8 @@ import {
 } from './keyboard'
 import {
     ClipboardSetClipboard, ClipboardGetClipboard, ClipboardClearClipboard,
-    IClipboardSetClipboardData, IClipboardGetClipboardData,
-    IClipboardClearClipboardData
+    IClipboardSetClipboardProperties, IClipboardGetClipboardProperties,
+    IClipboardClearClipboardProperties
 } from './clipboard'
 import {
     FileWriteFile, FileAppendFile, FileDeleteFile, FileCopyFile, FileMoveFile,
@@ -405,7 +405,7 @@ type IActionType = 'ConditionsIf' | 'ConditionsSwitch'
         | 'WebBrowserGoForward' | 'WebBrowserReloadPage' | 'WebBrowserSelectText'
         | 'WebBrowserCopy' | 'WebBrowserCut' | 'WebBrowserPaste'
 
-type IActionData = IConditionsIfData | IConditionsSwitchData
+type IActionProperties = IConditionsIfProperties | IConditionsSwitchData
     | IErrorHandlingTryCatchData | IErrorHandlingRethrowData
         | IErrorHandlingThrowData
     | ILoopsWhileData | ILoopsDoWhileData | ILoopsForData | ILoopsForEachData
@@ -430,8 +430,8 @@ type IActionData = IConditionsIfData | IConditionsSwitchData
         | IOCRRecognizeAndGetTextData | IOCRWaitForTextData
     | IVariablesSetVariableData
     | IKeyboardKeyEventData | IKeyboardPressKeyData
-    | IClipboardSetClipboardData | IClipboardGetClipboardData
-        | IClipboardClearClipboardData
+    | IClipboardSetClipboardProperties | IClipboardGetClipboardProperties
+        | IClipboardClearClipboardProperties
     | IFileWriteFileData | IFileAppendFileData | IFileDeleteFileData
         | IFileCopyFileData | IFileMoveFileData | IFileFileExistsData
         | IFileDownloadFileData | IFileReadFileData | IFileOpenFileData
@@ -508,19 +508,21 @@ type IActionData = IConditionsIfData | IConditionsSwitchData
         | IWebBrowserReloadPageData | IWebBrowserSelectTextData
         | IWebBrowserCopyData | IWebBrowserCutData | IWebBrowserPasteData
 
+
 interface IViewProps {
     action: Base,
     onOpenContextMenu?: Function
 }
 type IBlockAreaIndex = 0 | 1
 
-interface IActionItem {
+
+interface IActionMenuItem {
     icon: string,
     title: string,
     tooltip: string
 }
 type IActionMenu = {
-    [type in IActionType]?: IActionItem
+    [type in IActionType]?: IActionMenuItem
 }
 interface IActionGroup {
     title: string,
@@ -528,17 +530,35 @@ interface IActionGroup {
 }
 type IActionsBoxMenu = Array<IActionGroup>
 
+
+interface IPropertyType {
+    name: string,
+    groupName: string,
+    title: string,
+    type: string,
+    values?: Array<{value: string, text: string} | string>
+    default?: string | number | boolean
+}
+
+type IPropertyTypes = {
+    [type in IActionType]: Array<IPropertyType>
+}
+
+
 export {
     Base, ActionClasses, newAction
 }
 export {
     type IActionParent, type IActionType,
-    type IActionData
+    type IActionProperties
 }
 export {
     type IBlockAreaIndex, type IViewProps
 }
 export {
-    type IActionItem, type IActionMenu,
+    type IActionMenuItem, type IActionMenu,
     type IActionGroup, type IActionsBoxMenu
+}
+export {
+    type IPropertyType, type IPropertyTypes
 }
