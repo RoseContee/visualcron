@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { String } from '../../../../form'
+import Form from '../../../../form'
 import {
     ExcelMacrosRunMacro,
     IViewProps
@@ -7,39 +7,42 @@ import {
 
 
 const RunMacro: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelMacrosRunMacro,
-        data = act.data,
-        [macroName, setMacroName] = useState(data.macroName),
-        [args, setArgs] = useState(data.arguments),
-        [argumentDelimiter, setArgumentDelimiter] = useState(data.argumentDelimiter)
+        props = act.props,
+        [macroName, setMacroName] = useState(props.macroName),
+        [args, setArgs] = useState(props.arguments),
+        [argumentDelimiter, setArgumentDelimiter] = useState(props.argumentDelimiter)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [
+        props, props.macroName, props.arguments,
+        props.argumentDelimiter
+    ])
 
     const resetLayout = () => {
-        setMacroName(data.macroName)
-        setArgs(data.arguments)
-        setArgumentDelimiter(data.argumentDelimiter)
+        setMacroName(props.macroName)
+        setArgs(props.arguments)
+        setArgumentDelimiter(props.argumentDelimiter)
     }
 
     const onMacroNameChange = (value: string) => {
-        data.macroName = value
+        props.macroName = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     const onArgsChange = (value: string) => {
-        data.arguments = value
-        resetLayout()
+        props.arguments = value
+        act.updated = true
     }
 
     const onArgumentDelimiterChange = (value: string) => {
-        data.argumentDelimiter = value
-        resetLayout()
+        props.argumentDelimiter = value
+        act.updated = true
     }
 
     return (
@@ -49,19 +52,22 @@ const RunMacro: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-40">Macro name:</span>
-                <String value={macroName}
+                <Form property={properties.macroName}
+                    value={macroName}
                     onChange={onMacroNameChange}
                 />
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-40">Arguments:</span>
-                <String value={args}
+                <Form property={properties.arguments}
+                    value={args}
                     onChange={onArgsChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-40">Argument delimiter:</span>
-                <String value={argumentDelimiter}
+                <Form property={properties.argumentDelimiter}
+                    value={argumentDelimiter}
                     onChange={onArgumentDelimiterChange}
                 />
             </div>

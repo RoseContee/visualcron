@@ -1,24 +1,13 @@
-import React, { FC, ReactElement, useEffect } from 'react'
+import React, { FC, ReactElement } from 'react'
 import {
-    WindowsShowWindow,
+    //WindowsShowWindow,
     IViewProps
 } from '../../../../../lib/actions'
 
 
 const ShowWindow: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
-    const act = action as WindowsShowWindow,
-        data = act.data
-
-    useEffect(() => {
-        resetLayout()
-        // eslint-disable-next-line
-    }, [data])
-
-    const resetLayout = () => {
-    }
-
     return (
         <div className="text-center">
             <span className="text-link">Click to select</span>

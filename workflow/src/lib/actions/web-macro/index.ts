@@ -11,13 +11,13 @@ export {
     WebMacroUploadFile, WebMacroSetProxy
 } from './types'
 export {
-    type IWebMacroOpenBrowserData, type IWebMacroLaunchNewInstanceData,
-    type IWebMacroCheckedElementData, type IWebMacroClickElementData,
-    type IWebMacroCopyLinkData, type IWebMacroCopyValueData,
-    type IWebMacroDownloadFileData, type IWebMacroExtractDataData,
-    type IWebMacroInjectJSScriptData, type IWebMacroRespondToJSDialogData,
-    type IWebMacroPopulateFieldData, type IWebMacroPrintPageData,
-    type IWebMacroSavePageSourceData, type IWebMacroNavigateToURLData,
-    type IWebMacroCreateTabData, type IWebMacroTakeScreenshotData,
-    type IWebMacroUploadFileData, type IWebMacroSetProxyData
+    type IWebMacroOpenBrowserProps, type IWebMacroLaunchNewInstanceProps,
+    type IWebMacroCheckedElementProps, type IWebMacroClickElementProps,
+    type IWebMacroCopyLinkProps, type IWebMacroCopyValueProps,
+    type IWebMacroDownloadFileProps, type IWebMacroExtractDataProps,
+    type IWebMacroInjectJSScriptProps, type IWebMacroRespondToJSDialogProps,
+    type IWebMacroPopulateFieldProps, type IWebMacroPrintPageProps,
+    type IWebMacroSavePageSourceProps, type IWebMacroNavigateToURLProps,
+    type IWebMacroCreateTabProps, type IWebMacroTakeScreenshotProps,
+    type IWebMacroUploadFileProps, type IWebMacroSetProxyProps
 } from './types'

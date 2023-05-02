@@ -5,7 +5,7 @@ export {
     ControlsSetFocus
 } from './types'
 export {
-    type IControlsInvokeData, type IControlsSetValueData,
-    type IControlsGetValueData, type IControlsSelectionStateData,
-    type IControlsExpandCollapseData, type IControlsSetFocusData
+    type IControlsInvokeProps, type IControlsSetValueProps,
+    type IControlsGetValueProps, type IControlsSelectionStateProps,
+    type IControlsExpandCollapseProps, type IControlsSetFocusProps
 } from './types'

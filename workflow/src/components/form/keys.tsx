@@ -30,8 +30,8 @@ const Keys: FC<Props> = (
         setText(value)
     }
 
-    const onKeyAdd = (key: string) => {
-        setText(text + (text ? ',' + key : key))
+    const onKeyAdd = (code: string) => {
+        setText((text || '') + (text ? ',' + code : code))
     }
 
     const onOKClick = () => {
@@ -60,9 +60,7 @@ const Keys: FC<Props> = (
             </div>
 
             <Modal backdrop="static" keyboard={false} animation={false}
-                size="lg" centered
-                className="overflow-auto"
-                dialogClassName="keys-modal"
+                className="overflow-auto" dialogClassName="keys-modal" centered
                 show={open}
             >
                 <Modal.Header>

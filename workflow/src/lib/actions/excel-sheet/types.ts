@@ -1,48 +1,46 @@
 import { Base } from '../base'
-import Data from './data'
 
 class ExcelSheet extends Base {
     constructor(index: number) {
         super(index)
-        const type = this.constructor.name,
-            data = Data[type as keyof typeof Data]
-        this.icon = data!.icon
-        this.title = data!.title
         this.width = 320
     }
-}
-
-
-interface IExcelSheetActivateSheetData {
-    sheet: string
-}
-
-class ExcelSheetActivateSheet extends ExcelSheet {
-    data: IExcelSheetActivateSheetData
-    constructor(index: number) {
-        super(index)
-        this.needAction = 'Excel'
-        this.data = {
-            sheet: ''
-        }
-    }
     GetError(): string {
-        const error = this.data.sheet ? ''
+        const error = this.props.sheet ? ''
             : `The 'Sheet' field must be filled.`
         return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelSheetSelectAllSheetsData {}
+interface IExcelSheetActivateSheetProps {
+    displayName?: string
+    sheet?: string
+    [key: string]: any
+}
 
-class ExcelSheetSelectAllSheets extends ExcelSheet {
-    data: IExcelSheetSelectAllSheetsData
+class ExcelSheetActivateSheet extends ExcelSheet {
+    props: IExcelSheetActivateSheetProps
     constructor(index: number) {
         super(index)
-        this.width = undefined
         this.needAction = 'Excel'
-        this.data = {}
+        this.props = {}
+    }
+}
+
+
+interface IExcelSheetSelectAllSheetsProps {
+    displayName?: string
+    [key: string]: any
+}
+
+class ExcelSheetSelectAllSheets extends ExcelSheet {
+    props: IExcelSheetSelectAllSheetsProps
+    constructor(index: number) {
+        super(index)
+        delete this.width
+        this.needAction = 'Excel'
+        this.props = {}
     }
     GetError(): string {
         return this.GetExcelActionsError()
@@ -50,251 +48,205 @@ class ExcelSheetSelectAllSheets extends ExcelSheet {
 }
 
 
-interface IExcelSheetSelectSheetData {
-    sheet: string
+interface IExcelSheetSelectSheetProps {
+    displayName?: string
+    sheet?: string
+    [key: string]: any
 }
 
 class ExcelSheetSelectSheet extends ExcelSheet {
-    data: IExcelSheetSelectSheetData
+    props: IExcelSheetSelectSheetProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            sheet: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.sheet ? ''
-            : `The 'Sheet' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelSheetCreateSheetData {
-    sheet: string
+interface IExcelSheetCreateSheetProps {
+    displayName?: string
+    sheet?: string
+    [key: string]: any
 }
 
 class ExcelSheetCreateSheet extends ExcelSheet {
-    data: IExcelSheetCreateSheetData
+    props: IExcelSheetCreateSheetProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            sheet: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.sheet ? ''
-            : `The 'Sheet' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelSheetDeleteSheetData {
-    sheet: string
+interface IExcelSheetDeleteSheetProps {
+    displayName?: string
+    sheet?: string
+    [key: string]: any
 }
 
 class ExcelSheetDeleteSheet extends ExcelSheet {
-    data: IExcelSheetDeleteSheetData
+    props: IExcelSheetDeleteSheetProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            sheet: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.sheet ? ''
-            : `The 'Sheet' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelSheetHideSheetData {
-    sheet: string
+interface IExcelSheetHideSheetProps {
+    displayName?: string
+    sheet?: string
+    [key: string]: any
 }
 
 class ExcelSheetHideSheet extends ExcelSheet {
-    data: IExcelSheetHideSheetData
+    props: IExcelSheetHideSheetProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            sheet: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.sheet ? ''
-            : `The 'Sheet' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelSheetShowSheetData {
-    sheet: string
+interface IExcelSheetShowSheetProps {
+    displayName?: string
+    sheet?: string
+    [key: string]: any
 }
 
 class ExcelSheetShowSheet extends ExcelSheet {
-    data: IExcelSheetShowSheetData
+    props: IExcelSheetShowSheetProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            sheet: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.sheet ? ''
-            : `The 'Sheet' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelSheetCopySheetData {
-    sourceSheet: string,
-    destSheet: string
+interface IExcelSheetCopySheetProps {
+    displayName?: string
+    sourceSheet?: string
+    destSheet?: string
+    [key: string]: any
 }
 
 class ExcelSheetCopySheet extends ExcelSheet {
-    data: IExcelSheetCopySheetData
+    props: IExcelSheetCopySheetProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            sourceSheet: '',
-            destSheet: ''
-        }
+        this.props = {}
     }
     GetError(): string {
-        const error1 = this.data.sourceSheet ? ''
+        const error1 = this.props.sourceSheet ? ''
             : `The 'SourceSheet' field must be filled.`
-        const error2 = this.data.destSheet ? ''
+        const error2 = this.props.destSheet ? ''
             : `The 'DestinationSheet' field must be filled.`
         return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelSheetMoveSheetData {
-    sheet: string,
-    afterSheet: string
+interface IExcelSheetMoveSheetProps {
+    displayName?: string
+    sheet?: string
+    afterSheet?: string
+    [key: string]: any
 }
 
 class ExcelSheetMoveSheet extends ExcelSheet {
-    data: IExcelSheetMoveSheetData
+    props: IExcelSheetMoveSheetProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            sheet: '',
-            afterSheet: ''
-        }
+        this.props = {}
     }
     GetError(): string {
-        const error1 = this.data.sheet ? ''
+        const error1 = this.props.sheet ? ''
             : `The 'Sheet' field must be filled.`
-        const error2 = this.data.afterSheet ? ''
+        const error2 = this.props.afterSheet ? ''
             : `The 'AfterSheet' field must be filled.`
         return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelSheetRenameSheetData {
-    sheet: string,
-    newName: string
+interface IExcelSheetRenameSheetProps {
+    displayName?: string
+    sheet?: string
+    newName?: string
+    [key: string]: any
 }
 
 class ExcelSheetRenameSheet extends ExcelSheet {
-    data: IExcelSheetRenameSheetData
+    props: IExcelSheetRenameSheetProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            sheet: '',
-            newName: ''
-        }
+        this.props = {}
     }
     GetError(): string {
-        const error1 = this.data.sheet ? ''
+        const error1 = this.props.sheet ? ''
             : `The 'Sheet' field must be filled.`
-        const error2 = this.data.newName ? ''
+        const error2 = this.props.newName ? ''
             : `The 'NewName' field must be filled.`
         return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelSheetProtectSheetData {
-    sheet: string,
-    password: string
+interface IExcelSheetProtectSheetProps {
+    displayName?: string
+    sheet?: string
+    password?: string
+    [key: string]: any
 }
 
 class ExcelSheetProtectSheet extends ExcelSheet {
-    data: IExcelSheetProtectSheetData
+    props: IExcelSheetProtectSheetProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            sheet: '',
-            password: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.sheet ? ''
-            : `The 'Sheet' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelSheetUnprotectSheetData {
-    sheet: string,
-    password: string
+interface IExcelSheetUnprotectSheetProps {
+    displayName?: string
+    sheet?: string
+    password?: string
+    [key: string]: any
 }
 
 class ExcelSheetUnprotectSheet extends ExcelSheet {
-    data: IExcelSheetUnprotectSheetData
+    props: IExcelSheetUnprotectSheetProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            sheet: '',
-            password: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.sheet ? ''
-            : `The 'Sheet' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelSheetSetPageOrientationData {
-    sheet: string,
-    orientation: string
+interface IExcelSheetSetPageOrientationProps {
+    displayName?: string
+    sheet?: string
+    orientation?: string
+    [key: string]: any
 }
 
 class ExcelSheetSetPageOrientation extends ExcelSheet {
-    data: IExcelSheetSetPageOrientationData
+    props: IExcelSheetSetPageOrientationProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            sheet: '',
-            orientation: 'Portrait'
-        }
-    }
-    GetError(): string {
-        const error = this.data.sheet ? ''
-            : `The 'Sheet' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
@@ -309,11 +261,11 @@ export {
     ExcelSheetSetPageOrientation
 }
 export {
-    type IExcelSheetActivateSheetData, type IExcelSheetSelectAllSheetsData,
-    type IExcelSheetSelectSheetData, type IExcelSheetCreateSheetData,
-    type IExcelSheetDeleteSheetData, type IExcelSheetHideSheetData,
-    type IExcelSheetShowSheetData, type IExcelSheetCopySheetData,
-    type IExcelSheetMoveSheetData, type IExcelSheetRenameSheetData,
-    type IExcelSheetProtectSheetData, type IExcelSheetUnprotectSheetData,
-    type IExcelSheetSetPageOrientationData
+    type IExcelSheetActivateSheetProps, type IExcelSheetSelectAllSheetsProps,
+    type IExcelSheetSelectSheetProps, type IExcelSheetCreateSheetProps,
+    type IExcelSheetDeleteSheetProps, type IExcelSheetHideSheetProps,
+    type IExcelSheetShowSheetProps, type IExcelSheetCopySheetProps,
+    type IExcelSheetMoveSheetProps, type IExcelSheetRenameSheetProps,
+    type IExcelSheetProtectSheetProps, type IExcelSheetUnprotectSheetProps,
+    type IExcelSheetSetPageOrientationProps
 }

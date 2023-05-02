@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { String } from '../../../../form'
+import Form from '../../../../form'
 import {
     ExcelCellUnmergeCells,
     IViewProps
@@ -7,25 +7,25 @@ import {
 
 
 const UnmergeCells: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelCellUnmergeCells,
-        data = act.data,
-        [source, setSource] = useState(data.source)
+        props = act.props,
+        [source, setSource] = useState(props.source)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.source])
 
     const resetLayout = () => {
-        setSource(data.source)
+        setSource(props.source)
     }
 
     const onSourceChange = (value: string) => {
-        data.source = value
+        props.source = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     return (
@@ -35,7 +35,8 @@ const UnmergeCells: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text me-1">Source:</span>
-                <String value={source}
+                <Form property={properties.source}
+                    value={source}
                     onChange={onSourceChange}
                 />
             </div>

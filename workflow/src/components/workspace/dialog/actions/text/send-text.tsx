@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Form from '../../../../form'
 import {
     TextSendText,
     IViewProps
@@ -8,24 +9,24 @@ import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const SendText: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as TextSendText,
-        data = act.data,
-        [text, setText] = useState(data.text)
+        props = act.props,
+        [text, setText] = useState(props.text)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.text])
 
     const resetLayout = () => {
-        setText(data.text)
+        setText(props.text)
     }
 
     const onTextChange = (value: string) => {
-        data.text = value
-        resetLayout()
+        props.text = value
+        act.updated = true
     }
 
     return (
@@ -35,9 +36,9 @@ const SendText: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text w-15">Text:</span>
-                <input type="text" className="form-control"
+                <Form property={properties.text}
                     value={text}
-                    onChange={e => onTextChange(e.target.value)}
+                    onChange={onTextChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

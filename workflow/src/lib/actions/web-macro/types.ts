@@ -2,277 +2,323 @@ import { Base } from '../base'
 import {
     OtherSequence, newAction, IActionType
 } from '../index'
-import Data from './data'
 
 class WebMacro extends Base {
     constructor(index: number) {
         super(index)
-        const type = this.constructor.name,
-            data = Data[type as keyof typeof Data]
-        this.icon = data!.icon
-        this.title = data!.title
         this.width = 320
     }
 }
 
 
-interface IWebMacroOpenBrowserData {
+interface IWebMacroOpenBrowserProps {
+    displayName?: string
     activity: Base | null
+    [key: string]: any
 }
 
 class WebMacroOpenBrowser extends WebMacro {
-    data: IWebMacroOpenBrowserData
+    props: IWebMacroOpenBrowserProps
     constructor(index: number) {
         super(index)
 
         const activity = newAction(OtherSequence.name as IActionType)
-        activity.title = 'Do'
+        activity.props.displayName = 'Do'
         activity.parent = this
-        this.data = {
+        this.props = {
             activity: activity
         }
     }
     AddActivity(action: Base) {
-        this.data.activity = super.GetNewActivity(action)
+        this.props.activity = super.GetNewActivity(action)
         this.ForceRedering()
     }
     RemoveChild(index: number) {
-        if (this.data.activity?.index === index) this.data.activity = null
+        if (this.props.activity?.index === index) this.props.activity = null
     }
     Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.data.activity?.Search(index)
+        return super.Search(index) ?? this.props.activity?.Search(index)
     }
     CheckError() {
         super.CheckError()
-        this.data.activity?.CheckError()
+        this.props.activity?.CheckError()
     }
 }
 
 
-interface IWebMacroLaunchNewInstanceData {
+interface IWebMacroLaunchNewInstanceProps {
+    displayName?: string
     activity: Base | null
+    [key: string]: any
 }
 
 class WebMacroLaunchNewInstance extends WebMacro {
-    data: IWebMacroLaunchNewInstanceData
+    props: IWebMacroLaunchNewInstanceProps
     constructor(index: number) {
         super(index)
-        this.width = undefined
+        delete this.width
         this.needAction = 'Browser'
 
         const activity = newAction(OtherSequence.name as IActionType)
-        activity.title = 'Actions'
+        activity.props.displayName = 'Actions'
         activity.parent = this
-        this.data = {
+        this.props = {
             activity: activity
         }
     }
     AddActivity(action: Base) {
-        this.data.activity = super.GetNewActivity(action)
+        this.props.activity = super.GetNewActivity(action)
         this.ForceRedering()
     }
     RemoveChild(index: number) {
-        if (this.data.activity?.index === index) this.data.activity = null
+        if (this.props.activity?.index === index) this.props.activity = null
     }
     Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.data.activity?.Search(index)
+        return super.Search(index) ?? this.props.activity?.Search(index)
     }
     CheckError() {
         super.CheckError()
-        this.data.activity?.CheckError()
+        this.props.activity?.CheckError()
     }
 }
 
 
-interface IWebMacroCheckedElementData {}
+interface IWebMacroCheckedElementProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebMacroCheckedElement extends WebMacro {
-    data: IWebMacroCheckedElementData
+    props: IWebMacroCheckedElementProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Instance'
-        this.data = {}
+        this.props = {}
     }
 }
 
 
-interface IWebMacroClickElementData {}
+interface IWebMacroClickElementProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebMacroClickElement extends WebMacro {
-    data: IWebMacroClickElementData
+    props: IWebMacroClickElementProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Instance'
-        this.data = {}
+        this.props = {}
     }
 }
 
 
-interface IWebMacroCopyLinkData {}
+interface IWebMacroCopyLinkProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebMacroCopyLink extends WebMacro {
-    data: IWebMacroCopyLinkData
+    props: IWebMacroCopyLinkProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Instance'
-        this.data = {}
+        this.props = {}
     }
 }
 
 
-interface IWebMacroCopyValueData {}
+interface IWebMacroCopyValueProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebMacroCopyValue extends WebMacro {
-    data: IWebMacroCopyValueData
+    props: IWebMacroCopyValueProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Instance'
-        this.data = {}
+        this.props = {}
     }
 }
 
 
-interface IWebMacroDownloadFileData {}
+interface IWebMacroDownloadFileProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebMacroDownloadFile extends WebMacro {
-    data: IWebMacroDownloadFileData
+    props: IWebMacroDownloadFileProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Instance'
-        this.data = {}
+        this.props = {}
     }
 }
 
 
-interface IWebMacroExtractDataData {}
+interface IWebMacroExtractDataProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebMacroExtractData extends WebMacro {
-    data: IWebMacroExtractDataData
+    props: IWebMacroExtractDataProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Instance'
-        this.data = {}
+        this.props = {}
     }
 }
 
 
-interface IWebMacroInjectJSScriptData {}
+interface IWebMacroInjectJSScriptProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebMacroInjectJSScript extends WebMacro {
-    data: IWebMacroInjectJSScriptData
+    props: IWebMacroInjectJSScriptProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Instance'
-        this.data = {}
+        this.props = {}
     }
 }
 
 
-interface IWebMacroRespondToJSDialogData {}
+interface IWebMacroRespondToJSDialogProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebMacroRespondToJSDialog extends WebMacro {
-    data: IWebMacroRespondToJSDialogData
+    props: IWebMacroRespondToJSDialogProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Instance'
-        this.data = {}
+        this.props = {}
     }
 }
 
 
-interface IWebMacroPopulateFieldData {}
+interface IWebMacroPopulateFieldProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebMacroPopulateField extends WebMacro {
-    data: IWebMacroPopulateFieldData
+    props: IWebMacroPopulateFieldProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Instance'
-        this.data = {}
+        this.props = {}
     }
 }
 
 
-interface IWebMacroPrintPageData {}
+interface IWebMacroPrintPageProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebMacroPrintPage extends WebMacro {
-    data: IWebMacroPrintPageData
+    props: IWebMacroPrintPageProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Instance'
-        this.data = {}
+        this.props = {}
     }
 }
 
 
-interface IWebMacroSavePageSourceData {}
+interface IWebMacroSavePageSourceProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebMacroSavePageSource extends WebMacro {
-    data: IWebMacroSavePageSourceData
+    props: IWebMacroSavePageSourceProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Instance'
-        this.data = {}
+        this.props = {}
     }
 }
 
 
-interface IWebMacroNavigateToURLData {}
+interface IWebMacroNavigateToURLProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebMacroNavigateToURL extends WebMacro {
-    data: IWebMacroNavigateToURLData
+    props: IWebMacroNavigateToURLProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Instance'
-        this.data = {}
+        this.props = {}
     }
 }
 
 
-interface IWebMacroCreateTabData {}
+interface IWebMacroCreateTabProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebMacroCreateTab extends WebMacro {
-    data: IWebMacroCreateTabData
+    props: IWebMacroCreateTabProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Instance'
-        this.data = {}
+        this.props = {}
     }
 }
 
 
-interface IWebMacroTakeScreenshotData {}
+interface IWebMacroTakeScreenshotProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebMacroTakeScreenshot extends WebMacro {
-    data: IWebMacroTakeScreenshotData
+    props: IWebMacroTakeScreenshotProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Instance'
-        this.data = {}
+        this.props = {}
     }
 }
 
 
-interface IWebMacroUploadFileData {}
+interface IWebMacroUploadFileProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebMacroUploadFile extends WebMacro {
-    data: IWebMacroUploadFileData
+    props: IWebMacroUploadFileProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Instance'
-        this.data = {}
+        this.props = {}
     }
 }
 
 
-interface IWebMacroSetProxyData {}
+interface IWebMacroSetProxyProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebMacroSetProxy extends WebMacro {
-    data: IWebMacroSetProxyData
+    props: IWebMacroSetProxyProps
     constructor(index: number) {
         super(index)
-        this.title = 'Set Proxy Settings'
         this.needAction = 'Instance'
-        this.data = {}
+        this.props = {}
     }
 }
 
@@ -289,13 +335,13 @@ export {
     WebMacroUploadFile, WebMacroSetProxy
 }
 export {
-    type IWebMacroOpenBrowserData, type IWebMacroLaunchNewInstanceData,
-    type IWebMacroCheckedElementData, type IWebMacroClickElementData,
-    type IWebMacroCopyLinkData, type IWebMacroCopyValueData,
-    type IWebMacroDownloadFileData, type IWebMacroExtractDataData,
-    type IWebMacroInjectJSScriptData, type IWebMacroRespondToJSDialogData,
-    type IWebMacroPopulateFieldData, type IWebMacroPrintPageData,
-    type IWebMacroSavePageSourceData, type IWebMacroNavigateToURLData,
-    type IWebMacroCreateTabData, type IWebMacroTakeScreenshotData,
-    type IWebMacroUploadFileData, type IWebMacroSetProxyData
+    type IWebMacroOpenBrowserProps, type IWebMacroLaunchNewInstanceProps,
+    type IWebMacroCheckedElementProps, type IWebMacroClickElementProps,
+    type IWebMacroCopyLinkProps, type IWebMacroCopyValueProps,
+    type IWebMacroDownloadFileProps, type IWebMacroExtractDataProps,
+    type IWebMacroInjectJSScriptProps, type IWebMacroRespondToJSDialogProps,
+    type IWebMacroPopulateFieldProps, type IWebMacroPrintPageProps,
+    type IWebMacroSavePageSourceProps, type IWebMacroNavigateToURLProps,
+    type IWebMacroCreateTabProps, type IWebMacroTakeScreenshotProps,
+    type IWebMacroUploadFileProps, type IWebMacroSetProxyProps
 }

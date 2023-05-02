@@ -1,71 +1,74 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Select from '../../components/select'
 import BlockArea from '../../components/block-area'
+import Form from '../../../../form'
 import {
     Base, LoopsForEach,
     IViewProps, IBlockAreaIndex
 } from '../../../../../lib/actions'
-import { FIELD_SEPARATORS, LINE_BREAKS } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const ForEach: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as LoopsForEach,
-        data = act.data,
-        [x, setX] = useState(data.x),
-        [column, setColumn] = useState(data.column),
-        [fieldSeparator, setFieldSeparator] = useState(data.fieldSeparator),
-        [textQualifier, setTextQualifier] = useState(data.textQualifier),
-        [lineBreak, setLineBreak] = useState(data.lineBreak),
-        [startRow, setStartRow] = useState(data.startRow),
-        [bodyActivity, setBodyActivity] = useState(data.body)
+        props = act.props,
+        [values, setValues] = useState(props.values),
+        [column, setColumn] = useState(props.column),
+        [fieldSeparator, setFieldSeparator] = useState(props.fieldSeparator),
+        [textQualifier, setTextQualifier] = useState(props.textQualifier),
+        [lineBreak, setLineBreak] = useState(props.lineBreak),
+        [startRow, setStartRow] = useState(props.startRow),
+        [bodyActivity, setBodyActivity] = useState(props.body)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data, data.body])
+    }, [
+        props, props.values, props.column, props.fieldSeparator,
+        props.textQualifier, props.lineBreak, props.startRow,
+        props.body
+    ])
 
     const resetLayout = () => {
-        setX(data.x)
-        setColumn(data.column)
-        setFieldSeparator(data.fieldSeparator)
-        setTextQualifier(data.textQualifier)
-        setLineBreak(data.lineBreak)
-        setStartRow(data.startRow)
-        setBodyActivity(data.body)
+        setValues(props.values)
+        setColumn(props.column)
+        setFieldSeparator(props.fieldSeparator)
+        setTextQualifier(props.textQualifier)
+        setLineBreak(props.lineBreak)
+        setStartRow(props.startRow)
+        setBodyActivity(props.body)
     }
 
-    const onXChange = (value: string) => {
-        data.x = value
-        resetLayout()
+    const onValuesChange = (value: string) => {
+        props.values = value
+        act.updated = true
     }
 
     const onColumnChange = (value: number) => {
-        data.column = value
-        resetLayout()
+        props.column = value
+        act.updated = true
     }
 
     const onFieldSeparatorChange = (value: string) => {
-        data.fieldSeparator = value
-        resetLayout()
+        props.fieldSeparator = value
+        act.updated = true
     }
 
     const onTextQualifierChange = (value: string) => {
-        data.textQualifier = value
-        resetLayout()
+        props.textQualifier = value
+        act.updated = true
     }
 
     const onLineBreakChange = (value: string) => {
-        data.lineBreak = value
-        resetLayout()
+        props.lineBreak = value
+        act.updated = true
     }
 
     const onStartRowChange = (value: number) => {
-        data.startRow = value
-        resetLayout()
+        props.startRow = value
+        act.updated = true
     }
 
     const onAddActivity = (where: IBlockAreaIndex, activity: Base) => {
@@ -78,9 +81,9 @@ const ForEach: FC<IViewProps> = (
                 <div className="col-6">
                     <div className="input-group mb-2">
                         <span className="input-group-text w-40">For each row x in:</span>
-                        <input type="text" className="form-control"
-                            value={x}
-                            onChange={e => onXChange(e.target.value)}
+                        <Form property={properties.values}
+                            value={values}
+                            onChange={onValuesChange}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />
@@ -90,9 +93,9 @@ const ForEach: FC<IViewProps> = (
                 <div className="col-6">
                     <div className="input-group mb-2">
                         <div className="input-group-text w-40">Use column:</div>
-                        <input type="number" className="form-control"
+                        <Form property={properties.column}
                             value={column}
-                            onChange={e => onColumnChange(+e.target.value)}
+                            onChange={onColumnChange}
                         />
                         <div className="input-group-text form-button ms-1 invisible" />
                     </div>
@@ -102,8 +105,7 @@ const ForEach: FC<IViewProps> = (
                 <div className="col-6">
                     <div className="input-group mb-2">
                         <span className="input-group-text w-40">Field separator:</span>
-                        <Select className="form-control border-0 p-0"
-                            options={FIELD_SEPARATORS}
+                        <Form property={properties.fieldSeparator}
                             value={fieldSeparator}
                             onChange={onFieldSeparatorChange}
                         />
@@ -113,9 +115,9 @@ const ForEach: FC<IViewProps> = (
                 <div className="col-6">
                     <div className="input-group mb-2">
                         <div className="input-group-text w-40">Text qualifier:</div>
-                        <input type="text" className="form-control"
+                        <Form property={properties.textQualifier}
                             value={textQualifier}
-                            onChange={e => onTextQualifierChange(e.target.value)}
+                            onChange={onTextQualifierChange}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />
@@ -127,8 +129,7 @@ const ForEach: FC<IViewProps> = (
                 <div className="col-6">
                     <div className="input-group mb-2">
                         <span className="input-group-text w-40">Line break:</span>
-                        <Select className="form-control border-0 p-0"
-                            options={LINE_BREAKS}
+                        <Form property={properties.lineBreak}
                             value={lineBreak}
                             onChange={onLineBreakChange}
                         />
@@ -138,9 +139,9 @@ const ForEach: FC<IViewProps> = (
                 <div className="col-6">
                     <div className="input-group mb-2">
                         <div className="input-group-text w-40">Start row:</div>
-                        <input type="number" className="form-control"
+                        <Form property={properties.startRow}
                             value={startRow}
-                            onChange={e => onStartRowChange(+e.target.value)}
+                            onChange={onStartRowChange}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />

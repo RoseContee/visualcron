@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { String } from '../../../../form'
+import Form from '../../../../form'
 import {
     ExcelColumnClearColumn,
     IViewProps
@@ -7,25 +7,25 @@ import {
 
 
 const ClearColumn: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelColumnClearColumn,
-        data = act.data,
-        [column, setColumn] = useState(data.column)
+        props = act.props,
+        [column, setColumn] = useState(props.column)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.column])
 
     const resetLayout = () => {
-        setColumn(data.column)
+        setColumn(props.column)
     }
 
     const onColumnChange = (value: string) => {
-        data.column = value
+        props.column = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     return (
@@ -35,7 +35,8 @@ const ClearColumn: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text me-1">Column:</span>
-                <String value={column}
+                <Form property={properties.column}
+                    value={column}
                     onChange={onColumnChange}
                 />
             </div>

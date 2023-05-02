@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { String } from '../../../../form'
+import Form from '../../../../form'
 import {
     ExcelSheetUnprotectSheet,
     IViewProps
@@ -7,32 +7,32 @@ import {
 
 
 const UnprotectSheet: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelSheetUnprotectSheet,
-        data = act.data,
-        [sheet, setSheet] = useState(data.sheet),
-        [password, setPassword] = useState(data.password)
+        props = act.props,
+        [sheet, setSheet] = useState(props.sheet),
+        [password, setPassword] = useState(props.password)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.sheet, props.sheet])
 
     const resetLayout = () => {
-        setSheet(data.sheet)
-        setPassword(data.password)
+        setSheet(props.sheet)
+        setPassword(props.password)
     }
 
     const onSheetChange = (value: string) => {
-        data.sheet = value
+        props.sheet = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     const onPasswordChange = (value: string) => {
-        data.password = value
-        resetLayout()
+        props.password = value
+        act.updated = true
     }
 
     return (
@@ -42,13 +42,15 @@ const UnprotectSheet: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-20">Sheet:</span>
-                <String value={sheet}
+                <Form property={properties.sheet}
+                    value={sheet}
                     onChange={onSheetChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-20">Password:</span>
-                <String value={password}
+                <Form property={properties.password}
+                    value={password}
                     onChange={onPasswordChange}
                 />
             </div>

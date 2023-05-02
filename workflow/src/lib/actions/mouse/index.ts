@@ -3,6 +3,6 @@ export {
     MouseClick, MouseDoubleClick, MouseMouseMove, MouseMouseKey
 } from './types'
 export {
-    type IMouseClickData, type IMouseDoubleClickData, type IMouseMouseMoveData,
-    type IMouseMouseKeyData
+    type IMouseClickProps, type IMouseDoubleClickProps, type IMouseMouseMoveProps,
+    type IMouseMouseKeyProps
 } from './types'

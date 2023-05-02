@@ -9,7 +9,10 @@ import store, {
     selectAction,
     setContextMenu, clearContextMenu
 } from '../../../store'
-import { Base, IActionType, IOtherSequenceData } from '../../../lib/actions'
+import {
+    Base, OtherSequence, IActionType,
+    IPropertyTypes, getProperties
+} from '../../../lib/actions'
 import { DIALOG } from '../../../lib/constants'
 import { setDragStart, setDragEnd } from '../../../lib/utils'
 
@@ -18,26 +21,29 @@ import IconFailure from '../../../assets/icons/failure.png'
 
 type IContextMenuPos = {x: number, y: number} | null
 interface Props {
-    action: Base,
-    root?: boolean
+    action: Base
+    isRoot?: boolean
 }
 
-const Dialog: FC<Props> = ({ action, root }: Props): ReactElement => {
-    const actionType = action.constructor.name as IActionType,
+const Dialog: FC<Props> = ({ action, isRoot }: Props): ReactElement => {
+    const [properties, setProperties] = useState<IPropertyTypes | null>(store.getState().actions.properties),
+        actionType = action.constructor.name as IActionType,
         View = ActionsComponent[actionType as keyof typeof ActionsComponent],
-        {icon, index, width: w, type, emptyBody, properties} = action,
-        [active, setActive] = useState(!!root),
+        { index, icon, width, type, emptyBody } = action,
+        [active, setActive] = useState(!!isRoot),
         [menuPos, setMenuPos] = useState<IContextMenuPos>(null),
         [collapsed, setCollapsed] = useState(action.collapsed),
         [error, setError] = useState(action.error),
-        [title, setTitle] = useState(properties.displayName),
+        [title, setTitle] = useState(action.props.displayName),
         [editTitle, setEditTitle] = useState(false),
         [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-            setActive(store.getState().actions.selected == index)
+            const actions = store.getState().actions
+            setRendering(actions.rendering)
+            setActive(actions.selected == index)
+            setProperties(actions.properties)
         })
         return () => {
             unsubscribe()
@@ -47,11 +53,11 @@ const Dialog: FC<Props> = ({ action, root }: Props): ReactElement => {
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [action, rendering])
+    }, [action, action.props.displayName, rendering])
 
     const resetLayout = () => {
         setCollapsed(action.collapsed)
-        setTitle(properties.displayName)
+        setTitle(action.props.displayName)
         setError(action.error)
     }
 
@@ -66,12 +72,12 @@ const Dialog: FC<Props> = ({ action, root }: Props): ReactElement => {
     }
 
     const onDragStart = (e: React.DragEvent<HTMLDivElement>) => {
-        if (root || store.getState().drag.source) return
+        if (isRoot || store.getState().drag.source) return
         setDragStart(e, DIALOG, index)
     }
 
     const onDragEnd = (e: React.DragEvent<HTMLDivElement>) => {
-        if (root) return
+        if (isRoot) return
         setDragEnd(e)
     }
 
@@ -91,14 +97,14 @@ const Dialog: FC<Props> = ({ action, root }: Props): ReactElement => {
     }
 
     const onTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        properties.displayName = e.target.value
+        action.props.displayName = e.target.value
         action.updated = true
-        resetLayout()
+        //resetLayout()
     }
 
     const onToggleCollapse = () => {
         action.collapsed = !action.collapsed
-        resetLayout()
+        //resetLayout()
     }
 
     const onDelete = () => {
@@ -106,12 +112,12 @@ const Dialog: FC<Props> = ({ action, root }: Props): ReactElement => {
     }
 
     return (
-        <div className={`dialog ${collapsed ? 'collapsed' : ''} ${emptyBody ? 'empty' : ''}`} //${active ? 'active' : ''}
+        <div className={`dialog ${collapsed ? 'collapsed' : ''}`} //${emptyBody ? 'empty' : ''} //${active ? 'active' : ''}
             style={{
-                minWidth: root && (properties as IOtherSequenceData).activities.length ? 'auto'
-                            : collapsed ? undefined : w
+                minWidth: isRoot && (action as OtherSequence).props.activities.length ? 'auto'
+                            : collapsed ? undefined : width
             }}
-            data-dialog={index} draggable={!root}
+            data-dialog={index} draggable={!isRoot}
             onMouseDown={onSelect} onMouseUp={onSelected}
             onDragStart={onDragStart} onDragEnd={onDragEnd}
             onContextMenu={onContextMenu}
@@ -120,7 +126,7 @@ const Dialog: FC<Props> = ({ action, root }: Props): ReactElement => {
                 menuPos &&
                 <ContextMenu x={menuPos.x} y={menuPos.y}
                     action={index}
-                    root={root}
+                    root={isRoot}
                     collapsed={collapsed}
                     onClose={onContextMenuClose}
                     onDelete={onDelete}
@@ -159,7 +165,7 @@ const Dialog: FC<Props> = ({ action, root }: Props): ReactElement => {
                         </span>
                     }
                     {
-                        properties && !emptyBody && !root &&
+                        !emptyBody && !isRoot &&
                         <span className="dialog-button" title={collapsed ? 'Expand' : 'Collapse'}
                             onClick={onToggleCollapse}
                         >
@@ -167,7 +173,7 @@ const Dialog: FC<Props> = ({ action, root }: Props): ReactElement => {
                         </span>
                     }
                     {
-                        !root &&
+                        !isRoot &&
                         <span className="dialog-button close" title="Delete"
                             onClick={onDelete}
                         >
@@ -178,10 +184,12 @@ const Dialog: FC<Props> = ({ action, root }: Props): ReactElement => {
             </div>
             <div className="dialog-body">
                 {
-                    collapsed && properties ?
+                    collapsed && !emptyBody ?
                     <p className="text-center m-0">This is the collapsed view</p>
                     :
-                    <View action={action} />
+                    <View action={action}
+                        properties={getProperties(properties && properties[actionType])}
+                    />
                 }
             </div>
         </div>

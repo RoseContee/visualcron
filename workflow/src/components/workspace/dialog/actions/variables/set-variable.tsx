@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Form from '../../../../form'
 import {
     VariablesSetVariable,
     IViewProps
@@ -6,47 +7,47 @@ import {
 
 
 const SetVariable: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as VariablesSetVariable,
-        data = act.data,
-        [variable, setVariable] = useState(data.variable),
-        [value, setValue] = useState(data.value)
+        props = act.props,
+        [variable, setVariable] = useState(props.variable),
+        [value, setValue] = useState(props.value)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.variable, props.value])
 
     const resetLayout = () => {
-        setVariable(data.variable)
-        setValue(data.value)
+        setVariable(props.variable)
+        setValue(props.value)
     }
 
     const onVariableChange = (value: string) => {
-        data.variable = value
-        resetLayout()
+        props.variable = value
+        act.updated = true
     }
 
     const onValueChange = (value: string) => {
-        data.value = value
-        resetLayout()
+        props.value = value
+        act.updated = true
     }
 
     return (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text w-20">Variable:</span>
-                <input type="text" className="form-control"
+                <Form property={properties.variable}
                     value={variable}
-                    onChange={e => onVariableChange(e.target.value)}
+                    onChange={onVariableChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-20">Value:</span>
-                <input type="text" className="form-control"
+                <Form property={properties.value}
                     value={value}
-                    onChange={e => onValueChange(e.target.value)}
+                    onChange={onValueChange}
                 />
             </div>
         </>

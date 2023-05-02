@@ -1,37 +1,30 @@
 import { Base } from '../base'
-import Data from './data'
 
 class ExcelMacros extends Base {
     constructor(index: number) {
         super(index)
-        const type = this.constructor.name,
-            data = Data[type as keyof typeof Data]
-        this.icon = data!.icon
-        this.title = data!.title
         this.width = 320
     }
 }
 
 
-interface IExcelMacrosRunMacroData {
-    macroName: string,
-    arguments: string,
-    argumentDelimiter: string
+interface IExcelMacrosRunMacroProps {
+    displayName?: string
+    macroName?: string
+    arguments?: string
+    argumentDelimiter?: string
+    [key: string]: any
 }
 
 class ExcelMacrosRunMacro extends ExcelMacros {
-    data: IExcelMacrosRunMacroData
+    props: IExcelMacrosRunMacroProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            macroName: '',
-            arguments: '',
-            argumentDelimiter: ','
-        }
+        this.props = {}
     }
     GetError(): string {
-        const error = this.data.macroName ? ''
+        const error = this.props.macroName ? ''
             : `The 'MacroName' field must be filled.`
         return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
@@ -39,4 +32,4 @@ class ExcelMacrosRunMacro extends ExcelMacros {
 
 
 export { ExcelMacrosRunMacro }
-export { type IExcelMacrosRunMacroData }
+export { type IExcelMacrosRunMacroProps }

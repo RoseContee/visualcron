@@ -1,53 +1,46 @@
 import { Base } from '../base'
-import Data from './data'
 
 class Keyboard extends Base {
     constructor(index: number) {
         super(index)
-        const type = this.constructor.name,
-            data = Data[type as keyof typeof Data]
-        this.icon = data!.icon
-        this.title = data!.title
         this.width = 320
     }
 }
 
 
-interface IKeyboardKeyEventData {
-    key: string,
-    status: string
+interface IKeyboardKeyEventProps {
+    displayName?: string
+    key?: string
+    status?: string
+    [key: string]: any
 }
 
 class KeyboardKeyEvent extends Keyboard {
-    data: IKeyboardKeyEventData
+    props: IKeyboardKeyEventProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            key: 'None',
-            status: 'Down'
-        }
+        this.props = {}
     }
 }
 
 
-interface IKeyboardPressKeyData {
-    keys: string,
-    conbination: boolean
+interface IKeyboardPressKeyProps {
+    displayName?: string
+    keys?: string
+    conbination?: boolean
+    [key: string]: any
 }
 
 class KeyboardPressKey extends Keyboard {
-    data: IKeyboardPressKeyData
+    props: IKeyboardPressKeyProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            keys: '',
-            conbination: false
-        }
+        this.props = {}
     }
 }
 
 
 export { KeyboardKeyEvent, KeyboardPressKey }
 export {
-    type IKeyboardKeyEventData, type IKeyboardPressKeyData
+    type IKeyboardKeyEventProps, type IKeyboardPressKeyProps
 }

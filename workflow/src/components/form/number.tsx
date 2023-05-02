@@ -1,4 +1,4 @@
-import React, { FC, ReactElement, useState } from 'react'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
 
 
 interface Props {
@@ -13,9 +13,13 @@ const Number: FC<Props> = (
 ): ReactElement => {
     const [val, setVal] = useState(value)
 
+    useEffect(() => {
+        onChange && onChange(val)
+        // eslint-disable-next-line
+    }, [val])
+
     const onValChange = (value: number) => {
         setVal(value)
-        onChange && onChange(value)
     }
 
     return (

@@ -14,17 +14,17 @@ export {
     WebBrowserPaste
 } from './types'
 export {
-    type IWebBrowserNewTabData, type IWebBrowserChangeTabData,
-    type IWebBrowserCloseTabData, type IWebBrowserNavigateToURLData,
-    type IWebBrowserClickElementData, type IWebBrowserCheckElementData,
-    type IWebBrowserPopulateFieldData, type IWebBrowserDownloadFileData,
-    type IWebBrowserExtractDataData, type IWebBrowserTakeScreenshotData,
-    type IWebBrowserFocusElementData, type IWebBrowserElementExistsData,
-    type IWebBrowserExtractTableData, type IWebBrowserSelectElementData,
-    type IWebBrowserSavePageSourceData, type IWebBrowserPrintPageData,
-    type IWebBrowserSetProxyData, type IWebBrowserWaitElementData,
-    type IWebBrowserWaitAttributeChangeData, type IWebBrowserGoBackData,
-    type IWebBrowserGoForwardData, type IWebBrowserReloadPageData,
-    type IWebBrowserSelectTextData, type IWebBrowserCopyData,
-    type IWebBrowserCutData, type IWebBrowserPasteData
+    type IWebBrowserNewTabProps, type IWebBrowserChangeTabProps,
+    type IWebBrowserCloseTabProps, type IWebBrowserNavigateToURLProps,
+    type IWebBrowserClickElementProps, type IWebBrowserCheckElementProps,
+    type IWebBrowserPopulateFieldProps, type IWebBrowserDownloadFileProps,
+    type IWebBrowserExtractDataProps, type IWebBrowserTakeScreenshotProps,
+    type IWebBrowserFocusElementProps, type IWebBrowserElementExistsProps,
+    type IWebBrowserExtractTableProps, type IWebBrowserSelectElementProps,
+    type IWebBrowserSavePageSourceProps, type IWebBrowserPrintPageProps,
+    type IWebBrowserSetProxyProps, type IWebBrowserWaitElementProps,
+    type IWebBrowserWaitAttributeChangeProps, type IWebBrowserGoBackProps,
+    type IWebBrowserGoForwardProps, type IWebBrowserReloadPageProps,
+    type IWebBrowserSelectTextProps, type IWebBrowserCopyProps,
+    type IWebBrowserCutProps, type IWebBrowserPasteProps
 } from './types'

@@ -1,33 +1,26 @@
 import { Base } from '../base'
-import Data from './data'
 
 class OCR extends Base {
     constructor(index: number) {
         super(index)
-        const type = this.constructor.name,
-            data = Data[type as keyof typeof Data]
-        this.icon = data!.icon
-        this.title = data!.title
         this.width = 320
     }
 }
 
 
-interface IOCRSearchTextAndClickData {
-    searchString: string,
-    ocrLang: string,
-    isCaseSensitive: boolean
+interface IOCRSearchTextAndClickProps {
+    displayName?: string
+    searchString?: string,
+    ocrLang?: string,
+    isCaseSensitive?: boolean
+    [key: string]: any
 }
 
 class OCRSearchTextAndClick extends OCR {
-    data: IOCRSearchTextAndClickData
+    props: IOCRSearchTextAndClickProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            searchString: '',
-            ocrLang: 'eng',
-            isCaseSensitive: false
-        }
+        this.props = {}
     }
     GetError(): string {
         return this.GetProcessNameRequireError()
@@ -35,21 +28,19 @@ class OCRSearchTextAndClick extends OCR {
 }
 
 
-interface IOCRSearchTextAndHoverData {
-    searchString: string,
-    ocrLang: string,
-    isCaseSensitive: boolean
+interface IOCRSearchTextAndHoverProps {
+    displayName?: string
+    searchString?: string,
+    ocrLang?: string,
+    isCaseSensitive?: boolean
+    [key: string]: any
 }
 
 class OCRSearchTextAndHover extends OCR {
-    data: IOCRSearchTextAndHoverData
+    props: IOCRSearchTextAndHoverProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            searchString: '',
-            ocrLang: 'eng',
-            isCaseSensitive: false
-        }
+        this.props = {}
     }
     GetError(): string {
         return this.GetProcessNameRequireError()
@@ -57,21 +48,19 @@ class OCRSearchTextAndHover extends OCR {
 }
 
 
-interface IOCRRecognizeAndGetTextData {
-    searchString: string,
-    ocrLang: string,
-    isCaseSensitive: boolean
+interface IOCRRecognizeAndGetTextProps {
+    displayName?: string
+    searchString?: string,
+    ocrLang?: string,
+    isCaseSensitive?: boolean
+    [key: string]: any
 }
 
 class OCRRecognizeAndGetText extends OCR {
-    data: IOCRRecognizeAndGetTextData
+    props: IOCRRecognizeAndGetTextProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            searchString: '',
-            ocrLang: 'eng',
-            isCaseSensitive: false
-        }
+        this.props = {}
     }
     GetError(): string {
         return this.GetProcessNameRequireError()
@@ -79,21 +68,19 @@ class OCRRecognizeAndGetText extends OCR {
 }
 
 
-interface IOCRWaitForTextData {
-    searchString: string,
-    ocrLang: string,
-    isCaseSensitive: boolean
+interface IOCRWaitForTextProps {
+    displayName?: string
+    searchString?: string,
+    ocrLang?: string,
+    isCaseSensitive?: boolean
+    [key: string]: any
 }
 
 class OCRWaitForText extends OCR {
-    data: IOCRWaitForTextData
+    props: IOCRWaitForTextProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            searchString: '',
-            ocrLang: 'eng',
-            isCaseSensitive: false
-        }
+        this.props = {}
     }
     GetError(): string {
         return this.GetProcessNameRequireError()
@@ -106,6 +93,6 @@ export {
     OCRRecognizeAndGetText, OCRWaitForText
 }
 export {
-    type IOCRSearchTextAndClickData, type IOCRSearchTextAndHoverData,
-    type IOCRRecognizeAndGetTextData, type IOCRWaitForTextData
+    type IOCRSearchTextAndClickProps, type IOCRSearchTextAndHoverProps,
+    type IOCRRecognizeAndGetTextProps, type IOCRWaitForTextProps
 }

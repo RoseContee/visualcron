@@ -6,7 +6,7 @@ import {
 
 
 const Rethrow: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     return (
         <></>

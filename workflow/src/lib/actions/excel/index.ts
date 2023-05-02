@@ -5,8 +5,8 @@ export {
     ExcelSetDisplayAlerts, ExcelSetFullScreenMode
 } from './types'
 export {
-    type IExcelNewExcelData, type IExcelAttachToExcelData,
-    type IExcelQuitExcelData, type IExcelSetExcelVisibilityData,
-    type IExcelSetExcelInteractivityData, type IExcelSetDisplayAlertsData,
-    type IExcelSetFullScreenModeData
+    type IExcelNewExcelProps, type IExcelAttachToExcelProps,
+    type IExcelQuitExcelProps, type IExcelSetExcelVisibilityProps,
+    type IExcelSetExcelInteractivityProps, type IExcelSetDisplayAlertsProps,
+    type IExcelSetFullScreenModeProps
 } from './types'

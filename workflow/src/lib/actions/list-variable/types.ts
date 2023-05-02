@@ -1,26 +1,23 @@
 import { Base } from '../base'
-import Data from './data'
 
 class List extends Base {
     constructor(index: number) {
         super(index)
-        const type = this.constructor.name,
-            data = Data[type as keyof typeof Data]
-        this.icon = data!.icon
-        this.title = data!.title
         this.width = 320
     }
 }
 
 
-interface IListCreateData {}
+interface IListCreateProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListCreate extends List {
-    data: IListCreateData
+    props: IListCreateProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Create'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -28,14 +25,16 @@ class ListCreate extends List {
 }
 
 
-interface IListUpdateData {}
+interface IListUpdateProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListUpdate extends List {
-    data: IListUpdateData
+    props: IListUpdateProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Update'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -43,14 +42,16 @@ class ListUpdate extends List {
 }
 
 
-interface IListDeleteData {}
+interface IListDeleteProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListDelete extends List {
-    data: IListDeleteData
+    props: IListDeleteProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Delete'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -58,14 +59,16 @@ class ListDelete extends List {
 }
 
 
-interface IListClearData {}
+interface IListClearProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListClear extends List {
-    data: IListClearData
+    props: IListClearProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Clear'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -73,14 +76,16 @@ class ListClear extends List {
 }
 
 
-interface IListSetValueData {}
+interface IListSetValueProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListSetValue extends List {
-    data: IListSetValueData
+    props: IListSetValueProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Set Value'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -88,14 +93,16 @@ class ListSetValue extends List {
 }
 
 
-interface IListExistsData {}
+interface IListExistsProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListExists extends List {
-    data: IListExistsData
+    props: IListExistsProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Exists'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -103,14 +110,16 @@ class ListExists extends List {
 }
 
 
-interface IListDuplicateData {}
+interface IListDuplicateProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListDuplicate extends List {
-    data: IListDuplicateData
+    props: IListDuplicateProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Duplicate'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -118,14 +127,16 @@ class ListDuplicate extends List {
 }
 
 
-interface IListMergeData {}
+interface IListMergeProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListMerge extends List {
-    data: IListMergeData
+    props: IListMergeProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Merge'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -133,14 +144,16 @@ class ListMerge extends List {
 }
 
 
-interface IListRenameData {}
+interface IListRenameProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListRename extends List {
-    data: IListRenameData
+    props: IListRenameProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Rename'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -148,14 +161,16 @@ class ListRename extends List {
 }
 
 
-interface IListReverseData {}
+interface IListReverseProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListReverse extends List {
-    data: IListReverseData
+    props: IListReverseProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Reverse'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -163,14 +178,16 @@ class ListReverse extends List {
 }
 
 
-interface IListShuffleData {}
+interface IListShuffleProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListShuffle extends List {
-    data: IListShuffleData
+    props: IListShuffleProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Shuffle'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -178,14 +195,16 @@ class ListShuffle extends List {
 }
 
 
-interface IListSortData {}
+interface IListSortProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListSort extends List {
-    data: IListSortData
+    props: IListSortProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Sort'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -193,14 +212,16 @@ class ListSort extends List {
 }
 
 
-interface IListSubtractData {}
+interface IListSubtractProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListSubtract extends List {
-    data: IListSubtractData
+    props: IListSubtractProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Subtract'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -208,14 +229,16 @@ class ListSubtract extends List {
 }
 
 
-interface IListDistinctData {}
+interface IListDistinctProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListDistinct extends List {
-    data: IListDistinctData
+    props: IListDistinctProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Distinct'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -223,14 +246,16 @@ class ListDistinct extends List {
 }
 
 
-interface IListSaveData {}
+interface IListSaveProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListSave extends List {
-    data: IListSaveData
+    props: IListSaveProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Save'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -238,14 +263,16 @@ class ListSave extends List {
 }
 
 
-interface IListGetInfoData {}
+interface IListGetInfoProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListGetInfo extends List {
-    data: IListGetInfoData
+    props: IListGetInfoProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Get Info'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -253,14 +280,16 @@ class ListGetInfo extends List {
 }
 
 
-interface IListColumnCreateData {}
+interface IListColumnCreateProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListColumnCreate extends List {
-    data: IListColumnCreateData
+    props: IListColumnCreateProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Create Column'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -268,14 +297,16 @@ class ListColumnCreate extends List {
 }
 
 
-interface IListColumnDeleteData {}
+interface IListColumnDeleteProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListColumnDelete extends List {
-    data: IListColumnDeleteData
+    props: IListColumnDeleteProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Delete Column'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -283,14 +314,16 @@ class ListColumnDelete extends List {
 }
 
 
-interface IListColumnDuplicateData {}
+interface IListColumnDuplicateProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListColumnDuplicate extends List {
-    data: IListColumnDuplicateData
+    props: IListColumnDuplicateProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Duplicate Column'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -298,14 +331,16 @@ class ListColumnDuplicate extends List {
 }
 
 
-interface IListColumnClearData {}
+interface IListColumnClearProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListColumnClear extends List {
-    data: IListColumnClearData
+    props: IListColumnClearProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Clear Column'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -313,14 +348,16 @@ class ListColumnClear extends List {
 }
 
 
-interface IListColumnExistsData {}
+interface IListColumnExistsProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListColumnExists extends List {
-    data: IListColumnExistsData
+    props: IListColumnExistsProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Column Exists'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -328,14 +365,16 @@ class ListColumnExists extends List {
 }
 
 
-interface IListColumnMoveData {}
+interface IListColumnMoveProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListColumnMove extends List {
-    data: IListColumnMoveData
+    props: IListColumnMoveProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Move Column'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -343,14 +382,16 @@ class ListColumnMove extends List {
 }
 
 
-interface IListColumnRenameData {}
+interface IListColumnRenameProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListColumnRename extends List {
-    data: IListColumnRenameData
+    props: IListColumnRenameProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Rename Column'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -358,14 +399,16 @@ class ListColumnRename extends List {
 }
 
 
-interface IListRowAddData {}
+interface IListRowAddProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListRowAdd extends List {
-    data: IListRowAddData
+    props: IListRowAddProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Add Row'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -373,14 +416,16 @@ class ListRowAdd extends List {
 }
 
 
-interface IListRowInsertData {}
+interface IListRowInsertProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListRowInsert extends List {
-    data: IListRowInsertData
+    props: IListRowInsertProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Insert Row'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -388,14 +433,16 @@ class ListRowInsert extends List {
 }
 
 
-interface IListRowUpdateData {}
+interface IListRowUpdateProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListRowUpdate extends List {
-    data: IListRowUpdateData
+    props: IListRowUpdateProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Update Row'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -403,14 +450,16 @@ class ListRowUpdate extends List {
 }
 
 
-interface IListRowDeleteData {}
+interface IListRowDeleteProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListRowDelete extends List {
-    data: IListRowDeleteData
+    props: IListRowDeleteProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Delete Row'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -418,14 +467,16 @@ class ListRowDelete extends List {
 }
 
 
-interface IListRowClearData {}
+interface IListRowClearProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListRowClear extends List {
-    data: IListRowClearData
+    props: IListRowClearProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Clear Row'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -433,14 +484,16 @@ class ListRowClear extends List {
 }
 
 
-interface IListRowMoveData {}
+interface IListRowMoveProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ListRowMove extends List {
-    data: IListRowMoveData
+    props: IListRowMoveProps
     constructor(index: number) {
         super(index)
-        this.title = 'List Variable Move Row'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetSettingsRequireError()
@@ -460,15 +513,15 @@ export {
     ListRowDelete, ListRowClear, ListRowMove
 }
 export {
-    type IListCreateData, type IListUpdateData, type IListDeleteData,
-    type IListClearData, type IListSetValueData, type IListExistsData,
-    type IListDuplicateData, type IListMergeData, type IListRenameData,
-    type IListReverseData, type IListShuffleData, type IListSortData,
-    type IListSubtractData, type IListDistinctData, type IListSaveData,
-    type IListGetInfoData, type IListColumnCreateData, type IListColumnDeleteData,
-    type IListColumnDuplicateData, type IListColumnClearData,
-    type IListColumnExistsData, type IListColumnMoveData,
-    type IListColumnRenameData, type IListRowAddData, type IListRowInsertData,
-    type IListRowUpdateData, type IListRowDeleteData, type IListRowClearData,
-    type IListRowMoveData
+    type IListCreateProps, type IListUpdateProps, type IListDeleteProps,
+    type IListClearProps, type IListSetValueProps, type IListExistsProps,
+    type IListDuplicateProps, type IListMergeProps, type IListRenameProps,
+    type IListReverseProps, type IListShuffleProps, type IListSortProps,
+    type IListSubtractProps, type IListDistinctProps, type IListSaveProps,
+    type IListGetInfoProps, type IListColumnCreateProps, type IListColumnDeleteProps,
+    type IListColumnDuplicateProps, type IListColumnClearProps,
+    type IListColumnExistsProps, type IListColumnMoveProps,
+    type IListColumnRenameProps, type IListRowAddProps, type IListRowInsertProps,
+    type IListRowUpdateProps, type IListRowDeleteProps, type IListRowClearProps,
+    type IListRowMoveProps
 }

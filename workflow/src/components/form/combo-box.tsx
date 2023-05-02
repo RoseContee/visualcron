@@ -5,12 +5,17 @@ import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 
 type SelectOption = {text: string, value: string} | string
 interface Props {
-    className?: string, autoFocus?: boolean, forceFocus?: boolean, datalist?: Array<SelectOption>, value?: string,
+    className?: string, placeholder?: string,
+    autoFocus?: boolean, forceFocus?: boolean,
+    datalist?: Array<SelectOption>, value?: string,
     onChange?: Function, onForceFocused?: Function
 }
 
 const ComboBox: FC<Props> = (
-    {className, autoFocus, forceFocus, datalist, value, onChange, onForceFocused}: Props
+    {
+        className, placeholder, autoFocus, forceFocus,
+        datalist, value, onChange, onForceFocused
+    }: Props
 ): ReactElement => {
     const thisRef = useRef<HTMLDivElement>(null),
         inputRef = useRef<HTMLInputElement>(null),
@@ -151,6 +156,7 @@ const ComboBox: FC<Props> = (
         >
             <div className="input-group">
                 <input type="text" className="form-control"
+                    placeholder={placeholder}
                     ref={inputRef} autoFocus={!!autoFocus}
                     value={val} onKeyDown={onValKeyDown} onChange={onValChange}
                     onClick={() => open && setOpen(false)}

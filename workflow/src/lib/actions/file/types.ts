@@ -1,302 +1,292 @@
 import { Base } from '../base'
 import { IBlockAreaIndex } from '../index'
-import Data from './data'
 
 class File extends Base {
     constructor(index: number) {
         super(index)
-        const type = this.constructor.name,
-            data = Data[type as keyof typeof Data]
-        this.icon = data!.icon
-        this.title = data!.title
         this.width = 320
     }
 }
 
 
-interface IFileWriteFileData {
-    filePath: string,
-    text: string
+interface IFileWriteFileProps {
+    displayName?: string
+    filePath?: string
+    text?: string
+    [key: string]: any
 }
 
 class FileWriteFile extends File {
-    data: IFileWriteFileData
+    props: IFileWriteFileProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            filePath: '',
-            text: ''
-        }
+        this.props = {}
     }
 }
 
 
-interface IFileAppendFileData {
-    filePath: string,
-    text: string
+interface IFileAppendFileProps {
+    displayName?: string
+    filePath?: string
+    text?: string
+    [key: string]: any
 }
 
 class FileAppendFile extends File {
-    data: IFileAppendFileData
+    props: IFileAppendFileProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            filePath: '',
-            text: ''
-        }
+        this.props = {}
     }
 }
 
 
-interface IFileDeleteFileData {
-    filePath: string
+interface IFileDeleteFileProps {
+    displayName?: string
+    filePath?: string
+    [key: string]: any
 }
 
 class FileDeleteFile extends File {
-    data: IFileDeleteFileData
+    props: IFileDeleteFileProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            filePath: ''
-        }
+        this.props = {}
     }
 }
 
 
-interface IFileCopyFileData {
-    sourceFilePath: string,
-    destinationFilePath: string
+interface IFileCopyFileProps {
+    displayName?: string
+    sourceFilePath?: string,
+    destinationFilePath?: string
+    [key: string]: any
 }
 
 class FileCopyFile extends File {
-    data: IFileCopyFileData
+    props: IFileCopyFileProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            sourceFilePath: '',
-            destinationFilePath: ''
-        }
+        this.props = {}
     }
 }
 
 
-interface IFileMoveFileData {
-    sourceFilePath: string,
-    destinationFilePath: string
+interface IFileMoveFileProps {
+    displayName?: string
+    sourceFilePath?: string,
+    destinationFilePath?: string
+    [key: string]: any
 }
 
 class FileMoveFile extends File {
-    data: IFileMoveFileData
+    props: IFileMoveFileProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            sourceFilePath: '',
-            destinationFilePath: ''
-        }
+        this.props = {}
     }
 }
 
 
-interface IFileFileExistsData {
-    filePath: string
+interface IFileFileExistsProps {
+    displayName?: string
+    filePath?: string
+    [key: string]: any
 }
 
 class FileFileExists extends File {
-    data: IFileFileExistsData
+    props: IFileFileExistsProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            filePath: ''
-        }
+        this.props = {}
     }
 }
 
 
-interface IFileDownloadFileData {
-    url: string,
-    filePath: string
+interface IFileDownloadFileProps {
+    displayName?: string
+    url?: string,
+    filePath?: string
+    [key: string]: any
 }
 
 class FileDownloadFile extends File {
-    data: IFileDownloadFileData
+    props: IFileDownloadFileProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            url: '',
-            filePath: ''
-        }
+        this.props = {}
     }
 }
 
 
-interface IFileReadFileData {
-    filePath: string
+interface IFileReadFileProps {
+    displayName?: string
+    filePath?: string
+    [key: string]: any
 }
 
 class FileReadFile extends File {
-    data: IFileReadFileData
+    props: IFileReadFileProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            filePath: ''
-        }
+        this.props = {}
     }
 }
 
 
-interface IFileOpenFileData {
-    filePath: string
+interface IFileOpenFileProps {
+    displayName?: string
+    filePath?: string
+    [key: string]: any
 }
 
 class FileOpenFile extends File {
-    data: IFileOpenFileData
+    props: IFileOpenFileProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            filePath: ''
-        }
+        this.props = {}
     }
 }
 
 
-interface IFileRenameFileData {
-    filePath: string,
-    newName: string
+interface IFileRenameFileProps {
+    displayName?: string
+    filePath?: string
+    newName?: string
+    [key: string]: any
 }
 
 class FileRenameFile extends File {
-    data: IFileRenameFileData
+    props: IFileRenameFileProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            filePath: '',
-            newName: '',
-        }
+        this.props = {}
     }
 }
 
 
-interface IFileTouchFileData {
-    filePath: string
+interface IFileTouchFileProps {
+    displayName?: string
+    filePath?: string
+    [key: string]: any
 }
 
 class FileTouchFile extends File {
-    data: IFileTouchFileData
+    props: IFileTouchFileProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            filePath: ''
-        }
+        this.props = {}
     }
 }
 
 
-interface IFileGetFilesData {
-    filePath: string,
+interface IFileGetFilesProps {
+    displayName?: string
+    filePath?: string,
     body: Base | null
+    [key: string]: any
 }
 
 class FileGetFiles extends File {
-    data: IFileGetFilesData
+    props: IFileGetFilesProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            filePath: '',
+        this.props = {
             body: null
         }
     }
     AddActivity(where: IBlockAreaIndex, action: Base) {
-        this.data.body = super.GetNewActivity(action, where, this.data.body)
+        this.props.body = super.GetNewActivity(action, where, this.props.body)
         this.ForceRedering()
     }
     RemoveChild(index: number) {
-        if (this.data.body?.index === index) this.data.body = null
+        if (this.props.body?.index === index) this.props.body = null
     }
     Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.data.body?.Search(index)
+        return super.Search(index) ?? this.props.body?.Search(index)
     }
     CheckError() {
         super.CheckError()
-        this.data.body?.CheckError()
+        this.props.body?.CheckError()
     }
 }
 
 
-interface IFileArchiveCompressData {
-    compressedFilePath: string
+interface IFileArchiveCompressProps {
+    displayName?: string
+    compressedFilePath?: string
+    [key: string]: any
 }
 
 class FileArchiveCompress extends File {
-    data: IFileArchiveCompressData
+    props: IFileArchiveCompressProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            compressedFilePath: ''
-        }
+        this.props = {}
     }
 }
 
 
-interface IFileArchiveExtractData {
-    fileToExtract: string,
-    destinationFolder: string
+interface IFileArchiveExtractProps {
+    displayName?: string
+    fileToExtract?: string
+    destinationFolder?: string
+    [key: string]: any
 }
 
 class FileArchiveExtract extends File {
-    data: IFileArchiveExtractData
+    props: IFileArchiveExtractProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            fileToExtract: '',
-            destinationFolder: ''
-        }
+        this.props = {}
     }
 }
 
 
-interface IFileWaitForFileData {
-    filePath: string,
-    waitForFile: number,
-    throwException: boolean
+interface IFileWaitForFileProps {
+    displayName?: string
+    filePath?: string
+    waitForFile?: number
+    throwException?: boolean
+    [key: string]: any
 }
 
 class FileWaitForFile extends File {
-    data: IFileWaitForFileData
+    props: IFileWaitForFileProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            filePath: '',
-            waitForFile: 10000,
-            throwException: true
-        }
+        this.props = {}
     }
 }
 
 
-interface IFileCreateShortcutData {
-    sourceFilePath: string,
-    destinationFilePath: string
+interface IFileCreateShortcutProps {
+    displayName?: string
+    sourceFilePath?: string
+    destinationFilePath?: string
+    [key: string]: any
 }
 
 class FileCreateShortcut extends File {
-    data: IFileCreateShortcutData
+    props: IFileCreateShortcutProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            sourceFilePath: '',
-            destinationFilePath: ''
-        }
+        this.props = {}
     }
 }
 
 
-type IFileEmptyRecycleBinData = null
+interface IFileEmptyRecycleBinProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class FileEmptyRecycleBin extends File {
-    data: IFileEmptyRecycleBinData
+    props: IFileEmptyRecycleBinProps
     constructor(index: number) {
         super(index)
-        this.data = null
+        this.emptyBody = true
+        this.props = {}
     }
 }
 
@@ -311,11 +301,11 @@ export {
     FileEmptyRecycleBin
 }
 export {
-    type IFileWriteFileData, type IFileAppendFileData, type IFileDeleteFileData,
-    type IFileCopyFileData, type IFileMoveFileData, type IFileFileExistsData,
-    type IFileDownloadFileData, type IFileReadFileData, type IFileOpenFileData,
-    type IFileRenameFileData, type IFileTouchFileData, type IFileGetFilesData,
-    type IFileArchiveCompressData, type IFileArchiveExtractData,
-    type IFileWaitForFileData, type IFileCreateShortcutData,
-    type IFileEmptyRecycleBinData
+    type IFileWriteFileProps, type IFileAppendFileProps, type IFileDeleteFileProps,
+    type IFileCopyFileProps, type IFileMoveFileProps, type IFileFileExistsProps,
+    type IFileDownloadFileProps, type IFileReadFileProps, type IFileOpenFileProps,
+    type IFileRenameFileProps, type IFileTouchFileProps, type IFileGetFilesProps,
+    type IFileArchiveCompressProps, type IFileArchiveExtractProps,
+    type IFileWaitForFileProps, type IFileCreateShortcutProps,
+    type IFileEmptyRecycleBinProps
 }

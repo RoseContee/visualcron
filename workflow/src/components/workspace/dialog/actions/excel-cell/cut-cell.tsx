@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { String } from '../../../../form'
+import Form from '../../../../form'
 import {
     ExcelCellCutCell,
     IViewProps
@@ -7,33 +7,33 @@ import {
 
 
 const CutCell: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelCellCutCell,
-        data = act.data,
-        [sourceAddress, setSourceAddress] = useState(data.sourceAddress),
-        [destAddress, setDestAddress] = useState(data.destAddress)
+        props = act.props,
+        [sourceAddress, setSourceAddress] = useState(props.sourceAddress),
+        [destAddress, setDestAddress] = useState(props.destAddress)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.sourceAddress, props.destAddress])
 
     const resetLayout = () => {
-        setSourceAddress(data.sourceAddress)
-        setDestAddress(data.destAddress)
+        setSourceAddress(props.sourceAddress)
+        setDestAddress(props.destAddress)
     }
 
     const onSourceAddressChange = (value: string) => {
-        data.sourceAddress = value
+        props.sourceAddress = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     const onDestAddressChange = (value: string) => {
-        data.destAddress = value
+        props.destAddress = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     return (
@@ -43,13 +43,15 @@ const CutCell: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Source:</span>
-                <String value={sourceAddress}
+                <Form property={properties.sourceAddress}
+                    value={sourceAddress}
                     onChange={onSourceAddressChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-25">Destination:</span>
-                <String value={destAddress}
+                <Form property={properties.destAddress}
+                    value={destAddress}
                     onChange={onDestAddressChange}
                 />
             </div>

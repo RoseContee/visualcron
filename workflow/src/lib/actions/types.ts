@@ -1,96 +1,96 @@
 import { Base } from './base'
 import {
     ConditionsIf, ConditionsSwitch,
-    IConditionsIfProperties, IConditionsSwitchData
+    IConditionsIfProps, IConditionsSwitchProps
 } from './conditions'
 import {
     ErrorHandlingTryCatch, ErrorHandlingRethrow, ErrorHandlingThrow,
-    IErrorHandlingTryCatchData, IErrorHandlingRethrowData, IErrorHandlingThrowData
+    IErrorHandlingTryCatchProps, IErrorHandlingRethrowProps, IErrorHandlingThrowProps
 } from './error-handling'
 import {
     LoopsWhile, LoopsDoWhile, LoopsFor, LoopsForEach, LoopsFlow, LoopsLabel,
     LoopsGoTo, LoopsEndLoop, LoopsContinueLoop,
-    ILoopsWhileData, ILoopsDoWhileData, ILoopsForData, ILoopsForEachData,
-    ILoopsFlowData, ILoopsLabelData, ILoopsGoToData, ILoopsEndLoopData,
-    ILoopsContinueLoopData
+    ILoopsWhileProps, ILoopsDoWhileProps, ILoopsForProps, ILoopsForEachProps,
+    ILoopsFlowProps, ILoopsLabelProps, ILoopsGoToProps, ILoopsEndLoopProps,
+    ILoopsContinueLoopProps
 } from './loops'
 import {
     OtherAssign, OtherSequence, OtherWait,
-    IOtherAssignData, IOtherSequenceData, IOtherWaitData
+    IOtherAssignProps, IOtherSequenceProps, IOtherWaitProps
 } from './other'
 import {
     ProcessesStartProcess, ProcessesCloseProcess,
-    IProcessesStartProcessData, IProcessesCloseProcessData
+    IProcessesStartProcessProps, IProcessesCloseProcessProps
 } from './processes'
 import {
     WindowsAttachWindow, WindowsGetActiveWindow, WindowsCloseWindow,
     WindowsHideWindow, WindowsShowWindow, WindowsMaximizeWindow,
     WindowsMinimizeWindow, WindowsRestoreWindow, WindowsResizeWindow,
     WindowsMoveWindow,
-    IWindowsAttachWindowData, IWindowsGetActiveWindowData, IWindowsCloseWindowData,
-    IWindowsHideWindowData, IWindowsShowWindowData, IWindowsMaximizeWindowData,
-    IWindowsMinimizeWindowData, IWindowsRestoreWindowData,
-    IWindowsResizeWindowData, IWindowsMoveWindowData
+    IWindowsAttachWindowProps, IWindowsGetActiveWindowProps, IWindowsCloseWindowProps,
+    IWindowsHideWindowProps, IWindowsShowWindowProps, IWindowsMaximizeWindowProps,
+    IWindowsMinimizeWindowProps, IWindowsRestoreWindowProps,
+    IWindowsResizeWindowProps, IWindowsMoveWindowProps
 } from './windows'
 import {
     TextSendText,
-    ITextSendTextData
+    ITextSendTextProps
 } from './text'
 import {
     ImageTakeScreenshot,
-    IImageTakeScreenshotData
+    IImageTakeScreenshotProps
 } from './image'
 import {
     ControlsInvoke, ControlsSetValue, ControlsGetValue, ControlsSelectionState,
     ControlsExpandCollapse, ControlsSetFocus,
-    IControlsInvokeData, IControlsSetValueData, IControlsGetValueData,
-    IControlsSelectionStateData, IControlsExpandCollapseData,
-    IControlsSetFocusData
+    IControlsInvokeProps, IControlsSetValueProps, IControlsGetValueProps,
+    IControlsSelectionStateProps, IControlsExpandCollapseProps,
+    IControlsSetFocusProps
 } from './controls'
 import {
     MouseClick, MouseDoubleClick, MouseMouseMove, MouseMouseKey,
-    IMouseClickData, IMouseDoubleClickData, IMouseMouseMoveData,
-    IMouseMouseKeyData
+    IMouseClickProps, IMouseDoubleClickProps, IMouseMouseMoveProps,
+    IMouseMouseKeyProps
 } from './mouse'
 import {
     OCRSearchTextAndClick, OCRSearchTextAndHover, OCRRecognizeAndGetText,
     OCRWaitForText,
-    IOCRSearchTextAndClickData, IOCRSearchTextAndHoverData,
-    IOCRRecognizeAndGetTextData, IOCRWaitForTextData
+    IOCRSearchTextAndClickProps, IOCRSearchTextAndHoverProps,
+    IOCRRecognizeAndGetTextProps, IOCRWaitForTextProps
 } from './ocr'
 import {
     VariablesSetVariable,
-    IVariablesSetVariableData
+    IVariablesSetVariableProps
 } from './variables'
 import {
     KeyboardKeyEvent, KeyboardPressKey,
-    IKeyboardKeyEventData, IKeyboardPressKeyData
+    IKeyboardKeyEventProps, IKeyboardPressKeyProps
 } from './keyboard'
 import {
     ClipboardSetClipboard, ClipboardGetClipboard, ClipboardClearClipboard,
-    IClipboardSetClipboardProperties, IClipboardGetClipboardProperties,
-    IClipboardClearClipboardProperties
+    IClipboardSetClipboardProps, IClipboardGetClipboardProps,
+    IClipboardClearClipboardProps
 } from './clipboard'
 import {
     FileWriteFile, FileAppendFile, FileDeleteFile, FileCopyFile, FileMoveFile,
     FileFileExists, FileDownloadFile, FileReadFile, FileOpenFile, FileRenameFile,
     FileTouchFile, FileGetFiles, FileArchiveCompress, FileArchiveExtract,
     FileWaitForFile, FileCreateShortcut, FileEmptyRecycleBin,
-    IFileWriteFileData, IFileAppendFileData, IFileDeleteFileData,
-    IFileCopyFileData, IFileMoveFileData, IFileFileExistsData,
-    IFileDownloadFileData, IFileReadFileData, IFileOpenFileData,
-    IFileRenameFileData, IFileTouchFileData, IFileGetFilesData,
-    IFileArchiveCompressData, IFileArchiveExtractData, IFileWaitForFileData,
-    IFileCreateShortcutData, IFileEmptyRecycleBinData
+    IFileWriteFileProps, IFileAppendFileProps, IFileDeleteFileProps,
+    IFileCopyFileProps, IFileMoveFileProps, IFileFileExistsProps,
+    IFileDownloadFileProps, IFileReadFileProps, IFileOpenFileProps,
+    IFileRenameFileProps, IFileTouchFileProps, IFileGetFilesProps,
+    IFileArchiveCompressProps, IFileArchiveExtractProps, IFileWaitForFileProps,
+    IFileCreateShortcutProps, IFileEmptyRecycleBinProps
 } from './file'
 import {
     FolderCopyFolder, FolderCreateFolder, FolderDeleteFolder, FolderEmptyFolder,
     FolderFolderExists, FolderMoveFolder, FolderOpenFolder, FolderRenameFolder,
     FolderTouchFolder, FolderGetFolders, FolderWaitForFolder,
-    IFolderCopyFolderData, IFolderCreateFolderData, IFolderDeleteFolderData,
-    IFolderEmptyFolderData, IFolderFolderExistsData, IFolderMoveFolderData,
-    IFolderOpenFolderData, IFolderRenameFolderData, IFolderTouchFolderData,
-    IFolderGetFoldersData, IFolderWaitForFolderData
+    IFolderCopyFolderProps, IFolderCreateFolderProps, IFolderDeleteFolderProps,
+    IFolderEmptyFolderProps, IFolderFolderExistsProps, IFolderMoveFolderProps,
+    IFolderOpenFolderProps, IFolderRenameFolderProps, IFolderTouchFolderProps,
+    IFolderGetFoldersProps, IFolderWaitForFolderProps
 } from './folder'
 import {
     ListCreate, ListUpdate, ListDelete, ListClear, ListSetValue, ListExists,
@@ -99,21 +99,21 @@ import {
     ListColumnDelete, ListColumnDuplicate, ListColumnClear, ListColumnExists,
     ListColumnMove, ListColumnRename, ListRowAdd, ListRowInsert, ListRowUpdate,
     ListRowDelete, ListRowClear, ListRowMove,
-    IListCreateData, IListUpdateData, IListDeleteData, IListClearData,
-    IListSetValueData, IListExistsData, IListDuplicateData, IListMergeData,
-    IListRenameData, IListReverseData, IListShuffleData, IListSortData,
-    IListSubtractData, IListDistinctData, IListSaveData, IListGetInfoData,
-    IListColumnCreateData, IListColumnDeleteData, IListColumnDuplicateData,
-    IListColumnClearData, IListColumnExistsData, IListColumnMoveData,
-    IListColumnRenameData, IListRowAddData, IListRowInsertData, IListRowUpdateData,
-    IListRowDeleteData, IListRowClearData, IListRowMoveData
+    IListCreateProps, IListUpdateProps, IListDeleteProps, IListClearProps,
+    IListSetValueProps, IListExistsProps, IListDuplicateProps, IListMergeProps,
+    IListRenameProps, IListReverseProps, IListShuffleProps, IListSortProps,
+    IListSubtractProps, IListDistinctProps, IListSaveProps, IListGetInfoProps,
+    IListColumnCreateProps, IListColumnDeleteProps, IListColumnDuplicateProps,
+    IListColumnClearProps, IListColumnExistsProps, IListColumnMoveProps,
+    IListColumnRenameProps, IListRowAddProps, IListRowInsertProps, IListRowUpdateProps,
+    IListRowDeleteProps, IListRowClearProps, IListRowMoveProps
 } from './list-variable'
 import {
     ExcelNewExcel, ExcelAttachToExcel, ExcelQuitExcel, ExcelSetExcelVisibility,
     ExcelSetExcelInteractivity, ExcelSetDisplayAlerts, ExcelSetFullScreenMode,
-    IExcelNewExcelData, IExcelAttachToExcelData, IExcelQuitExcelData,
-    IExcelSetExcelVisibilityData, IExcelSetExcelInteractivityData,
-    IExcelSetDisplayAlertsData, IExcelSetFullScreenModeData
+    IExcelNewExcelProps, IExcelAttachToExcelProps, IExcelQuitExcelProps,
+    IExcelSetExcelVisibilityProps, IExcelSetExcelInteractivityProps,
+    IExcelSetDisplayAlertsProps, IExcelSetFullScreenModeProps
 } from './excel'
 import {
     ExcelCellActivateCell, ExcelCellSelectAddress, ExcelCellSelectAllCells,
@@ -121,30 +121,30 @@ import {
     ExcelCellDeleteCell, ExcelCellInsertCell, ExcelCellCopyCell,
     ExcelCellCutCell, ExcelCellMergeCells, ExcelCellUnmergeCells,
     ExcelCellPasteToCell,
-    IExcelCellActivateCellData, IExcelCellSelectAddressData,
-    IExcelCellSelectAllCellsData, IExcelCellSetCellValueData,
-    IExcelCellGetCellValueData, IExcelCellClearCellData, IExcelCellDeleteCellData,
-    IExcelCellInsertCellData, IExcelCellCopyCellData, IExcelCellCutCellData,
-    IExcelCellMergeCellsData, IExcelCellUnmergeCellsData,
-    IExcelCellPasteToCellData
+    IExcelCellActivateCellProps, IExcelCellSelectAddressProps,
+    IExcelCellSelectAllCellsProps, IExcelCellSetCellValueProps,
+    IExcelCellGetCellValueProps, IExcelCellClearCellProps, IExcelCellDeleteCellProps,
+    IExcelCellInsertCellProps, IExcelCellCopyCellProps, IExcelCellCutCellProps,
+    IExcelCellMergeCellsProps, IExcelCellUnmergeCellsProps,
+    IExcelCellPasteToCellProps
 } from './excel-cell'
 import {
     ExcelRowSelectRow, ExcelRowSetRowValue, ExcelRowClearRow, ExcelRowDeleteRow,
     ExcelRowInsertRow, ExcelRowCopyRow, ExcelRowCutRow, ExcelRowMergeRows,
     ExcelRowUnmergeRows,
-    IExcelRowSelectRowData, IExcelRowSetRowValueData, IExcelRowClearRowData,
-    IExcelRowDeleteRowData, IExcelRowInsertRowData, IExcelRowCopyRowData,
-    IExcelRowCutRowData, IExcelRowMergeRowsData, IExcelRowUnmergeRowsData
+    IExcelRowSelectRowProps, IExcelRowSetRowValueProps, IExcelRowClearRowProps,
+    IExcelRowDeleteRowProps, IExcelRowInsertRowProps, IExcelRowCopyRowProps,
+    IExcelRowCutRowProps, IExcelRowMergeRowsProps, IExcelRowUnmergeRowsProps
 } from './excel-row'
 import {
     ExcelColumnSelectColumn, ExcelColumnSetColumnValue, ExcelColumnClearColumn,
     ExcelColumnDeleteColumn, ExcelColumnInsertColumn, ExcelColumnCopyColumn,
     ExcelColumnCutColumn, ExcelColumnMergeColumns, ExcelColumnUnmergeColumns,
-    IExcelColumnSelectColumnData, IExcelColumnSetColumnValueData,
-    IExcelColumnClearColumnData, IExcelColumnDeleteColumnData,
-    IExcelColumnInsertColumnData, IExcelColumnCopyColumnData,
-    IExcelColumnCutColumnData, IExcelColumnMergeColumnsData,
-    IExcelColumnUnmergeColumnsData
+    IExcelColumnSelectColumnProps, IExcelColumnSetColumnValueProps,
+    IExcelColumnClearColumnProps, IExcelColumnDeleteColumnProps,
+    IExcelColumnInsertColumnProps, IExcelColumnCopyColumnProps,
+    IExcelColumnCutColumnProps, IExcelColumnMergeColumnsProps,
+    IExcelColumnUnmergeColumnsProps
 } from './excel-column'
 import {
     ExcelSheetActivateSheet, ExcelSheetSelectAllSheets, ExcelSheetSelectSheet,
@@ -152,12 +152,12 @@ import {
     ExcelSheetShowSheet, ExcelSheetCopySheet, ExcelSheetMoveSheet,
     ExcelSheetRenameSheet, ExcelSheetProtectSheet, ExcelSheetUnprotectSheet,
     ExcelSheetSetPageOrientation,
-    IExcelSheetActivateSheetData, IExcelSheetSelectAllSheetsData,
-    IExcelSheetSelectSheetData, IExcelSheetCreateSheetData, IExcelSheetDeleteSheetData,
-    IExcelSheetHideSheetData, IExcelSheetShowSheetData, IExcelSheetCopySheetData,
-    IExcelSheetMoveSheetData, IExcelSheetRenameSheetData,
-    IExcelSheetProtectSheetData, IExcelSheetUnprotectSheetData,
-    IExcelSheetSetPageOrientationData
+    IExcelSheetActivateSheetProps, IExcelSheetSelectAllSheetsProps,
+    IExcelSheetSelectSheetProps, IExcelSheetCreateSheetProps, IExcelSheetDeleteSheetProps,
+    IExcelSheetHideSheetProps, IExcelSheetShowSheetProps, IExcelSheetCopySheetProps,
+    IExcelSheetMoveSheetProps, IExcelSheetRenameSheetProps,
+    IExcelSheetProtectSheetProps, IExcelSheetUnprotectSheetProps,
+    IExcelSheetSetPageOrientationProps
 } from './excel-sheet'
 import {
     ExcelWorkbookActivateWorkbook, ExcelWorkbookOpenWorkbook,
@@ -168,18 +168,18 @@ import {
     ExcelWorkbookPrintWorkbook, ExcelWorkbookZoomWorkbook,
     ExcelWorkbookFreezeWorkbookPanes, ExcelWorkbookUnfreezeWorkbookPanes,
     ExcelWorkbookGetInfoWorkbook,
-    IExcelWorkbookActivateWorkbookData, IExcelWorkbookOpenWorkbookData,
-    IExcelWorkbookCloseWorkbookData, IExcelWorkbookCloseWorkbooksData,
-    IExcelWorkbookCreateWorkbookData, IExcelWorkbookSaveWorkbookData,
-    IExcelWorkbookSaveAsWorkbookData, IExcelWorkbookSaveCopyAsWorkbookData,
-    IExcelWorkbookProtectWorkbookData, IExcelWorkbookUnprotectWorkbookData,
-    IExcelWorkbookPrintWorkbookData, IExcelWorkbookZoomWorkbookData,
-    IExcelWorkbookFreezeWorkbookPanesData, IExcelWorkbookUnfreezeWorkbookPanesData,
-    IExcelWorkbookGetInfoWorkbookData
+    IExcelWorkbookActivateWorkbookProps, IExcelWorkbookOpenWorkbookProps,
+    IExcelWorkbookCloseWorkbookProps, IExcelWorkbookCloseWorkbooksProps,
+    IExcelWorkbookCreateWorkbookProps, IExcelWorkbookSaveWorkbookProps,
+    IExcelWorkbookSaveAsWorkbookProps, IExcelWorkbookSaveCopyAsWorkbookProps,
+    IExcelWorkbookProtectWorkbookProps, IExcelWorkbookUnprotectWorkbookProps,
+    IExcelWorkbookPrintWorkbookProps, IExcelWorkbookZoomWorkbookProps,
+    IExcelWorkbookFreezeWorkbookPanesProps, IExcelWorkbookUnfreezeWorkbookPanesProps,
+    IExcelWorkbookGetInfoWorkbookProps
 } from './excel-workbook'
 import {
     ExcelMacrosRunMacro,
-    IExcelMacrosRunMacroData
+    IExcelMacrosRunMacroProps
 } from './excel-macros'
 import {
     WebMacroOpenBrowser, WebMacroLaunchNewInstance, WebMacroCheckedElement,
@@ -188,13 +188,13 @@ import {
     WebMacroRespondToJSDialog, WebMacroPopulateField, WebMacroPrintPage,
     WebMacroSavePageSource, WebMacroNavigateToURL, WebMacroCreateTab,
     WebMacroTakeScreenshot, WebMacroUploadFile, WebMacroSetProxy,
-    IWebMacroOpenBrowserData, IWebMacroLaunchNewInstanceData,
-    IWebMacroCheckedElementData, IWebMacroClickElementData, IWebMacroCopyLinkData,
-    IWebMacroCopyValueData, IWebMacroDownloadFileData, IWebMacroExtractDataData,
-    IWebMacroInjectJSScriptData, IWebMacroRespondToJSDialogData,
-    IWebMacroPopulateFieldData, IWebMacroPrintPageData, IWebMacroSavePageSourceData,
-    IWebMacroNavigateToURLData, IWebMacroCreateTabData, IWebMacroTakeScreenshotData,
-    IWebMacroUploadFileData, IWebMacroSetProxyData
+    IWebMacroOpenBrowserProps, IWebMacroLaunchNewInstanceProps,
+    IWebMacroCheckedElementProps, IWebMacroClickElementProps, IWebMacroCopyLinkProps,
+    IWebMacroCopyValueProps, IWebMacroDownloadFileProps, IWebMacroExtractDataProps,
+    IWebMacroInjectJSScriptProps, IWebMacroRespondToJSDialogProps,
+    IWebMacroPopulateFieldProps, IWebMacroPrintPageProps, IWebMacroSavePageSourceProps,
+    IWebMacroNavigateToURLProps, IWebMacroCreateTabProps, IWebMacroTakeScreenshotProps,
+    IWebMacroUploadFileProps, IWebMacroSetProxyProps
 } from './web-macro'
 import {
     WebBrowserNewTab, WebBrowserChangeTab, WebBrowserCloseTab,
@@ -206,17 +206,17 @@ import {
     WebBrowserWaitAttributeChange, WebBrowserGoBack, WebBrowserGoForward,
     WebBrowserReloadPage, WebBrowserSelectText, WebBrowserCopy, WebBrowserCut,
     WebBrowserPaste,
-    IWebBrowserNewTabData, IWebBrowserChangeTabData, IWebBrowserCloseTabData,
-    IWebBrowserNavigateToURLData, IWebBrowserClickElementData,
-    IWebBrowserCheckElementData, IWebBrowserPopulateFieldData,
-    IWebBrowserDownloadFileData, IWebBrowserExtractDataData,
-    IWebBrowserTakeScreenshotData, IWebBrowserFocusElementData,
-    IWebBrowserElementExistsData, IWebBrowserExtractTableData,
-    IWebBrowserSelectElementData, IWebBrowserSavePageSourceData,
-    IWebBrowserPrintPageData, IWebBrowserSetProxyData, IWebBrowserWaitElementData,
-    IWebBrowserWaitAttributeChangeData, IWebBrowserGoBackData,
-    IWebBrowserGoForwardData, IWebBrowserReloadPageData, IWebBrowserSelectTextData,
-    IWebBrowserCopyData, IWebBrowserCutData, IWebBrowserPasteData
+    IWebBrowserNewTabProps, IWebBrowserChangeTabProps, IWebBrowserCloseTabProps,
+    IWebBrowserNavigateToURLProps, IWebBrowserClickElementProps,
+    IWebBrowserCheckElementProps, IWebBrowserPopulateFieldProps,
+    IWebBrowserDownloadFileProps, IWebBrowserExtractDataProps,
+    IWebBrowserTakeScreenshotProps, IWebBrowserFocusElementProps,
+    IWebBrowserElementExistsProps, IWebBrowserExtractTableProps,
+    IWebBrowserSelectElementProps, IWebBrowserSavePageSourceProps,
+    IWebBrowserPrintPageProps, IWebBrowserSetProxyProps, IWebBrowserWaitElementProps,
+    IWebBrowserWaitAttributeChangeProps, IWebBrowserGoBackProps,
+    IWebBrowserGoForwardProps, IWebBrowserReloadPageProps, IWebBrowserSelectTextProps,
+    IWebBrowserCopyProps, IWebBrowserCutProps, IWebBrowserPasteProps
 } from './web-browser'
 import store, { generateActionIndex } from '../../store'
 
@@ -405,143 +405,151 @@ type IActionType = 'ConditionsIf' | 'ConditionsSwitch'
         | 'WebBrowserGoForward' | 'WebBrowserReloadPage' | 'WebBrowserSelectText'
         | 'WebBrowserCopy' | 'WebBrowserCut' | 'WebBrowserPaste'
 
-type IActionProperties = IConditionsIfProperties | IConditionsSwitchData
-    | IErrorHandlingTryCatchData | IErrorHandlingRethrowData
-        | IErrorHandlingThrowData
-    | ILoopsWhileData | ILoopsDoWhileData | ILoopsForData | ILoopsForEachData
-        | ILoopsFlowData | ILoopsLabelData | ILoopsGoToData | ILoopsEndLoopData
-        | ILoopsContinueLoopData
-    | IOtherAssignData | IOtherSequenceData | IOtherWaitData
-    | IProcessesStartProcessData | IProcessesCloseProcessData
-    | IWindowsAttachWindowData | IWindowsGetActiveWindowData
-        | IWindowsCloseWindowData
-        | IWindowsHideWindowData | IWindowsShowWindowData
-        | IWindowsMaximizeWindowData | IWindowsMinimizeWindowData
-        | IWindowsRestoreWindowData | IWindowsResizeWindowData
-        | IWindowsMoveWindowData
-    | ITextSendTextData
-    | IImageTakeScreenshotData
-    | IControlsInvokeData | IControlsSetValueData | IControlsGetValueData
-        | IControlsSelectionStateData | IControlsExpandCollapseData
-        | IControlsSetFocusData
-    | IMouseClickData | IMouseDoubleClickData | IMouseMouseMoveData
-        | IMouseMouseKeyData
-    | IOCRSearchTextAndClickData | IOCRSearchTextAndHoverData
-        | IOCRRecognizeAndGetTextData | IOCRWaitForTextData
-    | IVariablesSetVariableData
-    | IKeyboardKeyEventData | IKeyboardPressKeyData
-    | IClipboardSetClipboardProperties | IClipboardGetClipboardProperties
-        | IClipboardClearClipboardProperties
-    | IFileWriteFileData | IFileAppendFileData | IFileDeleteFileData
-        | IFileCopyFileData | IFileMoveFileData | IFileFileExistsData
-        | IFileDownloadFileData | IFileReadFileData | IFileOpenFileData
-        | IFileRenameFileData | IFileTouchFileData | IFileGetFilesData
-        | IFileArchiveCompressData | IFileArchiveExtractData
-        | IFileWaitForFileData | IFileCreateShortcutData | IFileEmptyRecycleBinData
-    | IFolderCopyFolderData | IFolderCreateFolderData | IFolderDeleteFolderData
-        | IFolderEmptyFolderData | IFolderFolderExistsData | IFolderMoveFolderData
-        | IFolderOpenFolderData | IFolderRenameFolderData | IFolderTouchFolderData
-        | IFolderGetFoldersData | IFolderWaitForFolderData
-    | IListCreateData | IListUpdateData | IListDeleteData | IListClearData
-        | IListSetValueData | IListExistsData | IListDuplicateData | IListMergeData
-        | IListRenameData | IListReverseData | IListShuffleData | IListSortData
-        | IListSubtractData | IListDistinctData | IListSaveData | IListGetInfoData
-        | IListColumnCreateData | IListColumnDeleteData | IListColumnDuplicateData
-        | IListColumnClearData | IListColumnExistsData | IListColumnMoveData
-        | IListColumnRenameData | IListRowAddData | IListRowInsertData
-        | IListRowUpdateData | IListRowDeleteData | IListRowClearData
-        | IListRowMoveData
-    | IExcelNewExcelData | IExcelAttachToExcelData | IExcelQuitExcelData
-        | IExcelSetExcelVisibilityData | IExcelSetExcelInteractivityData
-        | IExcelSetDisplayAlertsData | IExcelSetFullScreenModeData
-    | IExcelCellActivateCellData | IExcelCellSelectAddressData
-        | IExcelCellSelectAllCellsData | IExcelCellSetCellValueData
-        | IExcelCellGetCellValueData | IExcelCellClearCellData
-        | IExcelCellDeleteCellData | IExcelCellInsertCellData
-        | IExcelCellCopyCellData | IExcelCellCutCellData
-        | IExcelCellMergeCellsData | IExcelCellUnmergeCellsData
-        | IExcelCellPasteToCellData
-    | IExcelRowSelectRowData | IExcelRowSetRowValueData | IExcelRowClearRowData
-        | IExcelRowDeleteRowData | IExcelRowInsertRowData | IExcelRowCopyRowData
-        | IExcelRowCutRowData | IExcelRowMergeRowsData | IExcelRowUnmergeRowsData
-    | IExcelColumnSelectColumnData | IExcelColumnSetColumnValueData
-        | IExcelColumnClearColumnData | IExcelColumnDeleteColumnData
-        | IExcelColumnInsertColumnData | IExcelColumnCopyColumnData
-        | IExcelColumnCutColumnData | IExcelColumnMergeColumnsData
-        | IExcelColumnUnmergeColumnsData
-    | IExcelSheetActivateSheetData | IExcelSheetSelectAllSheetsData
-        | IExcelSheetSelectSheetData | IExcelSheetCreateSheetData
-        | IExcelSheetDeleteSheetData | IExcelSheetHideSheetData
-        | IExcelSheetShowSheetData | IExcelSheetCopySheetData
-        | IExcelSheetMoveSheetData | IExcelSheetRenameSheetData
-        | IExcelSheetProtectSheetData | IExcelSheetUnprotectSheetData
-        | IExcelSheetSetPageOrientationData
-    | IExcelWorkbookActivateWorkbookData | IExcelWorkbookOpenWorkbookData
-        | IExcelWorkbookCloseWorkbookData | IExcelWorkbookCloseWorkbooksData
-        | IExcelWorkbookCreateWorkbookData | IExcelWorkbookSaveWorkbookData
-        | IExcelWorkbookSaveAsWorkbookData | IExcelWorkbookSaveCopyAsWorkbookData
-        | IExcelWorkbookProtectWorkbookData | IExcelWorkbookUnprotectWorkbookData
-        | IExcelWorkbookPrintWorkbookData | IExcelWorkbookZoomWorkbookData
-        | IExcelWorkbookFreezeWorkbookPanesData
-        | IExcelWorkbookUnfreezeWorkbookPanesData
-        | IExcelWorkbookGetInfoWorkbookData
-    | IExcelMacrosRunMacroData
-    | IWebMacroOpenBrowserData | IWebMacroLaunchNewInstanceData
-        | IWebMacroCheckedElementData | IWebMacroClickElementData
-        | IWebMacroCopyLinkData | IWebMacroCopyValueData
-        | IWebMacroDownloadFileData | IWebMacroExtractDataData
-        | IWebMacroInjectJSScriptData | IWebMacroRespondToJSDialogData
-        | IWebMacroPopulateFieldData | IWebMacroPrintPageData
-        | IWebMacroSavePageSourceData | IWebMacroNavigateToURLData
-        | IWebMacroCreateTabData | IWebMacroTakeScreenshotData
-        | IWebMacroUploadFileData | IWebMacroSetProxyData
-    | IWebBrowserNewTabData | IWebBrowserChangeTabData | IWebBrowserCloseTabData
-        | IWebBrowserNavigateToURLData | IWebBrowserClickElementData
-        | IWebBrowserCheckElementData | IWebBrowserPopulateFieldData
-        | IWebBrowserDownloadFileData | IWebBrowserExtractDataData
-        | IWebBrowserTakeScreenshotData | IWebBrowserFocusElementData
-        | IWebBrowserElementExistsData | IWebBrowserExtractTableData
-        | IWebBrowserSelectElementData | IWebBrowserSavePageSourceData
-        | IWebBrowserPrintPageData | IWebBrowserSetProxyData
-        | IWebBrowserWaitElementData | IWebBrowserWaitAttributeChangeData
-        | IWebBrowserGoBackData | IWebBrowserGoForwardData
-        | IWebBrowserReloadPageData | IWebBrowserSelectTextData
-        | IWebBrowserCopyData | IWebBrowserCutData | IWebBrowserPasteData
+type IActionProps = IConditionsIfProps | IConditionsSwitchProps
+    | IErrorHandlingTryCatchProps | IErrorHandlingRethrowProps
+        | IErrorHandlingThrowProps
+    | ILoopsWhileProps | ILoopsDoWhileProps | ILoopsForProps | ILoopsForEachProps
+        | ILoopsFlowProps | ILoopsLabelProps | ILoopsGoToProps | ILoopsEndLoopProps
+        | ILoopsContinueLoopProps
+    | IOtherAssignProps | IOtherSequenceProps | IOtherWaitProps
+    | IProcessesStartProcessProps | IProcessesCloseProcessProps
+    | IWindowsAttachWindowProps | IWindowsGetActiveWindowProps
+        | IWindowsCloseWindowProps
+        | IWindowsHideWindowProps | IWindowsShowWindowProps
+        | IWindowsMaximizeWindowProps | IWindowsMinimizeWindowProps
+        | IWindowsRestoreWindowProps | IWindowsResizeWindowProps
+        | IWindowsMoveWindowProps
+    | ITextSendTextProps
+    | IImageTakeScreenshotProps
+    | IControlsInvokeProps | IControlsSetValueProps | IControlsGetValueProps
+        | IControlsSelectionStateProps | IControlsExpandCollapseProps
+        | IControlsSetFocusProps
+    | IMouseClickProps | IMouseDoubleClickProps | IMouseMouseMoveProps
+        | IMouseMouseKeyProps
+    | IOCRSearchTextAndClickProps | IOCRSearchTextAndHoverProps
+        | IOCRRecognizeAndGetTextProps | IOCRWaitForTextProps
+    | IVariablesSetVariableProps
+    | IKeyboardKeyEventProps | IKeyboardPressKeyProps
+    | IClipboardSetClipboardProps | IClipboardGetClipboardProps
+        | IClipboardClearClipboardProps
+    | IFileWriteFileProps | IFileAppendFileProps | IFileDeleteFileProps
+        | IFileCopyFileProps | IFileMoveFileProps | IFileFileExistsProps
+        | IFileDownloadFileProps | IFileReadFileProps | IFileOpenFileProps
+        | IFileRenameFileProps | IFileTouchFileProps | IFileGetFilesProps
+        | IFileArchiveCompressProps | IFileArchiveExtractProps
+        | IFileWaitForFileProps | IFileCreateShortcutProps | IFileEmptyRecycleBinProps
+    | IFolderCopyFolderProps | IFolderCreateFolderProps | IFolderDeleteFolderProps
+        | IFolderEmptyFolderProps | IFolderFolderExistsProps | IFolderMoveFolderProps
+        | IFolderOpenFolderProps | IFolderRenameFolderProps | IFolderTouchFolderProps
+        | IFolderGetFoldersProps | IFolderWaitForFolderProps
+    | IListCreateProps | IListUpdateProps | IListDeleteProps | IListClearProps
+        | IListSetValueProps | IListExistsProps | IListDuplicateProps | IListMergeProps
+        | IListRenameProps | IListReverseProps | IListShuffleProps | IListSortProps
+        | IListSubtractProps | IListDistinctProps | IListSaveProps | IListGetInfoProps
+        | IListColumnCreateProps | IListColumnDeleteProps | IListColumnDuplicateProps
+        | IListColumnClearProps | IListColumnExistsProps | IListColumnMoveProps
+        | IListColumnRenameProps | IListRowAddProps | IListRowInsertProps
+        | IListRowUpdateProps | IListRowDeleteProps | IListRowClearProps
+        | IListRowMoveProps
+    | IExcelNewExcelProps | IExcelAttachToExcelProps | IExcelQuitExcelProps
+        | IExcelSetExcelVisibilityProps | IExcelSetExcelInteractivityProps
+        | IExcelSetDisplayAlertsProps | IExcelSetFullScreenModeProps
+    | IExcelCellActivateCellProps | IExcelCellSelectAddressProps
+        | IExcelCellSelectAllCellsProps | IExcelCellSetCellValueProps
+        | IExcelCellGetCellValueProps | IExcelCellClearCellProps
+        | IExcelCellDeleteCellProps | IExcelCellInsertCellProps
+        | IExcelCellCopyCellProps | IExcelCellCutCellProps
+        | IExcelCellMergeCellsProps | IExcelCellUnmergeCellsProps
+        | IExcelCellPasteToCellProps
+    | IExcelRowSelectRowProps | IExcelRowSetRowValueProps | IExcelRowClearRowProps
+        | IExcelRowDeleteRowProps | IExcelRowInsertRowProps | IExcelRowCopyRowProps
+        | IExcelRowCutRowProps | IExcelRowMergeRowsProps | IExcelRowUnmergeRowsProps
+    | IExcelColumnSelectColumnProps | IExcelColumnSetColumnValueProps
+        | IExcelColumnClearColumnProps | IExcelColumnDeleteColumnProps
+        | IExcelColumnInsertColumnProps | IExcelColumnCopyColumnProps
+        | IExcelColumnCutColumnProps | IExcelColumnMergeColumnsProps
+        | IExcelColumnUnmergeColumnsProps
+    | IExcelSheetActivateSheetProps | IExcelSheetSelectAllSheetsProps
+        | IExcelSheetSelectSheetProps | IExcelSheetCreateSheetProps
+        | IExcelSheetDeleteSheetProps | IExcelSheetHideSheetProps
+        | IExcelSheetShowSheetProps | IExcelSheetCopySheetProps
+        | IExcelSheetMoveSheetProps | IExcelSheetRenameSheetProps
+        | IExcelSheetProtectSheetProps | IExcelSheetUnprotectSheetProps
+        | IExcelSheetSetPageOrientationProps
+    | IExcelWorkbookActivateWorkbookProps | IExcelWorkbookOpenWorkbookProps
+        | IExcelWorkbookCloseWorkbookProps | IExcelWorkbookCloseWorkbooksProps
+        | IExcelWorkbookCreateWorkbookProps | IExcelWorkbookSaveWorkbookProps
+        | IExcelWorkbookSaveAsWorkbookProps | IExcelWorkbookSaveCopyAsWorkbookProps
+        | IExcelWorkbookProtectWorkbookProps | IExcelWorkbookUnprotectWorkbookProps
+        | IExcelWorkbookPrintWorkbookProps | IExcelWorkbookZoomWorkbookProps
+        | IExcelWorkbookFreezeWorkbookPanesProps
+        | IExcelWorkbookUnfreezeWorkbookPanesProps
+        | IExcelWorkbookGetInfoWorkbookProps
+    | IExcelMacrosRunMacroProps
+    | IWebMacroOpenBrowserProps | IWebMacroLaunchNewInstanceProps
+        | IWebMacroCheckedElementProps | IWebMacroClickElementProps
+        | IWebMacroCopyLinkProps | IWebMacroCopyValueProps
+        | IWebMacroDownloadFileProps | IWebMacroExtractDataProps
+        | IWebMacroInjectJSScriptProps | IWebMacroRespondToJSDialogProps
+        | IWebMacroPopulateFieldProps | IWebMacroPrintPageProps
+        | IWebMacroSavePageSourceProps | IWebMacroNavigateToURLProps
+        | IWebMacroCreateTabProps | IWebMacroTakeScreenshotProps
+        | IWebMacroUploadFileProps | IWebMacroSetProxyProps
+    | IWebBrowserNewTabProps | IWebBrowserChangeTabProps | IWebBrowserCloseTabProps
+        | IWebBrowserNavigateToURLProps | IWebBrowserClickElementProps
+        | IWebBrowserCheckElementProps | IWebBrowserPopulateFieldProps
+        | IWebBrowserDownloadFileProps | IWebBrowserExtractDataProps
+        | IWebBrowserTakeScreenshotProps | IWebBrowserFocusElementProps
+        | IWebBrowserElementExistsProps | IWebBrowserExtractTableProps
+        | IWebBrowserSelectElementProps | IWebBrowserSavePageSourceProps
+        | IWebBrowserPrintPageProps | IWebBrowserSetProxyProps
+        | IWebBrowserWaitElementProps | IWebBrowserWaitAttributeChangeProps
+        | IWebBrowserGoBackProps | IWebBrowserGoForwardProps
+        | IWebBrowserReloadPageProps | IWebBrowserSelectTextProps
+        | IWebBrowserCopyProps | IWebBrowserCutProps | IWebBrowserPasteProps
 
 
+interface IProps {
+    [key: string]: IPropertyType
+}
 interface IViewProps {
-    action: Base,
+    action: Base
+    properties: IProps
     onOpenContextMenu?: Function
 }
 type IBlockAreaIndex = 0 | 1
 
 
 interface IActionMenuItem {
-    icon: string,
-    title: string,
+    icon: string
+    title: string
     tooltip: string
 }
 type IActionMenu = {
     [type in IActionType]?: IActionMenuItem
 }
 interface IActionGroup {
-    title: string,
+    title: string
     actions: IActionMenu
 }
 type IActionsBoxMenu = Array<IActionGroup>
 
 
 interface IPropertyType {
-    name: string,
-    groupName: string,
-    title: string,
-    type: string,
+    name: string
+    groupName: string
+    title: string
+    type: string
     values?: Array<{value: string, text: string} | string>
     default?: string | number | boolean
 }
-
 type IPropertyTypes = {
     [type in IActionType]: Array<IPropertyType>
+}
+const getProperties = (properties?: Array<IPropertyType> | null) => {
+    const props = {} as IProps
+    properties?.map(el => props[el.name] = el)
+    return props
 }
 
 
@@ -550,7 +558,7 @@ export {
 }
 export {
     type IActionParent, type IActionType,
-    type IActionProperties
+    type IActionProps
 }
 export {
     type IBlockAreaIndex, type IViewProps
@@ -560,5 +568,6 @@ export {
     type IActionGroup, type IActionsBoxMenu
 }
 export {
-    type IPropertyType, type IPropertyTypes
+    type IPropertyType, type IPropertyTypes,
+    getProperties
 }

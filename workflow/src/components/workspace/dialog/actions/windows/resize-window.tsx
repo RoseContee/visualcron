@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Form from '../../../../form'
 import {
     WindowsResizeWindow,
     IViewProps
@@ -8,31 +9,31 @@ import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const ResizeWindow: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as WindowsResizeWindow,
-        data = act.data,
-        [width, setWidth] = useState(data.width),
-        [height, setHeight] = useState(data.height)
+        props = act.props,
+        [width, setWidth] = useState(props.width),
+        [height, setHeight] = useState(props.height)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.width, props.height])
 
     const resetLayout = () => {
-        setWidth(data.width)
-        setHeight(data.height)
+        setWidth(props.width)
+        setHeight(props.height)
     }
 
     const onWidthChange = (value: number) => {
-        data.width = value
-        resetLayout()
+        props.width = value
+        act.updated = true
     }
 
     const onHeightChange = (value: number) => {
-        data.height = value
-        resetLayout()
+        props.height = value
+        act.updated = true
     }
 
     return (
@@ -42,9 +43,9 @@ const ResizeWindow: FC<IViewProps> = (
             </div>
             <div className="input-group mb-1">
                 <span className="input-group-text w-15">Width:</span>
-                <input type="number" className="form-control"
+                <Form property={properties.width}
                     value={width}
-                    onChange={e => onWidthChange(+e.target.value)}
+                    onChange={onWidthChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -52,9 +53,9 @@ const ResizeWindow: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text w-15">Height:</span>
-                <input type="number" className="form-control"
+                <Form property={properties.height}
                     value={height}
-                    onChange={e => onHeightChange(+e.target.value)}
+                    onChange={onHeightChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

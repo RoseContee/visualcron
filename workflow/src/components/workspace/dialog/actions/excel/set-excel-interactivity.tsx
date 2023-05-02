@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Checkbox } from '../../../../form'
+import Form from '../../../../form'
 import {
     ExcelSetExcelInteractivity,
     IViewProps
@@ -7,31 +7,32 @@ import {
 
 
 const SetExcelInteractivity: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelSetExcelInteractivity,
-        data = act.data,
-        [isInteractive, setIsInteractive] = useState(data.isInteractive)
+        props = act.props,
+        [isInteractive, setIsInteractive] = useState(props.isInteractive)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.isInteractive])
 
     const resetLayout = () => {
-        setIsInteractive(data.isInteractive)
+        setIsInteractive(props.isInteractive)
     }
 
     const onIsInteractiveChange = (value: boolean) => {
-        data.isInteractive = value
-        resetLayout()
+        props.isInteractive = value
+        act.updated = true
     }
 
     return (
         <div>
             <label className="form-check">
                 <span className="form-check-label me-1">Is interactive:</span>
-                <Checkbox value={isInteractive}
+                <Form property={properties.isInteractive}
+                    value={isInteractive}
                     onChange={onIsInteractiveChange}
                 />
             </label>

@@ -1,217 +1,178 @@
 import { Base } from '../base'
-import Data from './data'
 
 class ExcelColumn extends Base {
     constructor(index: number) {
         super(index)
-        const type = this.constructor.name,
-            data = Data[type as keyof typeof Data]
-        this.icon = data!.icon
-        this.title = data!.title
         this.width = 320
+    }
+    GetError(): string {
+        const error = this.props.column ? ''
+            : `The 'Column' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+    }
+    GetSourceDestinationError(): string {
+        const error1 = this.props.sourceColumn ? ''
+            : `The 'SourceColumn' field must be filled.`
+        const error2 = this.props.destColumn ? ''
+            : `The 'DestinationColumn' field must be filled.`
+        return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelColumnSelectColumnData {
-    column: string
+interface IExcelColumnSelectColumnProps {
+    displayName?: string
+    column?: string
+    [key: string]: any
 }
 
 class ExcelColumnSelectColumn extends ExcelColumn {
-    data: IExcelColumnSelectColumnData
+    props: IExcelColumnSelectColumnProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            column: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.column ? ''
-            : `The 'Column' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelColumnSetColumnValueData {
-    column: string,
-    value: string
+interface IExcelColumnSetColumnValueProps {
+    displayName?: string
+    column?: string
+    value?: string
+    [key: string]: any
 }
 
 class ExcelColumnSetColumnValue extends ExcelColumn {
-    data: IExcelColumnSetColumnValueData
+    props: IExcelColumnSetColumnValueProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            column: '',
-            value: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.column ? ''
-            : `The 'Column' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelColumnClearColumnData {
-    column: string
+interface IExcelColumnClearColumnProps {
+    displayName?: string
+    column?: string
+    [key: string]: any
 }
 
 class ExcelColumnClearColumn extends ExcelColumn {
-    data: IExcelColumnClearColumnData
+    props: IExcelColumnClearColumnProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            column: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.column ? ''
-            : `The 'Column' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelColumnDeleteColumnData {
-    column: string
+interface IExcelColumnDeleteColumnProps {
+    displayName?: string
+    column?: string
+    [key: string]: any
 }
 
 class ExcelColumnDeleteColumn extends ExcelColumn {
-    data: IExcelColumnDeleteColumnData
+    props: IExcelColumnDeleteColumnProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            column: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.column ? ''
-            : `The 'Column' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelColumnInsertColumnData {
-    column: string
+interface IExcelColumnInsertColumnProps {
+    displayName?: string
+    column?: string
+    [key: string]: any
 }
 
 class ExcelColumnInsertColumn extends ExcelColumn {
-    data: IExcelColumnInsertColumnData
+    props: IExcelColumnInsertColumnProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            column: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.column ? ''
-            : `The 'Column' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelColumnCopyColumnData {
-    sourceColumn: string,
-    destColumn: string
+interface IExcelColumnCopyColumnProps {
+    displayName?: string
+    sourceColumn?: string
+    destColumn?: string
+    [key: string]: any
 }
 
 class ExcelColumnCopyColumn extends ExcelColumn {
-    data: IExcelColumnCopyColumnData
+    props: IExcelColumnCopyColumnProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            sourceColumn: '',
-            destColumn: ''
-        }
+        this.props = {}
     }
     GetError(): string {
-        const error1 = this.data.sourceColumn ? ''
-            : `The 'SourceColumn' field must be filled.`
-        const error2 = this.data.destColumn ? ''
-            : `The 'DestinationColumn' field must be filled.`
-        return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
+        return this.GetSourceDestinationError()
     }
 }
 
 
-interface IExcelColumnCutColumnData {
-    sourceColumn: string,
-    destColumn: string
+interface IExcelColumnCutColumnProps {
+    displayName?: string
+    sourceColumn?: string
+    destColumn?: string
+    [key: string]: any
 }
 
 class ExcelColumnCutColumn extends ExcelColumn {
-    data: IExcelColumnCutColumnData
+    props: IExcelColumnCutColumnProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            sourceColumn: '',
-            destColumn: ''
-        }
+        this.props = {}
     }
     GetError(): string {
-        const error1 = this.data.sourceColumn ? ''
-            : `The 'SourceColumn' field must be filled.`
-        const error2 = this.data.destColumn ? ''
-            : `The 'DestinationColumn' field must be filled.`
-        return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
+        return this.GetSourceDestinationError()
     }
 }
 
 
-interface IExcelColumnMergeColumnsData {
-    sourceColumn: string,
-    destColumn: string
+interface IExcelColumnMergeColumnsProps {
+    displayName?: string
+    sourceColumn?: string
+    destColumn?: string
+    [key: string]: any
 }
 
 class ExcelColumnMergeColumns extends ExcelColumn {
-    data: IExcelColumnMergeColumnsData
+    props: IExcelColumnMergeColumnsProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            sourceColumn: '',
-            destColumn: ''
-        }
+        this.props = {}
     }
     GetError(): string {
-        const error1 = this.data.sourceColumn ? ''
-            : `The 'SourceColumn' field must be filled.`
-        const error2 = this.data.destColumn ? ''
-            : `The 'DestinationColumn' field must be filled.`
-        return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
+        return this.GetSourceDestinationError()
     }
 }
 
 
-interface IExcelColumnUnmergeColumnsData {
-    column: string
+interface IExcelColumnUnmergeColumnsProps {
+    displayName?: string
+    column?: string
+    [key: string]: any
 }
 
 class ExcelColumnUnmergeColumns extends ExcelColumn {
-    data: IExcelColumnUnmergeColumnsData
+    props: IExcelColumnUnmergeColumnsProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            column: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.column ? ''
-            : `The 'Column' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
@@ -224,9 +185,9 @@ export {
     ExcelColumnUnmergeColumns
 }
 export {
-    type IExcelColumnSelectColumnData, type IExcelColumnSetColumnValueData,
-    type IExcelColumnClearColumnData, type IExcelColumnDeleteColumnData,
-    type IExcelColumnInsertColumnData, type IExcelColumnCopyColumnData,
-    type IExcelColumnCutColumnData, type IExcelColumnMergeColumnsData,
-    type IExcelColumnUnmergeColumnsData
+    type IExcelColumnSelectColumnProps, type IExcelColumnSetColumnValueProps,
+    type IExcelColumnClearColumnProps, type IExcelColumnDeleteColumnProps,
+    type IExcelColumnInsertColumnProps, type IExcelColumnCopyColumnProps,
+    type IExcelColumnCutColumnProps, type IExcelColumnMergeColumnsProps,
+    type IExcelColumnUnmergeColumnsProps
 }

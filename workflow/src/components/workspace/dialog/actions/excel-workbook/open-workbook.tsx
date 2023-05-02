@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Form from '../../../../form'
 import {
     ExcelWorkbookOpenWorkbook,
     IViewProps
@@ -6,33 +7,33 @@ import {
 
 
 const OpenWorkbook: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelWorkbookOpenWorkbook,
-        data = act.data,
-        [fileName, setFileName] = useState(data.fileName)
+        props = act.props,
+        [fileName, setFileName] = useState(props.fileName)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.fileName])
 
     const resetLayout = () => {
-        setFileName(data.fileName)
+        setFileName(props.fileName)
     }
 
     const onFileNameChange = (value: string) => {
-        data.fileName = value
+        props.fileName = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     return (
         <div className="input-group">
             <span className="input-group-text me-1">File name:</span>
-            <input type="text" className="form-control"
+            <Form property={properties.fileName}
                 value={fileName}
-                onChange={e => onFileNameChange(e.target.value)}
+                onChange={onFileNameChange}
             />
         </div>
     )

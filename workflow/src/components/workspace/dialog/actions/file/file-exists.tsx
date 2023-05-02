@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Form from '../../../../form'
 import {
     FileFileExists,
     IViewProps
@@ -8,32 +9,32 @@ import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const FileExists: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as FileFileExists,
-        data = act.data,
-        [filePath, setFilePath] = useState(data.filePath)
+        props = act.props,
+        [filePath, setFilePath] = useState(props.filePath)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.filePath])
 
     const resetLayout = () => {
-        setFilePath(data.filePath)
+        setFilePath(props.filePath)
     }
 
     const onFilePathChange = (value: string) => {
-        data.filePath = value
-        resetLayout()
+        props.filePath = value
+        act.updated = true
     }
 
     return (
         <div className="input-group">
             <span className="input-group-text me-1">File path:</span>
-            <input className="form-control"
+            <Form property={properties.filePath}
                 value={filePath}
-                onChange={e => onFilePathChange(e.target.value)}
+                onChange={onFilePathChange}
             />
             <div className="input-group-text form-button ms-1">
                 <img src={IconVariables} className="icon" alt="Variables" />

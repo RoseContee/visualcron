@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { String } from '../../../../form'
+import Form from '../../../../form'
 import {
     ExcelSheetActivateSheet,
     IViewProps
@@ -7,25 +7,25 @@ import {
 
 
 const ActivateSheet: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelSheetActivateSheet,
-        data = act.data,
-        [sheet, setSheet] = useState(data.sheet)
+        props = act.props,
+        [sheet, setSheet] = useState(props.sheet)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.sheet])
 
     const resetLayout = () => {
-        setSheet(data.sheet)
+        setSheet(props.sheet)
     }
 
     const onSheetChange = (value: string) => {
-        data.sheet = value
+        props.sheet = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     return (
@@ -35,7 +35,8 @@ const ActivateSheet: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text me-1">Sheet:</span>
-                <String value={sheet}
+                <Form property={properties.sheet}
+                    value={sheet}
                     onChange={onSheetChange}
                 />
             </div>

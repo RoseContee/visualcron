@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Form from '../../../../form'
 import {
     FileDownloadFile,
     IViewProps
@@ -8,46 +9,47 @@ import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const DownloadFile: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as FileDownloadFile,
-        data = act.data,
-        [url, setURL] = useState(data.url),
-        [filePath, setFilePath] = useState(data.filePath)
+        props = act.props,
+        [url, setURL] = useState(props.url),
+        [filePath, setFilePath] = useState(props.filePath)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.url, props.filePath])
 
     const resetLayout = () => {
-        setURL(data.url)
-        setFilePath(data.filePath)
+        setURL(props.url)
+        setFilePath(props.filePath)
     }
 
     const onURLChange = (value: string) => {
-        data.url = value
-        resetLayout()
+        props.url = value
+        act.updated = true
     }
 
     const onFilePathChange = (value: string) => {
-        data.filePath = value
+        props.filePath = value
+        act.updated = true
     }
 
     return (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">URL address:</span>
-                <input className="form-control"
+                <Form property={properties.url}
                     value={url}
-                    onChange={e => onURLChange(e.target.value)}
+                    onChange={onURLChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-25">File path:</span>
-                <input className="form-control"
+                <Form property={properties.filePath}
                     value={filePath}
-                    onChange={e => onFilePathChange(e.target.value)}
+                    onChange={onFilePathChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

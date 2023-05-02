@@ -1,7 +1,7 @@
 import React, { FC, ReactElement, useState } from 'react'
-import { String } from '../../../../form'
-import BlockArea from '../../components/block-area'
-import { Base } from '../../../../../lib/actions'
+import { String } from '../../../../../form'
+import BlockArea from '../../../components/block-area'
+import { Base } from '../../../../../../lib/actions'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 

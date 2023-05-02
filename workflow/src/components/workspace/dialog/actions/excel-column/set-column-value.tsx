@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { String } from '../../../../form'
+import Form from '../../../../form'
 import {
     ExcelColumnSetColumnValue,
     IViewProps
@@ -7,32 +7,32 @@ import {
 
 
 const SetColumnValue: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelColumnSetColumnValue,
-        data = act.data,
-        [column, setColumn] = useState(data.column),
-        [value, setValue] = useState(data.value)
+        props = act.props,
+        [column, setColumn] = useState(props.column),
+        [value, setValue] = useState(props.value)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.column, props.value])
 
     const resetLayout = () => {
-        setColumn(data.column)
-        setValue(data.value)
+        setColumn(props.column)
+        setValue(props.value)
     }
 
     const onColumnChange = (value: string) => {
-        data.column = value
+        props.column = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     const onValueChange = (value: string) => {
-        data.value = value
-        resetLayout()
+        props.value = value
+        act.updated = true
     }
 
     return (
@@ -42,13 +42,15 @@ const SetColumnValue: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-15">Column:</span>
-                <String value={column}
+                <Form property={properties.column}
+                    value={column}
                     onChange={onColumnChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-15">Value:</span>
-                <String value={value}
+                <Form property={properties.value}
+                    value={value}
                     onChange={onValueChange}
                 />
             </div>

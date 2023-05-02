@@ -10,12 +10,12 @@ export {
     ExcelWorkbookGetInfoWorkbook
 } from './types'
 export {
-    type IExcelWorkbookActivateWorkbookData, type IExcelWorkbookOpenWorkbookData,
-    type IExcelWorkbookCloseWorkbookData, type IExcelWorkbookCloseWorkbooksData,
-    type IExcelWorkbookCreateWorkbookData, type IExcelWorkbookSaveWorkbookData,
-    type IExcelWorkbookSaveAsWorkbookData, type IExcelWorkbookSaveCopyAsWorkbookData,
-    type IExcelWorkbookProtectWorkbookData, type IExcelWorkbookUnprotectWorkbookData,
-    type IExcelWorkbookPrintWorkbookData, type IExcelWorkbookZoomWorkbookData,
-    type IExcelWorkbookFreezeWorkbookPanesData, type IExcelWorkbookUnfreezeWorkbookPanesData,
-    type IExcelWorkbookGetInfoWorkbookData
+    type IExcelWorkbookActivateWorkbookProps, type IExcelWorkbookOpenWorkbookProps,
+    type IExcelWorkbookCloseWorkbookProps, type IExcelWorkbookCloseWorkbooksProps,
+    type IExcelWorkbookCreateWorkbookProps, type IExcelWorkbookSaveWorkbookProps,
+    type IExcelWorkbookSaveAsWorkbookProps, type IExcelWorkbookSaveCopyAsWorkbookProps,
+    type IExcelWorkbookProtectWorkbookProps, type IExcelWorkbookUnprotectWorkbookProps,
+    type IExcelWorkbookPrintWorkbookProps, type IExcelWorkbookZoomWorkbookProps,
+    type IExcelWorkbookFreezeWorkbookPanesProps, type IExcelWorkbookUnfreezeWorkbookPanesProps,
+    type IExcelWorkbookGetInfoWorkbookProps
 } from './types'

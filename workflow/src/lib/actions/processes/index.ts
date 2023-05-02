@@ -1,5 +1,5 @@
 export { default as Menu } from './menu'
 export { ProcessesStartProcess, ProcessesCloseProcess } from './types'
 export {
-    type IProcessesStartProcessData, type IProcessesCloseProcessData
+    type IProcessesStartProcessProps, type IProcessesCloseProcessProps
 } from './types'

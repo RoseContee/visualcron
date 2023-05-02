@@ -1,21 +1,21 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Select } from '../../../../form'
-import Activity from './try-catch-activity'
+import { Select } from '../../../../../form'
+import Activity from './activity'
 import {
     Base, ErrorHandlingTryCatch,
     IViewProps, IBlockAreaIndex
-} from '../../../../../lib/actions'
-import { EXCEPTIONS } from '../../../../../lib/constants'
+} from '../../../../../../lib/actions'
+import { EXCEPTIONS } from '../../../../../../lib/constants'
 
 
 const TryCatch: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ErrorHandlingTryCatch,
-        data = act.data,
-        [tryActivity, setTryActivity] = useState(data.try),
-        [finallyActivity, setFinallyActivity] = useState(data.finally),
-        [catches, setCatches] = useState(data.catches),
+        props = act.props,
+        [tryActivity, setTryActivity] = useState(props.try),
+        [finallyActivity, setFinallyActivity] = useState(props.finally),
+        [catches, setCatches] = useState(props.catches),
         [exceptions, setExceptions] = useState(EXCEPTIONS),
         [active, setActive] = useState(0),
         [addNew, setAddNew] = useState(false)
@@ -23,7 +23,7 @@ const TryCatch: FC<IViewProps> = (
     useEffect(() => {
         const init = () => {
             let exceptions = Array.from(EXCEPTIONS)
-            data.catches.map((el: {exception: string, name: string, activity: Base | null}) => {
+            props.catches.map((el: {exception: string, name: string, activity: Base | null}) => {
                 return exceptions = exceptions.filter(e => e !== el.exception)
             })
             setExceptions(exceptions)
@@ -35,12 +35,12 @@ const TryCatch: FC<IViewProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data, data.try, data.finally, data.catches])
+    }, [props, props.try, props.finally, props.catches])
 
     const resetLayout = () => {
-        setTryActivity(data.try)
-        setFinallyActivity(data.finally)
-        setCatches(data.catches)
+        setTryActivity(props.try)
+        setFinallyActivity(props.finally)
+        setCatches(props.catches)
     }
 
     const onAddNewCatch = (value: string) => {
@@ -48,7 +48,7 @@ const TryCatch: FC<IViewProps> = (
             act.AddNewCatch(value)
             resetLayout()
             setExceptions(exceptions.filter(el => el !== value))
-            setActive(data.catches.length)
+            setActive(props.catches.length)
         }
         setAddNew(false)
     }

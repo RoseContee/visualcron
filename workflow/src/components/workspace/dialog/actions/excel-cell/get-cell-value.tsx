@@ -1,47 +1,46 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { String, Select } from '../../../../form'
+import Form from '../../../../form'
 import {
     ExcelCellGetCellValue,
     IViewProps
 } from '../../../../../lib/actions'
-import { VARIABLE_TYPE } from '../../../../../lib/constants'
 
 
 const GetCellValue: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelCellGetCellValue,
-        data = act.data,
-        [address, setAddress] = useState(data.address),
-        [variableType, setVariableType] = useState(data.variableType),
-        [variableName, setVariableName] = useState(data.variableName)
+        props = act.props,
+        [address, setAddress] = useState(props.address),
+        [variableType, setVariableType] = useState(props.variableType),
+        [variableName, setVariableName] = useState(props.variableName)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.variableType, props.variableName])
 
     const resetLayout = () => {
-        setAddress(data.address)
-        setVariableType(data.variableType)
-        setVariableName(data.variableName)
+        setAddress(props.address)
+        setVariableType(props.variableType)
+        setVariableName(props.variableName)
     }
 
     const onAddressChange = (value: string) => {
-        data.address = value
+        props.address = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     const onVariableTypeChange = (value: string) => {
-        data.variableType = value
-        resetLayout()
+        props.variableType = value
+        act.updated = true
     }
 
     const onVariableNameChange = (value: string) => {
-        data.variableName = value
+        props.variableName = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     return (
@@ -51,22 +50,21 @@ const GetCellValue: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Address:</span>
-                <String value={address}
+                <Form property={properties.address}
+                    value={address}
                     onChange={onAddressChange}
                 />
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Variable Type:</span>
-                <Select className="form-control border-0 p-0"
-                    options={VARIABLE_TYPE}
+                <Form property={properties.variableType}
                     value={variableType}
                     onChange={onVariableTypeChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-25">Variable:</span>
-                <Select className="form-control border-0 p-0"
-                    options={[]}
+                <Form property={properties.variableName}
                     value={variableName}
                     onChange={onVariableNameChange}
                 />

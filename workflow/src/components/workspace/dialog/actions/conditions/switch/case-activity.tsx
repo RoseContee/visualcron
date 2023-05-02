@@ -1,8 +1,8 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { ComboBox } from '../../../../form'
-import BlockArea from '../../components/block-area'
-import { Base } from '../../../../../lib/actions'
-import { CASES } from '../../../../../lib/constants'
+import { ComboBox } from '../../../../../form'
+import BlockArea from '../../../components/block-area'
+import { Base } from '../../../../../../lib/actions'
+import { CASES } from '../../../../../../lib/constants'
 
 
 interface Props {

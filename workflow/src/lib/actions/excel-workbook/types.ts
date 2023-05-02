@@ -1,91 +1,91 @@
 import { Base } from '../base'
-import Data from './data'
 
 class ExcelWorkbook extends Base {
     constructor(index: number) {
         super(index)
-        const type = this.constructor.name,
-            data = Data[type as keyof typeof Data]
-        this.icon = data!.icon
-        this.title = data!.title
         this.width = 320
+    }
+    GetError(): string {
+        const error = this.props.workbook ? ''
+            : `The 'Workbook' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+    }
+    GetFilenameError(): string {
+        const error1 = this.props.workbook ? ''
+            : `The 'Workbook' field must be filled.`
+        const error2 = this.props.fileName ? ''
+            : `The 'Filename' field must be filled.`
+        return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelWorkbookActivateWorkbookData {
-    workbook: string
+interface IExcelWorkbookActivateWorkbookProps {
+    displayName?: string
+    workbook?: string
+    [key: string]: any
 }
 
 class ExcelWorkbookActivateWorkbook extends ExcelWorkbook {
-    data: IExcelWorkbookActivateWorkbookData
+    props: IExcelWorkbookActivateWorkbookProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            workbook: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.workbook ? ''
-            : `The 'Workbook' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelWorkbookOpenWorkbookData {
-    fileName: string
+interface IExcelWorkbookOpenWorkbookProps {
+    displayName?: string
+    fileName?: string
+    [key: string]: any
 }
 
 class ExcelWorkbookOpenWorkbook extends ExcelWorkbook {
-    data: IExcelWorkbookOpenWorkbookData
+    props: IExcelWorkbookOpenWorkbookProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            fileName: ''
-        }
+        this.props = {}
     }
     GetError(): string {
-        const error = this.data.fileName ? ''
+        const error = this.props.fileName ? ''
             : `The 'Filename' field must be filled.`
         return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelWorkbookCloseWorkbookData {
-    workbook: string
+interface IExcelWorkbookCloseWorkbookProps {
+    displayName?: string
+    workbook?: string
+    [key: string]: any
 }
 
 class ExcelWorkbookCloseWorkbook extends ExcelWorkbook {
-    data: IExcelWorkbookCloseWorkbookData
+    props: IExcelWorkbookCloseWorkbookProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            workbook: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.workbook ? ''
-            : `The 'Workbook' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelWorkbookCloseWorkbooksData {}
+interface IExcelWorkbookCloseWorkbooksProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ExcelWorkbookCloseWorkbooks extends ExcelWorkbook {
-    data: IExcelWorkbookCloseWorkbooksData
+    props: IExcelWorkbookCloseWorkbooksProps
     constructor(index: number) {
         super(index)
-        this.width = undefined
+        delete this.width
         this.emptyBody = true
         this.needAction = 'Excel'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetExcelActionsError()
@@ -93,16 +93,19 @@ class ExcelWorkbookCloseWorkbooks extends ExcelWorkbook {
 }
 
 
-interface IExcelWorkbookCreateWorkbookData {}
+interface IExcelWorkbookCreateWorkbookProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ExcelWorkbookCreateWorkbook extends ExcelWorkbook {
-    data: IExcelWorkbookCreateWorkbookData
+    props: IExcelWorkbookCreateWorkbookProps
     constructor(index: number) {
         super(index)
-        this.width = undefined
+        delete this.width
         this.emptyBody = true
         this.needAction = 'Excel'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetExcelActionsError()
@@ -110,232 +113,176 @@ class ExcelWorkbookCreateWorkbook extends ExcelWorkbook {
 }
 
 
-interface IExcelWorkbookSaveWorkbookData {
-    workbook: string
+interface IExcelWorkbookSaveWorkbookProps {
+    displayName?: string
+    workbook?: string
+    [key: string]: any
 }
 
 class ExcelWorkbookSaveWorkbook extends ExcelWorkbook {
-    data: IExcelWorkbookSaveWorkbookData
+    props: IExcelWorkbookSaveWorkbookProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            workbook: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.workbook ? ''
-            : `The 'Workbook' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelWorkbookSaveAsWorkbookData {
-    workbook: string,
-    fileName: string
+interface IExcelWorkbookSaveAsWorkbookProps {
+    displayName?: string
+    workbook?: string
+    fileName?: string
+    [key: string]: any
 }
 
 class ExcelWorkbookSaveAsWorkbook extends ExcelWorkbook {
-    data: IExcelWorkbookSaveAsWorkbookData
+    props: IExcelWorkbookSaveAsWorkbookProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            workbook: '',
-            fileName: ''
-        }
+        this.props = {}
     }
     GetError(): string {
-        const error1 = this.data.workbook ? ''
-            : `The 'Workbook' field must be filled.`
-        const error2 = this.data.fileName ? ''
-            : `The 'Filename' field must be filled.`
-        return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
+        return this.GetFilenameError()
     }
 }
 
 
-interface IExcelWorkbookSaveCopyAsWorkbookData {
-    workbook: string,
-    fileName: string
+interface IExcelWorkbookSaveCopyAsWorkbookProps {
+    displayName?: string
+    workbook?: string
+    fileName?: string
+    [key: string]: any
 }
 
 class ExcelWorkbookSaveCopyAsWorkbook extends ExcelWorkbook {
-    data: IExcelWorkbookSaveCopyAsWorkbookData
+    props: IExcelWorkbookSaveCopyAsWorkbookProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            workbook: '',
-            fileName: ''
-        }
+        this.props = {}
     }
     GetError(): string {
-        const error1 = this.data.workbook ? ''
-            : `The 'Workbook' field must be filled.`
-        const error2 = this.data.fileName ? ''
-            : `The 'Filename' field must be filled.`
-        return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
+        return this.GetFilenameError()
     }
 }
 
 
-interface IExcelWorkbookProtectWorkbookData {
-    workbook: string,
-    password: string
+interface IExcelWorkbookProtectWorkbookProps {
+    displayName?: string
+    workbook?: string
+    password?: string
+    [key: string]: any
 }
 
 class ExcelWorkbookProtectWorkbook extends ExcelWorkbook {
-    data: IExcelWorkbookProtectWorkbookData
+    props: IExcelWorkbookProtectWorkbookProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            workbook: '',
-            password: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.workbook ? ''
-            : `The 'Workbook' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelWorkbookUnprotectWorkbookData {
-    workbook: string,
-    password: string
+interface IExcelWorkbookUnprotectWorkbookProps {
+    displayName?: string
+    workbook?: string
+    password?: string
+    [key: string]: any
 }
 
 class ExcelWorkbookUnprotectWorkbook extends ExcelWorkbook {
-    data: IExcelWorkbookUnprotectWorkbookData
+    props: IExcelWorkbookUnprotectWorkbookProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            workbook: '',
-            password: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.workbook ? ''
-            : `The 'Workbook' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelWorkbookPrintWorkbookData {
-    workbook: string
+interface IExcelWorkbookPrintWorkbookProps {
+    displayName?: string
+    workbook?: string
+    [key: string]: any
 }
 
 class ExcelWorkbookPrintWorkbook extends ExcelWorkbook {
-    data: IExcelWorkbookPrintWorkbookData
+    props: IExcelWorkbookPrintWorkbookProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            workbook: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.workbook ? ''
-            : `The 'Workbook' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelWorkbookZoomWorkbookData {
-    workbook: string,
-    zoom: number
+interface IExcelWorkbookZoomWorkbookProps {
+    displayName?: string
+    workbook?: string
+    zoom?: number
+    [key: string]: any
 }
 
 class ExcelWorkbookZoomWorkbook extends ExcelWorkbook {
-    data: IExcelWorkbookZoomWorkbookData
+    props: IExcelWorkbookZoomWorkbookProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            workbook: '',
-            zoom: 100
-        }
-    }
-    GetError(): string {
-        const error = this.data.workbook ? ''
-            : `The 'Workbook' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelWorkbookFreezeWorkbookPanesData {
-    workbook: string
+interface IExcelWorkbookFreezeWorkbookPanesProps {
+    displayName?: string
+    workbook?: string
+    [key: string]: any
 }
 
 class ExcelWorkbookFreezeWorkbookPanes extends ExcelWorkbook {
-    data: IExcelWorkbookFreezeWorkbookPanesData
+    props: IExcelWorkbookFreezeWorkbookPanesProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            workbook: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.workbook ? ''
-            : `The 'Workbook' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelWorkbookUnfreezeWorkbookPanesData {
-    workbook: string
+interface IExcelWorkbookUnfreezeWorkbookPanesProps {
+    displayName?: string
+    workbook?: string
+    [key: string]: any
 }
 
 class ExcelWorkbookUnfreezeWorkbookPanes extends ExcelWorkbook {
-    data: IExcelWorkbookUnfreezeWorkbookPanesData
+    props: IExcelWorkbookUnfreezeWorkbookPanesProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            workbook: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.workbook ? ''
-            : `The 'Workbook' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelWorkbookGetInfoWorkbookData {
-    workbook: string,
-    info: string,
-    variableType: string,
-    variableName: string
+interface IExcelWorkbookGetInfoWorkbookProps {
+    displayName?: string
+    workbook?: string
+    info?: string
+    variableType?: string
+    variableName?: string
+    [key: string]: any
 }
 
 class ExcelWorkbookGetInfoWorkbook extends ExcelWorkbook {
-    data: IExcelWorkbookGetInfoWorkbookData
+    props: IExcelWorkbookGetInfoWorkbookProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            workbook: '',
-            info: '',
-            variableType: 'User',
-            variableName: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.workbook ? ''
-            : `The 'Workbook' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
@@ -351,12 +298,12 @@ export {
     ExcelWorkbookGetInfoWorkbook
 }
 export {
-    type IExcelWorkbookActivateWorkbookData, type IExcelWorkbookOpenWorkbookData,
-    type IExcelWorkbookCloseWorkbookData, type IExcelWorkbookCloseWorkbooksData,
-    type IExcelWorkbookCreateWorkbookData, type IExcelWorkbookSaveWorkbookData,
-    type IExcelWorkbookSaveAsWorkbookData, type IExcelWorkbookSaveCopyAsWorkbookData,
-    type IExcelWorkbookProtectWorkbookData, type IExcelWorkbookUnprotectWorkbookData,
-    type IExcelWorkbookPrintWorkbookData, type IExcelWorkbookZoomWorkbookData,
-    type IExcelWorkbookFreezeWorkbookPanesData, type IExcelWorkbookUnfreezeWorkbookPanesData,
-    type IExcelWorkbookGetInfoWorkbookData
+    type IExcelWorkbookActivateWorkbookProps, type IExcelWorkbookOpenWorkbookProps,
+    type IExcelWorkbookCloseWorkbookProps, type IExcelWorkbookCloseWorkbooksProps,
+    type IExcelWorkbookCreateWorkbookProps, type IExcelWorkbookSaveWorkbookProps,
+    type IExcelWorkbookSaveAsWorkbookProps, type IExcelWorkbookSaveCopyAsWorkbookProps,
+    type IExcelWorkbookProtectWorkbookProps, type IExcelWorkbookUnprotectWorkbookProps,
+    type IExcelWorkbookPrintWorkbookProps, type IExcelWorkbookZoomWorkbookProps,
+    type IExcelWorkbookFreezeWorkbookPanesProps, type IExcelWorkbookUnfreezeWorkbookPanesProps,
+    type IExcelWorkbookGetInfoWorkbookProps
 }

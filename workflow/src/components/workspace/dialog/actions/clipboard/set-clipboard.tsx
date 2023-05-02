@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { String } from '../../../../form'
+import Form from '../../../../form'
 import {
     ClipboardSetClipboard,
     IViewProps
@@ -7,30 +7,31 @@ import {
 
 
 const SetClipboard: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ClipboardSetClipboard,
-        data = act.data,
-        [value, setValue] = useState(data.value)
+        props = act.props,
+        [value, setValue] = useState(props.value)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.value])
 
     const resetLayout = () => {
-        setValue(data.value)
+        setValue(props.value)
     }
 
     const onValueChange = (value: string) => {
-        data.value = value
-        resetLayout()
+        props.value = value
+        act.updated = true
     }
 
     return (
         <div className="input-group">
             <span className="input-group-text me-1">Value:</span>
-            <String value={value}
+            <Form property={properties.value}
+                value={value}
                 onChange={onValueChange}
             />
         </div>

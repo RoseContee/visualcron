@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Form from '../../../../form'
 import {
     FolderWaitForFolder,
     IViewProps
@@ -8,47 +9,50 @@ import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const WaitForFolder: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as FolderWaitForFolder,
-        data = act.data,
-        [folderPath, setFolderPath] = useState(data.folderPath),
-        [waitForFolder, setWaitForFolder] = useState(data.waitForFolder),
-        [throwException, setThrowException] = useState(data.throwException)
+        props = act.props,
+        [folderPath, setFolderPath] = useState(props.folderPath),
+        [waitForFolder, setWaitForFolder] = useState(props.waitForFolder),
+        [throwException, setThrowException] = useState(props.throwException)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [
+        props, props.folderPath, props.waitForFolder,
+        props.throwException
+    ])
 
     const resetLayout = () => {
-        setFolderPath(data.folderPath)
-        setWaitForFolder(data.waitForFolder)
-        setThrowException(data.throwException)
+        setFolderPath(props.folderPath)
+        setWaitForFolder(props.waitForFolder)
+        setThrowException(props.throwException)
     }
 
     const onFolderPathChange = (value: string) => {
-        data.folderPath = value
-        resetLayout()
+        props.folderPath = value
+        act.updated = true
     }
 
     const onWaitForFolderChange = (value: number) => {
-        data.waitForFolder = value
-        resetLayout()
+        props.waitForFolder = value
+        act.updated = true
     }
 
     const onThrowExceptionChange = (value: boolean) => {
-        data.throwException = value
-        resetLayout()
+        props.throwException = value
+        act.updated = true
     }
 
     return (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text w-30">Folder path:</span>
-                <input type="text" className="form-control"
+                <Form property={properties.folderPath}
                     value={folderPath}
-                    onChange={e => onFolderPathChange(e.target.value)}
+                    onChange={onFolderPathChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -56,16 +60,16 @@ const WaitForFolder: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-30">Wait for folder:</span>
-                <input type="number" className="form-control"
+                <Form property={properties.waitForFolder}
                     value={waitForFolder}
-                    onChange={e => onWaitForFolderChange(+e.target.value)}
+                    onChange={onWaitForFolderChange}
                 />
                 <span className="input-group-text ms-1">ms</span>
             </div>
             <label className="form-check">
-                <input type="checkbox" className="form-check-input"
-                    checked={throwException}
-                    onChange={e => onThrowExceptionChange(e.target.checked)}
+                <Form property={properties.throwException}
+                    value={throwException}
+                    onChange={onThrowExceptionChange}
                 />
                 <span className="form-check-label ms-1">Throw Exception</span>
             </label>

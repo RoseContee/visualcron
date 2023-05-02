@@ -3,7 +3,7 @@ export {
     ConditionsIf, ConditionsSwitch
 } from './conditions'
 export {
-    type IConditionsIfProperties, type IConditionsSwitchData
+    type IConditionsIfProps, type IConditionsSwitchProps
 } from './conditions'
 export {
     type IConditionsIfBodyField
@@ -12,29 +12,29 @@ export {
     ErrorHandlingTryCatch, ErrorHandlingRethrow, ErrorHandlingThrow
 } from './error-handling'
 export {
-    type IErrorHandlingTryCatchData, type IErrorHandlingRethrowData,
-    type IErrorHandlingThrowData
+    type IErrorHandlingTryCatchProps, type IErrorHandlingRethrowProps,
+    type IErrorHandlingThrowProps
 } from './error-handling'
 export {
     LoopsWhile, LoopsDoWhile, LoopsFor, LoopsForEach, LoopsFlow, LoopsLabel,
     LoopsGoTo, LoopsEndLoop, LoopsContinueLoop
 } from './loops'
 export {
-    type ILoopsWhileData, type ILoopsDoWhileData, type ILoopsForData,
-    type ILoopsForEachData, type ILoopsFlowData, type ILoopsLabelData,
-    type ILoopsGoToData, type ILoopsEndLoopData, type ILoopsContinueLoopData
+    type ILoopsWhileProps, type ILoopsDoWhileProps, type ILoopsForProps,
+    type ILoopsForEachProps, type ILoopsFlowProps, type ILoopsLabelProps,
+    type ILoopsGoToProps, type ILoopsEndLoopProps, type ILoopsContinueLoopProps
 } from './loops'
 export {
     OtherAssign, OtherSequence, OtherWait
 } from './other'
 export {
-    type IOtherAssignData, type IOtherSequenceData, type IOtherWaitData
+    type IOtherAssignProps, type IOtherSequenceProps, type IOtherWaitProps
 } from './other'
 export {
     ProcessesStartProcess, ProcessesCloseProcess
 } from './processes'
 export {
-    type IProcessesStartProcessData, type IProcessesCloseProcessData
+    type IProcessesStartProcessProps, type IProcessesCloseProcessProps
 } from './processes'
 export {
     WindowsAttachWindow, WindowsGetActiveWindow, WindowsCloseWindow,
@@ -43,54 +43,54 @@ export {
     WindowsMoveWindow
 } from './windows'
 export {
-    type IWindowsAttachWindowData, type IWindowsGetActiveWindowData,
-    type IWindowsCloseWindowData, type IWindowsHideWindowData,
-    type IWindowsShowWindowData, type IWindowsMaximizeWindowData,
-    type IWindowsMinimizeWindowData, type IWindowsRestoreWindowData,
-    type IWindowsResizeWindowData, type IWindowsMoveWindowData
+    type IWindowsAttachWindowProps, type IWindowsGetActiveWindowProps,
+    type IWindowsCloseWindowProps, type IWindowsHideWindowProps,
+    type IWindowsShowWindowProps, type IWindowsMaximizeWindowProps,
+    type IWindowsMinimizeWindowProps, type IWindowsRestoreWindowProps,
+    type IWindowsResizeWindowProps, type IWindowsMoveWindowProps
 } from './windows'
 export { TextSendText } from './text'
-export { type ITextSendTextData } from './text'
+export { type ITextSendTextProps } from './text'
 export { ImageTakeScreenshot } from './image'
-export { type IImageTakeScreenshotData } from './image'
+export { type IImageTakeScreenshotProps } from './image'
 export {
     ControlsInvoke, ControlsSetValue, ControlsGetValue, ControlsSelectionState,
     ControlsExpandCollapse, ControlsSetFocus
 } from './controls'
 export {
-    type IControlsInvokeData, type IControlsSetValueData,
-    type IControlsGetValueData, type IControlsSelectionStateData,
-    type IControlsExpandCollapseData, type IControlsSetFocusData
+    type IControlsInvokeProps, type IControlsSetValueProps,
+    type IControlsGetValueProps, type IControlsSelectionStateProps,
+    type IControlsExpandCollapseProps, type IControlsSetFocusProps
 } from './controls'
 export {
     MouseClick, MouseDoubleClick, MouseMouseMove, MouseMouseKey
 } from './mouse'
 export {
-    type IMouseClickData, type IMouseDoubleClickData, type IMouseMouseMoveData,
-    type IMouseMouseKeyData
+    type IMouseClickProps, type IMouseDoubleClickProps, type IMouseMouseMoveProps,
+    type IMouseMouseKeyProps
 } from './mouse'
 export {
     OCRSearchTextAndClick, OCRSearchTextAndHover, OCRRecognizeAndGetText,
     OCRWaitForText
 } from './ocr'
 export {
-    type IOCRSearchTextAndClickData, type IOCRSearchTextAndHoverData,
-    type IOCRRecognizeAndGetTextData, type IOCRWaitForTextData
+    type IOCRSearchTextAndClickProps, type IOCRSearchTextAndHoverProps,
+    type IOCRRecognizeAndGetTextProps, type IOCRWaitForTextProps
 } from './ocr'
 export { VariablesSetVariable } from './variables'
-export { type IVariablesSetVariableData } from './variables'
+export { type IVariablesSetVariableProps } from './variables'
 export {
     KeyboardKeyEvent, KeyboardPressKey
 } from './keyboard'
 export {
-    type IKeyboardKeyEventData, type IKeyboardPressKeyData
+    type IKeyboardKeyEventProps, type IKeyboardPressKeyProps
 } from './keyboard'
 export {
     ClipboardSetClipboard, ClipboardGetClipboard, ClipboardClearClipboard
 } from './clipboard'
 export {
-    type IClipboardSetClipboardProperties, type IClipboardGetClipboardProperties,
-    type IClipboardClearClipboardProperties
+    type IClipboardSetClipboardProps, type IClipboardGetClipboardProps,
+    type IClipboardClearClipboardProps
 } from './clipboard'
 export {
     FileWriteFile, FileAppendFile, FileDeleteFile, FileCopyFile, FileMoveFile,
@@ -99,13 +99,13 @@ export {
     FileWaitForFile, FileCreateShortcut, FileEmptyRecycleBin
 } from './file'
 export {
-    type IFileWriteFileData, type IFileAppendFileData, type IFileDeleteFileData,
-    type IFileCopyFileData, type IFileMoveFileData, type IFileFileExistsData,
-    type IFileDownloadFileData, type IFileReadFileData, type IFileOpenFileData,
-    type IFileRenameFileData, type IFileTouchFileData, type IFileGetFilesData,
-    type IFileArchiveCompressData, type IFileArchiveExtractData,
-    type IFileWaitForFileData, type IFileCreateShortcutData,
-    type IFileEmptyRecycleBinData
+    type IFileWriteFileProps, type IFileAppendFileProps, type IFileDeleteFileProps,
+    type IFileCopyFileProps, type IFileMoveFileProps, type IFileFileExistsProps,
+    type IFileDownloadFileProps, type IFileReadFileProps, type IFileOpenFileProps,
+    type IFileRenameFileProps, type IFileTouchFileProps, type IFileGetFilesProps,
+    type IFileArchiveCompressProps, type IFileArchiveExtractProps,
+    type IFileWaitForFileProps, type IFileCreateShortcutProps,
+    type IFileEmptyRecycleBinProps
 } from './file'
 export {
     FolderCopyFolder, FolderCreateFolder, FolderDeleteFolder, FolderEmptyFolder,
@@ -113,12 +113,12 @@ export {
     FolderTouchFolder, FolderGetFolders, FolderWaitForFolder
 } from './folder'
 export {
-    type IFolderCopyFolderData, type IFolderCreateFolderData,
-    type IFolderDeleteFolderData, type IFolderEmptyFolderData,
-    type IFolderFolderExistsData, type IFolderMoveFolderData,
-    type IFolderOpenFolderData, type IFolderRenameFolderData,
-    type IFolderTouchFolderData, type IFolderGetFoldersData,
-    type IFolderWaitForFolderData
+    type IFolderCopyFolderProps, type IFolderCreateFolderProps,
+    type IFolderDeleteFolderProps, type IFolderEmptyFolderProps,
+    type IFolderFolderExistsProps, type IFolderMoveFolderProps,
+    type IFolderOpenFolderProps, type IFolderRenameFolderProps,
+    type IFolderTouchFolderProps, type IFolderGetFoldersProps,
+    type IFolderWaitForFolderProps
 } from './folder'
 export {
     ListCreate, ListUpdate, ListDelete, ListClear, ListSetValue, ListExists,
@@ -129,27 +129,27 @@ export {
     ListRowDelete, ListRowClear, ListRowMove
 } from './list-variable'
 export {
-    type IListCreateData, type IListUpdateData, type IListDeleteData,
-    type IListClearData, type IListSetValueData, type IListExistsData,
-    type IListDuplicateData, type IListMergeData, type IListRenameData,
-    type IListReverseData, type IListShuffleData, type IListSortData,
-    type IListSubtractData, type IListDistinctData, type IListSaveData,
-    type IListGetInfoData, type IListColumnCreateData, type IListColumnDeleteData,
-    type IListColumnDuplicateData, type IListColumnClearData,
-    type IListColumnExistsData, type IListColumnMoveData,
-    type IListColumnRenameData, type IListRowAddData, type IListRowInsertData,
-    type IListRowUpdateData, type IListRowDeleteData, type IListRowClearData,
-    type IListRowMoveData
+    type IListCreateProps, type IListUpdateProps, type IListDeleteProps,
+    type IListClearProps, type IListSetValueProps, type IListExistsProps,
+    type IListDuplicateProps, type IListMergeProps, type IListRenameProps,
+    type IListReverseProps, type IListShuffleProps, type IListSortProps,
+    type IListSubtractProps, type IListDistinctProps, type IListSaveProps,
+    type IListGetInfoProps, type IListColumnCreateProps, type IListColumnDeleteProps,
+    type IListColumnDuplicateProps, type IListColumnClearProps,
+    type IListColumnExistsProps, type IListColumnMoveProps,
+    type IListColumnRenameProps, type IListRowAddProps, type IListRowInsertProps,
+    type IListRowUpdateProps, type IListRowDeleteProps, type IListRowClearProps,
+    type IListRowMoveProps
 } from './list-variable'
 export {
     ExcelNewExcel, ExcelAttachToExcel, ExcelQuitExcel, ExcelSetExcelVisibility,
     ExcelSetExcelInteractivity, ExcelSetDisplayAlerts, ExcelSetFullScreenMode
 } from './excel'
 export {
-    type IExcelNewExcelData, type IExcelAttachToExcelData,
-    type IExcelQuitExcelData, type IExcelSetExcelVisibilityData,
-    type IExcelSetExcelInteractivityData, type IExcelSetDisplayAlertsData,
-    type IExcelSetFullScreenModeData
+    type IExcelNewExcelProps, type IExcelAttachToExcelProps,
+    type IExcelQuitExcelProps, type IExcelSetExcelVisibilityProps,
+    type IExcelSetExcelInteractivityProps, type IExcelSetDisplayAlertsProps,
+    type IExcelSetFullScreenModeProps
 } from './excel'
 export {
     ExcelCellActivateCell, ExcelCellSelectAddress, ExcelCellSelectAllCells,
@@ -159,13 +159,13 @@ export {
     ExcelCellPasteToCell
 } from './excel-cell'
 export {
-    type IExcelCellActivateCellData, type IExcelCellSelectAddressData,
-    type IExcelCellSelectAllCellsData, type IExcelCellSetCellValueData,
-    type IExcelCellGetCellValueData, type IExcelCellClearCellData,
-    type IExcelCellDeleteCellData, type IExcelCellInsertCellData,
-    type IExcelCellCopyCellData, type IExcelCellCutCellData,
-    type IExcelCellMergeCellsData, type IExcelCellUnmergeCellsData,
-    type IExcelCellPasteToCellData
+    type IExcelCellActivateCellProps, type IExcelCellSelectAddressProps,
+    type IExcelCellSelectAllCellsProps, type IExcelCellSetCellValueProps,
+    type IExcelCellGetCellValueProps, type IExcelCellClearCellProps,
+    type IExcelCellDeleteCellProps, type IExcelCellInsertCellProps,
+    type IExcelCellCopyCellProps, type IExcelCellCutCellProps,
+    type IExcelCellMergeCellsProps, type IExcelCellUnmergeCellsProps,
+    type IExcelCellPasteToCellProps
 } from './excel-cell'
 export {
     ExcelRowSelectRow, ExcelRowSetRowValue, ExcelRowClearRow, ExcelRowDeleteRow,
@@ -173,11 +173,11 @@ export {
     ExcelRowUnmergeRows
 } from './excel-row'
 export {
-    type IExcelRowSelectRowData, type IExcelRowSetRowValueData,
-    type IExcelRowClearRowData, type IExcelRowDeleteRowData,
-    type IExcelRowInsertRowData, type IExcelRowCopyRowData,
-    type IExcelRowCutRowData, type IExcelRowMergeRowsData,
-    type IExcelRowUnmergeRowsData
+    type IExcelRowSelectRowProps, type IExcelRowSetRowValueProps,
+    type IExcelRowClearRowProps, type IExcelRowDeleteRowProps,
+    type IExcelRowInsertRowProps, type IExcelRowCopyRowProps,
+    type IExcelRowCutRowProps, type IExcelRowMergeRowsProps,
+    type IExcelRowUnmergeRowsProps
 } from './excel-row'
 export {
     ExcelColumnSelectColumn, ExcelColumnSetColumnValue, ExcelColumnClearColumn,
@@ -185,11 +185,11 @@ export {
     ExcelColumnCutColumn, ExcelColumnMergeColumns, ExcelColumnUnmergeColumns
 } from './excel-column'
 export {
-    type IExcelColumnSelectColumnData, type IExcelColumnSetColumnValueData,
-    type IExcelColumnClearColumnData, type IExcelColumnDeleteColumnData,
-    type IExcelColumnInsertColumnData, type IExcelColumnCopyColumnData,
-    type IExcelColumnCutColumnData, type IExcelColumnMergeColumnsData,
-    type IExcelColumnUnmergeColumnsData
+    type IExcelColumnSelectColumnProps, type IExcelColumnSetColumnValueProps,
+    type IExcelColumnClearColumnProps, type IExcelColumnDeleteColumnProps,
+    type IExcelColumnInsertColumnProps, type IExcelColumnCopyColumnProps,
+    type IExcelColumnCutColumnProps, type IExcelColumnMergeColumnsProps,
+    type IExcelColumnUnmergeColumnsProps
 } from './excel-column'
 export {
     ExcelSheetActivateSheet, ExcelSheetSelectAllSheets, ExcelSheetSelectSheet,
@@ -199,13 +199,13 @@ export {
     ExcelSheetSetPageOrientation
 } from './excel-sheet'
 export {
-    type IExcelSheetActivateSheetData, type IExcelSheetSelectAllSheetsData,
-    type IExcelSheetSelectSheetData, type IExcelSheetCreateSheetData,
-    type IExcelSheetDeleteSheetData, type IExcelSheetHideSheetData,
-    type IExcelSheetShowSheetData, type IExcelSheetCopySheetData,
-    type IExcelSheetMoveSheetData, type IExcelSheetRenameSheetData,
-    type IExcelSheetProtectSheetData, type IExcelSheetUnprotectSheetData,
-    type IExcelSheetSetPageOrientationData
+    type IExcelSheetActivateSheetProps, type IExcelSheetSelectAllSheetsProps,
+    type IExcelSheetSelectSheetProps, type IExcelSheetCreateSheetProps,
+    type IExcelSheetDeleteSheetProps, type IExcelSheetHideSheetProps,
+    type IExcelSheetShowSheetProps, type IExcelSheetCopySheetProps,
+    type IExcelSheetMoveSheetProps, type IExcelSheetRenameSheetProps,
+    type IExcelSheetProtectSheetProps, type IExcelSheetUnprotectSheetProps,
+    type IExcelSheetSetPageOrientationProps
 } from './excel-sheet'
 export {
     ExcelWorkbookActivateWorkbook, ExcelWorkbookOpenWorkbook,
@@ -218,17 +218,17 @@ export {
     ExcelWorkbookGetInfoWorkbook
 } from './excel-workbook'
 export {
-    type IExcelWorkbookActivateWorkbookData, type IExcelWorkbookOpenWorkbookData,
-    type IExcelWorkbookCloseWorkbookData, type IExcelWorkbookCloseWorkbooksData,
-    type IExcelWorkbookCreateWorkbookData, type IExcelWorkbookSaveWorkbookData,
-    type IExcelWorkbookSaveAsWorkbookData, type IExcelWorkbookSaveCopyAsWorkbookData,
-    type IExcelWorkbookProtectWorkbookData, type IExcelWorkbookUnprotectWorkbookData,
-    type IExcelWorkbookPrintWorkbookData, type IExcelWorkbookZoomWorkbookData,
-    type IExcelWorkbookFreezeWorkbookPanesData, type IExcelWorkbookUnfreezeWorkbookPanesData,
-    type IExcelWorkbookGetInfoWorkbookData
+    type IExcelWorkbookActivateWorkbookProps, type IExcelWorkbookOpenWorkbookProps,
+    type IExcelWorkbookCloseWorkbookProps, type IExcelWorkbookCloseWorkbooksProps,
+    type IExcelWorkbookCreateWorkbookProps, type IExcelWorkbookSaveWorkbookProps,
+    type IExcelWorkbookSaveAsWorkbookProps, type IExcelWorkbookSaveCopyAsWorkbookProps,
+    type IExcelWorkbookProtectWorkbookProps, type IExcelWorkbookUnprotectWorkbookProps,
+    type IExcelWorkbookPrintWorkbookProps, type IExcelWorkbookZoomWorkbookProps,
+    type IExcelWorkbookFreezeWorkbookPanesProps, type IExcelWorkbookUnfreezeWorkbookPanesProps,
+    type IExcelWorkbookGetInfoWorkbookProps
 } from './excel-workbook'
 export { ExcelMacrosRunMacro } from './excel-macros'
-export { type IExcelMacrosRunMacroData } from './excel-macros'
+export { type IExcelMacrosRunMacroProps } from './excel-macros'
 export {
     WebMacroOpenBrowser, WebMacroLaunchNewInstance, WebMacroCheckedElement,
     WebMacroClickElement, WebMacroCopyLink, WebMacroCopyValue,
@@ -238,15 +238,15 @@ export {
     WebMacroTakeScreenshot, WebMacroUploadFile, WebMacroSetProxy
 } from './web-macro'
 export {
-    type IWebMacroOpenBrowserData, type IWebMacroLaunchNewInstanceData,
-    type IWebMacroCheckedElementData, type IWebMacroClickElementData,
-    type IWebMacroCopyLinkData, type IWebMacroCopyValueData,
-    type IWebMacroDownloadFileData, type IWebMacroExtractDataData,
-    type IWebMacroInjectJSScriptData, type IWebMacroRespondToJSDialogData,
-    type IWebMacroPopulateFieldData, type IWebMacroPrintPageData,
-    type IWebMacroSavePageSourceData, type IWebMacroNavigateToURLData,
-    type IWebMacroCreateTabData, type IWebMacroTakeScreenshotData,
-    type IWebMacroUploadFileData, type IWebMacroSetProxyData
+    type IWebMacroOpenBrowserProps, type IWebMacroLaunchNewInstanceProps,
+    type IWebMacroCheckedElementProps, type IWebMacroClickElementProps,
+    type IWebMacroCopyLinkProps, type IWebMacroCopyValueProps,
+    type IWebMacroDownloadFileProps, type IWebMacroExtractDataProps,
+    type IWebMacroInjectJSScriptProps, type IWebMacroRespondToJSDialogProps,
+    type IWebMacroPopulateFieldProps, type IWebMacroPrintPageProps,
+    type IWebMacroSavePageSourceProps, type IWebMacroNavigateToURLProps,
+    type IWebMacroCreateTabProps, type IWebMacroTakeScreenshotProps,
+    type IWebMacroUploadFileProps, type IWebMacroSetProxyProps
 } from './web-macro'
 export {
     WebBrowserNewTab, WebBrowserChangeTab, WebBrowserCloseTab,
@@ -260,26 +260,26 @@ export {
     WebBrowserPaste
 } from './web-browser'
 export {
-    type IWebBrowserNewTabData, type IWebBrowserChangeTabData,
-    type IWebBrowserCloseTabData, type IWebBrowserNavigateToURLData,
-    type IWebBrowserClickElementData, type IWebBrowserCheckElementData,
-    type IWebBrowserPopulateFieldData, type IWebBrowserDownloadFileData,
-    type IWebBrowserExtractDataData, type IWebBrowserTakeScreenshotData,
-    type IWebBrowserFocusElementData, type IWebBrowserElementExistsData,
-    type IWebBrowserExtractTableData, type IWebBrowserSelectElementData,
-    type IWebBrowserSavePageSourceData, type IWebBrowserPrintPageData,
-    type IWebBrowserSetProxyData, type IWebBrowserWaitElementData,
-    type IWebBrowserWaitAttributeChangeData, type IWebBrowserGoBackData,
-    type IWebBrowserGoForwardData, type IWebBrowserReloadPageData,
-    type IWebBrowserSelectTextData, type IWebBrowserCopyData,
-    type IWebBrowserCutData, type IWebBrowserPasteData
+    type IWebBrowserNewTabProps, type IWebBrowserChangeTabProps,
+    type IWebBrowserCloseTabProps, type IWebBrowserNavigateToURLProps,
+    type IWebBrowserClickElementProps, type IWebBrowserCheckElementProps,
+    type IWebBrowserPopulateFieldProps, type IWebBrowserDownloadFileProps,
+    type IWebBrowserExtractDataProps, type IWebBrowserTakeScreenshotProps,
+    type IWebBrowserFocusElementProps, type IWebBrowserElementExistsProps,
+    type IWebBrowserExtractTableProps, type IWebBrowserSelectElementProps,
+    type IWebBrowserSavePageSourceProps, type IWebBrowserPrintPageProps,
+    type IWebBrowserSetProxyProps, type IWebBrowserWaitElementProps,
+    type IWebBrowserWaitAttributeChangeProps, type IWebBrowserGoBackProps,
+    type IWebBrowserGoForwardProps, type IWebBrowserReloadPageProps,
+    type IWebBrowserSelectTextProps, type IWebBrowserCopyProps,
+    type IWebBrowserCutProps, type IWebBrowserPasteProps
 } from './web-browser'
 export {
     Base, ActionClasses, newAction
 } from './types'
 export {
     type IActionParent, type IActionType,
-    type IActionProperties
+    type IActionProps
 } from './types'
 export {
     type IViewProps, type IBlockAreaIndex
@@ -289,5 +289,6 @@ export {
     type IActionGroup, type IActionsBoxMenu
 } from './types'
 export {
-    type IPropertyType, type IPropertyTypes
+    type IPropertyType, type IPropertyTypes,
+    getProperties
 } from './types'

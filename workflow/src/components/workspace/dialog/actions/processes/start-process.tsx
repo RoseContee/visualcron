@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Form from '../../../../form'
 import {
     ProcessesStartProcess,
     IViewProps
@@ -8,41 +9,41 @@ import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const StartProcess: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ProcessesStartProcess,
-        data = act.data,
-        [fileName, setFileName] = useState(data.fileName),
-        [argument, setArgument] = useState(data.argument)
+        props = act.props,
+        [fileName, setFileName] = useState(props.fileName),
+        [argument, setArgument] = useState(props.argument)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.fileName, props.argument])
 
     const resetLayout = () => {
-        setFileName(data.fileName)
-        setArgument(data.argument)
+        setFileName(props.fileName)
+        setArgument(props.argument)
     }
 
     const onFileNameChange = (value: string) => {
-        data.fileName = value
+        props.fileName = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     const onArgumentChange = (value: string) => {
-        data.argument = value
-        resetLayout()
+        props.argument = value
+        act.updated = true
     }
 
     return (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text w-30">File name:</span>
-                <input type="text" className="form-control"
+                <Form property={properties.fileName}
                     value={fileName}
-                    onChange={e => onFileNameChange(e.target.value)}
+                    onChange={onFileNameChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -50,9 +51,9 @@ const StartProcess: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text w-30">Arguments:</span>
-                <input type="text" className="form-control"
+                <Form property={properties.argument}
                     value={argument}
-                    onChange={e => onArgumentChange(e.target.value)}
+                    onChange={onArgumentChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

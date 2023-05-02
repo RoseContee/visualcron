@@ -3,15 +3,10 @@ import {
     FileGetFiles, FolderGetFolders,
     IBlockAreaIndex
 } from '../index'
-import Data from './data'
 
 class Loops extends Base {
     constructor(index: number) {
         super(index)
-        const type = this.constructor.name,
-            data = Data[type as keyof typeof Data]
-        this.icon = data!.icon
-        this.title = data!.title
     }
     GetGotoLabelError(which: string): string {
         let node = this.parent
@@ -35,181 +30,174 @@ class Loops extends Base {
 }
 
 
-interface ILoopsWhileData {
-    leftOp: string,
-    operator: string,
-    rightOp: string,
-    type: string,
+interface ILoopsWhileProps {
+    displayName?: string
+    leftOperand?: string
+    operatorType?: string
+    rightOperand?: string
+    valueType?: string
     body: Base | null
+    [key: string]: any
 }
 
 class LoopsWhile extends Loops {
-    data: ILoopsWhileData
+    props: ILoopsWhileProps
     constructor(index: number) {
         super(index)
         this.width = 275
-        this.data = {
-            leftOp: 'Value 1',
-            operator: 'Equal',
-            rightOp: 'Value 2',
-            type: 'String',
+        this.props = {
             body: null
         }
     }
     AddActivity(where: IBlockAreaIndex, action: Base) {
-        this.data.body = super.GetNewActivity(action, where, this.data.body)
+        this.props.body = super.GetNewActivity(action, where, this.props.body)
         this.ForceRedering()
     }
     RemoveChild(index: number) {
-        if (this.data.body?.index === index) this.data.body = null
+        if (this.props.body?.index === index) this.props.body = null
     }
     Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.data.body?.Search(index)
+        return super.Search(index) ?? this.props.body?.Search(index)
     }
     CheckError() {
         super.CheckError()
-        this.data.body?.CheckError()
+        this.props.body?.CheckError()
     }
 }
 
 
-interface ILoopsDoWhileData {
-    body: Base | null,
-    leftOp: string,
-    operator: string,
-    rightOp: string,
-    type: string
+interface ILoopsDoWhileProps {
+    displayName?: string
+    body: Base | null
+    leftOperand?: string
+    operatorType?: string
+    rightOperand?: string
+    valueType?: string
+    [key: string]: any
 }
 
 class LoopsDoWhile extends Loops {
-    data: ILoopsDoWhileData
+    props: ILoopsDoWhileProps
     constructor(index: number) {
         super(index)
         this.width = 275
-        this.data = {
-            body: null,
-            leftOp: 'Value 1',
-            operator: 'Equal',
-            rightOp: 'Value 2',
-            type: 'String'
+        this.props = {
+            body: null
         }
     }
     AddActivity(where: IBlockAreaIndex, action: Base) {
-        this.data.body = super.GetNewActivity(action, where, this.data.body)
+        this.props.body = super.GetNewActivity(action, where, this.props.body)
         this.ForceRedering()
     }
     RemoveChild(index: number) {
-        if (this.data.body?.index === index) this.data.body = null
+        if (this.props.body?.index === index) this.props.body = null
     }
     Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.data.body?.Search(index)
+        return super.Search(index) ?? this.props.body?.Search(index)
     }
     CheckError() {
         super.CheckError()
-        this.data.body?.CheckError()
+        this.props.body?.CheckError()
     }
 }
 
 
-interface ILoopsForData {
-    from: number,
-    to: number,
-    step: number,
+interface ILoopsForProps {
+    displayName?: string
+    from?: number
+    to?: number
+    step?: number
     body: Base | null
+    [key: string]: any
 }
 
 class LoopsFor extends Loops {
-    data: ILoopsForData
+    props: ILoopsForProps
     constructor(index: number) {
         super(index)
         this.width = 440
-        this.data = {
-            from: 1,
-            to: 3,
-            step: 1,
+        this.props = {
             body: null
         }
     }
     AddActivity(where: IBlockAreaIndex, action: Base) {
-        this.data.body = super.GetNewActivity(action, where, this.data.body)
+        this.props.body = super.GetNewActivity(action, where, this.props.body)
         this.ForceRedering()
     }
     RemoveChild(index: number) {
-        if (this.data.body?.index === index) this.data.body = null
+        if (this.props.body?.index === index) this.props.body = null
     }
     Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.data.body?.Search(index)
+        return super.Search(index) ?? this.props.body?.Search(index)
     }
     CheckError() {
         super.CheckError()
-        this.data.body?.CheckError()
+        this.props.body?.CheckError()
     }
 }
 
 
-interface ILoopsForEachData {
-    x: string,
-    column: number,
-    fieldSeparator: string,
-    textQualifier: string,
-    lineBreak: string,
-    startRow: number,
+interface ILoopsForEachProps {
+    displayName?: string
+    values?: string
+    column?: number
+    fieldSeparator?: string
+    textQualifier?: string
+    lineBreak?: string
+    startRow?: number
     body: Base | null
+    [key: string]: any
 }
 
 class LoopsForEach extends Loops {
-    data: ILoopsForEachData
+    props: ILoopsForEachProps
     constructor(index: number) {
         super(index)
         this.width = 540
-        this.data = {
-            x: '',
-            column: 0,
-            fieldSeparator: 'Tab',
-            textQualifier: '',
-            lineBreak: 'CrLf',
-            startRow: 1,
+        this.props = {
             body: null
         }
     }
     AddActivity(where: IBlockAreaIndex, action: Base) {
-        this.data.body = super.GetNewActivity(action, where, this.data.body)
+        this.props.body = super.GetNewActivity(action, where, this.props.body)
         this.ForceRedering()
     }
     RemoveChild(index: number) {
-        if (this.data.body?.index === index) this.data.body = null
+        if (this.props.body?.index === index) this.props.body = null
     }
     Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.data.body?.Search(index)
+        return super.Search(index) ?? this.props.body?.Search(index)
     }
     CheckError() {
         super.CheckError()
-        this.data.body?.CheckError()
+        this.props.body?.CheckError()
     }
 }
 
 
-interface ILoopsFlowData {
+interface ILoopsFlowProps {
+    displayName?: string
     activities: Array<Base>
+    [key: string]: any
 }
 
 class LoopsFlow extends Loops {
-    data: ILoopsFlowData
+    props: ILoopsFlowProps
     constructor(index: number) {
         super(index)
-        this.data = {
+        this.props = {
             activities: []
         }
     }
     AddActivity(which: number, action: Base) {
-        if (this.data.activities.find((el: Base) => el.index === action.index)) return
+        if (this.props.activities.find((el: Base) => el.index === action.index)) return
         const newActivity = super.GetNewActivity(action)
-        this.data.activities.splice(which, 0, newActivity)
-        this.data.activities = Array.from(this.data.activities)
+        this.props.activities.splice(which, 0, newActivity)
+        this.props.activities = Array.from(this.props.activities)
         this.ForceRedering()
     }
     RemoveChild(index: number) {
-        this.data.activities = this.data.activities.filter((el: Base) => {
+        this.props.activities = this.props.activities.filter((el: Base) => {
             return el.index !== index
         })
     }
@@ -218,29 +206,32 @@ class LoopsFlow extends Loops {
     }
     SearchFromActivities(index: number): Base | undefined {
         let action: Base | undefined
-        for (let i = 0; i < this.data.activities.length; i++) {
-            action = this.data.activities[i]
+        for (let i = 0; i < this.props.activities.length; i++) {
+            action = this.props.activities[i]
             if ((action = action.Search(index))) return action
         }
         return undefined
     }
     CheckError() {
         super.CheckError()
-        for (let i = 0; i < this.data.activities.length; i++) {
-            this.data.activities[i].CheckError()
+        for (let i = 0; i < this.props.activities.length; i++) {
+            this.props.activities[i].CheckError()
         }
     }
 }
 
 
-type ILoopsLabelData = null
+interface ILoopsLabelProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class LoopsLabel extends Loops {
-    data: ILoopsLabelData
+    props: ILoopsLabelProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Flow'
-        this.data = null
+        this.props = {}
     }
     GetError(): string {
         return this.GetGotoLabelError('GotoLabel')
@@ -248,18 +239,18 @@ class LoopsLabel extends Loops {
 }
 
 
-interface ILoopsGoToData {
-    label: string | null
+interface ILoopsGoToProps {
+    displayName?: string
+    label?: string
+    [key: string]: any
 }
 
 class LoopsGoTo extends Loops {
-    data: ILoopsGoToData
+    props: ILoopsGoToProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Flow'
-        this.data = {
-            label: null
-        }
+        this.props = {}
     }
     GetError(): string {
         return this.GetGotoLabelError('GoTo')
@@ -267,13 +258,16 @@ class LoopsGoTo extends Loops {
 }
 
 
-type ILoopsEndLoopData = null
+interface ILoopsEndLoopProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class LoopsEndLoop extends Loops {
-    data: ILoopsEndLoopData
+    props: ILoopsEndLoopProps
     constructor(index: number) {
         super(index)
-        this.data = null
+        this.props = {}
     }
     GetError(): string {
         return this.GetEndContinueLoopError('EndLoop')
@@ -281,13 +275,16 @@ class LoopsEndLoop extends Loops {
 }
 
 
-type ILoopsContinueLoopData = null
+interface ILoopsContinueLoopProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class LoopsContinueLoop extends Loops {
-    data: ILoopsContinueLoopData
+    props: ILoopsContinueLoopProps
     constructor(index: number) {
         super(index)
-        this.data = null
+        this.props = {}
     }
     GetError(): string {
         return this.GetEndContinueLoopError('ContinueLoop')
@@ -300,7 +297,7 @@ export {
     LoopsLabel, LoopsGoTo, LoopsEndLoop, LoopsContinueLoop
 }
 export {
-    type ILoopsWhileData, type ILoopsDoWhileData, type ILoopsForData,
-    type ILoopsForEachData, type ILoopsFlowData, type ILoopsLabelData,
-    type ILoopsGoToData, type ILoopsEndLoopData, type ILoopsContinueLoopData
+    type ILoopsWhileProps, type ILoopsDoWhileProps, type ILoopsForProps,
+    type ILoopsForEachProps, type ILoopsFlowProps, type ILoopsLabelProps,
+    type ILoopsGoToProps, type ILoopsEndLoopProps, type ILoopsContinueLoopProps
 }

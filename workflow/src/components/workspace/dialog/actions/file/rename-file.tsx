@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Form from '../../../../form'
 import {
     FileRenameFile,
     IViewProps
@@ -8,40 +9,40 @@ import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const RenameFile: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as FileRenameFile,
-        data = act.data,
-        [filePath, setFilePath] = useState(data.filePath),
-        [newName, setNewName] = useState(data.newName)
+        props = act.props,
+        [filePath, setFilePath] = useState(props.filePath),
+        [newName, setNewName] = useState(props.newName)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.filePath, props.newName])
 
     const resetLayout = () => {
-        setFilePath(data.filePath)
-        setNewName(data.newName)
+        setFilePath(props.filePath)
+        setNewName(props.newName)
     }
 
     const onFilePathChange = (value: string) => {
-        data.filePath = value
-        resetLayout()
+        props.filePath = value
+        act.updated = true
     }
 
     const onNewNameChange = (value: string) => {
-        data.newName = value
-        resetLayout()
+        props.newName = value
+        act.updated = true
     }
 
     return (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text w-20">File path:</span>
-                <input className="form-control"
+                <Form property={properties.filePath}
                     value={filePath}
-                    onChange={e => onFilePathChange(e.target.value)}
+                    onChange={onFilePathChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -49,9 +50,9 @@ const RenameFile: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text w-20">New name:</span>
-                <input className="form-control"
+                <Form property={properties.newName}
                     value={newName}
-                    onChange={e => onNewNameChange(e.target.value)}
+                    onChange={onNewNameChange}
                 />
             </div>
         </>

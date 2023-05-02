@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { String } from '../../../../form'
+import Form from '../../../../form'
 import {
     ExcelSheetCopySheet,
     IViewProps
@@ -7,33 +7,33 @@ import {
 
 
 const CopySheet: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelSheetCopySheet,
-        data = act.data,
-        [sourceSheet, setSourceSheet] = useState(data.sourceSheet),
-        [destSheet, setDestSheet] = useState(data.destSheet)
+        props = act.props,
+        [sourceSheet, setSourceSheet] = useState(props.sourceSheet),
+        [destSheet, setDestSheet] = useState(props.destSheet)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.sourceSheet, props.destSheet])
 
     const resetLayout = () => {
-        setSourceSheet(data.sourceSheet)
-        setDestSheet(data.destSheet)
+        setSourceSheet(props.sourceSheet)
+        setDestSheet(props.destSheet)
     }
 
     const onSourceSheetChange = (value: string) => {
-        data.sourceSheet = value
+        props.sourceSheet = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     const onDestSheetChange = (value: string) => {
-        data.destSheet = value
+        props.destSheet = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     return (
@@ -43,13 +43,15 @@ const CopySheet: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Source:</span>
-                <String value={sourceSheet}
+                <Form property={properties.sourceSheet}
+                    value={sourceSheet}
                     onChange={onSourceSheetChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-25">Destination:</span>
-                <String value={destSheet}
+                <Form property={properties.destSheet}
+                    value={destSheet}
                     onChange={onDestSheetChange}
                 />
             </div>

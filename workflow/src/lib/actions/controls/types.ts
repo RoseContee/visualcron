@@ -1,25 +1,23 @@
 import { Base } from '../base'
-import Data from './data'
 
 class Controls extends Base {
     constructor(index: number) {
         super(index)
-        const type = this.constructor.name,
-            data = Data[type as keyof typeof Data]
-        this.icon = data!.icon
-        this.title = data!.title
         this.width = 320
     }
 }
 
 
-interface IControlsInvokeData {}
+interface IControlsInvokeProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ControlsInvoke extends Controls {
-    data: IControlsInvokeData
+    props: IControlsInvokeProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetProcessNameRequireError()
@@ -27,17 +25,17 @@ class ControlsInvoke extends Controls {
 }
 
 
-interface IControlsSetValueData {
-    value: string
+interface IControlsSetValueProps {
+    displayName?: string
+    value?: string
+    [key: string]: any
 }
 
 class ControlsSetValue extends Controls {
-    data: IControlsSetValueData
+    props: IControlsSetValueProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            value: ''
-        }
+        this.props = {}
     }
     GetError(): string {
         return this.GetProcessNameRequireError()
@@ -45,19 +43,18 @@ class ControlsSetValue extends Controls {
 }
 
 
-interface IControlsGetValueData {
-    variableType: string,
-    variableName: string
+interface IControlsGetValueProps {
+    displayName?: string
+    variableType?: string
+    variableName?: string
+    [key: string]: any
 }
 
 class ControlsGetValue extends Controls {
-    data: IControlsGetValueData
+    props: IControlsGetValueProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            variableType: 'User',
-            variableName: ''
-        }
+        this.props = {}
     }
     GetError(): string {
         return this.GetProcessNameRequireError()
@@ -65,13 +62,16 @@ class ControlsGetValue extends Controls {
 }
 
 
-interface IControlsSelectionStateData {}
+interface IControlsSelectionStateProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ControlsSelectionState extends Controls {
-    data: IControlsSelectionStateData
+    props: IControlsSelectionStateProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetProcessNameRequireError()
@@ -79,14 +79,16 @@ class ControlsSelectionState extends Controls {
 }
 
 
-interface IControlsExpandCollapseData {}
+interface IControlsExpandCollapseProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ControlsExpandCollapse extends Controls {
-    data: IControlsExpandCollapseData
+    props: IControlsExpandCollapseProps
     constructor(index: number) {
         super(index)
-        this.title = 'Set Expand or Collpase'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetProcessNameRequireError()
@@ -94,14 +96,18 @@ class ControlsExpandCollapse extends Controls {
 }
 
 
-type IControlsSetFocusData = null
+interface IControlsSetFocusProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ControlsSetFocus extends Controls {
-    data: IControlsSetFocusData
+    props: IControlsSetFocusProps
     constructor(index: number) {
         super(index)
-        this.width = undefined
-        this.data = null
+        delete this.width
+        this.emptyBody = true
+        this.props = {}
     }
 }
 
@@ -112,7 +118,7 @@ export {
     ControlsSetFocus
 }
 export {
-    type IControlsInvokeData, type IControlsSetValueData,
-    type IControlsGetValueData, type IControlsSelectionStateData,
-    type IControlsExpandCollapseData, type IControlsSetFocusData
+    type IControlsInvokeProps, type IControlsSetValueProps,
+    type IControlsGetValueProps, type IControlsSelectionStateProps,
+    type IControlsExpandCollapseProps, type IControlsSetFocusProps
 }

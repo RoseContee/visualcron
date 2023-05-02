@@ -6,7 +6,7 @@ import {
 
 
 const CheckedElement: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     return (
         <></>

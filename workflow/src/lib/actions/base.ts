@@ -1,7 +1,8 @@
 import {
+    ActionsboxMenu,
     OtherSequence, ExcelNewExcel, ExcelAttachToExcel,
     newAction,
-    IActionType, IActionParent, IActionProperties,
+    IActionType, IActionParent, IActionProps,
     IBlockAreaIndex
 } from './index'
 import { renderDialog } from '../../store'
@@ -10,9 +11,9 @@ import { renderDialog } from '../../store'
 type INeedAction = 'Flow' | 'Excel' | 'Browser' | 'Instance' | undefined
 
 class Base {
-    icon: string
     parent: IActionParent | null
     index: number //Unique number
+    icon?: string
     width?: number //Minimum width of dialog
     type?: string //Type for tooltip
     emptyBody?: true //If true, will show only dialog header
@@ -20,15 +21,18 @@ class Base {
     error: string
     needAction: INeedAction //need additional action(parent) only when drop in Sequence
     updated: boolean
-    properties: IActionProperties
+    props: IActionProps
     constructor(index: number) {
-        this.icon = ''
         this.parent = null
         this.index = index
         this.collapsed = false
         this.error = ''
         this.updated = false
-        this.properties = null
+        this.props = {}
+        const type = this.constructor.name as IActionType
+        ActionsboxMenu.map(menu => {
+            if (menu.actions[type]) this.icon = menu.actions[type]?.icon
+        })
     }
     Root(): Base {
         return this.parent ? this.parent.Root() : this
@@ -45,8 +49,8 @@ class Base {
         if (oldActivity) {
             const newSequence = newAction(OtherSequence.name as IActionType) as OtherSequence
             action.parent = oldActivity.parent = newSequence
-            if (where) newSequence.properties.activities.push(oldActivity, action)
-            else newSequence.properties.activities.push(action, oldActivity)
+            if (where) newSequence.props.activities.push(oldActivity, action)
+            else newSequence.props.activities.push(action, oldActivity)
             newActivity = newSequence
         }
         newActivity.parent = this as unknown as IActionParent

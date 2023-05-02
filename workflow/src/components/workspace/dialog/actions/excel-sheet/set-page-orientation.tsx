@@ -1,39 +1,38 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { String, Select } from '../../../../form'
+import Form from '../../../../form'
 import {
     ExcelSheetSetPageOrientation,
     IViewProps
 } from '../../../../../lib/actions'
-import { SHEET_ORIENTATION } from '../../../../../lib/constants'
 
 
 const SetPageOrientation: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelSheetSetPageOrientation,
-        data = act.data,
-        [sheet, setSheet] = useState(data.sheet),
-        [orientation, setOrientation] = useState(data.orientation)
+        props = act.props,
+        [sheet, setSheet] = useState(props.sheet),
+        [orientation, setOrientation] = useState(props.orientation)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.sheet, props.orientation])
 
     const resetLayout = () => {
-        setSheet(data.sheet)
-        setOrientation(data.orientation)
+        setSheet(props.sheet)
+        setOrientation(props.orientation)
     }
 
     const onSheetChange = (value: string) => {
-        data.sheet = value
+        props.sheet = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     const onOrientationChange = (value: string) => {
-        data.orientation = value
-        resetLayout()
+        props.orientation = value
+        act.updated = true
     }
 
     return (
@@ -43,14 +42,14 @@ const SetPageOrientation: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-20">Sheet:</span>
-                <String value={sheet}
+                <Form property={properties.sheet}
+                    value={sheet}
                     onChange={onSheetChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-20">Orientaion:</span>
-                <Select className="form-control border-0 p-0"
-                    options={SHEET_ORIENTATION}
+                <Form property={properties.orientation}
                     value={orientation}
                     onChange={onOrientationChange}
                 />

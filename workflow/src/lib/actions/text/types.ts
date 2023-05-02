@@ -1,32 +1,27 @@
 import { Base } from '../base'
-import Data from './data'
 
 class Text extends Base {
     constructor(index: number) {
         super(index)
-        const type = this.constructor.name,
-            data = Data[type as keyof typeof Data]
-        this.icon = data!.icon
-        this.title = data!.title
         this.width = 320
     }
 }
 
 
-interface ITextSendTextData {
-    text: string
+interface ITextSendTextProps {
+    displayName?: string
+    text?: string
+    [key: string]: any
 }
 
 class TextSendText extends Text {
-    data: ITextSendTextData
+    props: ITextSendTextProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            text: ''
-        }
+        this.props = {}
     }
 }
 
 
 export { TextSendText }
-export { type ITextSendTextData }
+export { type ITextSendTextProps }

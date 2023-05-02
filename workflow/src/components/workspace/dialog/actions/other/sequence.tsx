@@ -8,19 +8,19 @@ import {
 
 
 const Sequence: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as OtherSequence,
-        data = act.data,
-        [activities, setActivites] = useState(data.activities)
+        props = act.props,
+        [activities, setActivites] = useState(props.activities)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data, data.activities])
+    }, [props, props.activities])
 
     const resetLayout = () => {
-        setActivites(data.activities)
+        setActivites(props.activities)
     }
 
     const onAddActivity = (index: number, activity: Base) => {

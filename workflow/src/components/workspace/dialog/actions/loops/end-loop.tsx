@@ -6,7 +6,7 @@ import {
 
 
 const EndLoop: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     return (
         <></>

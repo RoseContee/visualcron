@@ -1,62 +1,64 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import BlockArea from '../../components/block-area'
-import { String, Select } from '../../../../form'
+import Form from '../../../../form'
 import {
     Base, ConditionsIf, IConditionsIfBodyField,
     IViewProps, IBlockAreaIndex
 } from '../../../../../lib/actions'
-import { OPERATORS, TYPES } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const If: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ConditionsIf,
-        data = act.data,
-        [leftOperand, setLeftOperand] = useState(data.leftOperand),
-        [operatorType, setOperatorType] = useState(data.operatorType),
-        [rightOperand, setRightOperand] = useState(data.rightOperand),
-        [valueType, setValueType] = useState(data.valueType),
-        [thenActivity, setThenActivity] = useState(data.then),
-        [elseActivity, setElseActivity] = useState(data.else),
-        [hasChild, setHasChild] = useState(data.then || data.else)
+        props = act.props,
+        [leftOperand, setLeftOperand] = useState(props.leftOperand),
+        [operatorType, setOperatorType] = useState(props.operatorType),
+        [rightOperand, setRightOperand] = useState(props.rightOperand),
+        [valueType, setValueType] = useState(props.valueType),
+        [thenActivity, setThenActivity] = useState(props.then),
+        [elseActivity, setElseActivity] = useState(props.else),
+        [hasChild, setHasChild] = useState(props.then || props.else)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data, data.then, data.else])
+    }, [
+        props, props.leftOperand, props.operatorType,
+        props.rightOperand, props.valueType,
+        props.then, props.else
+    ])
 
     const resetLayout = () => {
-        setLeftOperand(data.leftOperand)
-        setOperatorType(data.operatorType)
-        setRightOperand(data.rightOperand)
-        setValueType(data.valueType)
-        setThenActivity(data.then)
-        setElseActivity(data.else)
-        setHasChild(data.then || data.else)
+        setLeftOperand(props.leftOperand)
+        setOperatorType(props.operatorType)
+        setRightOperand(props.rightOperand)
+        setValueType(props.valueType)
+        setThenActivity(props.then)
+        setElseActivity(props.else)
+        setHasChild(props.then || props.else)
     }
 
     const onLeftOperandChange = (value: string) => {
-        data.leftOperand = value
-        resetLayout()
+        props.leftOperand = value
+        act.updated = true
     }
 
     const onOperatorTypeChange = (value: string) => {
-        data.operatorType = value
-        action.updated = true
-        resetLayout()
+        props.operatorType = value
+        act.updated = true
     }
 
     const onRightOperandChange = (value: string) => {
-        data.rightOperand = value
-        resetLayout()
+        props.rightOperand = value
+        act.updated = true
     }
 
     const onValueTypeChange = (value: string) => {
-        data.valueType = value
-        resetLayout()
+        props.valueType = value
+        act.updated = true
     }
 
     const onAddActivity = (which: IConditionsIfBodyField, where: IBlockAreaIndex, activity: Base) => {
@@ -67,7 +69,8 @@ const If: FC<IViewProps> = (
         <div className="py-2">
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Left operand:</span>
-                <String value={leftOperand}
+                <Form property={properties.leftOperand}
+                    value={leftOperand}
                     onChange={onLeftOperandChange}
                 />
                 <div className="input-group-text form-button ms-1">
@@ -76,8 +79,7 @@ const If: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Operator:</span>
-                <Select className="form-control border-0 p-0"
-                    options={OPERATORS}
+                <Form property={properties.operatorType}
                     value={operatorType}
                     onChange={onOperatorTypeChange}
                 />
@@ -85,7 +87,8 @@ const If: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Right operand:</span>
-                <String value={rightOperand}
+                <Form property={properties.rightOperand}
+                    value={rightOperand}
                     onChange={onRightOperandChange}
                 />
                 <div className="input-group-text form-button ms-1">
@@ -94,8 +97,7 @@ const If: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Type:</span>
-                <Select className="form-control border-0 p-0"
-                    options={TYPES}
+                <Form property={properties.valueType}
                     value={valueType}
                     onChange={onValueTypeChange}
                 />

@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Form from '../../../../form'
 import {
     FolderCopyFolder,
     IViewProps
@@ -8,40 +9,40 @@ import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const CopyFolder: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as FolderCopyFolder,
-        data = act.data,
-        [sourceFolder, setSourceFolder] = useState(data.sourceFolder),
-        [destinationFolder, setDestinationFolder] = useState(data.destinationFolder)
+        props = act.props,
+        [sourceFolder, setSourceFolder] = useState(props.sourceFolder),
+        [destinationFolder, setDestinationFolder] = useState(props.destinationFolder)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.sourceFolder, props.destinationFolder])
 
     const resetLayout = () => {
-        setSourceFolder(data.sourceFolder)
-        setDestinationFolder(data.destinationFolder)
+        setSourceFolder(props.sourceFolder)
+        setDestinationFolder(props.destinationFolder)
     }
 
     const onSourceFolderChange = (value: string) => {
-        data.sourceFolder = value
-        resetLayout()
+        props.sourceFolder = value
+        act.updated = true
     }
 
     const onDestinationFolderChange = (value: string) => {
-        data.destinationFolder = value
-        resetLayout()
+        props.destinationFolder = value
+        act.updated = true
     }
 
     return (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Source folder:</span>
-                <input className="form-control"
+                <Form property={properties.sourceFolder}
                     value={sourceFolder}
-                    onChange={e => onSourceFolderChange(e.target.value)}
+                    onChange={onSourceFolderChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -49,9 +50,9 @@ const CopyFolder: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text w-35">Destination folder:</span>
-                <input className="form-control"
+                <Form property={properties.destinationFolder}
                     value={destinationFolder}
-                    onChange={e => onDestinationFolderChange(e.target.value)}
+                    onChange={onDestinationFolderChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

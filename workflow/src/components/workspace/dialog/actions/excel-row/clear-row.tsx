@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { String } from '../../../../form'
+import Form from '../../../../form'
 import {
     ExcelRowClearRow,
     IViewProps
@@ -7,25 +7,25 @@ import {
 
 
 const ClearRow: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelRowClearRow,
-        data = act.data,
-        [row, setRow] = useState(data.row)
+        props = act.props,
+        [row, setRow] = useState(props.row)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.row])
 
     const resetLayout = () => {
-        setRow(data.row)
+        setRow(props.row)
     }
 
     const onRowChange = (value: string) => {
-        data.row = value
+        props.row = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     return (
@@ -35,7 +35,8 @@ const ClearRow: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text me-1">Row:</span>
-                <String value={row}
+                <Form property={properties.row}
+                    value={row}
                     onChange={onRowChange}
                 />
             </div>

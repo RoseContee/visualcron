@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { String } from '../../../../form'
+import Form from '../../../../form'
 import {
     ExcelCellSetCellValue,
     IViewProps
@@ -7,32 +7,32 @@ import {
 
 
 const SelectAddress: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelCellSetCellValue,
-        data = act.data,
-        [address, setAddress] = useState(data.address),
-        [value, setValue] = useState(data.value)
+        props = act.props,
+        [address, setAddress] = useState(props.address),
+        [value, setValue] = useState(props.value)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.address, props.value])
 
     const resetLayout = () => {
-        setAddress(data.address)
-        setValue(data.value)
+        setAddress(props.address)
+        setValue(props.value)
     }
 
     const onAddressChange = (value: string) => {
-        data.address = value
+        props.address = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     const onValueChange = (value: string) => {
-        data.value = value
-        resetLayout()
+        props.value = value
+        act.updated = true
     }
 
     return (
@@ -42,13 +42,15 @@ const SelectAddress: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-20">Address:</span>
-                <String value={address}
+                <Form property={properties.address}
+                    value={address}
                     onChange={onAddressChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-20">Value:</span>
-                <String value={value}
+                <Form property={properties.value}
+                    value={value}
                     onChange={onValueChange}
                 />
             </div>

@@ -1,61 +1,64 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Select from '../../components/select'
 import BlockArea from '../../components/block-area'
+import Form from '../../../../form'
 import {
     Base, LoopsDoWhile,
     IViewProps, IBlockAreaIndex
 } from '../../../../../lib/actions'
-import { OPERATORS, TYPES } from '../../../../../lib/constants'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const DoWhile: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as LoopsDoWhile,
-        data = act.data,
-        [bodyActivity, setBodyActivity] = useState(data.body),
-        [leftOp, setLeftOp] = useState(data.leftOp),
-        [operator, setOperator] = useState(data.operator),
-        [rightOp, setRightOp] = useState(data.rightOp),
-        [type, setType] = useState(data.type)
+        props = act.props,
+        [bodyActivity, setBodyActivity] = useState(props.body),
+        [leftOperand, setLeftOperand] = useState(props.leftOperand),
+        [operatorType, setOperatorType] = useState(props.operatorType),
+        [rightOperand, setRightOperand] = useState(props.rightOperand),
+        [valueType, setValueType] = useState(props.valueType)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data, data.body])
+    }, [
+        props, props.leftOperand, props.operatorType,
+        props.rightOperand, props.valueType,
+        props.body
+    ])
 
     const resetLayout = () => {
-        setBodyActivity(data.body)
-        setLeftOp(data.leftOp)
-        setOperator(data.operator)
-        setRightOp(data.rightOp)
-        setType(data.type)
+        setBodyActivity(props.body)
+        setLeftOperand(props.leftOperand)
+        setOperatorType(props.operatorType)
+        setRightOperand(props.rightOperand)
+        setValueType(props.valueType)
     }
 
     const onAddActivity = (where: IBlockAreaIndex, activity: Base) => {
         act.AddActivity(where, activity)
     }
 
-    const onLeftOpChange = (value: string) => {
-        data.leftOp = value
-        resetLayout()
+    const onLeftOperandChange = (value: string) => {
+        props.leftOperand = value
+        act.updated = true
     }
 
-    const onOperatorChange = (value: string) => {
-        data.operator = value
-        resetLayout()
+    const onOperatorTypeChange = (value: string) => {
+        props.operatorType = value
+        act.updated = true
     }
 
-    const onRightOpChange = (value: string) => {
-        data.rightOp = value
-        resetLayout()
+    const onRightOperandChange = (value: string) => {
+        props.rightOperand = value
+        act.updated = true
     }
 
-    const onTypeChange = (value: string) => {
-        data.type = value
-        resetLayout()
+    const onValueTypeChange = (value: string) => {
+        props.valueType = value
+        act.updated = true
     }
 
     return (
@@ -69,9 +72,9 @@ const DoWhile: FC<IViewProps> = (
             />
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Left operand:</span>
-                <input type="text" className="form-control"
-                    value={leftOp}
-                    onChange={e => onLeftOpChange(e.target.value)}
+                <Form property={properties.leftOperand}
+                    value={leftOperand}
+                    onChange={onLeftOperandChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -79,18 +82,17 @@ const DoWhile: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Operator:</span>
-                <Select className="form-control border-0 p-0"
-                    options={OPERATORS}
-                    value={operator}
-                    onChange={onOperatorChange}
+                <Form property={properties.operatorType}
+                    value={operatorType}
+                    onChange={onOperatorTypeChange}
                 />
                 <div className="input-group-text form-button ms-1 invisible" />
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Right operand:</span>
-                <input type="text" className="form-control"
-                    value={rightOp}
-                    onChange={e => onRightOpChange(e.target.value)}
+                <Form property={properties.rightOperand}
+                    value={rightOperand}
+                    onChange={onRightOperandChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -98,10 +100,9 @@ const DoWhile: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text w-35">Type:</span>
-                <Select className="form-control border-0 p-0"
-                    options={TYPES}
-                    value={type}
-                    onChange={onTypeChange}
+                <Form property={properties.valueType}
+                    value={valueType}
+                    onChange={onValueTypeChange}
                 />
                 <div className="input-group-text form-button ms-1 invisible" />
             </div>

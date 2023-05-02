@@ -1,54 +1,51 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Select } from '../../../../form'
+import Form from '../../../../form'
 import {
     ClipboardGetClipboard,
     IViewProps
 } from '../../../../../lib/actions'
-import { VARIABLE_TYPE } from '../../../../../lib/constants'
 
 
 const GetClipboard: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ClipboardGetClipboard,
-        data = act.data,
-        [variableType, setVariableType] = useState(data.variableType),
-        [variableName, setVariableName] = useState(data.variableName)
+        props = act.props,
+        [variableType, setVariableType] = useState(props.variableType),
+        [variableName, setVariableName] = useState(props.variableName)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.variableType, props.variableName])
 
     const resetLayout = () => {
-        setVariableType(data.variableType)
-        setVariableName(data.variableName)
+        setVariableType(props.variableType)
+        setVariableName(props.variableName)
     }
 
     const onVariableTypeChange = (value: string) => {
-        data.variableType = value
-        resetLayout()
+        props.variableType = value
+        act.updated = true
     }
 
     const onVariableNameChange = (value: string) => {
-        data.variableName = value
-        resetLayout()
+        props.variableName = value
+        act.updated = true
     }
 
     return (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text w-40">Variable type:</span>
-                <Select className="form-control border-0 p-0"
-                    options={VARIABLE_TYPE}
+                <Form property={properties.variableType}
                     value={variableType}
                     onChange={onVariableTypeChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-40">Variable:</span>
-                <Select className="form-control border-0 p-0"
-                    options={[]}
+                <Form property={properties.variableName}
                     value={variableName}
                     onChange={onVariableNameChange}
                 />

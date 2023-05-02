@@ -6,7 +6,7 @@ import {
 
 
 const Copy: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     return (
         <></>

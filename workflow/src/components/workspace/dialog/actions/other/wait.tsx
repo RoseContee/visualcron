@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Form from '../../../../form'
 import {
     OtherWait,
     IViewProps
@@ -6,75 +7,75 @@ import {
 
 
 const Wait: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as OtherWait,
-        data = act.data,
-        [hours, setHours] = useState(data.hours),
-        [minutes, setMinutes] = useState(data.minutes),
-        [seconds, setSeconds] = useState(data.seconds),
-        [milliseconds, setMilliseconds] = useState(data.milliseconds)
+        props = act.props,
+        [hours, setHours] = useState(props.hours),
+        [minutes, setMinutes] = useState(props.minutes),
+        [seconds, setSeconds] = useState(props.seconds),
+        [milliseconds, setMilliseconds] = useState(props.milliseconds)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.hours, props.minutes, props.seconds, props.milliseconds])
 
     const resetLayout = () => {
-        setHours(data.hours)
-        setMinutes(data.minutes)
-        setSeconds(data.seconds)
-        setMilliseconds(data.milliseconds)
+        setHours(props.hours)
+        setMinutes(props.minutes)
+        setSeconds(props.seconds)
+        setMilliseconds(props.milliseconds)
     }
     
     const onHoursChange = (value: number) => {
-        data.hours = value
-        resetLayout()
+        props.hours = value
+        act.updated = true
     }
     
     const onMinutesChange = (value: number) => {
-        data.minutes = value
-        resetLayout()
+        props.minutes = value
+        act.updated = true
     }
     
     const onSecondsChange = (value: number) => {
-        data.seconds = value
-        resetLayout()
+        props.seconds = value
+        act.updated = true
     }
     
     const onMillisecondsChange = (value: number) => {
-        data.milliseconds = value
-        resetLayout()
+        props.milliseconds = value
+        act.updated = true
     }
 
     return (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Hours:</span>
-                <input type="number" className="form-control"
+                <Form property={properties.hours}
                     value={hours}
-                    onChange={e => onHoursChange(+e.target.value)}
+                    onChange={onHoursChange}
                 />
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Minutes:</span>
-                <input type="number" className="form-control"
+                <Form property={properties.minutes}
                     value={minutes}
-                    onChange={e => onMinutesChange(+e.target.value)}
+                    onChange={onMinutesChange}
                 />
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Seconds:</span>
-                <input type="number" className="form-control"
+                <Form property={properties.seconds}
                     value={seconds}
-                    onChange={e => onSecondsChange(+e.target.value)}
+                    onChange={onSecondsChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-35">Milliseconds:</span>
-                <input type="number" className="form-control"
+                <Form property={properties.milliseconds}
                     value={milliseconds}
-                    onChange={e => onMillisecondsChange(+e.target.value)}
+                    onChange={onMillisecondsChange}
                 />
             </div>
         </>

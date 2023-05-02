@@ -7,7 +7,7 @@ import { Base, IPropertyType } from '../../lib/actions'
 
 interface Props {
     action: Base
-    name: string,
+    name: string
     properties: Array<IPropertyType>
 }
 

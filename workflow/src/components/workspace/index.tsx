@@ -4,17 +4,17 @@ import { Base } from '../../lib/actions'
 
 
 interface Props {
-    action: Base
+    root: Base
 }
 
 const Workspace: FC<Props> = (
-    { action }: Props
+    { root }: Props
 ): ReactElement => {
 
     return (
         <div className="workspace">
             <div className="workspace-area">
-                <Dialog action={action} root={true} />
+                <Dialog action={root} isRoot={true} />
             </div>
         </div>
     )

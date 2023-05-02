@@ -1,217 +1,181 @@
 import { Base } from '../base'
-import Data from './data'
 
 class ExcelRow extends Base {
     constructor(index: number) {
         super(index)
-        const type = this.constructor.name,
-            data = Data[type as keyof typeof Data]
-        this.icon = data!.icon
-        this.title = data!.title
         this.width = 320
+    }
+    GetError(): string {
+        const error = this.props.row ? ''
+            : `The 'Row' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+    }
+    GetSourceDestinationError(): string {
+        const error1 = this.props.sourceRow ? ''
+            : `The 'SourceRow' field must be filled.`
+        const error2 = this.props.destRow ? ''
+            : `The 'DestinationRow' field must be filled.`
+        return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelRowSelectRowData {
-    row: string
+interface IExcelRowSelectRowProps {
+    displayName?: string
+    row?: string
+    [key: string]: any
 }
 
 class ExcelRowSelectRow extends ExcelRow {
-    data: IExcelRowSelectRowData
+    props: IExcelRowSelectRowProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            row: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.row ? ''
-            : `The 'Row' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelRowSetRowValueData {
-    row: string,
-    value: string
+interface IExcelRowSetRowValueProps {
+    displayName?: string
+    row?: string
+    value?: string
+    [key: string]: any
 }
 
 class ExcelRowSetRowValue extends ExcelRow {
-    data: IExcelRowSetRowValueData
+    props: IExcelRowSetRowValueProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            row: '',
-            value: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.row ? ''
-            : `The 'Row' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelRowClearRowData {
-    row: string
+interface IExcelRowClearRowProps {
+    displayName?: string
+    row?: string
+    [key: string]: any
 }
 
 class ExcelRowClearRow extends ExcelRow {
-    data: IExcelRowClearRowData
+    props: IExcelRowClearRowProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            row: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.row ? ''
-            : `The 'Row' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelRowDeleteRowData {
-    row: string
+interface IExcelRowDeleteRowProps {
+    displayName?: string
+    row?: string
+    [key: string]: any
 }
 
 class ExcelRowDeleteRow extends ExcelRow {
-    data: IExcelRowDeleteRowData
+    props: IExcelRowDeleteRowProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            row: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.row ? ''
-            : `The 'Row' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelRowInsertRowData {
-    row: string
+interface IExcelRowInsertRowProps {
+    displayName?: string
+    row?: string
+    [key: string]: any
 }
 
 class ExcelRowInsertRow extends ExcelRow {
-    data: IExcelRowInsertRowData
+    props: IExcelRowInsertRowProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            row: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.row ? ''
-            : `The 'Row' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelRowCopyRowData {
-    sourceRow: string,
+interface IExcelRowCopyRowProps {
+    displayName?: string
+    sourceRow: string
     destRow: string
+    [key: string]: any
 }
 
 class ExcelRowCopyRow extends ExcelRow {
-    data: IExcelRowCopyRowData
+    props: IExcelRowCopyRowProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
+        this.props = {
             sourceRow: '',
             destRow: ''
         }
     }
     GetError(): string {
-        const error1 = this.data.sourceRow ? ''
-            : `The 'SourceRow' field must be filled.`
-        const error2 = this.data.destRow ? ''
-            : `The 'DestinationRow' field must be filled.`
-        return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
+        return this.GetSourceDestinationError()
     }
 }
 
 
-interface IExcelRowCutRowData {
-    sourceRow: string,
-    destRow: string
+interface IExcelRowCutRowProps {
+    displayName?: string
+    sourceRow?: string
+    destRow?: string
+    [key: string]: any
 }
 
 class ExcelRowCutRow extends ExcelRow {
-    data: IExcelRowCutRowData
+    props: IExcelRowCutRowProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            sourceRow: '',
-            destRow: ''
-        }
+        this.props = {}
     }
     GetError(): string {
-        const error1 = this.data.sourceRow ? ''
-            : `The 'SourceRow' field must be filled.`
-        const error2 = this.data.destRow ? ''
-            : `The 'DestinationRow' field must be filled.`
-        return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
+        return this.GetSourceDestinationError()
     }
 }
 
 
-interface IExcelRowMergeRowsData {
-    sourceRow: string,
-    destRow: string
+interface IExcelRowMergeRowsProps {
+    displayName?: string
+    sourceRow?: string
+    destRow?: string
+    [key: string]: any
 }
 
 class ExcelRowMergeRows extends ExcelRow {
-    data: IExcelRowMergeRowsData
+    props: IExcelRowMergeRowsProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            sourceRow: '',
-            destRow: ''
-        }
+        this.props = {}
     }
     GetError(): string {
-        const error1 = this.data.sourceRow ? ''
-            : `The 'SourceRow' field must be filled.`
-        const error2 = this.data.destRow ? ''
-            : `The 'DestinationRow' field must be filled.`
-        return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
+        return this.GetSourceDestinationError()
     }
 }
 
 
-interface IExcelRowUnmergeRowsData {
-    row: string
+interface IExcelRowUnmergeRowsProps {
+    displayName?: string
+    row?: string
+    [key: string]: any
 }
 
 class ExcelRowUnmergeRows extends ExcelRow {
-    data: IExcelRowUnmergeRowsData
+    props: IExcelRowUnmergeRowsProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            row: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.row ? ''
-            : `The 'Row' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
@@ -222,9 +186,9 @@ export {
     ExcelRowCutRow, ExcelRowMergeRows, ExcelRowUnmergeRows
 }
 export {
-    type IExcelRowSelectRowData, type IExcelRowSetRowValueData,
-    type IExcelRowClearRowData, type IExcelRowDeleteRowData,
-    type IExcelRowInsertRowData, type IExcelRowCopyRowData,
-    type IExcelRowCutRowData, type IExcelRowMergeRowsData,
-    type IExcelRowUnmergeRowsData
+    type IExcelRowSelectRowProps, type IExcelRowSetRowValueProps,
+    type IExcelRowClearRowProps, type IExcelRowDeleteRowProps,
+    type IExcelRowInsertRowProps, type IExcelRowCopyRowProps,
+    type IExcelRowCutRowProps, type IExcelRowMergeRowsProps,
+    type IExcelRowUnmergeRowsProps
 }

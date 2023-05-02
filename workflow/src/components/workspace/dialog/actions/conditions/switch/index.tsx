@@ -1,23 +1,23 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { String, ComboBox } from '../../../../form'
-import Activity from './switch-case-activity'
+import Form, { ComboBox } from '../../../../../form'
+import Activity from './case-activity'
 import {
     Base, ConditionsSwitch,
     IViewProps, IBlockAreaIndex
-} from '../../../../../lib/actions'
-import { CASES } from '../../../../../lib/constants'
+} from '../../../../../../lib/actions'
+import { CASES } from '../../../../../../lib/constants'
 
-import IconVariables from '../../../../../assets/icons/variables.png'
+import IconVariables from '../../../../../../assets/icons/variables.png'
 
 
 const Switch: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ConditionsSwitch,
-        data = act.data,
-        [expression, setExpression] = useState(data.expression),
-        [defaultActivity, setDefaultActivity] = useState(data.default),
-        [cases, setCases] = useState(data.cases),
+        props = act.props,
+        [expression, setExpression] = useState(props.expression),
+        [defaultActivity, setDefaultActivity] = useState(props.default),
+        [cases, setCases] = useState(props.cases),
         [activeCase, setActiveCase] = useState(-1),
         [addNew, setAddNew] = useState(false),
         [focusAddNew, setFocusAddNew] = useState(false)
@@ -25,17 +25,20 @@ const Switch: FC<IViewProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data, data.default, data.cases])
+    }, [
+        props, props.expression,
+        props.default, props.cases
+    ])
 
     const resetLayout = () => {
-        setExpression(data.expression)
-        setDefaultActivity(data.default)
-        setCases(data.cases)
+        setExpression(props.expression)
+        setDefaultActivity(props.default)
+        setCases(props.cases)
     }
 
     const onExpressionChange = (value: string) => {
-        data.expression = value
-        resetLayout()
+        props.expression = value
+        act.updated = true
     }
 
     const onAddNewCase = (value: string) => {
@@ -46,15 +49,15 @@ const Switch: FC<IViewProps> = (
             }
             act.AddNewCase(value)
             resetLayout()
-            setActiveCase(data.cases.length)
+            setActiveCase(props.cases.length)
         }
         setAddNew(false)
     }
 
     const existsCaseValue = (value: string, index: number) => {
         let exist = false, i = 0
-        while (i < data.cases.length
-            && !(exist = data.cases[i].value === value && (!index || index - 1 !== i))
+        while (i < props.cases.length
+            && !(exist = props.cases[i].value === value && (!index || index - 1 !== i))
         ) i++
         if (exist) {
             if (value === '(empty)') value = ''
@@ -75,7 +78,8 @@ const Switch: FC<IViewProps> = (
         <>
             <div className="input-group mb-3">
                 <span className="input-group-text me-1">Expression:</span>
-                <String placeholder="Enter a VB expression"
+                <Form placeholder="Enter a VB expression"
+                    property={properties.expression}
                     value={expression}
                     onChange={onExpressionChange}
                 />

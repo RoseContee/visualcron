@@ -1,24 +1,13 @@
-import React, { FC, ReactElement, useEffect } from 'react'
+import React, { FC, ReactElement } from 'react'
 import {
-    ListRowMove,
+    //ListRowMove,
     IViewProps
 } from '../../../../../lib/actions'
 
 
 const RowMove: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
-    const act = action as ListRowMove,
-        data = act.data
-
-    useEffect(() => {
-        resetLayout()
-        // eslint-disable-next-line
-    }, [data])
-
-    const resetLayout = () => {
-    }
-
     return (
         <div className="text-center">
             <span className="text-link">Click to open settings</span>

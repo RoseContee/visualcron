@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { String } from '../../../../form'
+import Form from '../../../../form'
 import {
     ExcelCellClearCell,
     IViewProps
@@ -7,25 +7,25 @@ import {
 
 
 const ClearCell: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelCellClearCell,
-        data = act.data,
-        [address, setAddress] = useState(data.address)
+        props = act.props,
+        [address, setAddress] = useState(props.address)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.address])
 
     const resetLayout = () => {
-        setAddress(data.address)
+        setAddress(props.address)
     }
 
     const onAddressChange = (value: string) => {
-        data.address = value
+        props.address = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     return (
@@ -35,7 +35,8 @@ const ClearCell: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text me-1">Address:</span>
-                <String value={address}
+                <Form property={properties.address}
+                    value={address}
                     onChange={onAddressChange}
                 />
             </div>

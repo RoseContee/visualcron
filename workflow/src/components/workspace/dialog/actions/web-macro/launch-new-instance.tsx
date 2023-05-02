@@ -8,19 +8,19 @@ import {
 
 
 const LaunchNewInstance: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as WebMacroLaunchNewInstance,
-        data = act.data,
-        [activity, setActivity] = useState(data.activity)
+        props = act.props,
+        [activity, setActivity] = useState(props.activity)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data, data.activity])
+    }, [props, props.activity])
 
     const resetLayout = () => {
-        setActivity(data.activity)
+        setActivity(props.activity)
     }
 
     const onAddActivity = (activity: Base) => {

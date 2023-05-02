@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Form from '../../../../form'
 import {
     FolderRenameFolder,
     IViewProps
@@ -8,40 +9,40 @@ import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const RenameFolder: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as FolderRenameFolder,
-        data = act.data,
-        [folderPath, setFolderPath] = useState(data.folderPath),
-        [newName, setNewName] = useState(data.newName)
+        props = act.props,
+        [folderPath, setFolderPath] = useState(props.folderPath),
+        [newName, setNewName] = useState(props.newName)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.folderPath, props.newName])
 
     const resetLayout = () => {
-        setFolderPath(data.folderPath)
-        setNewName(data.newName)
+        setFolderPath(props.folderPath)
+        setNewName(props.newName)
     }
 
     const onFolderPathChange = (value: string) => {
-        data.folderPath = value
-        resetLayout()
+        props.folderPath = value
+        act.updated = true
     }
 
     const onNewNameChange = (value: string) => {
-        data.newName = value
-        resetLayout()
+        props.newName = value
+        act.updated = true
     }
 
     return (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Folder path:</span>
-                <input className="form-control"
+                <Form property={properties.folderPath}
                     value={folderPath}
-                    onChange={e => onFolderPathChange(e.target.value)}
+                    onChange={onFolderPathChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -49,9 +50,9 @@ const RenameFolder: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text w-25">New name:</span>
-                <input className="form-control"
+                <Form property={properties.newName}
                     value={newName}
-                    onChange={e => onNewNameChange(e.target.value)}
+                    onChange={onNewNameChange}
                 />
             </div>
         </>

@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Form from '../../../../form'
 import {
     WindowsMoveWindow,
     IViewProps
@@ -8,31 +9,31 @@ import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const MoveWindow: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as WindowsMoveWindow,
-        data = act.data,
-        [x, setX] = useState(data.x),
-        [y, setY] = useState(data.y)
+        props = act.props,
+        [x, setX] = useState(props.x),
+        [y, setY] = useState(props.y)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.x, props.y])
 
     const resetLayout = () => {
-        setX(data.x)
-        setY(data.y)
+        setX(props.x)
+        setY(props.y)
     }
 
     const onXChange = (value: number) => {
-        data.x = value
-        resetLayout()
+        props.x = value
+        act.updated = true
     }
 
     const onYChange = (value: number) => {
-        data.y = value
-        resetLayout()
+        props.y = value
+        act.updated = true
     }
 
     return (
@@ -42,9 +43,9 @@ const MoveWindow: FC<IViewProps> = (
             </div>
             <div className="input-group mb-1">
                 <span className="input-group-text w-5">X:</span>
-                <input type="number" className="form-control"
+                <Form property={properties.x}
                     value={x}
-                    onChange={e => onXChange(+e.target.value)}
+                    onChange={onXChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -52,9 +53,9 @@ const MoveWindow: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text w-5">Y:</span>
-                <input type="number" className="form-control"
+                <Form property={properties.y}
                     value={y}
-                    onChange={e => onYChange(+e.target.value)}
+                    onChange={onYChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

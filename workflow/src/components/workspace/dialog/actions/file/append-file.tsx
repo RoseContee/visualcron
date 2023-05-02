@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Form from '../../../../form'
 import {
     FileAppendFile,
     IViewProps
@@ -8,40 +9,40 @@ import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const AppendFile: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as FileAppendFile,
-        data = act.data,
-        [filePath, setFilePath] = useState(data.filePath),
-        [text, setText] = useState(data.text)
+        props = act.props,
+        [filePath, setFilePath] = useState(props.filePath),
+        [text, setText] = useState(props.text)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.filePath, props.text])
 
     const resetLayout = () => {
-        setFilePath(data.filePath)
-        setText(data.text)
+        setFilePath(props.filePath)
+        setText(props.text)
     }
 
     const onFilePathChange = (value: string) => {
-        data.filePath = value
-        resetLayout()
+        props.filePath = value
+        act.updated = true
     }
 
     const onTextChange = (value: string) => {
-        data.text = value
-        resetLayout()
+        props.text = value
+        act.updated = true
     }
 
     return (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text w-20">File path:</span>
-                <input className="form-control"
+                <Form property={properties.filePath}
                     value={filePath}
-                    onChange={e => onFilePathChange(e.target.value)}
+                    onChange={onFilePathChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -49,9 +50,9 @@ const AppendFile: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text w-20">Text:</span>
-                <input className="form-control"
+                <Form property={properties.text}
                     value={text}
-                    onChange={e => onTextChange(e.target.value)}
+                    onChange={onTextChange}
                 />
             </div>
         </>

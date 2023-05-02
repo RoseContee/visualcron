@@ -1,5 +1,4 @@
 import { Base } from '../base'
-import Data from './data'
 
 class Clipboard extends Base {
     constructor(index: number) {
@@ -8,62 +7,54 @@ class Clipboard extends Base {
 }
 
 
-interface IClipboardSetClipboardProperties {
-    displayName: string,
-    value: string
+interface IClipboardSetClipboardProps {
+    displayName?: string
+    value?: string
+    [key: string]: any
 }
 
 class ClipboardSetClipboard extends Clipboard {
-    properties: IClipboardSetClipboardProperties
+    props: IClipboardSetClipboardProps
     constructor(index: number) {
         super(index)
-        const type = this.constructor.name,
-            data = Data[type as keyof typeof Data]
-        this.icon = data!.icon
-        this.properties = {
-            displayName: data!.title,
-            value: ''
-        }
+        this.props = {}
     }
 }
 
 
-interface IClipboardGetClipboardProperties {
-    displayName: string,
-    variableType: string,
-    variableName: string
+interface IClipboardGetClipboardProps {
+    displayName?: string
+    variableType?: string
+    variableName?: string
+    [key: string]: any
 }
 
 class ClipboardGetClipboard extends Clipboard {
-    properties: IClipboardGetClipboardProperties
+    props: IClipboardGetClipboardProps
     constructor(index: number) {
         super(index)
-        this.properties = {
-            displayName: '',
-            variableType: 'User',
-            variableName: ''
-        }
+        this.props = {}
     }
 }
 
 
-type IClipboardClearClipboardProperties = {
-    displayName: string
+interface IClipboardClearClipboardProps {
+    displayName?: string
+    [key: string]: any
 }
 
 class ClipboardClearClipboard extends Clipboard {
-    properties: IClipboardClearClipboardProperties
+    props: IClipboardClearClipboardProps
     constructor(index: number) {
         super(index)
-        this.properties = {
-            displayName: ''
-        }
+        this.emptyBody = true
+        this.props = {}
     }
 }
 
 
 export { ClipboardSetClipboard, ClipboardGetClipboard, ClipboardClearClipboard }
 export {
-    type IClipboardSetClipboardProperties, type IClipboardGetClipboardProperties,
-    type IClipboardClearClipboardProperties
+    type IClipboardSetClipboardProps, type IClipboardGetClipboardProps,
+    type IClipboardClearClipboardProps
 }

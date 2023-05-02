@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Form from '../../../../form'
 import {
     ProcessesCloseProcess,
     IViewProps
@@ -8,24 +9,24 @@ import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const CloseProcess: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ProcessesCloseProcess,
-        data = act.data,
-        [processName, setProcessName] = useState(data.processName)
+        props = act.props,
+        [processName, setProcessName] = useState(props.processName)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.processName])
 
     const resetLayout = () => {
-        setProcessName(data.processName)
+        setProcessName(props.processName)
     }
 
     const onProcessNameChange = (value: string) => {
-        data.processName = value
-        resetLayout()
+        props.processName = value
+        act.updated = true
     }
 
     return (
@@ -35,9 +36,9 @@ const CloseProcess: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text w-30">File name:</span>
-                <input type="text" className="form-control"
+                <Form property={properties.processName}
                     value={processName}
-                    onChange={e => onProcessNameChange(e.target.value)}
+                    onChange={onProcessNameChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

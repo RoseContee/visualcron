@@ -7,9 +7,9 @@ export {
     WindowsResizeWindow, WindowsMoveWindow
 } from './types'
 export {
-    type IWindowsAttachWindowData, type IWindowsGetActiveWindowData,
-    type IWindowsCloseWindowData, type IWindowsHideWindowData,
-    type IWindowsShowWindowData, type IWindowsMaximizeWindowData,
-    type IWindowsMinimizeWindowData, type IWindowsRestoreWindowData,
-    type IWindowsResizeWindowData, type IWindowsMoveWindowData
+    type IWindowsAttachWindowProps, type IWindowsGetActiveWindowProps,
+    type IWindowsCloseWindowProps, type IWindowsHideWindowProps,
+    type IWindowsShowWindowProps, type IWindowsMaximizeWindowProps,
+    type IWindowsMinimizeWindowProps, type IWindowsRestoreWindowProps,
+    type IWindowsResizeWindowProps, type IWindowsMoveWindowProps
 } from './types'

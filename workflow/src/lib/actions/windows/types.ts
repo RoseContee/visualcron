@@ -1,181 +1,196 @@
 import { Base } from '../base'
 import { OtherSequence, IActionType, newAction } from '../index'
-import Data from './data'
 
 class Windows extends Base {
     constructor(index: number) {
         super(index)
-        const type = this.constructor.name,
-            data = Data[type as keyof typeof Data]
-        this.icon = data!.icon
-        this.title = data!.title
         this.width = 320
     }
 }
 
 
-interface IWindowsAttachWindowData {
+interface IWindowsAttachWindowProps {
+    displayName?: string
     activity: Base | null
+    [key: string]: any
 }
 
 class WindowsAttachWindow extends Windows {
-    data: IWindowsAttachWindowData
+    props: IWindowsAttachWindowProps
     constructor(index: number) {
         super(index)
 
         const activity = newAction(OtherSequence.name as IActionType)
-        activity.title = 'Do'
+        activity.props.displayName = 'Do'
         activity.parent = this
-        this.data = {
+        this.props = {
             activity: activity
         }
     }
     AddActivity(action: Base) {
-        this.data.activity = super.GetNewActivity(action)
+        this.props.activity = super.GetNewActivity(action)
         this.ForceRedering()
     }
     RemoveChild(index: number) {
-        if (this.data.activity?.index === index) this.data.activity = null
+        if (this.props.activity?.index === index) this.props.activity = null
     }
     Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.data.activity?.Search(index)
+        return super.Search(index) ?? this.props.activity?.Search(index)
     }
     CheckError() {
         super.CheckError()
-        this.data.activity?.CheckError()
+        this.props.activity?.CheckError()
     }
 }
 
 
-interface IWindowsGetActiveWindowData {
+interface IWindowsGetActiveWindowProps {
+    displayName?: string
     activity: Base | null
+    [key: string]: any
 }
 
 class WindowsGetActiveWindow extends Windows {
-    data: IWindowsGetActiveWindowData
+    props: IWindowsGetActiveWindowProps
     constructor(index: number) {
         super(index)
 
         const activity = newAction(OtherSequence.name as IActionType)
-        activity.title = 'Do'
+        activity.props.displayName = 'Do'
         activity.parent = this
-        this.data = {
+        this.props = {
             activity: activity
         }
     }
     AddActivity(action: Base) {
-        this.data.activity = super.GetNewActivity(action)
+        this.props.activity = super.GetNewActivity(action)
         this.ForceRedering()
     }
     RemoveChild(index: number) {
-        if (this.data.activity?.index === index) this.data.activity = null
+        if (this.props.activity?.index === index) this.props.activity = null
     }
     Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.data.activity?.Search(index)
+        return super.Search(index) ?? this.props.activity?.Search(index)
     }
     CheckError() {
         super.CheckError()
-        this.data.activity?.CheckError()
+        this.props.activity?.CheckError()
     }
 }
 
 
-interface IWindowsCloseWindowData {}
+interface IWindowsCloseWindowProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WindowsCloseWindow extends Windows {
-    data: IWindowsCloseWindowData
+    props: IWindowsCloseWindowProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
 }
 
 
-interface IWindowsHideWindowData {}
+interface IWindowsHideWindowProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WindowsHideWindow extends Windows {
-    data: IWindowsHideWindowData
+    props: IWindowsHideWindowProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
 }
 
 
-interface IWindowsShowWindowData {}
+interface IWindowsShowWindowProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WindowsShowWindow extends Windows {
-    data: IWindowsShowWindowData
+    props: IWindowsShowWindowProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
 }
 
 
-interface IWindowsMaximizeWindowData {}
+interface IWindowsMaximizeWindowProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WindowsMaximizeWindow extends Windows {
-    data: IWindowsMaximizeWindowData
+    props: IWindowsMaximizeWindowProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
 }
 
 
-interface IWindowsMinimizeWindowData {}
+interface IWindowsMinimizeWindowProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WindowsMinimizeWindow extends Windows {
-    data: IWindowsMinimizeWindowData
+    props: IWindowsMinimizeWindowProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
 }
 
 
-interface IWindowsRestoreWindowData {}
+interface IWindowsRestoreWindowProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WindowsRestoreWindow extends Windows {
-    data: IWindowsRestoreWindowData
+    props: IWindowsRestoreWindowProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
 }
 
 
-interface IWindowsResizeWindowData {
-    width: number,
-    height: number
+interface IWindowsResizeWindowProps {
+    displayName?: string
+    width?: number
+    height?: number
+    [key: string]: any
 }
 
 class WindowsResizeWindow extends Windows {
-    data: IWindowsResizeWindowData
+    props: IWindowsResizeWindowProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            width: 0,
-            height: 0
-        }
+        this.props = {}
     }
 }
 
 
-interface IWindowsMoveWindowData {
-    x: number,
-    y: number
+interface IWindowsMoveWindowProps {
+    displayName?: string
+    x?: number
+    y?: number
+    [key: string]: any
 }
 
 class WindowsMoveWindow extends Windows {
-    data: IWindowsMoveWindowData
+    props: IWindowsMoveWindowProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            x: 0,
-            y: 0
-        }
+        this.props = {}
     }
 }
 
@@ -188,9 +203,9 @@ export {
     WindowsResizeWindow, WindowsMoveWindow
 }
 export {
-    type IWindowsAttachWindowData, type IWindowsGetActiveWindowData,
-    type IWindowsCloseWindowData, type IWindowsHideWindowData,
-    type IWindowsShowWindowData, type IWindowsMaximizeWindowData,
-    type IWindowsMinimizeWindowData, type IWindowsRestoreWindowData,
-    type IWindowsResizeWindowData, type IWindowsMoveWindowData
+    type IWindowsAttachWindowProps, type IWindowsGetActiveWindowProps,
+    type IWindowsCloseWindowProps, type IWindowsHideWindowProps,
+    type IWindowsShowWindowProps, type IWindowsMaximizeWindowProps,
+    type IWindowsMinimizeWindowProps, type IWindowsRestoreWindowProps,
+    type IWindowsResizeWindowProps, type IWindowsMoveWindowProps
 }

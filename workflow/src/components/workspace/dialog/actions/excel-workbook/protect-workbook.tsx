@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Form from '../../../../form'
 import {
     ExcelWorkbookProtectWorkbook,
     IViewProps
@@ -6,32 +7,32 @@ import {
 
 
 const ProtectWorkbook: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelWorkbookProtectWorkbook,
-        data = act.data,
-        [workbook, setWorkbook] = useState(data.workbook),
-        [password, setPassword] = useState(data.password)
+        props = act.props,
+        [workbook, setWorkbook] = useState(props.workbook),
+        [password, setPassword] = useState(props.password)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.workbook, props.password])
 
     const resetLayout = () => {
-        setWorkbook(data.workbook)
-        setPassword(data.password)
+        setWorkbook(props.workbook)
+        setPassword(props.password)
     }
 
     const onWorkbookChange = (value: string) => {
-        data.workbook = value
+        props.workbook = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     const onPasswordChange = (value: string) => {
-        data.password = value
-        resetLayout()
+        props.password = value
+        act.updated = true
     }
 
     return (
@@ -41,16 +42,16 @@ const ProtectWorkbook: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-20">Workbook:</span>
-                <input type="text" className="form-control"
+                <Form property={properties.workbook}
                     value={workbook}
-                    onChange={e => onWorkbookChange(e.target.value)}
+                    onChange={onWorkbookChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-20">Password:</span>
-                <input type="text" className="form-control"
+                <Form property={properties.password}
                     value={password}
-                    onChange={e => onPasswordChange(e.target.value)}
+                    onChange={onPasswordChange}
                 />
             </div>
         </>

@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Select from '../../components/select'
+import Form from '../../../../form'
 import {
     LoopsGoTo,
     IViewProps
@@ -7,31 +7,30 @@ import {
 
 
 const GoTo: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as LoopsGoTo,
-        data = act.data,
-        [label, setLabel] = useState(data.label)
+        props = act.props,
+        [label, setLabel] = useState(props.label)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.label])
 
     const resetLayout = () => {
-        setLabel(data.label)
+        setLabel(props.label)
     }
 
     const onLabelChange = (value: string) => {
-        data.label = value
-        resetLayout()
+        props.label = value
+        act.updated = true
     }
 
     return (
         <div className="input-group">
             <span className="input-group-text me-1">Label:</span>
-            <Select className="form-control border-0 p-0"
-                options={[]}
+            <Form property={properties.label}
                 value={label}
                 onChange={onLabelChange}
             />

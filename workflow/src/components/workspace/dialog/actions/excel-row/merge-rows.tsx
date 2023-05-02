@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { String } from '../../../../form'
+import Form from '../../../../form'
 import {
     ExcelRowMergeRows,
     IViewProps
@@ -7,33 +7,33 @@ import {
 
 
 const MergeRows: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelRowMergeRows,
-        data = act.data,
-        [sourceRow, setSourceRow] = useState(data.sourceRow),
-        [destRow, setDestRow] = useState(data.destRow)
+        props = act.props,
+        [sourceRow, setSourceRow] = useState(props.sourceRow),
+        [destRow, setDestRow] = useState(props.destRow)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.sourceRow, props.destRow])
 
     const resetLayout = () => {
-        setSourceRow(data.sourceRow)
-        setDestRow(data.destRow)
+        setSourceRow(props.sourceRow)
+        setDestRow(props.destRow)
     }
 
     const onSourceRowChange = (value: string) => {
-        data.sourceRow = value
+        props.sourceRow = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     const onDestRowChange = (value: string) => {
-        data.destRow = value
+        props.destRow = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     return (
@@ -43,13 +43,15 @@ const MergeRows: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Source:</span>
-                <String value={sourceRow}
+                <Form property={properties.sourceRow}
+                    value={sourceRow}
                     onChange={onSourceRowChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-25">Destination:</span>
-                <String value={destRow}
+                <Form property={properties.destRow}
+                    value={destRow}
                     onChange={onDestRowChange}
                 />
             </div>

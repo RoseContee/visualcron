@@ -3,6 +3,6 @@ export {
     ErrorHandlingTryCatch, ErrorHandlingRethrow, ErrorHandlingThrow
 } from './types'
 export {
-    type IErrorHandlingTryCatchData, type IErrorHandlingRethrowData,
-    type IErrorHandlingThrowData
+    type IErrorHandlingTryCatchProps, type IErrorHandlingRethrowProps,
+    type IErrorHandlingThrowProps
 } from './types'

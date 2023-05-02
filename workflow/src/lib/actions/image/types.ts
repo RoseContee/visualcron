@@ -1,24 +1,22 @@
 import { Base } from '../base'
-import Data from './data'
 
 class Image extends Base {
     constructor(index: number) {
         super(index)
-        const type = this.constructor.name,
-            data = Data[type as keyof typeof Data]
-        this.icon = data!.icon
-        this.title = data!.title
     }
 }
 
 
-interface IImageTakeScreenshotData {}
+interface IImageTakeScreenshotProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ImageTakeScreenshot extends Image {
-    data: IImageTakeScreenshotData
+    props: IImageTakeScreenshotProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return `The 'FilePath' property must be filled.`
@@ -27,4 +25,4 @@ class ImageTakeScreenshot extends Image {
 
 
 export { ImageTakeScreenshot }
-export { type IImageTakeScreenshotData }
+export { type IImageTakeScreenshotProps }

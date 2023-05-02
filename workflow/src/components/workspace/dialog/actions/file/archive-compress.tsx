@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Form from '../../../../form'
 import {
     FileArchiveCompress,
     IViewProps
@@ -8,24 +9,24 @@ import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const ArchiveCompress: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as FileArchiveCompress,
-        data = act.data,
-        [compressedFilePath, setCompressedFilePath] = useState(data.compressedFilePath)
+        props = act.props,
+        [compressedFilePath, setCompressedFilePath] = useState(props.compressedFilePath)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.compressedFilePath])
 
     const resetLayout = () => {
-        setCompressedFilePath(data.compressedFilePath)
+        setCompressedFilePath(props.compressedFilePath)
     }
 
     const onCompressedFilePathChange = (value: string) => {
-        data.compressedFilePath = value
-        resetLayout()
+        props.compressedFilePath = value
+        act.updated = true
     }
 
     return (
@@ -38,9 +39,9 @@ const ArchiveCompress: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text me-1">Compressed file path:</span>
-                <input className="form-control"
+                <Form property={properties.compressedFilePath}
                     value={compressedFilePath}
-                    onChange={e => onCompressedFilePathChange(e.target.value)}
+                    onChange={onCompressedFilePathChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

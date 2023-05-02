@@ -1,34 +1,28 @@
 import { Base } from '../base'
-import Data from './data'
 
 class Variables extends Base {
     constructor(index: number) {
         super(index)
-        const type = this.constructor.name,
-            data = Data[type as keyof typeof Data]
-        this.icon = data!.icon
-        this.title = data!.title
         this.width = 320
     }
 }
 
 
-interface IVariablesSetVariableData {
-    variable: string,
-    value: string
+interface IVariablesSetVariableProps {
+    displayName?: string
+    variable?: string
+    value?: string
+    [key: string]: any
 }
 
 class VariablesSetVariable extends Variables {
-    data: IVariablesSetVariableData
+    props: IVariablesSetVariableProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            variable: '',
-            value: ''
-        }
+        this.props = {}
     }
 }
 
 
 export { VariablesSetVariable }
-export { type IVariablesSetVariableData }
+export { type IVariablesSetVariableProps }

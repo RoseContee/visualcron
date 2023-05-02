@@ -1,54 +1,48 @@
 import { Base } from '../base'
-import Data from './data'
 
 class Processes extends Base {
     constructor(index: number) {
         super(index)
-        const type = this.constructor.name,
-            data = Data[type as keyof typeof Data]
-        this.icon = data!.icon
-        this.title = data!.title
     }
 }
 
 
-interface IProcessesStartProcessData {
-    fileName: string,
-    argument: string
+interface IProcessesStartProcessProps {
+    displayName?: string
+    fileName?: string
+    argument?: string
+    [key: string]: any
 }
 
 class ProcessesStartProcess extends Processes {
-    data: IProcessesStartProcessData
+    props: IProcessesStartProcessProps
     constructor(index: number) {
         super(index)
         this.width = 260
-        this.data = {
-            fileName: '',
-            argument: ''
-        }
+        this.props = {}
     }
     GetError(): string {
-        return this.data.fileName ? ''
+        return this.props.fileName ? ''
                 : `The 'FileName' field must be filled.`
     }
 }
 
 
-interface IProcessesCloseProcessData {
-    processName: string
+interface IProcessesCloseProcessProps {
+    displayName?: string
+    processName?: string
+    [key: string]: any
 }
 
 class ProcessesCloseProcess extends Processes {
-    data: IProcessesCloseProcessData
+    props: IProcessesCloseProcessProps
     constructor(index: number) {
         super(index)
         this.width = 250
-        this.data = {
-            processName: ''
-        }
+        this.props = {}
     }
     GetError(): string {
-        return this.data.processName ? ''
+        return this.props.processName ? ''
             : `The 'ProcessName' field must be filled.`
     }
 }
@@ -56,5 +50,5 @@ class ProcessesCloseProcess extends Processes {
 
 export { ProcessesStartProcess, ProcessesCloseProcess }
 export {
-    type IProcessesStartProcessData, type IProcessesCloseProcessData
+    type IProcessesStartProcessProps, type IProcessesCloseProcessProps
 }

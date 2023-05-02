@@ -1,37 +1,37 @@
 import { Base } from '../base'
-import Data from './data'
 
 class WebBrowser extends Base {
     constructor(index: number) {
         super(index)
-        const type = this.constructor.name,
-            data = Data[type as keyof typeof Data]
-        this.icon = data!.icon
-        this.title = data!.title
         this.width = 320
     }
 }
 
 
-interface IWebBrowserNewTabData {}
+interface IWebBrowserNewTabProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserNewTab extends WebBrowser {
-    data: IWebBrowserNewTabData
+    props: IWebBrowserNewTabProps
     constructor(index: number) {
         super(index)
-        this.title = 'Open New Tab'
-        this.data = {}
+        this.props = {}
     }
 }
 
 
-interface IWebBrowserChangeTabData {}
+interface IWebBrowserChangeTabProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserChangeTab extends WebBrowser {
-    data: IWebBrowserChangeTabData
+    props: IWebBrowserChangeTabProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return `The 'TabName' property must be filled.`
@@ -39,24 +39,30 @@ class WebBrowserChangeTab extends WebBrowser {
 }
 
 
-interface IWebBrowserCloseTabData {}
+interface IWebBrowserCloseTabProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserCloseTab extends WebBrowser {
-    data: IWebBrowserCloseTabData
+    props: IWebBrowserCloseTabProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
 }
 
 
-interface IWebBrowserNavigateToURLData {}
+interface IWebBrowserNavigateToURLProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserNavigateToURL extends WebBrowser {
-    data: IWebBrowserNavigateToURLData
+    props: IWebBrowserNavigateToURLProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return `The 'URL' property must be filled.`
@@ -64,14 +70,16 @@ class WebBrowserNavigateToURL extends WebBrowser {
 }
 
 
-interface IWebBrowserClickElementData {}
+interface IWebBrowserClickElementProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserClickElement extends WebBrowser {
-    data: IWebBrowserClickElementData
+    props: IWebBrowserClickElementProps
     constructor(index: number) {
         super(index)
-        this.title = 'Click to Element'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return `The 'Selector' property must be filled.`
@@ -79,13 +87,16 @@ class WebBrowserClickElement extends WebBrowser {
 }
 
 
-interface IWebBrowserCheckElementData {}
+interface IWebBrowserCheckElementProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserCheckElement extends WebBrowser {
-    data: IWebBrowserCheckElementData
+    props: IWebBrowserCheckElementProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return `The 'Selector' property must be filled.`
@@ -93,13 +104,16 @@ class WebBrowserCheckElement extends WebBrowser {
 }
 
 
-interface IWebBrowserPopulateFieldData {}
+interface IWebBrowserPopulateFieldProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserPopulateField extends WebBrowser {
-    data: IWebBrowserPopulateFieldData
+    props: IWebBrowserPopulateFieldProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return `The 'Selector' property must be filled.`
@@ -107,13 +121,16 @@ class WebBrowserPopulateField extends WebBrowser {
 }
 
 
-interface IWebBrowserDownloadFileData {}
+interface IWebBrowserDownloadFileProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserDownloadFile extends WebBrowser {
-    data: IWebBrowserDownloadFileData
+    props: IWebBrowserDownloadFileProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return `The 'URL' property must be filled.\n` +
@@ -123,13 +140,16 @@ class WebBrowserDownloadFile extends WebBrowser {
 }
 
 
-interface IWebBrowserExtractDataData {}
+interface IWebBrowserExtractDataProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserExtractData extends WebBrowser {
-    data: IWebBrowserExtractDataData
+    props: IWebBrowserExtractDataProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return `The 'Selector' property must be filled.\n` +
@@ -140,13 +160,16 @@ class WebBrowserExtractData extends WebBrowser {
 }
 
 
-interface IWebBrowserTakeScreenshotData {}
+interface IWebBrowserTakeScreenshotProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserTakeScreenshot extends WebBrowser {
-    data: IWebBrowserTakeScreenshotData
+    props: IWebBrowserTakeScreenshotProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return `The 'FolderPath' property must be filled.\n` +
@@ -155,13 +178,16 @@ class WebBrowserTakeScreenshot extends WebBrowser {
 }
 
 
-interface IWebBrowserFocusElementData {}
+interface IWebBrowserFocusElementProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserFocusElement extends WebBrowser {
-    data: IWebBrowserFocusElementData
+    props: IWebBrowserFocusElementProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return `The 'Selector' property must be filled.\n`
@@ -169,14 +195,16 @@ class WebBrowserFocusElement extends WebBrowser {
 }
 
 
-interface IWebBrowserElementExistsData {}
+interface IWebBrowserElementExistsProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserElementExists extends WebBrowser {
-    data: IWebBrowserElementExistsData
+    props: IWebBrowserElementExistsProps
     constructor(index: number) {
         super(index)
-        this.title = 'Is element exists'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return `The 'Selector' property must be filled.\n` +
@@ -186,13 +214,16 @@ class WebBrowserElementExists extends WebBrowser {
 }
 
 
-interface IWebBrowserExtractTableData {}
+interface IWebBrowserExtractTableProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserExtractTable extends WebBrowser {
-    data: IWebBrowserExtractTableData
+    props: IWebBrowserExtractTableProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return `The 'Selector' property must be filled.\n` +
@@ -202,13 +233,16 @@ class WebBrowserExtractTable extends WebBrowser {
 }
 
 
-interface IWebBrowserSelectElementData {}
+interface IWebBrowserSelectElementProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserSelectElement extends WebBrowser {
-    data: IWebBrowserSelectElementData
+    props: IWebBrowserSelectElementProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return `The 'Selector' property must be filled.\n`
@@ -216,13 +250,16 @@ class WebBrowserSelectElement extends WebBrowser {
 }
 
 
-interface IWebBrowserSavePageSourceData {}
+interface IWebBrowserSavePageSourceProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserSavePageSource extends WebBrowser {
-    data: IWebBrowserSavePageSourceData
+    props: IWebBrowserSavePageSourceProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return `The 'FolderPath' property must be filled.\n` +
@@ -231,25 +268,31 @@ class WebBrowserSavePageSource extends WebBrowser {
 }
 
 
-interface IWebBrowserPrintPageData {}
+interface IWebBrowserPrintPageProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserPrintPage extends WebBrowser {
-    data: IWebBrowserPrintPageData
+    props: IWebBrowserPrintPageProps
     constructor(index: number) {
         super(index)
-        this.width = undefined
-        this.data = {}
+        delete this.width
+        this.props = {}
     }
 }
 
 
-interface IWebBrowserSetProxyData {}
+interface IWebBrowserSetProxyProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserSetProxy extends WebBrowser {
-    data: IWebBrowserSetProxyData
+    props: IWebBrowserSetProxyProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return `The 'Schema' property must be filled.\n` +
@@ -259,14 +302,16 @@ class WebBrowserSetProxy extends WebBrowser {
 }
 
 
-interface IWebBrowserWaitElementData {}
+interface IWebBrowserWaitElementProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserWaitElement extends WebBrowser {
-    data: IWebBrowserWaitElementData
+    props: IWebBrowserWaitElementProps
     constructor(index: number) {
         super(index)
-        this.title = 'Wait for element'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return `The 'Selector' property must be filled.\n`
@@ -274,14 +319,16 @@ class WebBrowserWaitElement extends WebBrowser {
 }
 
 
-interface IWebBrowserWaitAttributeChangeData {}
+interface IWebBrowserWaitAttributeChangeProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserWaitAttributeChange extends WebBrowser {
-    data: IWebBrowserWaitAttributeChangeData
+    props: IWebBrowserWaitAttributeChangeProps
     constructor(index: number) {
         super(index)
-        this.title = 'Wait attribute to change'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return `The 'Selector' property must be filled.\n` +
@@ -292,49 +339,61 @@ class WebBrowserWaitAttributeChange extends WebBrowser {
 }
 
 
-interface IWebBrowserGoBackData {}
+interface IWebBrowserGoBackProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserGoBack extends WebBrowser {
-    data: IWebBrowserGoBackData
+    props: IWebBrowserGoBackProps
     constructor(index: number) {
         super(index)
-        this.width = undefined
-        this.data = {}
+        delete this.width
+        this.props = {}
     }
 }
 
 
-interface IWebBrowserGoForwardData {}
+interface IWebBrowserGoForwardProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserGoForward extends WebBrowser {
-    data: IWebBrowserGoForwardData
+    props: IWebBrowserGoForwardProps
     constructor(index: number) {
         super(index)
-        this.width = undefined
-        this.data = {}
+        delete this.width
+        this.props = {}
     }
 }
 
 
-interface IWebBrowserReloadPageData {}
+interface IWebBrowserReloadPageProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserReloadPage extends WebBrowser {
-    data: IWebBrowserReloadPageData
+    props: IWebBrowserReloadPageProps
     constructor(index: number) {
         super(index)
-        this.width = undefined
-        this.data = {}
+        delete this.width
+        this.props = {}
     }
 }
 
 
-interface IWebBrowserSelectTextData {}
+interface IWebBrowserSelectTextProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserSelectText extends WebBrowser {
-    data: IWebBrowserSelectTextData
+    props: IWebBrowserSelectTextProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return `The 'StartElementSelector' property must be filled.\n`
@@ -342,38 +401,47 @@ class WebBrowserSelectText extends WebBrowser {
 }
 
 
-interface IWebBrowserCopyData {}
+interface IWebBrowserCopyProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserCopy extends WebBrowser {
-    data: IWebBrowserCopyData
+    props: IWebBrowserCopyProps
     constructor(index: number) {
         super(index)
-        this.width = undefined
-        this.data = {}
+        delete this.width
+        this.props = {}
     }
 }
 
 
-interface IWebBrowserCutData {}
+interface IWebBrowserCutProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserCut extends WebBrowser {
-    data: IWebBrowserCutData
+    props: IWebBrowserCutProps
     constructor(index: number) {
         super(index)
-        this.width = undefined
-        this.data = {}
+        delete this.width
+        this.props = {}
     }
 }
 
 
-interface IWebBrowserPasteData {}
+interface IWebBrowserPasteProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class WebBrowserPaste extends WebBrowser {
-    data: IWebBrowserPasteData
+    props: IWebBrowserPasteProps
     constructor(index: number) {
         super(index)
-        this.width = undefined
-        this.data = {}
+        delete this.width
+        this.props = {}
     }
 }
 
@@ -393,17 +461,17 @@ export {
     WebBrowserPaste
 }
 export {
-    type IWebBrowserNewTabData, type IWebBrowserChangeTabData,
-    type IWebBrowserCloseTabData, type IWebBrowserNavigateToURLData,
-    type IWebBrowserClickElementData, type IWebBrowserCheckElementData,
-    type IWebBrowserPopulateFieldData, type IWebBrowserDownloadFileData,
-    type IWebBrowserExtractDataData, type IWebBrowserTakeScreenshotData,
-    type IWebBrowserFocusElementData, type IWebBrowserElementExistsData,
-    type IWebBrowserExtractTableData, type IWebBrowserSelectElementData,
-    type IWebBrowserSavePageSourceData, type IWebBrowserPrintPageData,
-    type IWebBrowserSetProxyData, type IWebBrowserWaitElementData,
-    type IWebBrowserWaitAttributeChangeData, type IWebBrowserGoBackData,
-    type IWebBrowserGoForwardData, type IWebBrowserReloadPageData,
-    type IWebBrowserSelectTextData, type IWebBrowserCopyData,
-    type IWebBrowserCutData, type IWebBrowserPasteData
+    type IWebBrowserNewTabProps, type IWebBrowserChangeTabProps,
+    type IWebBrowserCloseTabProps, type IWebBrowserNavigateToURLProps,
+    type IWebBrowserClickElementProps, type IWebBrowserCheckElementProps,
+    type IWebBrowserPopulateFieldProps, type IWebBrowserDownloadFileProps,
+    type IWebBrowserExtractDataProps, type IWebBrowserTakeScreenshotProps,
+    type IWebBrowserFocusElementProps, type IWebBrowserElementExistsProps,
+    type IWebBrowserExtractTableProps, type IWebBrowserSelectElementProps,
+    type IWebBrowserSavePageSourceProps, type IWebBrowserPrintPageProps,
+    type IWebBrowserSetProxyProps, type IWebBrowserWaitElementProps,
+    type IWebBrowserWaitAttributeChangeProps, type IWebBrowserGoBackProps,
+    type IWebBrowserGoForwardProps, type IWebBrowserReloadPageProps,
+    type IWebBrowserSelectTextProps, type IWebBrowserCopyProps,
+    type IWebBrowserCutProps, type IWebBrowserPasteProps
 }

@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { String } from '../../../../form'
+import Form from '../../../../form'
 import {
     ExcelColumnCutColumn,
     IViewProps
@@ -7,33 +7,33 @@ import {
 
 
 const CutColumn: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelColumnCutColumn,
-        data = act.data,
-        [sourceColumn, setSourceColumn] = useState(data.sourceColumn),
-        [destColumn, setDestColumn] = useState(data.destColumn)
+        props = act.props,
+        [sourceColumn, setSourceColumn] = useState(props.sourceColumn),
+        [destColumn, setDestColumn] = useState(props.destColumn)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.sourceColumn, props.destColumn])
 
     const resetLayout = () => {
-        setSourceColumn(data.sourceColumn)
-        setDestColumn(data.destColumn)
+        setSourceColumn(props.sourceColumn)
+        setDestColumn(props.destColumn)
     }
 
     const onSourceColumnChange = (value: string) => {
-        data.sourceColumn = value
+        props.sourceColumn = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     const onDestColumnChange = (value: string) => {
-        data.destColumn = value
+        props.destColumn = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     return (
@@ -43,13 +43,15 @@ const CutColumn: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Source:</span>
-                <String value={sourceColumn}
+                <Form property={properties.sourceColumn}
+                    value={sourceColumn}
                     onChange={onSourceColumnChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-25">Destination:</span>
-                <String value={destColumn}
+                <Form property={properties.destColumn}
+                    value={destColumn}
                     onChange={onDestColumnChange}
                 />
             </div>

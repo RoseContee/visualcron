@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { String } from '../../../../form'
+import Form from '../../../../form'
 import {
     ExcelSheetRenameSheet,
     IViewProps
@@ -7,33 +7,33 @@ import {
 
 
 const RenameSheet: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelSheetRenameSheet,
-        data = act.data,
-        [sheet, setSheet] = useState(data.sheet),
-        [newName, setNewName] = useState(data.newName)
+        props = act.props,
+        [sheet, setSheet] = useState(props.sheet),
+        [newName, setNewName] = useState(props.newName)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.sheet, props.newName])
 
     const resetLayout = () => {
-        setSheet(data.sheet)
-        setNewName(data.newName)
+        setSheet(props.sheet)
+        setNewName(props.newName)
     }
 
     const onSheetChange = (value: string) => {
-        data.sheet = value
+        props.sheet = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     const onNewNameChange = (value: string) => {
-        data.newName = value
+        props.newName = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     return (
@@ -43,13 +43,15 @@ const RenameSheet: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-20">Sheet:</span>
-                <String value={sheet}
+                <Form property={properties.sheet}
+                    value={sheet}
                     onChange={onSheetChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-20">New name:</span>
-                <String value={newName}
+                <Form property={properties.newName}
+                    value={newName}
                     onChange={onNewNameChange}
                 />
             </div>

@@ -8,11 +8,11 @@ export {
     ExcelCellPasteToCell
 } from './types'
 export {
-    type IExcelCellActivateCellData, type IExcelCellSelectAddressData,
-    type IExcelCellSelectAllCellsData, type IExcelCellSetCellValueData,
-    type IExcelCellGetCellValueData, type IExcelCellClearCellData,
-    type IExcelCellDeleteCellData, type IExcelCellInsertCellData,
-    type IExcelCellCopyCellData, type IExcelCellCutCellData,
-    type IExcelCellMergeCellsData, type IExcelCellUnmergeCellsData,
-    type IExcelCellPasteToCellData
+    type IExcelCellActivateCellProps, type IExcelCellSelectAddressProps,
+    type IExcelCellSelectAllCellsProps, type IExcelCellSetCellValueProps,
+    type IExcelCellGetCellValueProps, type IExcelCellClearCellProps,
+    type IExcelCellDeleteCellProps, type IExcelCellInsertCellProps,
+    type IExcelCellCopyCellProps, type IExcelCellCutCellProps,
+    type IExcelCellMergeCellsProps, type IExcelCellUnmergeCellsProps,
+    type IExcelCellPasteToCellProps
 } from './types'

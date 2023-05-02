@@ -1,69 +1,69 @@
 import { Base } from '../base'
-import Data from './data'
 
 class ExcelCell extends Base {
     constructor(index: number) {
         super(index)
-        const type = this.constructor.name,
-            data = Data[type as keyof typeof Data]
-        this.icon = data!.icon
-        this.title = data!.title
         this.width = 320
+    }
+    GetError(): string {
+        const error = this.props.address ? ''
+            : `The 'Address' field must be filled.`
+        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+    }
+    GetSourceDestinationError(): string {
+        const error1 = this.props.sourceAddress ? ''
+            : `The 'SourceAddress' field must be filled.`
+        const error2 = this.props.destAddress ? ''
+            : `The 'DestinationAddress' field must be filled.`
+        return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelCellActivateCellData {
-    address: string
+interface IExcelCellActivateCellProps {
+    displayName?: string
+    address?: string
+    [key: string]: any
 }
 
 class ExcelCellActivateCell extends ExcelCell {
-    data: IExcelCellActivateCellData
+    props: IExcelCellActivateCellProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            address: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.address ? ''
-            : `The 'Address' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelCellSelectAddressData {
-    address: string
+interface IExcelCellSelectAddressProps {
+    displayName?: string
+    address?: string
+    [key: string]: any
 }
 
 class ExcelCellSelectAddress extends ExcelCell {
-    data: IExcelCellSelectAddressData
+    props: IExcelCellSelectAddressProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            address: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.address ? ''
-            : `The 'Address' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelCellSelectAllCellsData {}
+interface IExcelCellSelectAllCellsProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ExcelCellSelectAllCells extends ExcelCell {
-    data: IExcelCellSelectAllCellsData
+    props: IExcelCellSelectAllCellsProps
     constructor(index: number) {
         super(index)
-        this.width = undefined
+        delete this.width
         this.needAction = 'Excel'
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetExcelActionsError()
@@ -71,232 +71,187 @@ class ExcelCellSelectAllCells extends ExcelCell {
 }
 
 
-interface IExcelCellSetCellValueData {
-    address: string,
-    value: string
+interface IExcelCellSetCellValueProps {
+    displayName?: string
+    address?: string
+    value?: string
+    [key: string]: any
 }
 
 class ExcelCellSetCellValue extends ExcelCell {
-    data: IExcelCellSetCellValueData
+    props: IExcelCellSetCellValueProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            address: '',
-            value: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.address ? ''
-            : `The 'Address' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelCellGetCellValueData {
-    address: string,
-    variableType: string,
-    variableName: string
+interface IExcelCellGetCellValueProps {
+    displayName?: string
+    address?: string
+    variableType?: string
+    variableName?: string
+    [key: string]: any
 }
 
 class ExcelCellGetCellValue extends ExcelCell {
-    data: IExcelCellGetCellValueData
+    props: IExcelCellGetCellValueProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            address: '',
-            variableType: 'User',
-            variableName: ''
-        }
+        this.props = {}
     }
     GetError(): string {
-        const error1 = this.data.address ? ''
+        const error1 = this.props.address ? ''
             : `The 'Address' field must be filled.`
-        const error2 = this.data.variableName ? ''
+        const error2 = this.props.variableName ? ''
             : `The 'VariableName' field must be filled.`
         return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
     }
 }
 
 
-interface IExcelCellClearCellData {
-    address: string
+interface IExcelCellClearCellProps {
+    displayName?: string
+    address?: string
+    [key: string]: any
 }
 
 class ExcelCellClearCell extends ExcelCell {
-    data: IExcelCellClearCellData
+    props: IExcelCellClearCellProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            address: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.address ? ''
-            : `The 'Address' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelCellDeleteCellData {
-    address: string
+interface IExcelCellDeleteCellProps {
+    displayName?: string
+    address?: string
+    [key: string]: any
 }
 
 class ExcelCellDeleteCell extends ExcelCell {
-    data: IExcelCellDeleteCellData
+    props: IExcelCellDeleteCellProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            address: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.address ? ''
-            : `The 'Address' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelCellInsertCellData {
-    address: string
+interface IExcelCellInsertCellProps {
+    displayName?: string
+    address?: string
+    [key: string]: any
 }
 
 class ExcelCellInsertCell extends ExcelCell {
-    data: IExcelCellInsertCellData
+    props: IExcelCellInsertCellProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            address: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.address ? ''
-            : `The 'Address' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelCellCopyCellData {
-    sourceAddress: string,
-    destAddress: string
+interface IExcelCellCopyCellProps {
+    displayName?: string
+    sourceAddress?: string
+    destAddress?: string
+    [key: string]: any
 }
 
 class ExcelCellCopyCell extends ExcelCell {
-    data: IExcelCellCopyCellData
+    props: IExcelCellCopyCellProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            sourceAddress: '',
-            destAddress: ''
-        }
+        this.props = {}
     }
     GetError(): string {
-        const error1 = this.data.sourceAddress ? ''
-            : `The 'SourceAddress' field must be filled.`
-        const error2 = this.data.destAddress ? ''
-            : `The 'DestinationAddress' field must be filled.`
-        return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
+        return this.GetSourceDestinationError()
     }
 }
 
 
-interface IExcelCellCutCellData {
-    sourceAddress: string,
-    destAddress: string
+interface IExcelCellCutCellProps {
+    displayName?: string
+    sourceAddress?: string
+    destAddress?: string
+    [key: string]: any
 }
 
 class ExcelCellCutCell extends ExcelCell {
-    data: IExcelCellCutCellData
+    props: IExcelCellCutCellProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            sourceAddress: '',
-            destAddress: ''
-        }
+        this.props = {}
     }
     GetError(): string {
-        const error1 = this.data.sourceAddress ? ''
-            : `The 'SourceAddress' field must be filled.`
-        const error2 = this.data.destAddress ? ''
-            : `The 'DestinationAddress' field must be filled.`
-        return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
+        return this.GetSourceDestinationError()
     }
 }
 
 
-interface IExcelCellMergeCellsData {
-    sourceAddress: string,
+interface IExcelCellMergeCellsProps {
+    displayName?: string
+    sourceAddress: string
     destAddress: string
+    [key: string]: any
 }
 
 class ExcelCellMergeCells extends ExcelCell {
-    data: IExcelCellMergeCellsData
+    props: IExcelCellMergeCellsProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
+        this.props = {
             sourceAddress: '',
             destAddress: ''
         }
     }
     GetError(): string {
-        const error1 = this.data.sourceAddress ? ''
-            : `The 'SourceAddress' field must be filled.`
-        const error2 = this.data.destAddress ? ''
-            : `The 'DestinationAddress' field must be filled.`
-        return `${error1 ? `${error1}\n` : ''}${error2 ? `${error2}\n` : ''}${this.GetExcelActionsError()}`
+        return this.GetSourceDestinationError()
     }
 }
 
 
-interface IExcelCellUnmergeCellsData {
-    source: string
+interface IExcelCellUnmergeCellsProps {
+    displayName?: string
+    source?: string
+    [key: string]: any
 }
 
 class ExcelCellUnmergeCells extends ExcelCell {
-    data: IExcelCellUnmergeCellsData
+    props: IExcelCellUnmergeCellsProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            source: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.source ? ''
-            : `The 'Address' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
 
-interface IExcelCellPasteToCellData {
-    address: string
+interface IExcelCellPasteToCellProps {
+    displayName?: string
+    address?: string
+    [key: string]: any
 }
 
 class ExcelCellPasteToCell extends ExcelCell {
-    data: IExcelCellPasteToCellData
+    props: IExcelCellPasteToCellProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            address: ''
-        }
-    }
-    GetError(): string {
-        const error = this.data.address ? ''
-            : `The 'Address' field must be filled.`
-        return `${error ? `${error}\n` : ''}${this.GetExcelActionsError()}`
+        this.props = {}
     }
 }
 
@@ -310,11 +265,11 @@ export {
     ExcelCellPasteToCell
 }
 export {
-    type IExcelCellActivateCellData, type IExcelCellSelectAddressData,
-    type IExcelCellSelectAllCellsData, type IExcelCellSetCellValueData,
-    type IExcelCellGetCellValueData, type IExcelCellClearCellData,
-    type IExcelCellDeleteCellData, type IExcelCellInsertCellData,
-    type IExcelCellCopyCellData, type IExcelCellCutCellData,
-    type IExcelCellMergeCellsData, type IExcelCellUnmergeCellsData,
-    type IExcelCellPasteToCellData
+    type IExcelCellActivateCellProps, type IExcelCellSelectAddressProps,
+    type IExcelCellSelectAllCellsProps, type IExcelCellSetCellValueProps,
+    type IExcelCellGetCellValueProps, type IExcelCellClearCellProps,
+    type IExcelCellDeleteCellProps, type IExcelCellInsertCellProps,
+    type IExcelCellCopyCellProps, type IExcelCellCutCellProps,
+    type IExcelCellMergeCellsProps, type IExcelCellUnmergeCellsProps,
+    type IExcelCellPasteToCellProps
 }

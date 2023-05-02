@@ -1,5 +1,6 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import BlockArea from '../../components/block-area'
+import Form from '../../../../form'
 import {
     Base, LoopsFor,
     IViewProps, IBlockAreaIndex
@@ -9,40 +10,43 @@ import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const For: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as LoopsFor,
-        data = act.data,
-        [from, setFrom] = useState(data.from),
-        [to, setTo] = useState(data.to),
-        [step, setStep] = useState(data.step),
-        [bodyActivity, setBodyActivity] = useState(data.body)
+        props = act.props,
+        [from, setFrom] = useState(props.from),
+        [to, setTo] = useState(props.to),
+        [step, setStep] = useState(props.step),
+        [bodyActivity, setBodyActivity] = useState(props.body)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data, data.body])
+    }, [
+        props, props.from, props.to, props.step,
+        props.body
+    ])
 
     const resetLayout = () => {
-        setFrom(data.from)
-        setTo(data.to)
-        setStep(data.step)
-        setBodyActivity(data.body)
+        setFrom(props.from)
+        setTo(props.to)
+        setStep(props.step)
+        setBodyActivity(props.body)
     }
 
     const onFromChange = (value: number) => {
-        data.from = value
-        resetLayout()
+        props.from = value
+        act.updated = true
     }
 
     const onToChange = (value: number) => {
-        data.to = value
-        resetLayout()
+        props.to = value
+        act.updated = true
     }
 
     const onStepChange = (value: number) => {
-        data.step = value
-        resetLayout()
+        props.step = value
+        act.updated = true
     }
 
     const onAddActivity = (where: IBlockAreaIndex, activity: Base) => {
@@ -55,9 +59,9 @@ const For: FC<IViewProps> = (
                 <div className="col-6">
                     <div className="input-group mb-2">
                         <span className="input-group-text w-20">For X:</span>
-                        <input type="number" className="form-control"
+                        <Form property={properties.from}
                             value={from}
-                            onChange={e => onFromChange(+e.target.value)}
+                            onChange={onFromChange}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />
@@ -67,9 +71,9 @@ const For: FC<IViewProps> = (
                 <div className="col-6">
                     <div className="input-group mb-2">
                         <span className="input-group-text w-20">For Y:</span>
-                        <input type="number" className="form-control"
+                        <Form property={properties.to}
                             value={to}
-                            onChange={e => onToChange(+e.target.value)}
+                            onChange={onToChange}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />
@@ -81,9 +85,9 @@ const For: FC<IViewProps> = (
                 <div className="col-6">
                     <div className="input-group mb-2">
                         <span className="input-group-text w-20">Step:</span>
-                        <input type="number" className="form-control"
+                        <Form property={properties.step}
                             value={step}
-                            onChange={e => onStepChange(+e.target.value)}
+                            onChange={onStepChange}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />

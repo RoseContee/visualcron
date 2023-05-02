@@ -7,9 +7,9 @@ export {
     ExcelColumnUnmergeColumns
 } from './types'
 export {
-    type IExcelColumnSelectColumnData, type IExcelColumnSetColumnValueData,
-    type IExcelColumnClearColumnData, type IExcelColumnDeleteColumnData,
-    type IExcelColumnInsertColumnData, type IExcelColumnCopyColumnData,
-    type IExcelColumnCutColumnData, type IExcelColumnMergeColumnsData,
-    type IExcelColumnUnmergeColumnsData
+    type IExcelColumnSelectColumnProps, type IExcelColumnSetColumnValueProps,
+    type IExcelColumnClearColumnProps, type IExcelColumnDeleteColumnProps,
+    type IExcelColumnInsertColumnProps, type IExcelColumnCopyColumnProps,
+    type IExcelColumnCutColumnProps, type IExcelColumnMergeColumnsProps,
+    type IExcelColumnUnmergeColumnsProps
 } from './types'

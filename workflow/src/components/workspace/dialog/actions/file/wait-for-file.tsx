@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Form from '../../../../form'
 import {
     FileWaitForFile,
     IViewProps
@@ -8,47 +9,47 @@ import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const WaitForFile: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as FileWaitForFile,
-        data = act.data,
-        [filePath, setFilePath] = useState(data.filePath),
-        [waitForFile, setWaitForFile] = useState(data.waitForFile),
-        [throwException, setThrowException] = useState(data.throwException)
+        props = act.props,
+        [filePath, setFilePath] = useState(props.filePath),
+        [waitForFile, setWaitForFile] = useState(props.waitForFile),
+        [throwException, setThrowException] = useState(props.throwException)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.filePath, props.waitForFile, props.throwException])
 
     const resetLayout = () => {
-        setFilePath(data.filePath)
-        setWaitForFile(data.waitForFile)
-        setThrowException(data.throwException)
+        setFilePath(props.filePath)
+        setWaitForFile(props.waitForFile)
+        setThrowException(props.throwException)
     }
 
     const onFilePathChange = (value: string) => {
-        data.filePath = value
-        resetLayout()
+        props.filePath = value
+        act.updated = true
     }
     
     const onWaitForFileChange = (value: number) => {
-        data.waitForFile = value
-        resetLayout()
+        props.waitForFile = value
+        act.updated = true
     }
 
     const onThrowExceptionChange = (value: boolean) => {
-        data.throwException = value
-        resetLayout()
+        props.throwException = value
+        act.updated = true
     }
 
     return (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">File path:</span>
-                <input type="text" className="form-control"
+                <Form property={properties.filePath}
                     value={filePath}
-                    onChange={e => onFilePathChange(e.target.value)}
+                    onChange={onFilePathChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -56,16 +57,16 @@ const WaitForFile: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Wait for file:</span>
-                <input type="number" className="form-control"
+                <Form property={properties.waitForFile}
                     value={waitForFile}
-                    onChange={e => onWaitForFileChange(+e.target.value)}
+                    onChange={onWaitForFileChange}
                 />
                 <span className="input-group-text ms-1">ms</span>
             </div>
             <label className="form-check">
-                <input type="checkbox" className="form-check-input"
-                    checked={throwException}
-                    onChange={e => onThrowExceptionChange(e.target.checked)}
+                <Form property={properties.throwException}
+                    value={throwException}
+                    onChange={onThrowExceptionChange}
                 />
                 <span className="form-check-label ms-1">Throw Exception</span>
             </label>

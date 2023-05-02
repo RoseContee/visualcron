@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Form from '../../../../form'
 import {
     ExcelWorkbookSaveAsWorkbook,
     IViewProps
@@ -6,33 +7,33 @@ import {
 
 
 const SaveAsWorkbook: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelWorkbookSaveAsWorkbook,
-        data = act.data,
-        [workbook, setWorkbook] = useState(data.workbook),
-        [fileName, setFileName] = useState(data.fileName)
+        props = act.props,
+        [workbook, setWorkbook] = useState(props.workbook),
+        [fileName, setFileName] = useState(props.fileName)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.workbook, props.fileName])
 
     const resetLayout = () => {
-        setWorkbook(data.workbook)
-        setFileName(data.fileName)
+        setWorkbook(props.workbook)
+        setFileName(props.fileName)
     }
 
     const onWorkbookChange = (value: string) => {
-        data.workbook = value
+        props.workbook = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     const onFileNameChange = (value: string) => {
-        data.fileName = value
+        props.fileName = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     return (
@@ -42,16 +43,16 @@ const SaveAsWorkbook: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-20">Workbook:</span>
-                <input type="text" className="form-control"
+                <Form property={properties.workbook}
                     value={workbook}
-                    onChange={e => onWorkbookChange(e.target.value)}
+                    onChange={onWorkbookChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-20">File name:</span>
-                <input type="text" className="form-control"
+                <Form property={properties.fileName}
                     value={fileName}
-                    onChange={e => onFileNameChange(e.target.value)}
+                    onChange={onFileNameChange}
                 />
             </div>
         </>

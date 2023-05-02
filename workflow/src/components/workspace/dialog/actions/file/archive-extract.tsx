@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Form from '../../../../form'
 import {
     FileArchiveExtract,
     IViewProps
@@ -8,40 +9,40 @@ import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const ArchiveExtract: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as FileArchiveExtract,
-        data = act.data,
-        [fileToExtract, setFileToExtract] = useState(data.fileToExtract),
-        [destinationFolder, setDestinationFolder] = useState(data.destinationFolder)
+        props = act.props,
+        [fileToExtract, setFileToExtract] = useState(props.fileToExtract),
+        [destinationFolder, setDestinationFolder] = useState(props.destinationFolder)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.fileToExtract, props.destinationFolder])
 
     const resetLayout = () => {
-        setFileToExtract(data.fileToExtract)
-        setDestinationFolder(data.destinationFolder)
+        setFileToExtract(props.fileToExtract)
+        setDestinationFolder(props.destinationFolder)
     }
 
     const onFileToExtractChange = (value: string) => {
-        data.fileToExtract = value
-        resetLayout()
+        props.fileToExtract = value
+        act.updated = true
     }
 
     const onDestinationFolderChange = (value: string) => {
-        data.destinationFolder = value
-        resetLayout()
+        props.destinationFolder = value
+        act.updated = true
     }
 
     return (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text w-45">Source file path:</span>
-                <input className="form-control"
+                <Form property={properties.fileToExtract}
                     value={fileToExtract}
-                    onChange={e => onFileToExtractChange(e.target.value)}
+                    onChange={onFileToExtractChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -49,9 +50,9 @@ const ArchiveExtract: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text w-45">Destination folder path:</span>
-                <input className="form-control"
+                <Form property={properties.destinationFolder}
                     value={destinationFolder}
-                    onChange={e => onDestinationFolderChange(e.target.value)}
+                    onChange={onDestinationFolderChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

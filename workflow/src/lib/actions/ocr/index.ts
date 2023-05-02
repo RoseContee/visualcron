@@ -4,6 +4,6 @@ export {
     OCRRecognizeAndGetText, OCRWaitForText
 } from './types'
 export {
-    type IOCRSearchTextAndClickData, type IOCRSearchTextAndHoverData,
-    type IOCRRecognizeAndGetTextData, type IOCRWaitForTextData
+    type IOCRSearchTextAndClickProps, type IOCRSearchTextAndHoverProps,
+    type IOCRRecognizeAndGetTextProps, type IOCRWaitForTextProps
 } from './types'

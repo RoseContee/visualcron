@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Form from '../../../../form'
 import {
     OtherAssign,
     IViewProps
@@ -8,48 +9,48 @@ import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const Assign: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as OtherAssign,
-        data = act.data,
-        [to, setTo] = useState(data.to),
-        [value, setValue] = useState(data.value)
+        props = act.props,
+        [to, setTo] = useState(props.to),
+        [value, setValue] = useState(props.value)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.to, props.value])
 
     const resetLayout = () => {
-        setTo(data.to)
-        setValue(data.value)
+        setTo(props.to)
+        setValue(props.value)
     }
 
     const onToChange = (value: string) => {
-        data.to = value
-        resetLayout()
+        props.to = value
+        act.updated = true
     }
 
     const onValueChange = (value: string) => {
-        data.value = value
-        resetLayout()
+        props.value = value
+        act.updated = true
     }
 
     return (
         <div className="input-group">
-            <input type="text" className="form-control"
-                placeholder="To"
+            <Form placeholder="To"
+                property={properties.to}
                 value={to}
-                onChange={e => onToChange(e.target.value)}
+                onChange={onToChange}
             />
             <div className="input-group-text form-button ms-1">
                 <img src={IconVariables} className="icon" alt="Variables" />
             </div>
             <span className="input-group-text mx-1">=</span>
-            <input type="text" className="form-control"
-                placeholder="Enter a VB expression"
+            <Form placeholder="Enter a VB expression"
+                property={properties.value}
                 value={value}
-                onChange={e => onValueChange(e.target.value)}
+                onChange={onValueChange}
             />
             <div className="input-group-text form-button ms-1">
                 <img src={IconVariables} className="icon" alt="Variables" />

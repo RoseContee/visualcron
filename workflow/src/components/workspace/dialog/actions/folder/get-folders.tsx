@@ -1,5 +1,6 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import BlockArea from '../../components/block-area'
+import Form from '../../../../form'
 import {
     Base, FolderGetFolders,
     IViewProps, IBlockAreaIndex
@@ -7,26 +8,26 @@ import {
 
 
 const GetFolders: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as FolderGetFolders,
-        data = act.data,
-        [folderPath, setFolderPath] = useState(data.folderPath),
-        [body, setBody] = useState(data.body)
+        props = act.props,
+        [folderPath, setFolderPath] = useState(props.folderPath),
+        [body, setBody] = useState(props.body)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data, data.body])
+    }, [props, props.folderPath, props.body])
 
     const resetLayout = () => {
-        setFolderPath(data.folderPath)
-        setBody(data.body)
+        setFolderPath(props.folderPath)
+        setBody(props.body)
     }
 
     const onFolderPathChange = (value: string) => {
-        data.folderPath = value
-        resetLayout()
+        props.folderPath = value
+        act.updated = true
     }
 
     const onAddActivity = (where: IBlockAreaIndex, activity: Base) => {
@@ -37,9 +38,9 @@ const GetFolders: FC<IViewProps> = (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text me-1">Folder path variable name:</span>
-                <input className="form-control"
+                <Form property={properties.folderPath}
                     value={folderPath}
-                    onChange={e => onFolderPathChange(e.target.value)}
+                    onChange={onFolderPathChange}
                 />
                 <div className="input-group-text form-button px-1 ms-1">
                     Folder filter

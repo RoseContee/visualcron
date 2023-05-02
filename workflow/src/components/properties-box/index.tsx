@@ -15,16 +15,16 @@ interface IActionPropertyGroup {
     [name: string]: Array<IPropertyType>
 }
 interface Props {
-    action: Base
+    root: Base
 }
 
 const Properties: FC<Props> = (
-    { action }: Props
+    { root }: Props
 ): ReactElement => {
     const [properties, setProperties] = useState<IPropertyTypes | null>(store.getState().actions.properties),
         [width, _setWidth] = useState(245),
         [sortByCategorized, setSortByCategorized] = useState(true),
-        [control, setControl] = useState(action),
+        [action, setAction] = useState(root),
         [propertyGroup, setPropertyGroup] = useState<IActionPropertyGroup>({}),
         widthRef = useRef(width),
         setWidth = (width: number) => {
@@ -34,9 +34,9 @@ const Properties: FC<Props> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            setProperties(store.getState().actions.properties)
-            const control = action.Search(store.getState().actions.selected) as Base
-            setControl(control)
+            const actions = store.getState().actions
+            setProperties(actions.properties)
+            setAction(root.Search(actions.selected) as Base)
         })
         return () => {
             unsubscribe()
@@ -45,8 +45,8 @@ const Properties: FC<Props> = (
     }, [])
 
     useEffect(() => {
-        if (properties && control) {
-            const type = control.constructor.name as IActionType,
+        if (properties && action) {
+            const type = action.constructor.name as IActionType,
                 propertyGroup = {} as IActionPropertyGroup
             if (properties[type]) {
                 const box = Array.from(properties[type])
@@ -68,7 +68,7 @@ const Properties: FC<Props> = (
             }
             setPropertyGroup(propertyGroup)
         }
-    }, [properties, control, sortByCategorized])
+    }, [properties, action, sortByCategorized])
 
     const onResize = (step: number) => {
         let width = widthRef.current + step
@@ -111,7 +111,7 @@ const Properties: FC<Props> = (
                         {
                             Object.keys(propertyGroup).map((key, index) => (
                                 <PropertyGroup key={index}
-                                    action={control}
+                                    action={action}
                                     name={key}
                                     properties={propertyGroup[key]}
                                 />

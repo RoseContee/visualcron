@@ -5,7 +5,7 @@ export {
     LoopsContinueLoop
 } from './types'
 export {
-    type ILoopsWhileData, type ILoopsDoWhileData, type ILoopsForData,
-    type ILoopsForEachData, type ILoopsFlowData, type ILoopsLabelData,
-    type ILoopsGoToData, type ILoopsEndLoopData, type ILoopsContinueLoopData
+    type ILoopsWhileProps, type ILoopsDoWhileProps, type ILoopsForProps,
+    type ILoopsForEachProps, type ILoopsFlowProps, type ILoopsLabelProps,
+    type ILoopsGoToProps, type ILoopsEndLoopProps, type ILoopsContinueLoopProps
 } from './types'

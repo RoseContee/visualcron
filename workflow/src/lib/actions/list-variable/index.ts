@@ -11,15 +11,15 @@ export {
     ListRowDelete, ListRowClear, ListRowMove
 } from './types'
 export {
-    type IListCreateData, type IListUpdateData, type IListDeleteData,
-    type IListClearData, type IListSetValueData, type IListExistsData,
-    type IListDuplicateData, type IListMergeData, type IListRenameData,
-    type IListReverseData, type IListShuffleData, type IListSortData,
-    type IListSubtractData, type IListDistinctData, type IListSaveData,
-    type IListGetInfoData, type IListColumnCreateData, type IListColumnDeleteData,
-    type IListColumnDuplicateData, type IListColumnClearData,
-    type IListColumnExistsData, type IListColumnMoveData,
-    type IListColumnRenameData, type IListRowAddData, type IListRowInsertData,
-    type IListRowUpdateData, type IListRowDeleteData, type IListRowClearData,
-    type IListRowMoveData
+    type IListCreateProps, type IListUpdateProps, type IListDeleteProps,
+    type IListClearProps, type IListSetValueProps, type IListExistsProps,
+    type IListDuplicateProps, type IListMergeProps, type IListRenameProps,
+    type IListReverseProps, type IListShuffleProps, type IListSortProps,
+    type IListSubtractProps, type IListDistinctProps, type IListSaveProps,
+    type IListGetInfoProps, type IListColumnCreateProps, type IListColumnDeleteProps,
+    type IListColumnDuplicateProps, type IListColumnClearProps,
+    type IListColumnExistsProps, type IListColumnMoveProps,
+    type IListColumnRenameProps, type IListRowAddProps, type IListRowInsertProps,
+    type IListRowUpdateProps, type IListRowDeleteProps, type IListRowClearProps,
+    type IListRowMoveProps
 } from './types'

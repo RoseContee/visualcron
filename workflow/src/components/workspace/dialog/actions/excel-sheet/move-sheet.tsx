@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { String } from '../../../../form'
+import Form from '../../../../form'
 import {
     ExcelSheetMoveSheet,
     IViewProps
@@ -7,33 +7,33 @@ import {
 
 
 const MoveSheet: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelSheetMoveSheet,
-        data = act.data,
-        [sheet, setSheet] = useState(data.sheet),
-        [afterSheet, setAfterSheet] = useState(data.afterSheet)
+        props = act.props,
+        [sheet, setSheet] = useState(props.sheet),
+        [afterSheet, setAfterSheet] = useState(props.afterSheet)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.sheet, props.afterSheet])
 
     const resetLayout = () => {
-        setSheet(data.sheet)
-        setAfterSheet(data.afterSheet)
+        setSheet(props.sheet)
+        setAfterSheet(props.afterSheet)
     }
 
     const onSheetChange = (value: string) => {
-        data.sheet = value
+        props.sheet = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     const onAfterSheetChange = (value: string) => {
-        data.afterSheet = value
+        props.afterSheet = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     return (
@@ -43,13 +43,15 @@ const MoveSheet: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Sheet:</span>
-                <String value={sheet}
+                <Form property={properties.sheet}
+                    value={sheet}
                     onChange={onSheetChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-25">After Sheet:</span>
-                <String value={afterSheet}
+                <Form property={properties.afterSheet}
+                    value={afterSheet}
                     onChange={onAfterSheetChange}
                 />
             </div>

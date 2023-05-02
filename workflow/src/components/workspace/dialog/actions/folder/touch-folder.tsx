@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Form from '../../../../form'
 import {
     FolderTouchFolder,
     IViewProps
@@ -8,32 +9,32 @@ import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const TouchFolder: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as FolderTouchFolder,
-        data = act.data,
-        [folderPath, setFolderPath] = useState(data.folderPath)
+        props = act.props,
+        [folderPath, setFolderPath] = useState(props.folderPath)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.folderPath])
 
     const resetLayout = () => {
-        setFolderPath(data.folderPath)
+        setFolderPath(props.folderPath)
     }
 
     const onFolderPathChange = (value: string) => {
-        data.folderPath = value
-        resetLayout()
+        props.folderPath = value
+        act.updated = true
     }
 
     return (
         <div className="input-group">
             <span className="input-group-text me-1">Folder path:</span>
-            <input className="form-control"
+            <Form property={properties.folderPath}
                 value={folderPath}
-                onChange={e => onFolderPathChange(e.target.value)}
+                onChange={onFolderPathChange}
             />
             <div className="input-group-text form-button ms-1">
                 <img src={IconVariables} className="icon" alt="Variables" />

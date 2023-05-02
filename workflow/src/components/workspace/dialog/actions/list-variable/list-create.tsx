@@ -1,23 +1,13 @@
-import React, { FC, ReactElement, useEffect } from 'react'
+import React, { FC, ReactElement } from 'react'
 import {
-    ListCreate as LListCreate,
+    //ListCreate as LListCreate,
     IViewProps
 } from '../../../../../lib/actions'
 
 
 const ListCreate: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
-    const act = action as LListCreate,
-        data = act.data
-
-    useEffect(() => {
-        resetLayout()
-        // eslint-disable-next-line
-    }, [data])
-
-    const resetLayout = () => {
-    }
 
     return (
         <div className="text-center">

@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import Form from '../../../../form'
 import {
     ExcelWorkbookZoomWorkbook,
     IViewProps
@@ -6,32 +7,32 @@ import {
 
 
 const ZoomWorkbook: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelWorkbookZoomWorkbook,
-        data = act.data,
-        [workbook, setWorkbook] = useState(data.workbook),
-        [zoom, setZoom] = useState(data.zoom)
+        props = act.props,
+        [workbook, setWorkbook] = useState(props.workbook),
+        [zoom, setZoom] = useState(props.zoom)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.workbook, props.zoom])
 
     const resetLayout = () => {
-        setWorkbook(data.workbook)
-        setZoom(data.zoom)
+        setWorkbook(props.workbook)
+        setZoom(props.zoom)
     }
 
     const onWorkbookChange = (value: string) => {
-        data.workbook = value
+        props.workbook = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     const onZoomChange = (value: number) => {
-        data.zoom = value
-        resetLayout()
+        props.zoom = value
+        act.updated = true
     }
 
     return (
@@ -41,16 +42,16 @@ const ZoomWorkbook: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-20">Workbook:</span>
-                <input type="text" className="form-control"
+                <Form property={properties.workbook}
                     value={workbook}
-                    onChange={e => onWorkbookChange(e.target.value)}
+                    onChange={onWorkbookChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-20">Zoom:</span>
-                <input type="number" className="form-control"
+                <Form property={properties.zoom}
                     value={zoom}
-                    onChange={e => onZoomChange(+e.target.value)}
+                    onChange={onZoomChange}
                 />
             </div>
         </>

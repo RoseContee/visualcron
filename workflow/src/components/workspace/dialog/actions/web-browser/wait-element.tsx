@@ -6,7 +6,7 @@ import {
 
 
 const WaitElement: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     return (
         <div className="text-center">

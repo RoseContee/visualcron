@@ -5,9 +5,9 @@ export {
     ExcelRowCutRow, ExcelRowMergeRows, ExcelRowUnmergeRows
 } from './types'
 export {
-    type IExcelRowSelectRowData, type IExcelRowSetRowValueData,
-    type IExcelRowClearRowData, type IExcelRowDeleteRowData,
-    type IExcelRowInsertRowData, type IExcelRowCopyRowData,
-    type IExcelRowCutRowData, type IExcelRowMergeRowsData,
-    type IExcelRowUnmergeRowsData
+    type IExcelRowSelectRowProps, type IExcelRowSetRowValueProps,
+    type IExcelRowClearRowProps, type IExcelRowDeleteRowProps,
+    type IExcelRowInsertRowProps, type IExcelRowCopyRowProps,
+    type IExcelRowCutRowProps, type IExcelRowMergeRowsProps,
+    type IExcelRowUnmergeRowsProps
 } from './types'

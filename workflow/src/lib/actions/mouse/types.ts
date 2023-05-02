@@ -1,25 +1,23 @@
 import { Base } from '../base'
-import Data from './data'
 
 class Mouse extends Base {
     constructor(index: number) {
         super(index)
-        const type = this.constructor.name,
-            data = Data[type as keyof typeof Data]
-        this.icon = data!.icon
-        this.title = data!.title
         this.width = 320
     }
 }
 
 
-interface IMouseClickData {}
+interface IMouseClickProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class MouseClick extends Mouse {
-    data: IMouseClickData
+    props: IMouseClickProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetProcessNameRequireError()
@@ -27,13 +25,16 @@ class MouseClick extends Mouse {
 }
 
 
-interface IMouseDoubleClickData {}
+interface IMouseDoubleClickProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class MouseDoubleClick extends Mouse {
-    data: IMouseDoubleClickData
+    props: IMouseDoubleClickProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetProcessNameRequireError()
@@ -41,13 +42,16 @@ class MouseDoubleClick extends Mouse {
 }
 
 
-interface IMouseMouseMoveData {}
+interface IMouseMouseMoveProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class MouseMouseMove extends Mouse {
-    data: IMouseMouseMoveData
+    props: IMouseMouseMoveProps
     constructor(index: number) {
         super(index)
-        this.data = {}
+        this.props = {}
     }
     GetError(): string {
         return this.GetProcessNameRequireError()
@@ -55,19 +59,18 @@ class MouseMouseMove extends Mouse {
 }
 
 
-interface IMouseMouseKeyData {
-    mouseButton: string,
-    status: string
+interface IMouseMouseKeyProps {
+    displayName?: string
+    mouseButton?: string
+    status?: string
+    [key: string]: any
 }
 
 class MouseMouseKey extends Mouse {
-    data: IMouseMouseKeyData
+    props: IMouseMouseKeyProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            mouseButton: 'Left',
-            status: 'Down'
-        }
+        this.props = {}
     }
     GetError(): string {
         return this.GetProcessNameRequireError()
@@ -79,6 +82,6 @@ export {
     MouseClick, MouseDoubleClick, MouseMouseMove, MouseMouseKey
 }
 export {
-    type IMouseClickData, type IMouseDoubleClickData, type IMouseMouseMoveData,
-    type IMouseMouseKeyData
+    type IMouseClickProps, type IMouseDoubleClickProps, type IMouseMouseMoveProps,
+    type IMouseMouseKeyProps
 }

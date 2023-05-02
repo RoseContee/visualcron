@@ -1,94 +1,97 @@
 import { Base } from '../base'
 import { OtherSequence, IActionType, newAction } from '../index'
-import Data from './data'
 
 class Excel extends Base {
     constructor(index: number) {
         super(index)
-        const type = this.constructor.name,
-            data = Data[type as keyof typeof Data]
-        this.icon = data!.icon
-        this.title = data!.title
         this.width = 320
     }
 }
 
 
-interface IExcelNewExcelData {
+interface IExcelNewExcelProps {
+    displayName?: string
     activity: Base | null
+    [key: string]: any
 }
 
 class ExcelNewExcel extends Excel {
-    data: IExcelNewExcelData
+    props: IExcelNewExcelProps
     constructor(index: number) {
         super(index)
 
         const activity = newAction(OtherSequence.name as IActionType)
-        activity.title = 'Do'
+        activity.props.displayName = 'Do'
         activity.parent = this
-        this.data = {
+        this.props = {
             activity: activity
         }
     }
     AddActivity(action: Base) {
-        this.data.activity = super.GetNewActivity(action)
+        this.props.activity = super.GetNewActivity(action)
         this.ForceRedering()
     }
     RemoveChild(index: number) {
-        if (this.data.activity?.index === index) this.data.activity = null
+        if (this.props.activity?.index === index) this.props.activity = null
     }
     Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.data.activity?.Search(index)
+        return super.Search(index) ?? this.props.activity?.Search(index)
     }
     CheckError() {
         super.CheckError()
-        this.data.activity?.CheckError()
+        this.props.activity?.CheckError()
     }
 }
 
 
-interface IExcelAttachToExcelData {
+interface IExcelAttachToExcelProps {
+    displayName?: string
     activity: Base | null
+    [key: string]: any
 }
 
 class ExcelAttachToExcel extends Excel {
-    data: IExcelAttachToExcelData
+    props: IExcelAttachToExcelProps
     constructor(index: number) {
         super(index)
 
         const activity = newAction(OtherSequence.name as IActionType)
-        activity.title = 'Do'
+        activity.props.displayName = 'Do'
         activity.parent = this
-        this.data = {
+        this.props = {
             activity: activity
         }
     }
     AddActivity(action: Base) {
-        this.data.activity = super.GetNewActivity(action)
+        this.props.activity = super.GetNewActivity(action)
         this.ForceRedering()
     }
     RemoveChild(index: number) {
-        if (this.data.activity?.index === index) this.data.activity = null
+        if (this.props.activity?.index === index) this.props.activity = null
     }
     Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.data.activity?.Search(index)
+        return super.Search(index) ?? this.props.activity?.Search(index)
     }
     CheckError() {
         super.CheckError()
-        this.data.activity?.CheckError()
+        this.props.activity?.CheckError()
     }
 }
 
 
-type IExcelQuitExcelData = null
+interface IExcelQuitExcelProps {
+    displayName?: string
+    [key: string]: any
+}
 
 class ExcelQuitExcel extends Excel {
-    data: IExcelQuitExcelData
+    props: IExcelQuitExcelProps
     constructor(index: number) {
         super(index)
-        this.width = undefined
+        delete this.width
+        this.emptyBody = true
         this.needAction = 'Excel'
-        this.data = null
+        this.props = {}
     }
     GetError(): string {
         return this.GetExcelActionsError()
@@ -96,18 +99,18 @@ class ExcelQuitExcel extends Excel {
 }
 
 
-interface IExcelSetExcelVisibilityData {
-    isVisible: boolean
+interface IExcelSetExcelVisibilityProps {
+    displayName?: string
+    isVisible?: boolean
+    [key: string]: any
 }
 
 class ExcelSetExcelVisibility extends Excel {
-    data: IExcelSetExcelVisibilityData
+    props: IExcelSetExcelVisibilityProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            isVisible: false
-        }
+        this.props = {}
     }
     GetError(): string {
         return this.GetExcelActionsError()
@@ -115,18 +118,18 @@ class ExcelSetExcelVisibility extends Excel {
 }
 
 
-interface IExcelSetExcelInteractivityData {
-    isInteractive: boolean
+interface IExcelSetExcelInteractivityProps {
+    displayName?: string
+    isInteractive?: boolean
+    [key: string]: any
 }
 
 class ExcelSetExcelInteractivity extends Excel {
-    data: IExcelSetExcelInteractivityData
+    props: IExcelSetExcelInteractivityProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            isInteractive: false
-        }
+        this.props = {}
     }
     GetError(): string {
         return this.GetExcelActionsError()
@@ -134,18 +137,18 @@ class ExcelSetExcelInteractivity extends Excel {
 }
 
 
-interface IExcelSetDisplayAlertsData {
-    displayAlerts: boolean
+interface IExcelSetDisplayAlertsProps {
+    displayName?: string
+    displayAlerts?: boolean
+    [key: string]: any
 }
 
 class ExcelSetDisplayAlerts extends Excel {
-    data: IExcelSetDisplayAlertsData
+    props: IExcelSetDisplayAlertsProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            displayAlerts: false
-        }
+        this.props = {}
     }
     GetError(): string {
         return this.GetExcelActionsError()
@@ -153,18 +156,18 @@ class ExcelSetDisplayAlerts extends Excel {
 }
 
 
-interface IExcelSetFullScreenModeData {
-    fullScreen: boolean
+interface IExcelSetFullScreenModeProps {
+    displayName?: string
+    fullScreen?: boolean
+    [key: string]: any
 }
 
 class ExcelSetFullScreenMode extends Excel {
-    data: IExcelSetFullScreenModeData
+    props: IExcelSetFullScreenModeProps
     constructor(index: number) {
         super(index)
         this.needAction = 'Excel'
-        this.data = {
-            fullScreen: false
-        }
+        this.props = {}
     }
     GetError(): string {
         return this.GetExcelActionsError()
@@ -178,8 +181,8 @@ export {
     ExcelSetDisplayAlerts, ExcelSetFullScreenMode
 }
 export {
-    type IExcelNewExcelData, type IExcelAttachToExcelData,
-    type IExcelQuitExcelData, type IExcelSetExcelVisibilityData,
-    type IExcelSetExcelInteractivityData, type IExcelSetDisplayAlertsData,
-    type IExcelSetFullScreenModeData
+    type IExcelNewExcelProps, type IExcelAttachToExcelProps,
+    type IExcelQuitExcelProps, type IExcelSetExcelVisibilityProps,
+    type IExcelSetExcelInteractivityProps, type IExcelSetDisplayAlertsProps,
+    type IExcelSetFullScreenModeProps
 }

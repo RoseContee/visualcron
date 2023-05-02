@@ -9,11 +9,11 @@ export {
     ExcelSheetSetPageOrientation
 } from './types'
 export {
-    type IExcelSheetActivateSheetData, type IExcelSheetSelectAllSheetsData,
-    type IExcelSheetSelectSheetData, type IExcelSheetCreateSheetData,
-    type IExcelSheetDeleteSheetData, type IExcelSheetHideSheetData,
-    type IExcelSheetShowSheetData, type IExcelSheetCopySheetData,
-    type IExcelSheetMoveSheetData, type IExcelSheetRenameSheetData,
-    type IExcelSheetProtectSheetData, type IExcelSheetUnprotectSheetData,
-    type IExcelSheetSetPageOrientationData
+    type IExcelSheetActivateSheetProps, type IExcelSheetSelectAllSheetsProps,
+    type IExcelSheetSelectSheetProps, type IExcelSheetCreateSheetProps,
+    type IExcelSheetDeleteSheetProps, type IExcelSheetHideSheetProps,
+    type IExcelSheetShowSheetProps, type IExcelSheetCopySheetProps,
+    type IExcelSheetMoveSheetProps, type IExcelSheetRenameSheetProps,
+    type IExcelSheetProtectSheetProps, type IExcelSheetUnprotectSheetProps,
+    type IExcelSheetSetPageOrientationProps
 } from './types'

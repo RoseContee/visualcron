@@ -1,53 +1,55 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Select from '../../components/select'
+import Form from '../../../../form'
 import {
     ExcelWorkbookGetInfoWorkbook,
     IViewProps
 } from '../../../../../lib/actions'
-import { VARIABLE_TYPE } from '../../../../../lib/constants'
 
 
 const GetInfoWorkbook: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelWorkbookGetInfoWorkbook,
-        data = act.data,
-        [workbook, setWorkbook] = useState(data.workbook),
-        [info, setInfo] = useState(data.info),
-        [variableType, setVariableType] = useState(data.variableType),
-        [variableName, setVariableName] = useState(data.variableName)
+        props = act.props,
+        [workbook, setWorkbook] = useState(props.workbook),
+        [info, setInfo] = useState(props.info),
+        [variableType, setVariableType] = useState(props.variableType),
+        [variableName, setVariableName] = useState(props.variableName)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [
+        props, props.workbook, props.info,
+        props.variableType, props.variableName
+    ])
 
     const resetLayout = () => {
-        setWorkbook(data.workbook)
-        setInfo(data.info)
-        setVariableType(data.variableType)
-        setVariableName(data.variableName)
+        setWorkbook(props.workbook)
+        setInfo(props.info)
+        setVariableType(props.variableType)
+        setVariableName(props.variableName)
     }
 
     const onWorkbookChange = (value: string) => {
-        data.workbook = value
+        props.workbook = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     const onInfoChange = (value: string) => {
-        data.info = value
-        resetLayout()
+        props.info = value
+        act.updated = true
     }
 
     const onVariableTypeChange = (value: string) => {
-        data.variableType = value
-        resetLayout()
+        props.variableType = value
+        act.updated = true
     }
 
     const onVariableNameChange = (value: string) => {
-        data.variableName = value
-        resetLayout()
+        props.variableName = value
+        act.updated = true
     }
 
     return (
@@ -57,16 +59,16 @@ const GetInfoWorkbook: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Workbook:</span>
-                <input type="text" className="form-control"
+                <Form property={properties.workbook}
                     value={workbook}
-                    onChange={e => onWorkbookChange(e.target.value)}
+                    onChange={onWorkbookChange}
                 />
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Info:</span>
-                <input type="text" className="form-control"
+                <Form property={properties.info}
                     value={info}
-                    onChange={e => onInfoChange(e.target.value)}
+                    onChange={onInfoChange}
                 />
                 <div className="input-group-text form-button px-1 ms-1">
                     Select
@@ -74,16 +76,14 @@ const GetInfoWorkbook: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Variable type:</span>
-                <Select className="form-control border-0 p-0"
-                    options={VARIABLE_TYPE}
+                <Form property={properties.variableType}
                     value={variableType}
                     onChange={onVariableTypeChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-25">Variable:</span>
-                <Select className="form-control border-0 p-0"
-                    options={[]}
+                <Form property={properties.variableName}
                     value={variableName}
                     onChange={onVariableNameChange}
                 />

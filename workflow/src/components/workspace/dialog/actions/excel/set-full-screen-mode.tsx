@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Checkbox } from '../../../../form'
+import Form from '../../../../form'
 import {
     ExcelSetFullScreenMode,
     IViewProps
@@ -7,31 +7,32 @@ import {
 
 
 const SetFullScreenMode: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelSetFullScreenMode,
-        data = act.data,
-        [fullScreen, setFullScreen] = useState(data.fullScreen)
+        props = act.props,
+        [fullScreen, setFullScreen] = useState(props.fullScreen)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.fullScreen])
 
     const resetLayout = () => {
-        setFullScreen(data.fullScreen)
+        setFullScreen(props.fullScreen)
     }
 
     const onFullScreenChange = (value: boolean) => {
-        data.fullScreen = value
-        resetLayout()
+        props.fullScreen = value
+        act.updated = true
     }
 
     return (
         <div>
             <label className="form-check">
                 <span className="form-check-label me-1">Full screen:</span>
-                <Checkbox value={fullScreen}
+                <Form property={properties.fullScreen}
+                    value={fullScreen}
                     onChange={onFullScreenChange}
                 />
             </label>

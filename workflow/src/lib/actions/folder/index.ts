@@ -6,10 +6,10 @@ export {
     FolderGetFolders, FolderWaitForFolder
 } from './types'
 export {
-    type IFolderCopyFolderData, type IFolderCreateFolderData,
-    type IFolderDeleteFolderData, type IFolderEmptyFolderData,
-    type IFolderFolderExistsData, type IFolderMoveFolderData,
-    type IFolderOpenFolderData, type IFolderRenameFolderData,
-    type IFolderTouchFolderData, type IFolderGetFoldersData,
-    type IFolderWaitForFolderData
+    type IFolderCopyFolderProps, type IFolderCreateFolderProps,
+    type IFolderDeleteFolderProps, type IFolderEmptyFolderProps,
+    type IFolderFolderExistsProps, type IFolderMoveFolderProps,
+    type IFolderOpenFolderProps, type IFolderRenameFolderProps,
+    type IFolderTouchFolderProps, type IFolderGetFoldersProps,
+    type IFolderWaitForFolderProps
 } from './types'

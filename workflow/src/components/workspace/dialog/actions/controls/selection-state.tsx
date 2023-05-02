@@ -1,4 +1,4 @@
-import React, { FC, ReactElement, useEffect } from 'react'
+import React, { FC, ReactElement } from 'react'
 import {
     ControlsSelectionState,
     IViewProps
@@ -6,19 +6,8 @@ import {
 
 
 const SelectionState: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
-    const act = action as ControlsSelectionState,
-        data = act.data
-
-    useEffect(() => {
-        resetLayout()
-        // eslint-disable-next-line
-    }, [data])
-
-    const resetLayout = () => {
-    }
-
     return (
         <div className="text-center">
             <span className="text-link">Click to select and element</span>

@@ -1,54 +1,51 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Select from '../../components/select'
+import Form from '../../../../form'
 import {
     KeyboardKeyEvent,
     IViewProps
 } from '../../../../../lib/actions'
-import { KEYBOARD_KEYS, KEY_STATUS } from '../../../../../lib/constants'
 
 
 const KeyEvent: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as KeyboardKeyEvent,
-        data = act.data,
-        [key, setKey] = useState(data.key),
-        [status, setStatus] = useState(data.status)
+        props = act.props,
+        [key, setKey] = useState(props.key),
+        [status, setStatus] = useState(props.status)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.key, props.status])
 
     const resetLayout = () => {
-        setKey(data.key)
-        setStatus(data.status)
+        setKey(props.key)
+        setStatus(props.status)
     }
 
     const onKeyChange = (value: string) => {
-        data.key = value
-        resetLayout()
+        props.key = value
+        act.updated = true
     }
 
     const onStatusChange = (value: string) => {
-        data.status = value
-        resetLayout()
+        props.status = value
+        act.updated = true
     }
 
     return (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text w-15">Key:</span>
-                <Select className="form-control border-0 p-0"
-                    options={KEYBOARD_KEYS}
+                <Form property={properties.key}
                     value={key}
                     onChange={onKeyChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-15">Status:</span>
-                <Select className="form-control border-0 p-0"
-                    options={KEY_STATUS}
+                <Form property={properties.statue}
                     value={status}
                     onChange={onStatusChange}
                 />

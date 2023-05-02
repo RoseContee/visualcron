@@ -1,208 +1,198 @@
 import { Base } from '../base'
 import { IBlockAreaIndex } from '../index'
-import Data from './data'
 
 class Folder extends Base {
     constructor(index: number) {
         super(index)
-        const type = this.constructor.name,
-            data = Data[type as keyof typeof Data]
-        this.icon = data!.icon
-        this.title = data!.title
         this.width = 320
     }
 }
 
 
-interface IFolderCopyFolderData {
-    sourceFolder: string,
-    destinationFolder: string
+interface IFolderCopyFolderProps {
+    displayName?: string
+    sourceFolder?: string
+    destinationFolder?: string
+    [key: string]: any
 }
 
 class FolderCopyFolder extends Folder {
-    data: IFolderCopyFolderData
+    props: IFolderCopyFolderProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            sourceFolder: '',
-            destinationFolder: ''
-        }
+        this.props = {}
     }
 }
 
 
-interface IFolderCreateFolderData {
-    folderPath: string
+interface IFolderCreateFolderProps {
+    displayName?: string
+    folderPath?: string
+    [key: string]: any
 }
 
 class FolderCreateFolder extends Folder {
-    data: IFolderCreateFolderData
+    props: IFolderCreateFolderProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            folderPath: ''
-        }
+        this.props = {}
     }
 }
 
 
-interface IFolderDeleteFolderData {
-    folderPath: string,
-    recursive: boolean
+interface IFolderDeleteFolderProps {
+    displayName?: string
+    folderPath?: string
+    recursive?: boolean
+    [key: string]: any
 }
 
 class FolderDeleteFolder extends Folder {
-    data: IFolderDeleteFolderData
+    props: IFolderDeleteFolderProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            folderPath: '',
-            recursive: true
-        }
+        this.props = {}
     }
 }
 
 
-interface IFolderEmptyFolderData {
-    folderPath: string
+interface IFolderEmptyFolderProps {
+    displayName?: string
+    folderPath?: string
+    [key: string]: any
 }
 
 class FolderEmptyFolder extends Folder {
-    data: IFolderEmptyFolderData
+    props: IFolderEmptyFolderProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            folderPath: ''
-        }
+        this.props = {}
     }
 }
 
 
-interface IFolderFolderExistsData {
-    folderPath: string
+interface IFolderFolderExistsProps {
+    displayName?: string
+    folderPath?: string
+    [key: string]: any
 }
 
 class FolderFolderExists extends Folder {
-    data: IFolderFolderExistsData
+    props: IFolderFolderExistsProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            folderPath: ''
-        }
+        this.props = {}
     }
 }
 
 
-interface IFolderMoveFolderData {
-    sourceFolder: string,
-    destinationFolder: string
+interface IFolderMoveFolderProps {
+    displayName?: string
+    sourceFolder?: string
+    destinationFolder?: string
+    [key: string]: any
 }
 
 class FolderMoveFolder extends Folder {
-    data: IFolderMoveFolderData
+    props: IFolderMoveFolderProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            sourceFolder: '',
-            destinationFolder: ''
-        }
+        this.props = {}
     }
 }
 
 
-interface IFolderOpenFolderData {
-    folderPath: string
+interface IFolderOpenFolderProps {
+    displayName?: string
+    folderPath?: string
+    [key: string]: any
 }
 
 class FolderOpenFolder extends Folder {
-    data: IFolderOpenFolderData
+    props: IFolderOpenFolderProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            folderPath: ''
-        }
+        this.props = {}
     }
 }
 
 
-interface IFolderRenameFolderData {
-    folderPath: string,
-    newName: string
+interface IFolderRenameFolderProps {
+    displayName?: string
+    folderPath?: string
+    newName?: string
+    [key: string]: any
 }
 
 class FolderRenameFolder extends Folder {
-    data: IFolderRenameFolderData
+    props: IFolderRenameFolderProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            folderPath: '',
-            newName: '',
-        }
+        this.props = {}
     }
 }
 
 
-interface IFolderTouchFolderData {
-    folderPath: string
+interface IFolderTouchFolderProps {
+    displayName?: string
+    folderPath?: string
+    [key: string]: any
 }
 
 class FolderTouchFolder extends Folder {
-    data: IFolderTouchFolderData
+    props: IFolderTouchFolderProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            folderPath: ''
-        }
+        this.props = {}
     }
 }
 
 
-interface IFolderGetFoldersData {
-    folderPath: string,
+interface IFolderGetFoldersProps {
+    displayName?: string
+    folderPath?: string
     body: Base | null
+    [key: string]: any
 }
 
 class FolderGetFolders extends Folder {
-    data: IFolderGetFoldersData
+    props: IFolderGetFoldersProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            folderPath: '',
+        this.props = {
             body: null
         }
     }
     AddActivity(where: IBlockAreaIndex, action: Base) {
-        this.data.body = super.GetNewActivity(action, where, this.data.body)
+        this.props.body = super.GetNewActivity(action, where, this.props.body)
         this.ForceRedering()
     }
     RemoveChild(index: number) {
-        if (this.data.body?.index === index) this.data.body = null
+        if (this.props.body?.index === index) this.props.body = null
     }
     Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.data.body?.Search(index)
+        return super.Search(index) ?? this.props.body?.Search(index)
     }
     CheckError() {
         super.CheckError()
-        this.data.body?.CheckError()
+        this.props.body?.CheckError()
     }
 }
 
 
-interface IFolderWaitForFolderData {
-    folderPath: string,
-    waitForFolder: number,
-    throwException: boolean
+interface IFolderWaitForFolderProps {
+    displayName?: string
+    folderPath?: string
+    waitForFolder?: number
+    throwException?: boolean
+    [key: string]: any
 }
 
 class FolderWaitForFolder extends Folder {
-    data: IFolderWaitForFolderData
+    props: IFolderWaitForFolderProps
     constructor(index: number) {
         super(index)
-        this.data = {
-            folderPath: '',
-            waitForFolder: 10000,
-            throwException: true
-        }
+        this.props = {}
     }
 }
 
@@ -214,10 +204,10 @@ export {
     FolderGetFolders, FolderWaitForFolder
 }
 export {
-    type IFolderCopyFolderData, type IFolderCreateFolderData,
-    type IFolderDeleteFolderData, type IFolderEmptyFolderData,
-    type IFolderFolderExistsData, type IFolderMoveFolderData,
-    type IFolderOpenFolderData, type IFolderRenameFolderData,
-    type IFolderTouchFolderData, type IFolderGetFoldersData,
-    type IFolderWaitForFolderData
+    type IFolderCopyFolderProps, type IFolderCreateFolderProps,
+    type IFolderDeleteFolderProps, type IFolderEmptyFolderProps,
+    type IFolderFolderExistsProps, type IFolderMoveFolderProps,
+    type IFolderOpenFolderProps, type IFolderRenameFolderProps,
+    type IFolderTouchFolderProps, type IFolderGetFoldersProps,
+    type IFolderWaitForFolderProps
 }

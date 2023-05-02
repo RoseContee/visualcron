@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { Checkbox } from '../../../../form'
+import Form from '../../../../form'
 import {
     ExcelSetDisplayAlerts,
     IViewProps
@@ -7,31 +7,32 @@ import {
 
 
 const SetDisplayAlerts: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelSetDisplayAlerts,
-        data = act.data,
-        [displayAlerts, setDisplayAlerts] = useState(data.displayAlerts)
+        props = act.props,
+        [displayAlerts, setDisplayAlerts] = useState(props.displayAlerts)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.displayAlerts])
 
     const resetLayout = () => {
-        setDisplayAlerts(data.displayAlerts)
+        setDisplayAlerts(props.displayAlerts)
     }
 
     const onDisplayAlertsChange = (value: boolean) => {
-        data.displayAlerts = value
-        resetLayout()
+        props.displayAlerts = value
+        act.updated = true
     }
 
     return (
         <div>
             <label className="form-check">
                 <span className="form-check-label me-1">Display alerts:</span>
-                <Checkbox value={displayAlerts}
+                <Form property={properties.displayAlerts}
+                    value={displayAlerts}
                     onChange={onDisplayAlertsChange}
                 />
             </label>

@@ -1,5 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { String } from '../../../../form'
+import Form from '../../../../form'
 import {
     ExcelRowSetRowValue,
     IViewProps
@@ -7,32 +7,32 @@ import {
 
 
 const SetRowValue: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as ExcelRowSetRowValue,
-        data = act.data,
-        [row, setRow] = useState(data.row),
-        [value, setValue] = useState(data.value)
+        props = act.props,
+        [row, setRow] = useState(props.row),
+        [value, setValue] = useState(props.value)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.row, props.value])
 
     const resetLayout = () => {
-        setRow(data.row)
-        setValue(data.value)
+        setRow(props.row)
+        setValue(props.value)
     }
 
     const onRowChange = (value: string) => {
-        data.row = value
+        props.row = value
+        act.updated = true
         act.ForceRedering()
-        resetLayout()
     }
 
     const onValueChange = (value: string) => {
-        data.value = value
-        resetLayout()
+        props.value = value
+        act.updated = true
     }
 
     return (
@@ -42,13 +42,15 @@ const SetRowValue: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-15">Row:</span>
-                <String value={row}
+                <Form property={properties.row}
+                    value={row}
                     onChange={onRowChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-15">Value:</span>
-                <String value={value}
+                <Form property={properties.value}
+                    value={value}
                     onChange={onValueChange}
                 />
             </div>

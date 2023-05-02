@@ -9,11 +9,11 @@ export {
     FileEmptyRecycleBin
 } from './types'
 export {
-    type IFileWriteFileData, type IFileAppendFileData, type IFileDeleteFileData,
-    type IFileCopyFileData, type IFileMoveFileData, type IFileFileExistsData,
-    type IFileDownloadFileData, type IFileReadFileData, type IFileOpenFileData,
-    type IFileRenameFileData, type IFileTouchFileData, type IFileGetFilesData,
-    type IFileArchiveCompressData, type IFileArchiveExtractData,
-    type IFileWaitForFileData, type IFileCreateShortcutData,
-    type IFileEmptyRecycleBinData
+    type IFileWriteFileProps, type IFileAppendFileProps, type IFileDeleteFileProps,
+    type IFileCopyFileProps, type IFileMoveFileProps, type IFileFileExistsProps,
+    type IFileDownloadFileProps, type IFileReadFileProps, type IFileOpenFileProps,
+    type IFileRenameFileProps, type IFileTouchFileProps, type IFileGetFilesProps,
+    type IFileArchiveCompressProps, type IFileArchiveExtractProps,
+    type IFileWaitForFileProps, type IFileCreateShortcutProps,
+    type IFileEmptyRecycleBinProps
 } from './types'

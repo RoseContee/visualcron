@@ -1,38 +1,37 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Select from '../../components/select'
+import Form from '../../../../form'
 import {
     MouseMouseKey,
     IViewProps
 } from '../../../../../lib/actions'
-import { MOUSE_KEYS, KEY_STATUS } from '../../../../../lib/constants'
 
 
 const MouseKey: FC<IViewProps> = (
-    { action }: IViewProps
+    { action, properties }: IViewProps
 ): ReactElement => {
     const act = action as MouseMouseKey,
-        data = act.data,
-        [mouseButton, setMouseButton] = useState(data.mouseButton),
-        [status, setStatus] = useState(data.status)
+        props = act.props,
+        [mouseButton, setMouseButton] = useState(props.mouseButton),
+        [status, setStatus] = useState(props.status)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [data])
+    }, [props, props.mouseButton, props.status])
 
     const resetLayout = () => {
-        setMouseButton(data.mouseButton)
-        setStatus(data.status)
+        setMouseButton(props.mouseButton)
+        setStatus(props.status)
     }
 
     const onMouseButtonChange = (value: string) => {
-        data.mouseButton = value
-        resetLayout()
+        props.mouseButton = value
+        act.updated = true
     }
 
     const onStatusChange = (value: string) => {
-        data.status = value
-        resetLayout()
+        props.status = value
+        act.updated = true
     }
 
     return (
@@ -42,16 +41,14 @@ const MouseKey: FC<IViewProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-10">Key:</span>
-                <Select className="form-control border-0 p-0"
-                    options={MOUSE_KEYS}
+                <Form property={properties.mouseButton}
                     value={mouseButton}
                     onChange={onMouseButtonChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-10">Status:</span>
-                <Select className="form-control border-0 p-0"
-                    options={KEY_STATUS}
+                <Form property={properties.status}
                     value={status}
                     onChange={onStatusChange}
                 />

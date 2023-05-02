@@ -18,11 +18,11 @@ import IconRight from './assets/icons/side-panel/right.png'
 interface Props {}
 
 const App: FC<Props> = (): ReactElement => {
-    const action = newAction(OtherSequence.name as IActionType)
-    selectAction(action.index)
+    const root = newAction(OtherSequence.name as IActionType)
+    selectAction(root.index)
 
     const [openActions, setOpenActions] = useState(true),
-		[openProperties, setOpenProperties] = useState(true)
+		[openPropertiesBox, setOpenPropertiesBox] = useState(true)
 
 	useEffect(() => {
 		const unsubscribe = store.subscribe(() => {
@@ -44,10 +44,6 @@ const App: FC<Props> = (): ReactElement => {
 		themeStyle.innerHTML = theme === 'darkblue' ? DarkblueScrollTheme
 						: theme === 'darkgrey' ? DarkgreyScrollTheme
 						: LightgreyScrollTheme
-		// const mainContainer = document.querySelector('.main-container')
-		// if (mainContainer) {
-		// 	mainContainer.className = `main-container ${theme}`
-		// }
 		const body = document.body
 		body.classList.remove('darkblue', 'darkgrey', 'lightgrey')
 		body.classList.add(theme)
@@ -61,7 +57,7 @@ const App: FC<Props> = (): ReactElement => {
 					<p className="side-button"
 						onClick={() => setOpenActions(!openActions)}
 					>
-						<img src={openActions ? IconLeft : IconRight} alt="Actions" />
+						<img src={openActions ? IconLeft : IconRight} alt="" />
 						Actions
 					</p>
 				</div>
@@ -70,17 +66,17 @@ const App: FC<Props> = (): ReactElement => {
 				openActions &&
 				<ActionsBox />
 			}
-			<Workspace action={action} />
+			<Workspace root={root} />
 			{
-				openProperties &&
-				<PropertiesBox action={action} />
+				openPropertiesBox &&
+				<PropertiesBox root={root} />
 			}
 			<div className="side-panel right-panel">
 				<div className="panel-area">
 					<p className="side-button"
-						onClick={() => setOpenProperties(!openProperties)}
+						onClick={() => setOpenPropertiesBox(!openPropertiesBox)}
 					>
-						<img src={openProperties ? IconRight : IconLeft} alt="Properties" />
+						<img src={openPropertiesBox ? IconRight : IconLeft} alt="" />
 						Properties
 					</p>
 				</div>
