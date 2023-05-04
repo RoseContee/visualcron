@@ -5,15 +5,15 @@ import store, { setUpdatingProperty } from '../../store'
 
 
 interface Props {
-    action: Base
+    root: Base
     property: IPropertyType
 }
 
 const Property: FC<Props> = (
-    { action, property }: Props
+    { root, property }: Props
 ): ReactElement => {
-    if (action.props[property.name] === undefined) action.props[property.name] = property.default
-    const [value, setValue] = useState(action.props[property.name])
+    const action = root.Search(store.getState().actions.selected) as Base,
+        [value, setValue] = useState<any>(action?.props[property.name])
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
@@ -32,15 +32,21 @@ const Property: FC<Props> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [action, action.props, property])
+    }, [property])
 
     const resetLayout = () => {
-        if (action.props[property.name] === undefined) action.props[property.name] = property.default
-        setValue(action.props[property.name])
+        const action = root.Search(store.getState().actions.selected) as Base
+        if (action) {
+            if (action.props[property.name] === undefined) {
+                action.props[property.name] = property.default
+            }
+            setValue(action.props[property.name])
+        }
     }
 
     const onChange = (value: any) => {
-        action.props[property.name] = value
+        const action = root.Search(store.getState().actions.selected) as Base
+        if (action) action.props[property.name] = value
         setValue(value)
         setUpdatingProperty({
             where: 'property',

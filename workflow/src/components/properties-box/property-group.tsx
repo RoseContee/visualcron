@@ -6,13 +6,13 @@ import { Base, IPropertyType } from '../../lib/actions'
 
 
 interface Props {
-    action: Base
+    root: Base
     name: string
     properties: Array<IPropertyType>
 }
 
 const PropertyGroup: FC<Props> = (
-    { action, name, properties }: Props
+    { root, name, properties }: Props
 ): ReactElement => {
     const [active, setActive] = useState(true)
 
@@ -33,7 +33,7 @@ const PropertyGroup: FC<Props> = (
                 {
                     properties.map((property, index) => (
                         <Property key={index}
-                            action={action}
+                            root={root}
                             property={property}
                         />
                     ))

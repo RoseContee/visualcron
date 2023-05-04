@@ -17,9 +17,10 @@ import IconRight from './assets/icons/side-panel/right.png'
 
 interface Props {}
 
+const root = newAction(OtherSequence.name as IActionType)
+selectAction(root.index)
+
 const App: FC<Props> = (): ReactElement => {
-    const root = newAction(OtherSequence.name as IActionType)
-    selectAction(root.index)
 
     const [openActions, setOpenActions] = useState(true),
 		[openPropertiesBox, setOpenPropertiesBox] = useState(true)

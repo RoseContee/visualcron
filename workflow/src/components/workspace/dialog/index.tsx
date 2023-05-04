@@ -35,18 +35,21 @@ const Dialog: FC<Props> = ({ action, isRoot }: Props): ReactElement => {
         [menuPos, setMenuPos] = useState<IContextMenuPos>(null),
         [collapsed, setCollapsed] = useState(action.collapsed),
         [error, setError] = useState(action.error),
-        [title, setTitle] = useState(action.props.displayName || ''),
+        [title, setTitle] = useState(action.props.displayName),
         [editTitle, setEditTitle] = useState(false),
         [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const actions = store.getState().actions
-            setRendering(actions.rendering)
-            //setActive(actions.selected === index)
-            setProperties(actions.properties)
-            const updating = actions.updatingProperty
-            if (updating && updating.where === 'property' && updating.which === 'displayName') {
+            setRendering(store.getState().actions.rendering)
+            const selected = store.getState().actions.selected
+            //setActive(selected === index)
+            setProperties(store.getState().actions.properties)
+            const updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && updating.which === 'displayName'
+                && index === selected
+            ) {
                 resetLayout()
                 setUpdatingProperty(null)
             }
@@ -70,7 +73,7 @@ const Dialog: FC<Props> = ({ action, isRoot }: Props): ReactElement => {
             const property = properties[actionType].find(el => el.name === 'displayName')
             if (property && property.default) title = property.default as string
         }
-        setTitle(title || '')
+        setTitle(title)
     }
 
     const onSelect = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {

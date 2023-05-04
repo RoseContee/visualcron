@@ -24,7 +24,7 @@ const Properties: FC<Props> = (
     const [properties, setProperties] = useState<IPropertyTypes | null>(store.getState().actions.properties),
         [width, _setWidth] = useState(245),
         [sortByCategorized, setSortByCategorized] = useState(true),
-        [action, setAction] = useState(root),
+        [selected, setSelected] = useState(store.getState().actions.selected),
         [propertyGroup, setPropertyGroup] = useState<IActionPropertyGroup>({}),
         widthRef = useRef(width),
         setWidth = (width: number) => {
@@ -34,9 +34,8 @@ const Properties: FC<Props> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const actions = store.getState().actions
-            setProperties(actions.properties)
-            setAction(root.Search(actions.selected) as Base)
+            setProperties(store.getState().actions.properties)
+            setSelected(store.getState().actions.selected)
         })
         return () => {
             unsubscribe()
@@ -45,6 +44,7 @@ const Properties: FC<Props> = (
     }, [])
 
     useEffect(() => {
+        const action = root.Search(selected) as Base
         if (properties && action) {
             const type = action.constructor.name as IActionType,
                 propertyGroup = {} as IActionPropertyGroup
@@ -68,7 +68,8 @@ const Properties: FC<Props> = (
             }
             setPropertyGroup(propertyGroup)
         }
-    }, [properties, action, sortByCategorized])
+        // eslint-disable-next-line
+    }, [properties, selected, sortByCategorized])
 
     const onResize = (step: number) => {
         let width = widthRef.current + step
@@ -111,7 +112,7 @@ const Properties: FC<Props> = (
                         {
                             Object.keys(propertyGroup).map((key, index) => (
                                 <PropertyGroup key={index}
-                                    action={action}
+                                    root={root}
                                     name={key}
                                     properties={propertyGroup[key]}
                                 />

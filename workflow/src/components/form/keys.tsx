@@ -16,13 +16,13 @@ interface Props {
 const Keys: FC<Props> = (
     { className, placeholder, value, onChange }: Props
 ): ReactElement => {
-    const [val, setVal] = useState(value || ''),
-        [text, setText] = useState(value || ''),
+    const [val, setVal] = useState(value),
+        [text, setText] = useState(value),
         [open, setOpen] = useState(false)
 
     useEffect(() => {
-        setVal(value || '')
-        setText(value || '')
+        setVal(value)
+        setText(value)
         // eslint-disable-next-line
     }, [value])
 
@@ -37,7 +37,7 @@ const Keys: FC<Props> = (
     }
 
     const onKeyAdd = (code: string) => {
-        setText((text || '') + (text ? ',' + code : code))
+        setText(text + (text ? ',' + code : code))
     }
 
     const onOKClick = () => {
