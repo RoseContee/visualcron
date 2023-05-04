@@ -11,28 +11,28 @@ const GoTo: FC<IViewProps> = (
 ): ReactElement => {
     const act = action as LoopsGoTo,
         props = act.props,
-        [label, setLabel] = useState(props.label)
+        [labelName, setLabelName] = useState(props.labelName)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.label])
+    }, [props, props.labelName])
 
     const resetLayout = () => {
-        setLabel(props.label)
+        setLabelName(props.labelName)
     }
 
-    const onLabelChange = (value: string) => {
-        props.label = value
+    const onLabelNameChange = (value: string) => {
+        props.labelName = value
         act.updated = true
     }
 
     return (
         <div className="input-group">
             <span className="input-group-text me-1">Label:</span>
-            <Form property={properties.label}
-                value={label}
-                onChange={onLabelChange}
+            <Form property={properties.labelName}
+                value={labelName}
+                onChange={onLabelNameChange}
             />
         </div>
     )

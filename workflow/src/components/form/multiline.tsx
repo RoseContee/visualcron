@@ -16,9 +16,14 @@ interface Props {
 const Multiline: FC<Props> = (
     { className, placeholder, value, onChange }: Props
 ): ReactElement => {
-    const [val, setVal] = useState(value || ''),
-        [text, setText] = useState(value || ''),
+    const [val, setVal] = useState(value),
+        [text, setText] = useState(value),
         [open, setOpen] = useState(false)
+
+    useEffect(() => {
+        setVal(value)
+        setText(value)
+    }, [value])
 
     useEffect(() => {
         onChange && onChange(val)

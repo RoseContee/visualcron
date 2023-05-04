@@ -27,7 +27,7 @@ class KeyboardKeyEvent extends Keyboard {
 interface IKeyboardPressKeyProps {
     displayName?: string
     keys?: string
-    conbination?: boolean
+    isCombination?: boolean
     [key: string]: any
 }
 

@@ -13,7 +13,12 @@ const Checkbox: FC<Props> = (
     const [val, setVal] = useState(!!value)
 
     useEffect(() => {
-        onChange && onChange(value)
+        setVal(!!value)
+        // eslint-disable-next-line
+    }, [value])
+
+    useEffect(() => {
+        onChange && onChange(val)
         // eslint-disable-next-line
     }, [val])
 

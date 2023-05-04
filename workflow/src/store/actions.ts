@@ -10,6 +10,7 @@ interface IState {
     selected: number,
     contextMenu: number,
     copying: number,
+    updatingProperty: {where: string, which: string} | null,
     properties: IPropertyTypes | null | any
 }
 
@@ -20,6 +21,7 @@ const initialState: IState = {
         selected: 0,
         contextMenu: 0,
         copying: 0,
+        updatingProperty: null,
         properties: {
             "OtherSequence": [{
                 "name": "isActivityDisabled",
@@ -32,72 +34,6 @@ const initialState: IState = {
                 "title": "Display name",
                 "type": "string",
                 "default": "Sequence"
-            }, {
-                "name": "errorSettings",
-                "groupName": "Error handling",
-                "title": "Error settings",
-                "type": "additional"
-            }, {
-                "name": "waitTimeout",
-                "groupName": "Misc",
-                "title": "Wait timeout",
-                "type": "number"
-            }, {
-                "name": "attributesList",
-                "groupName": "Misc",
-                "title": "Attributes list",
-                "type": "keys"
-            }, {
-                "name": "label",
-                "groupName": "Input",
-                "title": "Label name",
-                "type": "combobox"
-            }, {
-                "name": "expression",
-                "groupName": "Input",
-                "title": "Expression",
-                "type": "multiline",
-                "default": "\"value\""
-            }, {
-                "name": "operatorType",
-                "groupName": "Input",
-                "title": "Operator type",
-                "type": "enum",
-                "values": [{
-                    "value": "Equal",
-                    "text": "Equal"
-                }, {
-                    "value": "NotEqual",
-                    "text": "Not equal"
-                }, {
-                    "value": "Contains",
-                    "text": "Contains"
-                }, {
-                    "value": "Smaller",
-                    "text": "Smaller"
-                }, {
-                    "value": "Larger",
-                    "text": "Larger"
-                }, {
-                    "value": "SmallerOrEqual",
-                    "text": "Smaller or equal"
-                }, {
-                    "value": "LargerOrEqual",
-                    "text": "Larger or equal"
-                }, {
-                    "value": "NotContains",
-                    "text": "Not contains"
-                }, {
-                    "value": "NotCheck",
-                    "text": "Do not check"
-                }, {
-                    "value": "RegExMatch",
-                    "text": "RegEx match"
-                }, {
-                    "value": "RegExNoMatch",
-                    "text": "RegEx no match"
-                }],
-                "default": "Equal"
             }],
             "ConditionsIf": [{
                 "name": "isActivityDisabled",
@@ -229,6 +165,9 @@ const actionsSlice = createSlice({
         },
         CopyAction(state, action) {
             state.copying = action.payload
+        },
+        setUpdatingProperty(state, action) {
+            state.updatingProperty = action.payload
         },
         LoadProperties(state, action) {
             state.properties = action.payload

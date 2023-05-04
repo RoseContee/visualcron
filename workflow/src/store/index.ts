@@ -69,6 +69,13 @@ export const clearContextMenu = () => {
     })
 }
 
+export const setUpdatingProperty = (updating: {where: string, which: string} | null) => {
+    store.dispatch({
+        type: 'actions/setUpdatingProperty',
+        payload: updating
+    })
+}
+
 export const setCopyAction = (index: number) => {
     store.dispatch({
         type: 'actions/CopyAction',

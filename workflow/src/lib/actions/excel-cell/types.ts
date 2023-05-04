@@ -226,7 +226,7 @@ class ExcelCellMergeCells extends ExcelCell {
 
 interface IExcelCellUnmergeCellsProps {
     displayName?: string
-    source?: string
+    address?: string
     [key: string]: any
 }
 

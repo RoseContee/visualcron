@@ -10,7 +10,7 @@ class Text extends Base {
 
 interface ITextSendTextProps {
     displayName?: string
-    text?: string
+    inputText?: string
     [key: string]: any
 }
 

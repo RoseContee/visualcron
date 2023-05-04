@@ -115,7 +115,8 @@ const Switch: FC<IViewProps> = (
                 addNew ?
                 <div className="d-flex align-items-center mt-1">
                     <label className="me-1">Case value</label>
-                    <ComboBox autoFocus={true} forceFocus={focusAddNew}
+                    <ComboBox className="w-50"
+                        autoFocus={true} forceFocus={focusAddNew}
                         datalist={CASES}
                         onChange={onAddNewCase}
                         onForceFocused={() => setFocusAddNew(false)}

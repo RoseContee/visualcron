@@ -3,7 +3,7 @@ import { String } from '../../../../../form'
 import BlockArea from '../../../components/block-area'
 import { Base } from '../../../../../../lib/actions'
 
-import IconVariables from '../../../../../assets/icons/variables.png'
+import IconVariables from '../../../../../../assets/icons/variables.png'
 
 
 interface Props {

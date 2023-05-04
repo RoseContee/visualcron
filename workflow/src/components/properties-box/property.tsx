@@ -1,6 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../form'
 import { Base, IPropertyType } from '../../lib/actions'
+import store, { setUpdatingProperty } from '../../store'
 
 
 interface Props {
@@ -15,13 +16,36 @@ const Property: FC<Props> = (
     const [value, setValue] = useState(action.props[property.name])
 
     useEffect(() => {
-        if (!action.props[property.name] === undefined) action.props[property.name] = property.default
+        const unsubscribe = store.subscribe(() => {
+            const updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'flow' && updating.which === property.name) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
+
+    useEffect(() => {
+        resetLayout()
+        // eslint-disable-next-line
+    }, [action, action.props, property])
+
+    const resetLayout = () => {
+        if (action.props[property.name] === undefined) action.props[property.name] = property.default
         setValue(action.props[property.name])
-    }, [action, action.props, action.updated, property])
+    }
 
     const onChange = (value: any) => {
-        setValue(value)
         action.props[property.name] = value
+        setValue(value)
+        setUpdatingProperty({
+            where: 'property',
+            which: property.name
+        })
     }
 
     return (

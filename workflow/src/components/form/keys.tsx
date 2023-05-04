@@ -21,7 +21,13 @@ const Keys: FC<Props> = (
         [open, setOpen] = useState(false)
 
     useEffect(() => {
-        onChange && onChange(value)
+        setVal(value || '')
+        setText(value || '')
+        // eslint-disable-next-line
+    }, [value])
+
+    useEffect(() => {
+        onChange && onChange(val)
         // eslint-disable-next-line
     }, [val])
 

@@ -11,19 +11,19 @@ const UnmergeCells: FC<IViewProps> = (
 ): ReactElement => {
     const act = action as ExcelCellUnmergeCells,
         props = act.props,
-        [source, setSource] = useState(props.source)
+        [address, setAddress] = useState(props.address)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.source])
+    }, [props, props.address])
 
     const resetLayout = () => {
-        setSource(props.source)
+        setAddress(props.address)
     }
 
-    const onSourceChange = (value: string) => {
-        props.source = value
+    const onAddressChange = (value: string) => {
+        props.address = value
         act.updated = true
         act.ForceRedering()
     }
@@ -35,9 +35,9 @@ const UnmergeCells: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text me-1">Source:</span>
-                <Form property={properties.source}
-                    value={source}
-                    onChange={onSourceChange}
+                <Form property={properties.address}
+                    value={address}
+                    onChange={onAddressChange}
                 />
             </div>
         </>

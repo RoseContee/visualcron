@@ -150,7 +150,7 @@ const ComboBox: FC<Props> = (
     }
 
     return (
-        <div className={`combo-box ${className || ''}`}
+        <div className={`combo-box form-control border-0 p-0 ${className || ''}`}
             ref={thisRef}
             onClick={() => setFocus(true)}
         >

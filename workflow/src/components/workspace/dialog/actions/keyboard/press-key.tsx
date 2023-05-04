@@ -14,16 +14,16 @@ const PressKey: FC<IViewProps> = (
     const act = action as KeyboardPressKey,
         props = act.props,
         [keys, setKeys] = useState(props.keys),
-        [conbination, setConbination] = useState(props.conbination)
+        [isCombination, setIsCombination] = useState(props.isCombination)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.keys, props.conbination])
+    }, [props, props.keys, props.isCombination])
 
     const resetLayout = () => {
         setKeys(props.keys)
-        setConbination(props.conbination)
+        setIsCombination(props.isCombination)
     }
 
     const onKeysChange = (value: string) => {
@@ -31,8 +31,8 @@ const PressKey: FC<IViewProps> = (
         act.updated = true
     }
 
-    const onConbinationChange = (value: boolean) => {
-        props.conbination = value
+    const onIsCombinationChange = (value: boolean) => {
+        props.isCombination = value
         act.updated = true
     }
 
@@ -49,10 +49,10 @@ const PressKey: FC<IViewProps> = (
                 </div>
             </div>
             <label className="form-check">
-                <span className="form-check-label me-1">Is conbination:</span>
-                <Form property={properties.conbination}
-                    value={conbination}
-                    onChange={onConbinationChange}
+                <span className="form-check-label me-1">Is combination:</span>
+                <Form property={properties.isCombination}
+                    value={isCombination}
+                    onChange={onIsCombinationChange}
                 />
             </label>
         </>

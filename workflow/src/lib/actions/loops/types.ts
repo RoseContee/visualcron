@@ -241,7 +241,7 @@ class LoopsLabel extends Loops {
 
 interface ILoopsGoToProps {
     displayName?: string
-    label?: string
+    labelName?: string
     [key: string]: any
 }
 

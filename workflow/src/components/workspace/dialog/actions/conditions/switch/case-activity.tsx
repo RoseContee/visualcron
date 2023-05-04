@@ -41,7 +41,8 @@ const SwitchCaseActivity: FC<Props> = (
                         <span className="text-muted me-2">Case</span>
                         {
                             active ?
-                            <ComboBox autoFocus={true} forceFocus={focus}
+                            <ComboBox className="w-50"
+                                autoFocus={true} forceFocus={focus}
                                 datalist={CASES}
                                 value={caseValue}
                                 onChange={onValueChange}

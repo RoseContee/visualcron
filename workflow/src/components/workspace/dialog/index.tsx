@@ -7,7 +7,8 @@ import ContextMenu from '../context-menu'
 import store, {
     setSelectingAction, unsetSelectingAction,
     selectAction,
-    setContextMenu, clearContextMenu
+    setContextMenu, clearContextMenu,
+    setUpdatingProperty
 } from '../../../store'
 import {
     Base, OtherSequence, IActionType,
@@ -30,11 +31,11 @@ const Dialog: FC<Props> = ({ action, isRoot }: Props): ReactElement => {
         actionType = action.constructor.name as IActionType,
         View = ActionsComponent[actionType as keyof typeof ActionsComponent],
         { index, icon, width, type, emptyBody } = action,
-        [active, setActive] = useState(!!isRoot),
+        //[active, setActive] = useState(!!isRoot),
         [menuPos, setMenuPos] = useState<IContextMenuPos>(null),
         [collapsed, setCollapsed] = useState(action.collapsed),
         [error, setError] = useState(action.error),
-        [title, setTitle] = useState(action.props.displayName),
+        [title, setTitle] = useState(action.props.displayName || ''),
         [editTitle, setEditTitle] = useState(false),
         [rendering, setRendering] = useState(0)
 
@@ -42,23 +43,34 @@ const Dialog: FC<Props> = ({ action, isRoot }: Props): ReactElement => {
         const unsubscribe = store.subscribe(() => {
             const actions = store.getState().actions
             setRendering(actions.rendering)
-            setActive(actions.selected == index)
+            //setActive(actions.selected === index)
             setProperties(actions.properties)
+            const updating = actions.updatingProperty
+            if (updating && updating.where === 'property' && updating.which === 'displayName') {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
         })
         return () => {
             unsubscribe()
         }
+        // eslint-disable-next-line
     }, [])
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [action, action.props.displayName, rendering])
+    }, [action, rendering])
 
     const resetLayout = () => {
         setCollapsed(action.collapsed)
-        setTitle(action.props.displayName)
         setError(action.error)
+        let title = action.props.displayName
+        if (title === undefined && properties && properties[actionType]) {
+            const property = properties[actionType].find(el => el.name === 'displayName')
+            if (property && property.default) title = property.default as string
+        }
+        setTitle(title || '')
     }
 
     const onSelect = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
@@ -96,15 +108,18 @@ const Dialog: FC<Props> = ({ action, isRoot }: Props): ReactElement => {
         setMenuPos(null)
     }
 
-    const onTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        action.props.displayName = e.target.value
-        action.updated = true
-        //resetLayout()
-    }
-
     const onToggleCollapse = () => {
         action.collapsed = !action.collapsed
-        //resetLayout()
+        resetLayout()
+    }
+
+    const onTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        action.props.displayName = e.target.value
+        resetLayout()
+        setUpdatingProperty({
+            where: 'flow',
+            which: 'displayName'
+        })
     }
 
     const onDelete = () => {
@@ -135,10 +150,9 @@ const Dialog: FC<Props> = ({ action, isRoot }: Props): ReactElement => {
             <div className="dialog-header">
                 <div className="dialog-title"
                     title={
-                        type ?
-                            `Type:   ${type}\n` +
-                            `Name: ${title}`
-                        : ''
+                        type ? `Type:   ${type}\n` +
+                               `Name: ${title}`
+                            : ''
                     }
                 >
                     <div className="dialog-icon">

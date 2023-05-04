@@ -14,6 +14,11 @@ const String: FC<Props> = (
     const [val, setVal] = useState(value)
 
     useEffect(() => {
+        setVal(value)
+        // eslint-disable-next-line
+    }, [value])
+
+    useEffect(() => {
         onChange && onChange(val)
         // eslint-disable-next-line
     }, [val])

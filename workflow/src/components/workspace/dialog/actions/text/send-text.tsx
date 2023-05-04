@@ -13,19 +13,19 @@ const SendText: FC<IViewProps> = (
 ): ReactElement => {
     const act = action as TextSendText,
         props = act.props,
-        [text, setText] = useState(props.text)
+        [inputText, setInputText] = useState(props.inputText)
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.text])
+    }, [props, props.inputText])
 
     const resetLayout = () => {
-        setText(props.text)
+        setInputText(props.inputText)
     }
 
-    const onTextChange = (value: string) => {
-        props.text = value
+    const onInputTextChange = (value: string) => {
+        props.inputText = value
         act.updated = true
     }
 
@@ -36,9 +36,9 @@ const SendText: FC<IViewProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text w-15">Text:</span>
-                <Form property={properties.text}
-                    value={text}
-                    onChange={onTextChange}
+                <Form property={properties.inputText}
+                    value={inputText}
+                    onChange={onInputTextChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

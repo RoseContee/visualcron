@@ -81,7 +81,7 @@ const Select: FC<Props> = (
     }
 
     return (
-        <div className={`custom-select ${active ? 'active' : ''} ${className || ''}`}
+        <div className={`custom-select form-control border-0 p-0 ${active ? 'active' : ''} ${className || ''}`}
             ref={thisRef}
             onClick={() => setFocus(true)}
         >

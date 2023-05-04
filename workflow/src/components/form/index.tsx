@@ -10,6 +10,7 @@ import String from './string'
 import { IPropertyType } from '../../lib/actions'
 
 interface Props {
+    className?: string
     placeholder?: string
     property?: IPropertyType | null
     value?: any
@@ -17,58 +18,65 @@ interface Props {
 }
 
 const Form: FC<Props> = (
-    { placeholder, property, value, onChange }: Props
+    { className, placeholder, property, value, onChange }: Props
 ): ReactElement => {
     if (property) {
         if (property.type === 'additional') {
             return <Additional />
         } else if (property.type === 'checkbox') {
             return (
-                <Checkbox value={value}
+                <Checkbox className={className}
+                    value={value}
                     onChange={onChange}
                 />
             )
         } else if (property.type === 'combobox') {
             return (
-                <ComboBox value={value}
+                <ComboBox className={className}
                     placeholder={placeholder}
                     datalist={property.values}
+                    value={value}
                     onChange={onChange}
                 />
             )
         } else if (property.type === 'keys') {
             return (
-                <Keys value={value}
+                <Keys className={className}
                     placeholder={placeholder}
+                    value={value}
                     onChange={onChange}
                 />
             )
         } else if (property.type === 'multiline') {
             return (
-                <Multiline value={value}
+                <Multiline className={className}
                     placeholder={placeholder}
+                    value={value}
                     onChange={onChange}
                 />
             )
         } else if (property.type === 'number') {
             return (
-                <Number value={value}
+                <Number className={className}
                     placeholder={placeholder}
+                    value={value}
                     onChange={onChange}
                 />
             )
         } else if (property.type === 'enum') {
             return (
-                <Select value={value}
+                <Select className={className}
                     options={property.values}
+                    value={value}
                     onChange={onChange}
                 />
             )
         }
     }
     return (
-        <String value={value}
+        <String className={className}
             placeholder={placeholder}
+            value={value}
             onChange={onChange}
         />
     )
