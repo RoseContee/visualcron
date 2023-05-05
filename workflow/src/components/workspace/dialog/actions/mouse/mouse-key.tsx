@@ -4,6 +4,7 @@ import {
     MouseMouseKey,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const MouseKey: FC<IViewProps> = (
@@ -13,6 +14,24 @@ const MouseKey: FC<IViewProps> = (
         props = act.props,
         [mouseButton, setMouseButton] = useState(props.mouseButton),
         [status, setStatus] = useState(props.status)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['mouseButton', 'status'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -26,12 +45,12 @@ const MouseKey: FC<IViewProps> = (
 
     const onMouseButtonChange = (value: string) => {
         props.mouseButton = value
-        act.updated = true
+        resetLayout()
     }
 
     const onStatusChange = (value: string) => {
         props.status = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

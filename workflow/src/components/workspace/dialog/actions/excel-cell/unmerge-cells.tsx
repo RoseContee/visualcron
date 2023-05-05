@@ -4,6 +4,7 @@ import {
     ExcelCellUnmergeCells,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const UnmergeCells: FC<IViewProps> = (
@@ -13,6 +14,24 @@ const UnmergeCells: FC<IViewProps> = (
         props = act.props,
         [address, setAddress] = useState(props.address)
 
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['address'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
+    
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
@@ -24,7 +43,7 @@ const UnmergeCells: FC<IViewProps> = (
 
     const onAddressChange = (value: string) => {
         props.address = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 

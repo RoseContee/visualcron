@@ -4,6 +4,7 @@ import {
     ExcelMacrosRunMacro,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const RunMacro: FC<IViewProps> = (
@@ -14,6 +15,24 @@ const RunMacro: FC<IViewProps> = (
         [macroName, setMacroName] = useState(props.macroName),
         [args, setArgs] = useState(props.arguments),
         [argumentDelimiter, setArgumentDelimiter] = useState(props.argumentDelimiter)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['macroName', 'arguments', 'argumentDelimiter'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -31,18 +50,18 @@ const RunMacro: FC<IViewProps> = (
 
     const onMacroNameChange = (value: string) => {
         props.macroName = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 
     const onArgsChange = (value: string) => {
         props.arguments = value
-        act.updated = true
+        resetLayout()
     }
 
     const onArgumentDelimiterChange = (value: string) => {
         props.argumentDelimiter = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

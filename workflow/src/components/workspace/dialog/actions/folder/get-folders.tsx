@@ -5,6 +5,7 @@ import {
     Base, FolderGetFolders,
     IViewProps, IBlockAreaIndex
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const GetFolders: FC<IViewProps> = (
@@ -14,6 +15,24 @@ const GetFolders: FC<IViewProps> = (
         props = act.props,
         [folderPath, setFolderPath] = useState(props.folderPath),
         [body, setBody] = useState(props.body)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['folderPath'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -27,7 +46,7 @@ const GetFolders: FC<IViewProps> = (
 
     const onFolderPathChange = (value: string) => {
         props.folderPath = value
-        act.updated = true
+        resetLayout()
     }
 
     const onAddActivity = (where: IBlockAreaIndex, activity: Base) => {

@@ -5,6 +5,7 @@ import {
     Base, ConditionsIf, IConditionsIfBodyField,
     IViewProps, IBlockAreaIndex
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -21,6 +22,24 @@ const If: FC<IViewProps> = (
         [thenActivity, setThenActivity] = useState(props.then),
         [elseActivity, setElseActivity] = useState(props.else),
         [hasChild, setHasChild] = useState(props.then || props.else)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['leftOperand', 'operatorType', 'rightOperand', 'valueType'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -43,22 +62,38 @@ const If: FC<IViewProps> = (
 
     const onLeftOperandChange = (value: string) => {
         props.leftOperand = value
-        act.updated = true
+        resetLayout()
+        setUpdatingProperty({
+            where: 'flow',
+            which: 'leftOperand'
+        })
     }
 
     const onOperatorTypeChange = (value: string) => {
         props.operatorType = value
-        act.updated = true
+        resetLayout()
+        setUpdatingProperty({
+            where: 'flow',
+            which: 'operatorType'
+        })
     }
 
     const onRightOperandChange = (value: string) => {
         props.rightOperand = value
-        act.updated = true
+        resetLayout()
+        setUpdatingProperty({
+            where: 'flow',
+            which: 'rightOperand'
+        })
     }
 
     const onValueTypeChange = (value: string) => {
         props.valueType = value
-        act.updated = true
+        resetLayout()
+        setUpdatingProperty({
+            where: 'flow',
+            which: 'valueType'
+        })
     }
 
     const onAddActivity = (which: IConditionsIfBodyField, where: IBlockAreaIndex, activity: Base) => {

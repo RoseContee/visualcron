@@ -4,6 +4,7 @@ import {
     ExcelSheetActivateSheet,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const ActivateSheet: FC<IViewProps> = (
@@ -12,6 +13,24 @@ const ActivateSheet: FC<IViewProps> = (
     const act = action as ExcelSheetActivateSheet,
         props = act.props,
         [sheet, setSheet] = useState(props.sheet)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['sheet'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -24,7 +43,7 @@ const ActivateSheet: FC<IViewProps> = (
 
     const onSheetChange = (value: string) => {
         props.sheet = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 

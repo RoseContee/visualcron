@@ -4,6 +4,7 @@ import {
     ExcelSetDisplayAlerts,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const SetDisplayAlerts: FC<IViewProps> = (
@@ -12,6 +13,24 @@ const SetDisplayAlerts: FC<IViewProps> = (
     const act = action as ExcelSetDisplayAlerts,
         props = act.props,
         [displayAlerts, setDisplayAlerts] = useState(props.displayAlerts)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['displayAlerts'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -24,7 +43,7 @@ const SetDisplayAlerts: FC<IViewProps> = (
 
     const onDisplayAlertsChange = (value: boolean) => {
         props.displayAlerts = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

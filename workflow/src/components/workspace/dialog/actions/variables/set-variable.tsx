@@ -4,6 +4,7 @@ import {
     VariablesSetVariable,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const SetVariable: FC<IViewProps> = (
@@ -13,6 +14,24 @@ const SetVariable: FC<IViewProps> = (
         props = act.props,
         [variable, setVariable] = useState(props.variable),
         [value, setValue] = useState(props.value)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['variable', 'value'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -26,12 +45,12 @@ const SetVariable: FC<IViewProps> = (
 
     const onVariableChange = (value: string) => {
         props.variable = value
-        act.updated = true
+        resetLayout()
     }
 
     const onValueChange = (value: string) => {
         props.value = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

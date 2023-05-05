@@ -4,6 +4,7 @@ import {
     FolderWaitForFolder,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -16,6 +17,24 @@ const WaitForFolder: FC<IViewProps> = (
         [folderPath, setFolderPath] = useState(props.folderPath),
         [waitForFolder, setWaitForFolder] = useState(props.waitForFolder),
         [throwException, setThrowException] = useState(props.throwException)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['folderPath', 'waitForFolder', 'throwException'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -33,17 +52,17 @@ const WaitForFolder: FC<IViewProps> = (
 
     const onFolderPathChange = (value: string) => {
         props.folderPath = value
-        act.updated = true
+        resetLayout()
     }
 
     const onWaitForFolderChange = (value: number) => {
         props.waitForFolder = value
-        act.updated = true
+        resetLayout()
     }
 
     const onThrowExceptionChange = (value: boolean) => {
         props.throwException = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

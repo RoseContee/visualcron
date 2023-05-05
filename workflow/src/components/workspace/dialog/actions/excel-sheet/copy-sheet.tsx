@@ -4,6 +4,7 @@ import {
     ExcelSheetCopySheet,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const CopySheet: FC<IViewProps> = (
@@ -13,6 +14,24 @@ const CopySheet: FC<IViewProps> = (
         props = act.props,
         [sourceSheet, setSourceSheet] = useState(props.sourceSheet),
         [destSheet, setDestSheet] = useState(props.destSheet)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['sourceSheet', 'destSheet'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -26,13 +45,13 @@ const CopySheet: FC<IViewProps> = (
 
     const onSourceSheetChange = (value: string) => {
         props.sourceSheet = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 
     const onDestSheetChange = (value: string) => {
         props.destSheet = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 

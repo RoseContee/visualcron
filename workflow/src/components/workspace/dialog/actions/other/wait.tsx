@@ -4,6 +4,7 @@ import {
     OtherWait,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const Wait: FC<IViewProps> = (
@@ -15,6 +16,24 @@ const Wait: FC<IViewProps> = (
         [minutes, setMinutes] = useState(props.minutes),
         [seconds, setSeconds] = useState(props.seconds),
         [milliseconds, setMilliseconds] = useState(props.milliseconds)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['hours', 'minutes', 'seconds', 'milliseconds'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -30,22 +49,22 @@ const Wait: FC<IViewProps> = (
     
     const onHoursChange = (value: number) => {
         props.hours = value
-        act.updated = true
+        resetLayout()
     }
     
     const onMinutesChange = (value: number) => {
         props.minutes = value
-        act.updated = true
+        resetLayout()
     }
     
     const onSecondsChange = (value: number) => {
         props.seconds = value
-        act.updated = true
+        resetLayout()
     }
     
     const onMillisecondsChange = (value: number) => {
         props.milliseconds = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

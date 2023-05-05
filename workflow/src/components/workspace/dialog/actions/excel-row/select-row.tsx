@@ -4,6 +4,7 @@ import {
     ExcelRowSelectRow,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const SelectRow: FC<IViewProps> = (
@@ -12,6 +13,24 @@ const SelectRow: FC<IViewProps> = (
     const act = action as ExcelRowSelectRow,
         props = act.props,
         [row, setRow] = useState(props.row)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['row'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -24,7 +43,7 @@ const SelectRow: FC<IViewProps> = (
 
     const onRowChange = (value: string) => {
         props.row = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 

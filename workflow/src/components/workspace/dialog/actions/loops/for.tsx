@@ -5,6 +5,7 @@ import {
     Base, LoopsFor,
     IViewProps, IBlockAreaIndex
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -18,6 +19,24 @@ const For: FC<IViewProps> = (
         [to, setTo] = useState(props.to),
         [step, setStep] = useState(props.step),
         [bodyActivity, setBodyActivity] = useState(props.body)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['from', 'to', 'step'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -36,17 +55,17 @@ const For: FC<IViewProps> = (
 
     const onFromChange = (value: number) => {
         props.from = value
-        act.updated = true
+        resetLayout()
     }
 
     const onToChange = (value: number) => {
         props.to = value
-        act.updated = true
+        resetLayout()
     }
 
     const onStepChange = (value: number) => {
         props.step = value
-        act.updated = true
+        resetLayout()
     }
 
     const onAddActivity = (where: IBlockAreaIndex, activity: Base) => {

@@ -4,6 +4,7 @@ import {
     ExcelColumnSelectColumn,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const SelectColumn: FC<IViewProps> = (
@@ -12,6 +13,24 @@ const SelectColumn: FC<IViewProps> = (
     const act = action as ExcelColumnSelectColumn,
         props = act.props,
         [column, setColumn] = useState(props.column)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['column'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -24,7 +43,7 @@ const SelectColumn: FC<IViewProps> = (
 
     const onColumnChange = (value: string) => {
         props.column = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 

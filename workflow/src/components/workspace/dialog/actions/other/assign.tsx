@@ -4,6 +4,7 @@ import {
     OtherAssign,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -17,6 +18,24 @@ const Assign: FC<IViewProps> = (
         [value, setValue] = useState(props.value)
 
     useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['to', 'value'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
+
+    useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
     }, [props, props.to, props.value])
@@ -28,12 +47,12 @@ const Assign: FC<IViewProps> = (
 
     const onToChange = (value: string) => {
         props.to = value
-        act.updated = true
+        resetLayout()
     }
 
     const onValueChange = (value: string) => {
         props.value = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

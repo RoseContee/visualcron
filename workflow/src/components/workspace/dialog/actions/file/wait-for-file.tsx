@@ -4,6 +4,7 @@ import {
     FileWaitForFile,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -18,6 +19,24 @@ const WaitForFile: FC<IViewProps> = (
         [throwException, setThrowException] = useState(props.throwException)
 
     useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['filePath', 'waitForFile', 'throwException'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
+
+    useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
     }, [props, props.filePath, props.waitForFile, props.throwException])
@@ -30,17 +49,17 @@ const WaitForFile: FC<IViewProps> = (
 
     const onFilePathChange = (value: string) => {
         props.filePath = value
-        act.updated = true
+        resetLayout()
     }
     
     const onWaitForFileChange = (value: number) => {
         props.waitForFile = value
-        act.updated = true
+        resetLayout()
     }
 
     const onThrowExceptionChange = (value: boolean) => {
         props.throwException = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

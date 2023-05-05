@@ -4,6 +4,7 @@ import {
     ExcelSetExcelInteractivity,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const SetExcelInteractivity: FC<IViewProps> = (
@@ -12,6 +13,24 @@ const SetExcelInteractivity: FC<IViewProps> = (
     const act = action as ExcelSetExcelInteractivity,
         props = act.props,
         [isInteractive, setIsInteractive] = useState(props.isInteractive)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['isInteractive'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -24,7 +43,7 @@ const SetExcelInteractivity: FC<IViewProps> = (
 
     const onIsInteractiveChange = (value: boolean) => {
         props.isInteractive = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

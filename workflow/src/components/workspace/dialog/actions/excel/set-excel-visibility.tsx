@@ -4,6 +4,7 @@ import {
     ExcelSetExcelVisibility,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const SetExcelVisibility: FC<IViewProps> = (
@@ -12,6 +13,24 @@ const SetExcelVisibility: FC<IViewProps> = (
     const act = action as ExcelSetExcelVisibility,
         props = act.props,
         [isVisible, setIsVisible] = useState(props.isVisible)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['isVisible'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -24,7 +43,7 @@ const SetExcelVisibility: FC<IViewProps> = (
 
     const onIsVisibleChange = (value: boolean) => {
         props.isVisible = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

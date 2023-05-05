@@ -4,6 +4,7 @@ import {
     ExcelWorkbookZoomWorkbook,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const ZoomWorkbook: FC<IViewProps> = (
@@ -13,6 +14,24 @@ const ZoomWorkbook: FC<IViewProps> = (
         props = act.props,
         [workbook, setWorkbook] = useState(props.workbook),
         [zoom, setZoom] = useState(props.zoom)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['workbook', 'zoom'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -26,13 +45,13 @@ const ZoomWorkbook: FC<IViewProps> = (
 
     const onWorkbookChange = (value: string) => {
         props.workbook = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 
     const onZoomChange = (value: number) => {
         props.zoom = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

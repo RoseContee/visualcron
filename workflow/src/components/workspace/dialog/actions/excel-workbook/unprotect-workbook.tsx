@@ -4,6 +4,7 @@ import {
     ExcelWorkbookUnprotectWorkbook,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const UnprotectWorkbook: FC<IViewProps> = (
@@ -13,6 +14,24 @@ const UnprotectWorkbook: FC<IViewProps> = (
         props = act.props,
         [workbook, setWorkbook] = useState(props.workbook),
         [password, setPassword] = useState(props.password)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['workbook', 'password'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -26,13 +45,13 @@ const UnprotectWorkbook: FC<IViewProps> = (
 
     const onWorkbookChange = (value: string) => {
         props.workbook = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 
     const onPasswordChange = (value: string) => {
         props.password = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

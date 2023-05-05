@@ -4,6 +4,7 @@ import {
     ExcelSheetSetPageOrientation,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const SetPageOrientation: FC<IViewProps> = (
@@ -13,6 +14,24 @@ const SetPageOrientation: FC<IViewProps> = (
         props = act.props,
         [sheet, setSheet] = useState(props.sheet),
         [orientation, setOrientation] = useState(props.orientation)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['sheet', 'orientation'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -26,13 +45,13 @@ const SetPageOrientation: FC<IViewProps> = (
 
     const onSheetChange = (value: string) => {
         props.sheet = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 
     const onOrientationChange = (value: string) => {
         props.orientation = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

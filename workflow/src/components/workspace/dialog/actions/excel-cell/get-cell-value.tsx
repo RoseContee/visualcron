@@ -4,6 +4,7 @@ import {
     ExcelCellGetCellValue,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const GetCellValue: FC<IViewProps> = (
@@ -14,6 +15,24 @@ const GetCellValue: FC<IViewProps> = (
         [address, setAddress] = useState(props.address),
         [variableType, setVariableType] = useState(props.variableType),
         [variableName, setVariableName] = useState(props.variableName)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['variableType', 'variableName'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -28,18 +47,18 @@ const GetCellValue: FC<IViewProps> = (
 
     const onAddressChange = (value: string) => {
         props.address = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 
     const onVariableTypeChange = (value: string) => {
         props.variableType = value
-        act.updated = true
+        resetLayout()
     }
 
     const onVariableNameChange = (value: string) => {
         props.variableName = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 

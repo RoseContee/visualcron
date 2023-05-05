@@ -5,6 +5,7 @@ import {
     Base, ConditionsSwitch,
     IViewProps, IBlockAreaIndex
 } from '../../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../../store'
 import { CASES } from '../../../../../../lib/constants'
 
 import IconVariables from '../../../../../../assets/icons/variables.png'
@@ -21,6 +22,24 @@ const Switch: FC<IViewProps> = (
         [activeCase, setActiveCase] = useState(-1),
         [addNew, setAddNew] = useState(false),
         [focusAddNew, setFocusAddNew] = useState(false)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['expression'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
     
     useEffect(() => {
         resetLayout()
@@ -38,7 +57,7 @@ const Switch: FC<IViewProps> = (
 
     const onExpressionChange = (value: string) => {
         props.expression = value
-        act.updated = true
+        resetLayout()
     }
 
     const onAddNewCase = (value: string) => {

@@ -4,6 +4,7 @@ import {
     ExcelCellCopyCell,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const CopyCell: FC<IViewProps> = (
@@ -13,6 +14,24 @@ const CopyCell: FC<IViewProps> = (
         props = act.props,
         [sourceAddress, setSourceAddress] = useState(props.sourceAddress),
         [destAddress, setDestAddress] = useState(props.destAddress)
+
+        useEffect(() => {
+            const unsubscribe = store.subscribe(() => {
+                const selected = store.getState().actions.selected,
+                    updating = store.getState().actions.updatingProperty
+                if (updating && updating.where === 'property'
+                    && ['sourceAddress', 'destAddress'].includes(updating.which)
+                    && action.index === selected
+                ) {
+                    resetLayout()
+                    setUpdatingProperty(null)
+                }
+            })
+            return () => {
+                unsubscribe()
+            }
+            // eslint-disable-next-line
+        }, [])
 
     useEffect(() => {
         resetLayout()
@@ -26,13 +45,13 @@ const CopyCell: FC<IViewProps> = (
 
     const onSourceAddressChange = (value: string) => {
         props.sourceAddress = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 
     const onDestAddressChange = (value: string) => {
         props.destAddress = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 

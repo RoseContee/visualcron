@@ -4,6 +4,7 @@ import {
     ExcelColumnCopyColumn,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const CopyColumn: FC<IViewProps> = (
@@ -13,6 +14,24 @@ const CopyColumn: FC<IViewProps> = (
         props = act.props,
         [sourceColumn, setSourceColumn] = useState(props.sourceColumn),
         [destColumn, setDestColumn] = useState(props.destColumn)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['sourceColumn', 'destColumn'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -26,13 +45,13 @@ const CopyColumn: FC<IViewProps> = (
 
     const onSourceColumnChange = (value: string) => {
         props.sourceColumn = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 
     const onDestColumnChange = (value: string) => {
         props.destColumn = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 

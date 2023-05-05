@@ -4,6 +4,7 @@ import {
     ExcelSheetMoveSheet,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const MoveSheet: FC<IViewProps> = (
@@ -13,6 +14,24 @@ const MoveSheet: FC<IViewProps> = (
         props = act.props,
         [sheet, setSheet] = useState(props.sheet),
         [afterSheet, setAfterSheet] = useState(props.afterSheet)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['sheet', 'afterSheet'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -26,13 +45,13 @@ const MoveSheet: FC<IViewProps> = (
 
     const onSheetChange = (value: string) => {
         props.sheet = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 
     const onAfterSheetChange = (value: string) => {
         props.afterSheet = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 

@@ -4,6 +4,7 @@ import {
     FileCreateShortcut,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -17,6 +18,24 @@ const CreateShortcut: FC<IViewProps> = (
         [destinationFilePath, setDestinationFilePath] = useState(props.destinationFilePath)
 
     useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['sourceFilePath', 'destinationFilePath'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
+
+    useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
     }, [props, props.sourceFilePath, props.destinationFilePath])
@@ -28,12 +47,12 @@ const CreateShortcut: FC<IViewProps> = (
 
     const onSourceFilePathChange = (value: string) => {
         props.sourceFilePath = value
-        act.updated = true
+        resetLayout()
     }
 
     const onDestinationFilePathChange = (value: string) => {
         props.destinationFilePath = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

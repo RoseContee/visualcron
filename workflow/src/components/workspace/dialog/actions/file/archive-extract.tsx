@@ -4,6 +4,7 @@ import {
     FileArchiveExtract,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -17,6 +18,24 @@ const ArchiveExtract: FC<IViewProps> = (
         [destinationFolder, setDestinationFolder] = useState(props.destinationFolder)
 
     useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['fileToExtract', 'destinationFolder'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
+
+    useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
     }, [props, props.fileToExtract, props.destinationFolder])
@@ -28,12 +47,12 @@ const ArchiveExtract: FC<IViewProps> = (
 
     const onFileToExtractChange = (value: string) => {
         props.fileToExtract = value
-        act.updated = true
+        resetLayout()
     }
 
     const onDestinationFolderChange = (value: string) => {
         props.destinationFolder = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

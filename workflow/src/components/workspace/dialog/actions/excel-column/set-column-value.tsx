@@ -4,6 +4,7 @@ import {
     ExcelColumnSetColumnValue,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const SetColumnValue: FC<IViewProps> = (
@@ -13,6 +14,24 @@ const SetColumnValue: FC<IViewProps> = (
         props = act.props,
         [column, setColumn] = useState(props.column),
         [value, setValue] = useState(props.value)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['column', 'value'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -26,13 +45,13 @@ const SetColumnValue: FC<IViewProps> = (
 
     const onColumnChange = (value: string) => {
         props.column = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 
     const onValueChange = (value: string) => {
         props.value = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

@@ -4,6 +4,7 @@ import {
     FolderTouchFolder,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -16,6 +17,24 @@ const TouchFolder: FC<IViewProps> = (
         [folderPath, setFolderPath] = useState(props.folderPath)
 
     useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['folderPath'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
+
+    useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
     }, [props, props.folderPath])
@@ -26,7 +45,7 @@ const TouchFolder: FC<IViewProps> = (
 
     const onFolderPathChange = (value: string) => {
         props.folderPath = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

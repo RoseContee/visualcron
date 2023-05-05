@@ -5,6 +5,7 @@ import {
     Base, LoopsForEach,
     IViewProps, IBlockAreaIndex
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -21,6 +22,24 @@ const ForEach: FC<IViewProps> = (
         [lineBreak, setLineBreak] = useState(props.lineBreak),
         [startRow, setStartRow] = useState(props.startRow),
         [bodyActivity, setBodyActivity] = useState(props.body)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['values', 'column', 'fieldSeparator', 'textQualifier', 'lineBreak', 'startRow'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -43,32 +62,32 @@ const ForEach: FC<IViewProps> = (
 
     const onValuesChange = (value: string) => {
         props.values = value
-        act.updated = true
+        resetLayout()
     }
 
     const onColumnChange = (value: number) => {
         props.column = value
-        act.updated = true
+        resetLayout()
     }
 
     const onFieldSeparatorChange = (value: string) => {
         props.fieldSeparator = value
-        act.updated = true
+        resetLayout()
     }
 
     const onTextQualifierChange = (value: string) => {
         props.textQualifier = value
-        act.updated = true
+        resetLayout()
     }
 
     const onLineBreakChange = (value: string) => {
         props.lineBreak = value
-        act.updated = true
+        resetLayout()
     }
 
     const onStartRowChange = (value: number) => {
         props.startRow = value
-        act.updated = true
+        resetLayout()
     }
 
     const onAddActivity = (where: IBlockAreaIndex, activity: Base) => {

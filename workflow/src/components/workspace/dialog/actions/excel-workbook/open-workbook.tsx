@@ -4,6 +4,7 @@ import {
     ExcelWorkbookOpenWorkbook,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const OpenWorkbook: FC<IViewProps> = (
@@ -12,6 +13,24 @@ const OpenWorkbook: FC<IViewProps> = (
     const act = action as ExcelWorkbookOpenWorkbook,
         props = act.props,
         [fileName, setFileName] = useState(props.fileName)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['fileName'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -24,7 +43,7 @@ const OpenWorkbook: FC<IViewProps> = (
 
     const onFileNameChange = (value: string) => {
         props.fileName = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 

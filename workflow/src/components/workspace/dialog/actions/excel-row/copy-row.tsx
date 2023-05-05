@@ -4,6 +4,7 @@ import {
     ExcelRowCopyRow,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const CopyRow: FC<IViewProps> = (
@@ -13,6 +14,24 @@ const CopyRow: FC<IViewProps> = (
         props = act.props,
         [sourceRow, setSourceRow] = useState(props.sourceRow),
         [destRow, setDestRow] = useState(props.destRow)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['sourceRow', 'destRow'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -26,13 +45,13 @@ const CopyRow: FC<IViewProps> = (
 
     const onSourceRowChange = (value: string) => {
         props.sourceRow = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 
     const onDestRowChange = (value: string) => {
         props.destRow = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 

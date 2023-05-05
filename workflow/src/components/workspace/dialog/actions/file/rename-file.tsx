@@ -4,6 +4,7 @@ import {
     FileRenameFile,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -17,6 +18,24 @@ const RenameFile: FC<IViewProps> = (
         [newName, setNewName] = useState(props.newName)
 
     useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['filePath', 'newName'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
+
+    useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
     }, [props, props.filePath, props.newName])
@@ -28,12 +47,12 @@ const RenameFile: FC<IViewProps> = (
 
     const onFilePathChange = (value: string) => {
         props.filePath = value
-        act.updated = true
+        resetLayout()
     }
 
     const onNewNameChange = (value: string) => {
         props.newName = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

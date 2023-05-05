@@ -4,6 +4,7 @@ import {
     ProcessesStartProcess,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -17,6 +18,24 @@ const StartProcess: FC<IViewProps> = (
         [argument, setArgument] = useState(props.argument)
 
     useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['fileName', 'argument'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
+
+    useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
     }, [props, props.fileName, props.argument])
@@ -28,13 +47,13 @@ const StartProcess: FC<IViewProps> = (
 
     const onFileNameChange = (value: string) => {
         props.fileName = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 
     const onArgumentChange = (value: string) => {
         props.argument = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

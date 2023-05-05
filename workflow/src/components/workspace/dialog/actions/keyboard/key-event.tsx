@@ -4,6 +4,7 @@ import {
     KeyboardKeyEvent,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const KeyEvent: FC<IViewProps> = (
@@ -13,6 +14,24 @@ const KeyEvent: FC<IViewProps> = (
         props = act.props,
         [key, setKey] = useState(props.key),
         [status, setStatus] = useState(props.status)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['key', 'status'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -26,12 +45,12 @@ const KeyEvent: FC<IViewProps> = (
 
     const onKeyChange = (value: string) => {
         props.key = value
-        act.updated = true
+        resetLayout()
     }
 
     const onStatusChange = (value: string) => {
         props.status = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

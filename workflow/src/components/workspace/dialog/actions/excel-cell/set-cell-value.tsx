@@ -4,6 +4,7 @@ import {
     ExcelCellSetCellValue,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const SelectAddress: FC<IViewProps> = (
@@ -13,6 +14,24 @@ const SelectAddress: FC<IViewProps> = (
         props = act.props,
         [address, setAddress] = useState(props.address),
         [value, setValue] = useState(props.value)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['address', 'value'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -26,13 +45,13 @@ const SelectAddress: FC<IViewProps> = (
 
     const onAddressChange = (value: string) => {
         props.address = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 
     const onValueChange = (value: string) => {
         props.value = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

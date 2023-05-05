@@ -42,7 +42,7 @@ const Select: FC<Props> = (
         const index = options?.findIndex(el => {
             return (!el || typeof el === 'string' ? el : el.value) === value
         })
-        setSelectedIndex(index || -1)
+        setSelectedIndex(index !== undefined ? index : -1)
     }, [value, options])
 
     useEffect(() => {

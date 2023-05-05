@@ -5,6 +5,7 @@ import {
     Base, FileGetFiles,
     IViewProps, IBlockAreaIndex
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const GetFiles: FC<IViewProps> = (
@@ -14,6 +15,24 @@ const GetFiles: FC<IViewProps> = (
         props = act.props,
         [filePath, setFilePath] = useState(props.filePath),
         [body, setBody] = useState(props.body)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['filePath'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -27,7 +46,7 @@ const GetFiles: FC<IViewProps> = (
 
     const onFilePathChange = (value: string) => {
         props.filePath = value
-        act.updated = true
+        resetLayout()
     }
 
     const onAddActivity = (where: IBlockAreaIndex, activity: Base) => {

@@ -4,6 +4,7 @@ import {
     ExcelColumnDeleteColumn,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const DelectColumn: FC<IViewProps> = (
@@ -12,6 +13,24 @@ const DelectColumn: FC<IViewProps> = (
     const act = action as ExcelColumnDeleteColumn,
         props = act.props,
         [column, setColumn] = useState(props.column)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['column'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -24,7 +43,7 @@ const DelectColumn: FC<IViewProps> = (
 
     const onColumnChange = (value: string) => {
         props.column = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 

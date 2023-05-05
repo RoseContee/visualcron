@@ -4,6 +4,7 @@ import {
     FolderDeleteFolder,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -17,6 +18,24 @@ const DeleteFolder: FC<IViewProps> = (
         [recursive, setRecursive] = useState(props.recursive)
 
     useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['folderPath', 'recursive'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
+
+    useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
     }, [props, props.folderPath, props.recursive])
@@ -28,12 +47,12 @@ const DeleteFolder: FC<IViewProps> = (
 
     const onFolderPathChange = (value: string) => {
         props.folderPath = value
-        act.updated = true
+        resetLayout()
     }
 
     const onRecursiveChange = (value: boolean) => {
         props.recursive = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

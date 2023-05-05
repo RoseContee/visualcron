@@ -4,6 +4,7 @@ import {
     FileAppendFile,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -17,6 +18,24 @@ const AppendFile: FC<IViewProps> = (
         [text, setText] = useState(props.text)
 
     useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['filePath', 'text'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
+
+    useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
     }, [props, props.filePath, props.text])
@@ -28,12 +47,12 @@ const AppendFile: FC<IViewProps> = (
 
     const onFilePathChange = (value: string) => {
         props.filePath = value
-        act.updated = true
+        resetLayout()
     }
 
     const onTextChange = (value: string) => {
         props.text = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

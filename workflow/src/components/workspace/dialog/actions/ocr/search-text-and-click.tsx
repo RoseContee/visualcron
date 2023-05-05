@@ -4,6 +4,7 @@ import {
     OCRSearchTextAndClick,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const SearchTextAndClick: FC<IViewProps> = (
@@ -14,6 +15,24 @@ const SearchTextAndClick: FC<IViewProps> = (
         [searchString, setSearchString] = useState(props.searchString),
         [ocrLang, setOCRLang] = useState(props.ocrLang),
         [isCaseSensitive, setIsCaseSensitive] = useState(props.isCaseSensitive)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['searchString', 'ocrLang', 'isCaseSensitive'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -28,17 +47,17 @@ const SearchTextAndClick: FC<IViewProps> = (
 
     const onSearchStringChange = (value: string) => {
         props.searchString = value
-        act.updated = true
+        resetLayout()
     }
 
     const onOCRLangChange = (value: string) => {
         props.ocrLang = value
-        act.updated = true
+        resetLayout()
     }
 
     const onIsCaseSensitiveChange = (value: boolean) => {
         props.isCaseSensitive = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

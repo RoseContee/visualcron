@@ -4,6 +4,7 @@ import {
     ExcelWorkbookGetInfoWorkbook,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const GetInfoWorkbook: FC<IViewProps> = (
@@ -15,6 +16,24 @@ const GetInfoWorkbook: FC<IViewProps> = (
         [info, setInfo] = useState(props.info),
         [variableType, setVariableType] = useState(props.variableType),
         [variableName, setVariableName] = useState(props.variableName)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['workbook', 'info', 'variableType', 'variableName'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -33,23 +52,23 @@ const GetInfoWorkbook: FC<IViewProps> = (
 
     const onWorkbookChange = (value: string) => {
         props.workbook = value
-        act.updated = true
+        resetLayout()
         act.ForceRedering()
     }
 
     const onInfoChange = (value: string) => {
         props.info = value
-        act.updated = true
+        resetLayout()
     }
 
     const onVariableTypeChange = (value: string) => {
         props.variableType = value
-        act.updated = true
+        resetLayout()
     }
 
     const onVariableNameChange = (value: string) => {
         props.variableName = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

@@ -4,6 +4,7 @@ import {
     ExcelSetFullScreenMode,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 
 const SetFullScreenMode: FC<IViewProps> = (
@@ -12,6 +13,24 @@ const SetFullScreenMode: FC<IViewProps> = (
     const act = action as ExcelSetFullScreenMode,
         props = act.props,
         [fullScreen, setFullScreen] = useState(props.fullScreen)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['fullScreen'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -24,7 +43,7 @@ const SetFullScreenMode: FC<IViewProps> = (
 
     const onFullScreenChange = (value: boolean) => {
         props.fullScreen = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

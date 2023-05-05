@@ -4,6 +4,7 @@ import {
     WindowsResizeWindow,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -17,6 +18,24 @@ const ResizeWindow: FC<IViewProps> = (
         [height, setHeight] = useState(props.height)
 
     useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['width', 'height'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
+
+    useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
     }, [props, props.width, props.height])
@@ -28,12 +47,12 @@ const ResizeWindow: FC<IViewProps> = (
 
     const onWidthChange = (value: number) => {
         props.width = value
-        act.updated = true
+        resetLayout()
     }
 
     const onHeightChange = (value: number) => {
         props.height = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

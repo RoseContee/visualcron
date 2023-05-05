@@ -5,6 +5,7 @@ import {
     Base, LoopsDoWhile,
     IViewProps, IBlockAreaIndex
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -19,6 +20,24 @@ const DoWhile: FC<IViewProps> = (
         [operatorType, setOperatorType] = useState(props.operatorType),
         [rightOperand, setRightOperand] = useState(props.rightOperand),
         [valueType, setValueType] = useState(props.valueType)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['leftOperand', 'operatorType', 'rightOperand', 'valueType'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -43,22 +62,22 @@ const DoWhile: FC<IViewProps> = (
 
     const onLeftOperandChange = (value: string) => {
         props.leftOperand = value
-        act.updated = true
+        resetLayout()
     }
 
     const onOperatorTypeChange = (value: string) => {
         props.operatorType = value
-        act.updated = true
+        resetLayout()
     }
 
     const onRightOperandChange = (value: string) => {
         props.rightOperand = value
-        act.updated = true
+        resetLayout()
     }
 
     const onValueTypeChange = (value: string) => {
         props.valueType = value
-        act.updated = true
+        resetLayout()
     }
 
     return (

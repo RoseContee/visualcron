@@ -4,6 +4,7 @@ import {
     FileDownloadFile,
     IViewProps
 } from '../../../../../lib/actions'
+import store, { setUpdatingProperty } from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -17,6 +18,24 @@ const DownloadFile: FC<IViewProps> = (
         [filePath, setFilePath] = useState(props.filePath)
 
     useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selected = store.getState().actions.selected,
+                updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && ['filePath'].includes(updating.which)
+                && action.index === selected
+            ) {
+                resetLayout()
+                setUpdatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
+
+    useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
     }, [props, props.url, props.filePath])
@@ -28,12 +47,12 @@ const DownloadFile: FC<IViewProps> = (
 
     const onURLChange = (value: string) => {
         props.url = value
-        act.updated = true
+        resetLayout()
     }
 
     const onFilePathChange = (value: string) => {
         props.filePath = value
-        act.updated = true
+        resetLayout()
     }
 
     return (
