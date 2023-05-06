@@ -31,7 +31,7 @@ const Dialog: FC<Props> = ({ action, isRoot }: Props): ReactElement => {
         actionType = action.constructor.name as IActionType,
         View = ActionsComponent[actionType as keyof typeof ActionsComponent],
         { index, icon, width, type, emptyBody } = action,
-        //[active, setActive] = useState(!!isRoot),
+        [active, setActive] = useState(!!isRoot),
         [menuPos, setMenuPos] = useState<IContextMenuPos>(null),
         [collapsed, setCollapsed] = useState(action.collapsed),
         [error, setError] = useState(action.error),
@@ -43,7 +43,8 @@ const Dialog: FC<Props> = ({ action, isRoot }: Props): ReactElement => {
         const unsubscribe = store.subscribe(() => {
             setRendering(store.getState().actions.rendering)
             const selected = store.getState().actions.selected
-            //setActive(selected === index)
+            setActive(selected === index)
+            console.log(selected, index)
             setProperties(store.getState().actions.properties)
             const updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
@@ -130,7 +131,7 @@ const Dialog: FC<Props> = ({ action, isRoot }: Props): ReactElement => {
     }
 
     return (
-        <div className={`dialog ${collapsed ? 'collapsed' : ''}`} //${emptyBody ? 'empty' : ''} //${active ? 'active' : ''}
+        <div className={`dialog ${collapsed ? 'collapsed' : ''} ${active ? 'active' : ''}`} //${emptyBody ? 'empty' : ''}
             style={{
                 minWidth: isRoot && (action as OtherSequence).props.activities.length ? 'auto'
                             : collapsed ? undefined : width
