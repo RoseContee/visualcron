@@ -44,7 +44,6 @@ const Dialog: FC<Props> = ({ action, isRoot }: Props): ReactElement => {
             setRendering(store.getState().actions.rendering)
             const selected = store.getState().actions.selected
             setActive(selected === index)
-            console.log(selected, index)
             setProperties(store.getState().actions.properties)
             const updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
