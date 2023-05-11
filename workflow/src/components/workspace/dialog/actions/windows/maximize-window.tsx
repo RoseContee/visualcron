@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //WindowsMaximizeWindow,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const MaximizeWindow: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const MaximizeWindow: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

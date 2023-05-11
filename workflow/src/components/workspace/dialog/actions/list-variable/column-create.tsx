@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //ListColumnCreate,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const ColumnCreate: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const ColumnCreate: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

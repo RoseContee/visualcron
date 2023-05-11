@@ -2,15 +2,15 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
 import {
     FolderTouchFolder,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 import store, { setUpdatingProperty } from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 
-const TouchFolder: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const TouchFolder: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as FolderTouchFolder,
         props = act.props,

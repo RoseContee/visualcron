@@ -2,13 +2,13 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
 import {
     ExcelColumnSetColumnValue,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 import store, { setUpdatingProperty } from '../../../../../store'
 
 
-const SetColumnValue: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const SetColumnValue: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelColumnSetColumnValue,
         props = act.props,

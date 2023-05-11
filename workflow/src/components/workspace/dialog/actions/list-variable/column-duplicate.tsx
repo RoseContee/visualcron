@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //ListColumnDuplicate,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const ColumnDuplicate: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const ColumnDuplicate: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

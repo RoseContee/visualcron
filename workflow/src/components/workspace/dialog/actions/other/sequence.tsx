@@ -3,12 +3,12 @@ import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
 import {
     Base, OtherSequence,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const Sequence: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const Sequence: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as OtherSequence,
         props = act.props,

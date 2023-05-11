@@ -2,13 +2,13 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
 import {
     ExcelColumnCutColumn,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 import store, { setUpdatingProperty } from '../../../../../store'
 
 
-const CutColumn: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const CutColumn: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelColumnCutColumn,
         props = act.props,

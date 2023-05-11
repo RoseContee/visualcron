@@ -2,15 +2,15 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
 import {
     ControlsSetValue,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 import store, { setUpdatingProperty } from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 
-const SetValue: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const SetValue: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ControlsSetValue,
         props = act.props,

@@ -2,13 +2,13 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
 import {
     OCRSearchTextAndHover,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 import store, { setUpdatingProperty } from '../../../../../store'
 
 
-const SearchTextAndHover: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const SearchTextAndHover: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as OCRSearchTextAndHover,
         props = act.props,

@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //WebMacroCreateTab,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const CreateTab: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const CreateTab: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <></>

@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //ListSort as LListSort,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const ListSort: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const ListSort: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

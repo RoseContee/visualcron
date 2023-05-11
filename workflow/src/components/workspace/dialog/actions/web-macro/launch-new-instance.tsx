@@ -3,12 +3,12 @@ import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
 import {
     Base, WebMacroLaunchNewInstance,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const LaunchNewInstance: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const LaunchNewInstance: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as WebMacroLaunchNewInstance,
         props = act.props,

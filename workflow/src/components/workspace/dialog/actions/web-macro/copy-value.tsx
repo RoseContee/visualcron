@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //WebMacroCopyValue,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const CopyValue: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const CopyValue: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <></>

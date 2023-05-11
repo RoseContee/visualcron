@@ -2,13 +2,13 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
 import {
     OCRWaitForText,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 import store, { setUpdatingProperty } from '../../../../../store'
 
 
-const WaitForText: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const WaitForText: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as OCRWaitForText,
     props = act.props,

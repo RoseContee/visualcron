@@ -5,9 +5,6 @@ import {
 } from '../index'
 
 class Loops extends Base {
-    constructor(index: number) {
-        super(index)
-    }
     GetGotoLabelError(which: string): string {
         let node = this.parent
         while (node && !(node instanceof LoopsFlow)) {
@@ -49,6 +46,14 @@ class LoopsWhile extends Loops {
             body: null
         }
     }
+    SetProps(props: ILoopsWhileProps) {
+        for (const key in props) {
+            if (['body'].includes(key)) {
+                props[key] = this.NewAction(props[key])
+            }
+            this.props[key] = props[key]
+        }
+    }
     AddActivity(where: IBlockAreaIndex, action: Base) {
         this.props.body = super.GetNewActivity(action, where, this.props.body)
         this.ForceRedering()
@@ -85,6 +90,14 @@ class LoopsDoWhile extends Loops {
             body: null
         }
     }
+    SetProps(props: ILoopsDoWhileProps) {
+        for (const key in props) {
+            if (['body'].includes(key)) {
+                props[key] = this.NewAction(props[key])
+            }
+            this.props[key] = props[key]
+        }
+    }
     AddActivity(where: IBlockAreaIndex, action: Base) {
         this.props.body = super.GetNewActivity(action, where, this.props.body)
         this.ForceRedering()
@@ -118,6 +131,14 @@ class LoopsFor extends Loops {
         this.width = 440
         this.props = {
             body: null
+        }
+    }
+    SetProps(props: ILoopsForProps) {
+        for (const key in props) {
+            if (['body'].includes(key)) {
+                props[key] = this.NewAction(props[key])
+            }
+            this.props[key] = props[key]
         }
     }
     AddActivity(where: IBlockAreaIndex, action: Base) {
@@ -158,6 +179,14 @@ class LoopsForEach extends Loops {
             body: null
         }
     }
+    SetProps(props: ILoopsForEachProps) {
+        for (const key in props) {
+            if (['body'].includes(key)) {
+                props[key] = this.NewAction(props[key])
+            }
+            this.props[key] = props[key]
+        }
+    }
     AddActivity(where: IBlockAreaIndex, action: Base) {
         this.props.body = super.GetNewActivity(action, where, this.props.body)
         this.ForceRedering()
@@ -187,6 +216,16 @@ class LoopsFlow extends Loops {
         super(index)
         this.props = {
             activities: []
+        }
+    }
+    SetProps(props: ILoopsFlowProps) {
+        for (const key in props) {
+            if (['activities'].includes(key)) {
+                props[key] = props.activities.map((el: any) => {
+                    return this.NewAction(el) as Base
+                })
+            }
+            this.props[key] = props[key]
         }
     }
     AddActivity(which: number, action: Base) {

@@ -2,13 +2,13 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
 import {
     ExcelRowInsertRow,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 import store, { setUpdatingProperty } from '../../../../../store'
 
 
-const InsertRow: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const InsertRow: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelRowInsertRow,
         props = act.props,

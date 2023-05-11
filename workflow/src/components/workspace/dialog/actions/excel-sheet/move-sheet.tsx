@@ -2,13 +2,13 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
 import {
     ExcelSheetMoveSheet,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 import store, { setUpdatingProperty } from '../../../../../store'
 
 
-const MoveSheet: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const MoveSheet: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelSheetMoveSheet,
         props = act.props,

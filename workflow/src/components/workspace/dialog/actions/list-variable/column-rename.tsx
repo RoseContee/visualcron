@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //ListColumnRename,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const ColumnRename: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const ColumnRename: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

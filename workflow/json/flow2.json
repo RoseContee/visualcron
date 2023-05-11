@@ -1,0 +1,56 @@
+﻿{
+  "type": "OtherSequence",
+  "properties": {
+    "isActivityDisabled": false,
+    "displayName": "Sequence",
+    "activities": [
+      {
+        "type": "ConditionsIf",
+        "properties": {
+          "isActivityDisabled": false,
+          "displayName": "If (simple)",
+          "errorSettings": null,
+          "leftOperand": "{USERVAR(RPA_RowCount)}",
+          "rightOperand": "10",
+          "operatorType": "Equal",
+          "valueType": "Int32",
+          "then": {
+            "type": "OtherWait",
+            "properties": {
+              "isActivityDisabled": false,
+              "displayName": "Wait",
+              "errorSettings": null,
+              "hours": "0",
+              "minutes": "0",
+              "seconds": "5",
+              "milliseconds": "0"
+            }
+          },
+          "else": {
+            "type": "LoopsFlow",
+            "properties": {
+              "isActivityDisabled": false,
+              "displayName": "Flow",
+              "errorSettings": null,
+              "activities": [
+                {
+                  "type": "VariablesSetVariable",
+                  "properties": {
+                    "isActivityDisabled": false,
+                    "displayName": "Set Variable",
+                    "errorSettings": null,
+                    "variable": "RPA_RowCount",
+                    "value": "10",
+                    "typeOfVR": "User"
+                  }
+                }
+              ],
+              "variables": []
+            }
+          }
+        }
+      }
+    ],
+    "variables": []
+  }
+}

@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //WindowsMinimizeWindow,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const MinimizeWindow: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const MinimizeWindow: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //WebBrowserWaitAttributeChange,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const WaitAttributeChange: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const WaitAttributeChange: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

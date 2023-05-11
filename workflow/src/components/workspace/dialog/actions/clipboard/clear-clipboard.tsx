@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //ClipboardClearClipboard,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const ClearClipboard: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const ClearClipboard: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <></>

@@ -512,7 +512,7 @@ type IActionProps = IConditionsIfProps | IConditionsSwitchProps
 interface IProps {
     [key: string]: IPropertyType
 }
-interface IViewProps {
+interface IDialogProps {
     action: Base
     properties: IProps
     onOpenContextMenu?: Function
@@ -552,6 +552,11 @@ const getProperties = (properties?: Array<IPropertyType> | null) => {
     return props
 }
 
+interface IFlowType {
+    type: IActionType
+    properties: IActionProps
+}
+
 
 export {
     Base, ActionClasses, newAction
@@ -561,7 +566,7 @@ export {
     type IActionProps
 }
 export {
-    type IBlockAreaIndex, type IViewProps
+    type IBlockAreaIndex, type IDialogProps
 }
 export {
     type IActionMenuItem, type IActionMenu,
@@ -570,4 +575,7 @@ export {
 export {
     type IPropertyType, type IPropertyTypes,
     getProperties
+}
+export {
+    type IFlowType
 }

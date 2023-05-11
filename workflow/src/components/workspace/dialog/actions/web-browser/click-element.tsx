@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //WebMacroClickElement,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const ClickElement: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const ClickElement: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

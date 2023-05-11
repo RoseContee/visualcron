@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //ExcelSheetSelectAllSheets,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const SelectAllSheets: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const SelectAllSheets: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <></>

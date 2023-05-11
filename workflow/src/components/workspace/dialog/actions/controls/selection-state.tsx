@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //ControlsSelectionState,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const SelectionState: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const SelectionState: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

@@ -3,15 +3,15 @@ import BlockArea from '../../components/block-area'
 import Form from '../../../../form'
 import {
     Base, LoopsForEach,
-    IViewProps, IBlockAreaIndex
+    IDialogProps, IBlockAreaIndex
 } from '../../../../../lib/actions'
 import store, { setUpdatingProperty } from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 
-const ForEach: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const ForEach: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as LoopsForEach,
         props = act.props,

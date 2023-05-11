@@ -282,7 +282,7 @@ export {
     type IActionProps
 } from './types'
 export {
-    type IViewProps, type IBlockAreaIndex
+    type IDialogProps, type IBlockAreaIndex
 } from './types'
 export {
     type IActionMenuItem, type IActionMenu,
@@ -291,4 +291,7 @@ export {
 export {
     type IPropertyType, type IPropertyTypes,
     getProperties
+} from './types'
+export {
+    type IFlowType
 } from './types'

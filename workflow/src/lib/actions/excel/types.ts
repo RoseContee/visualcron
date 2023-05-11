@@ -27,6 +27,14 @@ class ExcelNewExcel extends Excel {
             activity: activity
         }
     }
+    SetProps(props: IExcelNewExcelProps) {
+        for (const key in props) {
+            if (['activity'].includes(key)) {
+                props[key] = this.NewAction(props[key])
+            }
+            this.props[key] = props[key]
+        }
+    }
     AddActivity(action: Base) {
         this.props.activity = super.GetNewActivity(action)
         this.ForceRedering()
@@ -60,6 +68,14 @@ class ExcelAttachToExcel extends Excel {
         activity.parent = this
         this.props = {
             activity: activity
+        }
+    }
+    SetProps(props: IExcelAttachToExcelProps) {
+        for (const key in props) {
+            if (['activity'].includes(key)) {
+                props[key] = this.NewAction(props[key])
+            }
+            this.props[key] = props[key]
         }
     }
     AddActivity(action: Base) {

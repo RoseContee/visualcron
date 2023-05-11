@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //WebMacroNavigateToURL,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const NavigateToURL: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const NavigateToURL: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <></>

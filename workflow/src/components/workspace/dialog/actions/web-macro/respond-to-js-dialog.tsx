@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {    
     //WebMacroRespondToJSDialog,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const RespondToJSDialog: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const RespondToJSDialog: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <></>

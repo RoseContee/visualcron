@@ -3,15 +3,15 @@ import BlockArea from '../../components/block-area'
 import Form from '../../../../form'
 import {
     Base, LoopsWhile,
-    IViewProps, IBlockAreaIndex
+    IDialogProps, IBlockAreaIndex
 } from '../../../../../lib/actions'
 import store, { setUpdatingProperty } from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 
-const While: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const While: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as LoopsWhile,
         props = act.props,

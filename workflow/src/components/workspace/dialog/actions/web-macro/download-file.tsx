@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //WebMacroDownloadFile,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const DownloadFile: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const DownloadFile: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <></>

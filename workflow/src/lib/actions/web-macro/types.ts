@@ -29,6 +29,14 @@ class WebMacroOpenBrowser extends WebMacro {
             activity: activity
         }
     }
+    SetProps(props: IWebMacroOpenBrowserProps) {
+        for (const key in props) {
+            if (['activity'].includes(key)) {
+                props[key] = this.NewAction(props[key])
+            }
+            this.props[key] = props[key]
+        }
+    }
     AddActivity(action: Base) {
         this.props.activity = super.GetNewActivity(action)
         this.ForceRedering()
@@ -64,6 +72,14 @@ class WebMacroLaunchNewInstance extends WebMacro {
         activity.parent = this
         this.props = {
             activity: activity
+        }
+    }
+    SetProps(props: IWebMacroLaunchNewInstanceProps) {
+        for (const key in props) {
+            if (['activity'].includes(key)) {
+                props[key] = this.NewAction(props[key])
+            }
+            this.props[key] = props[key]
         }
     }
     AddActivity(action: Base) {

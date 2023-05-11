@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //ControlsSetFocus,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const SetFocus: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const SetFocus: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <></>

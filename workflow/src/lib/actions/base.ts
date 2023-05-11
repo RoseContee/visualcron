@@ -3,7 +3,8 @@ import {
     OtherSequence, ExcelNewExcel, ExcelAttachToExcel,
     newAction,
     IActionType, IActionParent, IActionProps,
-    IBlockAreaIndex
+    IBlockAreaIndex,
+    IFlowType
 } from './index'
 import { renderDialog } from '../../store'
 
@@ -30,9 +31,44 @@ class Base {
         this.updated = false
         this.props = {}
         const type = this.constructor.name as IActionType
-        ActionsboxMenu.map(menu => {
+        ActionsboxMenu.forEach(menu => {
             if (menu.actions[type]) this.icon = menu.actions[type]?.icon
         })
+    }
+    NewAction(flow: IFlowType | null) {
+        if (flow) {
+            const action = newAction(flow.type)
+            action.SetProps(flow.properties)
+            return action
+        }
+        return null
+    }
+    GetProps(props: IActionProps): any {
+        if (props instanceof Base) {
+            return props.ToJSON()
+        } else if (Array.isArray(props)) {
+            return props.map(el => {
+                return this.GetProps(el)
+            })
+        } else if (props instanceof Object) {
+            const prop: any = {}
+            for (const key in props) {
+                prop[key] = this.GetProps(props[key])
+            }
+            return prop
+        }
+        return props
+    }
+    SetProps(props: IActionProps) {
+        for (const key in props) {
+            this.props[key] = props[key]
+        }
+    }
+    ToJSON(): IFlowType {
+        return {
+            type: this.constructor.name as IActionType,
+            properties: this.GetProps(this.props) as IActionProps
+        }
     }
     Root(): Base {
         return this.parent ? this.parent.Root() : this

@@ -3,12 +3,12 @@ import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
 import {
     Base, ExcelAttachToExcel,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const AttachToExcel: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const AttachToExcel: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelAttachToExcel,
         props = act.props,

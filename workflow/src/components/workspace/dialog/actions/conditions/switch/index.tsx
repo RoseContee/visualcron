@@ -3,16 +3,14 @@ import Form, { ComboBox } from '../../../../../form'
 import Activity from './case-activity'
 import {
     Base, ConditionsSwitch,
-    IViewProps, IBlockAreaIndex
+    IDialogProps, IBlockAreaIndex
 } from '../../../../../../lib/actions'
 import store, { setUpdatingProperty } from '../../../../../../store'
 import { CASES } from '../../../../../../lib/constants'
 
-import IconVariables from '../../../../../../assets/icons/variables.png'
 
-
-const Switch: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const Switch: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ConditionsSwitch,
         props = act.props,
@@ -97,14 +95,12 @@ const Switch: FC<IViewProps> = (
         <>
             <div className="input-group mb-3">
                 <span className="input-group-text me-1">Expression:</span>
-                <Form placeholder="Enter a VB expression"
+                <Form className="form-control border-0 p-0"
+                    placeholder="Enter a VB expression"
                     property={properties.expression}
                     value={expression}
                     onChange={onExpressionChange}
                 />
-                <div className="input-group-text form-button ms-1">
-                    <img src={IconVariables} className="icon" alt="Variables" />
-                </div>
             </div>
             <Activity action={act}
                 active={activeCase === 0}

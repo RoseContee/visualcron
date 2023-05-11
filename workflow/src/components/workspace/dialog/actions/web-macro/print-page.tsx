@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //WebMacroPrintPage,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const PrintPage: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const PrintPage: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <></>

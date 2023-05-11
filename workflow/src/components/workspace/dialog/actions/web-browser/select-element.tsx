@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //WebBrowserSelectElement,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const SelectElement: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const SelectElement: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

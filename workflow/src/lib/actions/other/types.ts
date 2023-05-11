@@ -7,9 +7,6 @@ import {
 } from '../index'
 
 class Other extends Base {
-    constructor(index: number) {
-        super(index)
-    }
 }
 
 
@@ -44,6 +41,16 @@ class OtherSequence extends Other {
         this.type = 'Sequence'
         this.props = {
             activities: []
+        }
+    }
+    SetProps(props: IOtherSequenceProps) {
+        for (const key in props) {
+            if (key === 'activities') {
+                props[key] = props.activities.map((el: any) => {
+                    return this.NewAction(el) as Base
+                })
+            }
+            this.props[key] = props[key]
         }
     }
     AddActivity(which: number, action: Base) {

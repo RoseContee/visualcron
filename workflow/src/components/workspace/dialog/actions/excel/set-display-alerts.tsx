@@ -2,13 +2,13 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
 import {
     ExcelSetDisplayAlerts,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 import store, { setUpdatingProperty } from '../../../../../store'
 
 
-const SetDisplayAlerts: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const SetDisplayAlerts: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelSetDisplayAlerts,
         props = act.props,

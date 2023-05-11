@@ -3,12 +3,12 @@ import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
 import {
     Base, LoopsFlow,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const Flow: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const Flow: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as LoopsFlow,
         props = act.props,

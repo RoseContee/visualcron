@@ -27,6 +27,14 @@ class WindowsAttachWindow extends Windows {
             activity: activity
         }
     }
+    SetProps(props: IWindowsAttachWindowProps) {
+        for (const key in props) {
+            if (['activity'].includes(key)) {
+                props[key] = this.NewAction(props[key])
+            }
+            this.props[key] = props[key]
+        }
+    }
     AddActivity(action: Base) {
         this.props.activity = super.GetNewActivity(action)
         this.ForceRedering()
@@ -60,6 +68,14 @@ class WindowsGetActiveWindow extends Windows {
         activity.parent = this
         this.props = {
             activity: activity
+        }
+    }
+    SetProps(props: IWindowsGetActiveWindowProps) {
+        for (const key in props) {
+            if (['activity'].includes(key)) {
+                props[key] = this.NewAction(props[key])
+            }
+            this.props[key] = props[key]
         }
     }
     AddActivity(action: Base) {

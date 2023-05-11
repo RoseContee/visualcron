@@ -25,6 +25,19 @@ export const dragEnd = () => {
     })
 }
 
+export const resetAction = (reset: boolean) => {
+    store.dispatch({
+        type: 'actions/Reset',
+        payload: reset
+    })
+}
+
+export const resetIndex = () => {
+    store.dispatch({
+        type: 'actions/ResetIndex'
+    })
+}
+
 export const generateActionIndex = () => {
     store.dispatch({
         type: 'actions/IncreaseIndex'

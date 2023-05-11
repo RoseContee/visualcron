@@ -1,5 +1,5 @@
 import { FC } from 'react'
-import { IActionType, IViewProps } from '../../../../lib/actions'
+import { IActionType, IDialogProps } from '../../../../lib/actions'
 import { ConditionsIf, ConditionsSwitch } from './conditions'
 import {
     ErrorHandlingTryCatch, ErrorHandlingRethrow, ErrorHandlingThrow
@@ -111,7 +111,7 @@ import {
 } from './web-browser'
 
 type IDialogComponents = {
-    [type in IActionType]: FC<IViewProps>
+    [type in IActionType]: FC<IDialogProps>
 }
 const ActionsComponent: IDialogComponents = {
     ConditionsIf, ConditionsSwitch,

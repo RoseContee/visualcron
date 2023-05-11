@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //ListClear as LListClear,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const ListClear: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const ListClear: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

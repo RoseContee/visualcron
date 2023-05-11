@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //WebBrowserCut,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const Cut: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const Cut: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <></>

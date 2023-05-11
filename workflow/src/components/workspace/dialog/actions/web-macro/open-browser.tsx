@@ -3,12 +3,12 @@ import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
 import {
     Base, WebMacroOpenBrowser,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const OpenBrowser: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const OpenBrowser: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as WebMacroOpenBrowser,
         props = act.props,

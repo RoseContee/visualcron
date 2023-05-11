@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //LoopsContinueLoop,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const ContinueLoop: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const ContinueLoop: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <></>

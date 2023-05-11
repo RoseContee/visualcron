@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //WebBrowserCopy,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const Copy: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const Copy: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <></>

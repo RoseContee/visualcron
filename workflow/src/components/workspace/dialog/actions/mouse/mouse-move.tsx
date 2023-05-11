@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //MouseMouseMove,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const MouseMove: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const MouseMove: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

@@ -2,13 +2,13 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
 import {
     ExcelWorkbookActivateWorkbook,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 import store, { setUpdatingProperty } from '../../../../../store'
 
 
-const ActivateWorkbook: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const ActivateWorkbook: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelWorkbookActivateWorkbook,
         props = act.props,

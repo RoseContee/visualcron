@@ -3,13 +3,13 @@ import BlockArea from '../../components/block-area'
 import Form from '../../../../form'
 import {
     Base, FolderGetFolders,
-    IViewProps, IBlockAreaIndex
+    IDialogProps, IBlockAreaIndex
 } from '../../../../../lib/actions'
 import store, { setUpdatingProperty } from '../../../../../store'
 
 
-const GetFolders: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const GetFolders: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as FolderGetFolders,
         props = act.props,

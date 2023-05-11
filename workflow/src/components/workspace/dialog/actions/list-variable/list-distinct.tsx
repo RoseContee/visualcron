@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //ListDistinct as LListDistinct,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const ListDistinct: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const ListDistinct: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //WebBrowserReloadPage,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const ReloadPage: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const ReloadPage: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <></>

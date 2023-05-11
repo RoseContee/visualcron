@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //WebMacroExtractData,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const ExtractData: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const ExtractData: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <></>

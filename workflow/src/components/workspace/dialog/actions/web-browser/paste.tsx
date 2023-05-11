@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //WebBrowserPaste,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const Paste: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const Paste: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <></>

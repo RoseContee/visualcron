@@ -2,13 +2,13 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
 import {
     ExcelWorkbookFreezeWorkbookPanes,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 import store, { setUpdatingProperty } from '../../../../../store'
 
 
-const FreezeWorkbookPanes: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const FreezeWorkbookPanes: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelWorkbookFreezeWorkbookPanes,
         props = act.props,

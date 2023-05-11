@@ -163,6 +163,14 @@ class FolderGetFolders extends Folder {
             body: null
         }
     }
+    SetProps(props: IFolderGetFoldersProps) {
+        for (const key in props) {
+            if (['body'].includes(key)) {
+                props[key] = this.NewAction(props[key])
+            }
+            this.props[key] = props[key]
+        }
+    }
     AddActivity(where: IBlockAreaIndex, action: Base) {
         this.props.body = super.GetNewActivity(action, where, this.props.body)
         this.ForceRedering()

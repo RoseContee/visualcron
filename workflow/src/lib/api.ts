@@ -1,6 +1,7 @@
-import store from '../store'
+import store, { resetAction, resetIndex } from '../store'
 import {
-    IActionType, IPropertyType, IPropertyTypes
+    newAction,
+    IActionType, IPropertyType, IPropertyTypes, IFlowType
 } from './actions'
 import { ITheme } from './utils'
 
@@ -26,4 +27,17 @@ window['loadProperties'] = ({ activities }: IProperties) => {
         type: 'actions/LoadProperties',
         payload: properties
     })
+}
+
+window['exportFlow'] = (): IFlowType => {
+    return window.root.ToJSON()
+    //return JSON.stringify(window.root.ToJSON())
+}
+
+window['importFlow'] = ({ type, properties}: IFlowType) => {
+    resetIndex()
+    const root = newAction(type)
+    root.SetProps(properties)
+    window.root = root
+    resetAction(true)
 }

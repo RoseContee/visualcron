@@ -67,7 +67,7 @@ const Multiline: FC<Props> = (
                     <span className="modal-icon">
                         <img src={IconModal} className="icon" alt="" />
                     </span>
-                    <div className="modal-title">Expression editor</div>
+                    <div className="modal-title">Editor</div>
                     <span className="modal-button close" title="Close"
                         onClick={onModalClose}
                     >
@@ -76,7 +76,7 @@ const Multiline: FC<Props> = (
                 </Modal.Header>
                 <Modal.Body>
                     <div className="form-group">
-                        <label className="form-label">Expression (String)</label>
+                        <label className="form-label">Value (String)</label>
                         <textarea className="form-control h-auto" rows={5}
                             value={text}
                             onChange={e => setText(e.target.value)}

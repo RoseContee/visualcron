@@ -2,9 +2,6 @@ import { Base } from '../base'
 import { IBlockAreaIndex } from '../index'
 
 class Conditions extends Base {
-    constructor(index: number) {
-        super(index)
-    }
 }
 
 
@@ -28,6 +25,14 @@ class ConditionsIf extends Conditions {
         this.props = {
             then: null,
             else: null
+        }
+    }
+    SetProps(props: IConditionsIfProps) {
+        for (const key in props) {
+            if (['then', 'else'].includes(key)) {
+                props[key] = this.NewAction(props[key])
+            }
+            this.props[key] = props[key]
         }
     }
     AddActivity(which: IConditionsIfBodyField, where: IBlockAreaIndex, action: Base) {
@@ -71,6 +76,21 @@ class ConditionsSwitch extends Conditions {
         this.props = {
             default: null,
             cases: []
+        }
+    }
+    SetProps(props: IConditionsSwitchProps) {
+        for (const key in props) {
+            if (['default'].includes(key)) {
+                props[key] = this.NewAction(props[key])
+            } else if (['cases'].includes(key)) {
+                props[key] = props.cases.map((el: any) => {
+                    return {
+                        value: el.value,
+                        activity: this.NewAction(el.activity)
+                    }
+                })
+            }
+            this.props[key] = props[key]
         }
     }
     AddNewCase(value: string) {

@@ -3,12 +3,12 @@ import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
 import {
     Base, WindowsAttachWindow,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const AttachWindow: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const AttachWindow: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as WindowsAttachWindow,
         props = act.props,

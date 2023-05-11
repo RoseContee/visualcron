@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //WebMacroUploadFile,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const UploadFile: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const UploadFile: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <></>

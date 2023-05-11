@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //WebBrowserCloseTab,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const CloseTab: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const CloseTab: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

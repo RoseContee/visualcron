@@ -3,13 +3,13 @@ import BlockArea from '../../components/block-area'
 import Form from '../../../../form'
 import {
     Base, FileGetFiles,
-    IViewProps, IBlockAreaIndex
+    IDialogProps, IBlockAreaIndex
 } from '../../../../../lib/actions'
 import store, { setUpdatingProperty } from '../../../../../store'
 
 
-const GetFiles: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const GetFiles: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as FileGetFiles,
         props = act.props,

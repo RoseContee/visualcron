@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //ListExists as LListExists,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const ListExists: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const ListExists: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

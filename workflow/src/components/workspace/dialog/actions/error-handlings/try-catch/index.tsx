@@ -3,13 +3,13 @@ import { Select } from '../../../../../form'
 import Activity from './activity'
 import {
     Base, ErrorHandlingTryCatch,
-    IViewProps, IBlockAreaIndex
+    IDialogProps, IBlockAreaIndex
 } from '../../../../../../lib/actions'
 import { EXCEPTIONS } from '../../../../../../lib/constants'
 
 
-const TryCatch: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const TryCatch: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ErrorHandlingTryCatch,
         props = act.props,

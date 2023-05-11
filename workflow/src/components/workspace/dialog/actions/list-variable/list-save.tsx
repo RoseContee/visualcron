@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //ListSave as LListSave,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const ListSave: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const ListSave: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

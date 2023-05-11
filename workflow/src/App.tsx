@@ -5,7 +5,7 @@ import PropertiesBox from './components/properties-box'
 import {
     OtherSequence, IActionType, newAction
 } from './lib/actions'
-import store, { selectAction } from './store'
+import store, { resetAction, selectAction } from './store'
 import { ITheme } from './lib/utils'
 import {
 	DarkblueScrollTheme, DarkgreyScrollTheme, LightgreyScrollTheme
@@ -15,25 +15,37 @@ import IconLeft from './assets/icons/side-panel/left.png'
 import IconRight from './assets/icons/side-panel/right.png'
 
 
+import { initProperties } from './lib/utils'
+initProperties()
+
+
 interface Props {}
 
-const root = newAction(OtherSequence.name as IActionType)
-selectAction(root.index)
+window.root = newAction(OtherSequence.name as IActionType)
+selectAction(window.root.index)
 
 const App: FC<Props> = (): ReactElement => {
-
-    const [openActions, setOpenActions] = useState(true),
+    const [root, setRoot] = useState(window.root),
+		[openActions, setOpenActions] = useState(true),
 		[openPropertiesBox, setOpenPropertiesBox] = useState(true)
 
 	useEffect(() => {
 		const unsubscribe = store.subscribe(() => {
 			resetTheme(store.getState().settings.theme as ITheme)
+			if (store.getState().actions.reset) {
+				setRoot(window.root)
+				resetAction(false)
+			}
 		})
 		return () => {
 			unsubscribe()
 		}
 		// eslint-disable-next-line
 	}, [])
+
+	useEffect(() => {
+		selectAction(root.index)
+	}, [root])
 
 	const resetTheme = (theme: ITheme) => {
 		let themeStyle = document.querySelector('#theme')

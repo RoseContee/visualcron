@@ -3,12 +3,12 @@ import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
 import {
     Base, WindowsGetActiveWindow,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const GetActiveWindow: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const GetActiveWindow: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as WindowsGetActiveWindow,
         props = act.props,

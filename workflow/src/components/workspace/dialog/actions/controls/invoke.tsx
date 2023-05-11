@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //ControlsInvoke,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const Invoke: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const Invoke: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

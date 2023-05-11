@@ -2,9 +2,6 @@ import { Base } from '../base'
 import { IBlockAreaIndex } from '../index'
 
 class ErrorHandling extends Base {
-    constructor(index: number) {
-        super(index)
-    }
 }
 
 
@@ -31,6 +28,22 @@ class ErrorHandlingTryCatch extends ErrorHandling {
             try: null,
             catches: [],
             finally: null
+        }
+    }
+    SetProps(props: IErrorHandlingTryCatchProps) {
+        for (const key in props) {
+            if (['try', 'finally'].includes(key)) {
+                props[key] = this.NewAction(props[key])
+            } else if (['catches'].includes(key)) {
+                props[key] = props.catches.map((el: any) => {
+                    return {
+                        exception: el.exception,
+                        name: el.name,
+                        activity: this.NewAction(el.activity)
+                    }
+                })
+            }
+            this.props[key] = props[key]
         }
     }
     GetError(): string {

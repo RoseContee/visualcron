@@ -1,12 +1,12 @@
 import React, { FC, ReactElement } from 'react'
 import {
     //ListCreate as LListCreate,
-    IViewProps
+    IDialogProps
 } from '../../../../../lib/actions'
 
 
-const ListCreate: FC<IViewProps> = (
-    { action, properties }: IViewProps
+const ListCreate: FC<IDialogProps> = (
+    { action, properties }: IDialogProps
 ): ReactElement => {
 
     return (
