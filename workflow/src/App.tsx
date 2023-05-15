@@ -5,7 +5,9 @@ import PropertiesBox from './components/properties-box'
 import {
     OtherSequence, IActionType, newAction
 } from './lib/actions'
-import store, { resetAction, selectAction } from './store'
+import store, {
+	resetActionsFlow, selectAction
+} from './store'
 import { ITheme } from './lib/utils'
 import {
 	DarkblueScrollTheme, DarkgreyScrollTheme, LightgreyScrollTheme
@@ -34,7 +36,7 @@ const App: FC<Props> = (): ReactElement => {
 			resetTheme(store.getState().settings.theme as ITheme)
 			if (store.getState().actions.reset) {
 				setRoot(window.root)
-				resetAction(false)
+				resetActionsFlow(false)
 			}
 		})
 		return () => {

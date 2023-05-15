@@ -25,7 +25,7 @@ export const dragEnd = () => {
     })
 }
 
-export const resetAction = (reset: boolean) => {
+export const resetActionsFlow = (reset: boolean) => {
     store.dispatch({
         type: 'actions/Reset',
         payload: reset
@@ -50,21 +50,30 @@ export const renderDialog = () => {
     })
 }
 
-export const setSelectingAction = () => {
+export const selectingAction = (selecting: boolean) => {
     store.dispatch({
-        type: 'actions/SetSelecting'
-    })
-}
-
-export const unsetSelectingAction = () => {
-    store.dispatch({
-        type: 'actions/UnsetSelecting'
+        type: 'actions/SelectingAction',
+        payload: selecting
     })
 }
 
 export const selectAction = (index: number) => {
     store.dispatch({
-        type: 'actions/SetSelected',
+        type: 'actions/SetSelectedAction',
+        payload: index
+    })
+}
+
+export const updatingProperty = (updating: {where: string, which: string} | null) => {
+    store.dispatch({
+        type: 'actions/UpdatingProperty',
+        payload: updating
+    })
+}
+
+export const setCopyAction = (index: number) => {
+    store.dispatch({
+        type: 'actions/CopyAction',
         payload: index
     })
 }
@@ -79,19 +88,5 @@ export const setContextMenu = (index: number) => {
 export const clearContextMenu = () => {
     store.dispatch({
         type: 'actions/CloseContextMenu'
-    })
-}
-
-export const setUpdatingProperty = (updating: {where: string, which: string} | null) => {
-    store.dispatch({
-        type: 'actions/setUpdatingProperty',
-        payload: updating
-    })
-}
-
-export const setCopyAction = (index: number) => {
-    store.dispatch({
-        type: 'actions/CopyAction',
-        payload: index
     })
 }

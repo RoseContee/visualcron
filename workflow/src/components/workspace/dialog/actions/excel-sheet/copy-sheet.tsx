@@ -4,7 +4,7 @@ import {
     ExcelSheetCopySheet,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { setUpdatingProperty } from '../../../../../store'
+import store, { updatingProperty } from '../../../../../store'
 
 
 const CopySheet: FC<IDialogProps> = (
@@ -17,14 +17,14 @@ const CopySheet: FC<IDialogProps> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selected = store.getState().actions.selected,
+            const selectedAction = store.getState().actions.selectedAction,
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['sourceSheet', 'destSheet'].includes(updating.which)
-                && action.index === selected
+                && action.index === selectedAction
             ) {
                 resetLayout()
-                setUpdatingProperty(null)
+                updatingProperty(null)
             }
         })
         return () => {
@@ -46,13 +46,11 @@ const CopySheet: FC<IDialogProps> = (
     const onSourceSheetChange = (value: string) => {
         props.sourceSheet = value
         resetLayout()
-        act.ForceRedering()
     }
 
     const onDestSheetChange = (value: string) => {
         props.destSheet = value
         resetLayout()
-        act.ForceRedering()
     }
 
     return (

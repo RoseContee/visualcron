@@ -1,4 +1,6 @@
-import store, { resetAction, resetIndex } from '../store'
+import store, {
+    resetActionsFlow, resetIndex
+} from '../store'
 import {
     newAction,
     IActionType, IPropertyType, IPropertyTypes, IFlowType
@@ -39,5 +41,5 @@ window['importFlow'] = ({ type, properties}: IFlowType) => {
     const root = newAction(type)
     root.SetProps(properties)
     window.root = root
-    resetAction(true)
+    resetActionsFlow(true)
 }

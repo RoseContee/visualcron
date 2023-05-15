@@ -4,7 +4,7 @@ import {
     ExcelCellGetCellValue,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { setUpdatingProperty } from '../../../../../store'
+import store, { updatingProperty } from '../../../../../store'
 
 
 const GetCellValue: FC<IDialogProps> = (
@@ -18,14 +18,14 @@ const GetCellValue: FC<IDialogProps> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selected = store.getState().actions.selected,
+            const selectedAction = store.getState().actions.selectedAction,
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['variableType', 'variableName'].includes(updating.which)
-                && action.index === selected
+                && action.index === selectedAction
             ) {
                 resetLayout()
-                setUpdatingProperty(null)
+                updatingProperty(null)
             }
         })
         return () => {
@@ -48,7 +48,6 @@ const GetCellValue: FC<IDialogProps> = (
     const onAddressChange = (value: string) => {
         props.address = value
         resetLayout()
-        act.ForceRedering()
     }
 
     const onVariableTypeChange = (value: string) => {
@@ -59,7 +58,6 @@ const GetCellValue: FC<IDialogProps> = (
     const onVariableNameChange = (value: string) => {
         props.variableName = value
         resetLayout()
-        act.ForceRedering()
     }
 
     return (

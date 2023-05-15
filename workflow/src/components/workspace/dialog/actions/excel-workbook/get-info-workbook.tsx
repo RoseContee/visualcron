@@ -4,7 +4,7 @@ import {
     ExcelWorkbookGetInfoWorkbook,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { setUpdatingProperty } from '../../../../../store'
+import store, { updatingProperty } from '../../../../../store'
 
 
 const GetInfoWorkbook: FC<IDialogProps> = (
@@ -19,14 +19,14 @@ const GetInfoWorkbook: FC<IDialogProps> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selected = store.getState().actions.selected,
+            const selectedAction = store.getState().actions.selectedAction,
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['workbook', 'info', 'variableType', 'variableName'].includes(updating.which)
-                && action.index === selected
+                && action.index === selectedAction
             ) {
                 resetLayout()
-                setUpdatingProperty(null)
+                updatingProperty(null)
             }
         })
         return () => {
@@ -53,7 +53,6 @@ const GetInfoWorkbook: FC<IDialogProps> = (
     const onWorkbookChange = (value: string) => {
         props.workbook = value
         resetLayout()
-        act.ForceRedering()
     }
 
     const onInfoChange = (value: string) => {

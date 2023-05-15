@@ -4,7 +4,7 @@ import {
     ExcelRowMergeRows,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { setUpdatingProperty } from '../../../../../store'
+import store, { updatingProperty } from '../../../../../store'
 
 
 const MergeRows: FC<IDialogProps> = (
@@ -17,14 +17,14 @@ const MergeRows: FC<IDialogProps> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selected = store.getState().actions.selected,
+            const selectedAction = store.getState().actions.selectedAction,
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['sourceRow', 'destRow'].includes(updating.which)
-                && action.index === selected
+                && action.index === selectedAction
             ) {
                 resetLayout()
-                setUpdatingProperty(null)
+                updatingProperty(null)
             }
         })
         return () => {
@@ -46,13 +46,11 @@ const MergeRows: FC<IDialogProps> = (
     const onSourceRowChange = (value: string) => {
         props.sourceRow = value
         resetLayout()
-        act.ForceRedering()
     }
 
     const onDestRowChange = (value: string) => {
         props.destRow = value
         resetLayout()
-        act.ForceRedering()
     }
 
     return (

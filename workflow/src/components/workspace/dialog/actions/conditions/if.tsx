@@ -5,7 +5,7 @@ import {
     Base, ConditionsIf, IConditionsIfBodyField,
     IDialogProps, IBlockAreaIndex
 } from '../../../../../lib/actions'
-import store, { setUpdatingProperty } from '../../../../../store'
+import store, { updatingProperty } from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -25,14 +25,14 @@ const If: FC<IDialogProps> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selected = store.getState().actions.selected,
+            const selectedAction = store.getState().actions.selectedAction,
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['leftOperand', 'operatorType', 'rightOperand', 'valueType'].includes(updating.which)
-                && action.index === selected
+                && action.index === selectedAction
             ) {
                 resetLayout()
-                setUpdatingProperty(null)
+                updatingProperty(null)
             }
         })
         return () => {
@@ -63,7 +63,7 @@ const If: FC<IDialogProps> = (
     const onLeftOperandChange = (value: string) => {
         props.leftOperand = value
         resetLayout()
-        setUpdatingProperty({
+        updatingProperty({
             where: 'flow',
             which: 'leftOperand'
         })
@@ -72,7 +72,7 @@ const If: FC<IDialogProps> = (
     const onOperatorTypeChange = (value: string) => {
         props.operatorType = value
         resetLayout()
-        setUpdatingProperty({
+        updatingProperty({
             where: 'flow',
             which: 'operatorType'
         })
@@ -81,7 +81,7 @@ const If: FC<IDialogProps> = (
     const onRightOperandChange = (value: string) => {
         props.rightOperand = value
         resetLayout()
-        setUpdatingProperty({
+        updatingProperty({
             where: 'flow',
             which: 'rightOperand'
         })
@@ -90,7 +90,7 @@ const If: FC<IDialogProps> = (
     const onValueTypeChange = (value: string) => {
         props.valueType = value
         resetLayout()
-        setUpdatingProperty({
+        updatingProperty({
             where: 'flow',
             which: 'valueType'
         })

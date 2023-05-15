@@ -39,6 +39,7 @@ class Base {
         if (flow) {
             const action = newAction(flow.type)
             action.SetProps(flow.properties)
+            action.parent = this as unknown as IActionParent
             return action
         }
         return null

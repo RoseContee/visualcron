@@ -4,7 +4,7 @@ import {
     ExcelRowSetRowValue,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { setUpdatingProperty } from '../../../../../store'
+import store, { updatingProperty } from '../../../../../store'
 
 
 const SetRowValue: FC<IDialogProps> = (
@@ -17,14 +17,14 @@ const SetRowValue: FC<IDialogProps> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selected = store.getState().actions.selected,
+            const selectedAction = store.getState().actions.selectedAction,
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['row', 'value'].includes(updating.which)
-                && action.index === selected
+                && action.index === selectedAction
             ) {
                 resetLayout()
-                setUpdatingProperty(null)
+                updatingProperty(null)
             }
         })
         return () => {
@@ -46,7 +46,6 @@ const SetRowValue: FC<IDialogProps> = (
     const onRowChange = (value: string) => {
         props.row = value
         resetLayout()
-        act.ForceRedering()
     }
 
     const onValueChange = (value: string) => {

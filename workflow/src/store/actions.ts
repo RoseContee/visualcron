@@ -7,24 +7,24 @@ interface IState {
     reset: boolean
     index: number
     rendering: number
-    selecting: boolean
-    selected: number
+    selectingAction: boolean
+    selectedAction: number
+    updatingProperty: {where: string, which: string} | null
+    properties: IPropertyTypes | null
     contextMenu: number
     copying: number
-    updatingProperty: {where: string, which: string} | null
-    properties: IPropertyTypes | null | any
 }
 
 const initialState: IState = {
     reset: false,
     index: 0,
     rendering: 0,
-    selecting: false,
-    selected: 0,
-    contextMenu: 0,
-    copying: 0,
+    selectingAction: false,
+    selectedAction: 0,
     updatingProperty: null,
-    properties: null
+    properties: null,
+    contextMenu: 0,
+    copying: 0
 }
 
 const actionsSlice = createSlice({
@@ -43,14 +43,17 @@ const actionsSlice = createSlice({
         Rendering(state) {
             state.rendering = (state.rendering + 1) % MAX_LIMIT
         },
-        SetSelecting(state) {
-            state.selecting = true
+        SelectingAction(state, action) {
+            state.selectingAction = action.payload
         },
-        UnsetSelecting(state) {
-            state.selecting = false
+        SetSelectedAction(state, action) {
+            state.selectedAction = action.payload
         },
-        SetSelected(state, action) {
-            state.selected = action.payload
+        UpdatingProperty(state, action) {
+            state.updatingProperty = action.payload
+        },
+        LoadProperties(state, action) {
+            state.properties = action.payload
         },
         OpenContextMenu(state, action) {
             state.contextMenu = action.payload
@@ -60,12 +63,6 @@ const actionsSlice = createSlice({
         },
         CopyAction(state, action) {
             state.copying = action.payload
-        },
-        setUpdatingProperty(state, action) {
-            state.updatingProperty = action.payload
-        },
-        LoadProperties(state, action) {
-            state.properties = action.payload
         }
     }
 })

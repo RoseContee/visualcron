@@ -12,7 +12,8 @@ const Sequence: FC<IDialogProps> = (
 ): ReactElement => {
     const act = action as OtherSequence,
         props = act.props,
-        [activities, setActivites] = useState(props.activities)
+        [activities, setActivites] = useState(props.activities),
+        [maxWidth, setMaxWidth] = useState<number | undefined>()
 
     useEffect(() => {
         resetLayout()
@@ -20,6 +21,12 @@ const Sequence: FC<IDialogProps> = (
     }, [props, props.activities])
 
     const resetLayout = () => {
+        let width: number | undefined
+        props.activities.map(el => {
+            if (el.width && (width === undefined || width < el.width)) width = el.width
+            return el
+        })
+        setMaxWidth(width)
         setActivites(props.activities)
     }
 
@@ -38,7 +45,7 @@ const Sequence: FC<IDialogProps> = (
                 activities.map((el: Base, index: number) => (
                     <React.Fragment key={index}>
                         <div className="d-flex align-items-center justify-content-center">
-                            <Dialog action={el} />
+                            <Dialog action={el} width={maxWidth} />
                         </div>
                         <DropActivity action={act}
                             hover={true}

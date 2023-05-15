@@ -24,7 +24,7 @@ const Properties: FC<Props> = (
     const [properties, setProperties] = useState<IPropertyTypes | null>(store.getState().actions.properties),
         [width, _setWidth] = useState(245),
         [sortByCategorized, setSortByCategorized] = useState(true),
-        [selected, setSelected] = useState(store.getState().actions.selected),
+        [selectedAction, setSelectedAction] = useState(store.getState().actions.selectedAction),
         [propertyGroup, setPropertyGroup] = useState<IActionPropertyGroup>({}),
         widthRef = useRef(width),
         setWidth = (width: number) => {
@@ -35,7 +35,7 @@ const Properties: FC<Props> = (
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
             setProperties(store.getState().actions.properties)
-            setSelected(store.getState().actions.selected)
+            setSelectedAction(store.getState().actions.selectedAction)
         })
         return () => {
             unsubscribe()
@@ -44,7 +44,7 @@ const Properties: FC<Props> = (
     }, [])
 
     useEffect(() => {
-        const action = root.Search(selected) as Base
+        const action = root.Search(selectedAction) as Base
         if (properties && action) {
             const type = action.constructor.name as IActionType,
                 propertyGroup = {} as IActionPropertyGroup
@@ -69,7 +69,7 @@ const Properties: FC<Props> = (
             setPropertyGroup(propertyGroup)
         }
         // eslint-disable-next-line
-    }, [properties, selected, sortByCategorized])
+    }, [properties, selectedAction, sortByCategorized])
 
     const onResize = (step: number) => {
         let width = widthRef.current + step

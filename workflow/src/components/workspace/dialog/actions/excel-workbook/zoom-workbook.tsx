@@ -4,7 +4,7 @@ import {
     ExcelWorkbookZoomWorkbook,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { setUpdatingProperty } from '../../../../../store'
+import store, { updatingProperty } from '../../../../../store'
 
 
 const ZoomWorkbook: FC<IDialogProps> = (
@@ -17,14 +17,14 @@ const ZoomWorkbook: FC<IDialogProps> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selected = store.getState().actions.selected,
+            const selectedAction = store.getState().actions.selectedAction,
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['workbook', 'zoom'].includes(updating.which)
-                && action.index === selected
+                && action.index === selectedAction
             ) {
                 resetLayout()
-                setUpdatingProperty(null)
+                updatingProperty(null)
             }
         })
         return () => {
@@ -46,7 +46,6 @@ const ZoomWorkbook: FC<IDialogProps> = (
     const onWorkbookChange = (value: string) => {
         props.workbook = value
         resetLayout()
-        act.ForceRedering()
     }
 
     const onZoomChange = (value: number) => {

@@ -5,10 +5,9 @@ import ActionsComponent from './actions'
 import ContextMenu from '../context-menu'
 
 import store, {
-    setSelectingAction, unsetSelectingAction,
-    selectAction,
+    selectingAction, selectAction,
     setContextMenu, clearContextMenu,
-    setUpdatingProperty
+    updatingProperty
 } from '../../../store'
 import {
     Base, OtherSequence, IActionType,
@@ -23,36 +22,27 @@ import IconFailure from '../../../assets/icons/failure.png'
 type IContextMenuPos = {x: number, y: number} | null
 interface Props {
     action: Base
+    width?: number
     isRoot?: boolean
 }
 
-const Dialog: FC<Props> = ({ action, isRoot }: Props): ReactElement => {
+const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
     const [properties, setProperties] = useState<IPropertyTypes | null>(store.getState().actions.properties),
         actionType = action.constructor.name as IActionType,
         View = ActionsComponent[actionType as keyof typeof ActionsComponent],
-        { index, icon, width, type, emptyBody } = action,
+        { index, icon, width: w, type, emptyBody } = action,
         [active, setActive] = useState(!!isRoot),
         [menuPos, setMenuPos] = useState<IContextMenuPos>(null),
         [collapsed, setCollapsed] = useState(action.collapsed),
         [error, setError] = useState(action.error),
         [title, setTitle] = useState(action.props.displayName),
         [editTitle, setEditTitle] = useState(false),
+        // eslint-disable-next-line
         [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
             setRendering(store.getState().actions.rendering)
-            const selected = store.getState().actions.selected
-            setActive(selected === index)
-            setProperties(store.getState().actions.properties)
-            const updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && updating.which === 'displayName'
-                && index === selected
-            ) {
-                resetLayout()
-                setUpdatingProperty(null)
-            }
         })
         return () => {
             unsubscribe()
@@ -62,8 +52,24 @@ const Dialog: FC<Props> = ({ action, isRoot }: Props): ReactElement => {
 
     useEffect(() => {
         resetLayout()
+        const unsubscribe = store.subscribe(() => {
+            const active = store.getState().actions.selectedAction === index
+            setActive(active)
+            setProperties(store.getState().actions.properties)
+            const updating = store.getState().actions.updatingProperty
+            if (updating && updating.where === 'property'
+                && updating.which === 'displayName'
+                && active
+            ) {
+                resetLayout()
+                updatingProperty(null)
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
         // eslint-disable-next-line
-    }, [action, rendering])
+    }, [action])
 
     const resetLayout = () => {
         setCollapsed(action.collapsed)
@@ -77,13 +83,13 @@ const Dialog: FC<Props> = ({ action, isRoot }: Props): ReactElement => {
     }
 
     const onSelect = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-        if (store.getState().actions.selecting) return
-        setSelectingAction()
+        if (store.getState().actions.selectingAction) return
+        selectingAction(true)
         selectAction(index)
     }
 
     const onSelected = () => {
-        unsetSelectingAction()
+        selectingAction(false)
     }
 
     const onDragStart = (e: React.DragEvent<HTMLDivElement>) => {
@@ -119,7 +125,7 @@ const Dialog: FC<Props> = ({ action, isRoot }: Props): ReactElement => {
     const onTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         action.props.displayName = e.target.value
         resetLayout()
-        setUpdatingProperty({
+        updatingProperty({
             where: 'flow',
             which: 'displayName'
         })
@@ -132,8 +138,9 @@ const Dialog: FC<Props> = ({ action, isRoot }: Props): ReactElement => {
     return (
         <div className={`dialog ${collapsed ? 'collapsed' : ''} ${active ? 'active' : ''}`} //${emptyBody ? 'empty' : ''}
             style={{
-                minWidth: isRoot && (action as OtherSequence).props.activities.length ? 'auto'
-                            : collapsed ? undefined : width
+                minWidth: width ? width
+                    : isRoot && (action as OtherSequence).props.activities.length ? 'auto'
+                    : collapsed ? undefined : w
             }}
             data-dialog={index} draggable={!isRoot}
             onMouseDown={onSelect} onMouseUp={onSelected}

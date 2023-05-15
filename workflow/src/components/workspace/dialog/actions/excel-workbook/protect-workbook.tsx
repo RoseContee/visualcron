@@ -4,7 +4,7 @@ import {
     ExcelWorkbookProtectWorkbook,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { setUpdatingProperty } from '../../../../../store'
+import store, { updatingProperty } from '../../../../../store'
 
 
 const ProtectWorkbook: FC<IDialogProps> = (
@@ -17,14 +17,14 @@ const ProtectWorkbook: FC<IDialogProps> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selected = store.getState().actions.selected,
+            const selectedAction = store.getState().actions.selectedAction,
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['workbook', 'password'].includes(updating.which)
-                && action.index === selected
+                && action.index === selectedAction
             ) {
                 resetLayout()
-                setUpdatingProperty(null)
+                updatingProperty(null)
             }
         })
         return () => {
@@ -46,7 +46,6 @@ const ProtectWorkbook: FC<IDialogProps> = (
     const onWorkbookChange = (value: string) => {
         props.workbook = value
         resetLayout()
-        act.ForceRedering()
     }
 
     const onPasswordChange = (value: string) => {

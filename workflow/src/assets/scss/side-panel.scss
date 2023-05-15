@@ -1,5 +1,6 @@
 .side-panel {
     height: 100vh;
+    background-color: var(--body-bg);
     &.left-panel {
         border-right: 1px solid var(--primary-border);
     }

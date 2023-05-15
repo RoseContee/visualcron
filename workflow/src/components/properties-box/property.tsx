@@ -1,7 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../form'
 import { Base, IPropertyType } from '../../lib/actions'
-import store, { setUpdatingProperty } from '../../store'
+import store, { updatingProperty } from '../../store'
 
 
 interface Props {
@@ -12,7 +12,7 @@ interface Props {
 const Property: FC<Props> = (
     { root, property }: Props
 ): ReactElement => {
-    const action = root.Search(store.getState().actions.selected) as Base,
+    const action = root.Search(store.getState().actions.selectedAction) as Base,
         [value, setValue] = useState<any>(action?.props[property.name])
 
     useEffect(() => {
@@ -20,7 +20,7 @@ const Property: FC<Props> = (
             const updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'flow' && updating.which === property.name) {
                 resetLayout()
-                setUpdatingProperty(null)
+                updatingProperty(null)
             }
         })
         return () => {
@@ -35,7 +35,7 @@ const Property: FC<Props> = (
     }, [property])
 
     const resetLayout = () => {
-        const action = root.Search(store.getState().actions.selected) as Base
+        const action = root.Search(store.getState().actions.selectedAction) as Base
         if (action) {
             if (action.props[property.name] === undefined) {
                 action.props[property.name] = property.default
@@ -45,10 +45,10 @@ const Property: FC<Props> = (
     }
 
     const onChange = (value: any) => {
-        const action = root.Search(store.getState().actions.selected) as Base
+        const action = root.Search(store.getState().actions.selectedAction) as Base
         if (action) action.props[property.name] = value
         setValue(value)
-        setUpdatingProperty({
+        updatingProperty({
             where: 'property',
             which: property.name
         })

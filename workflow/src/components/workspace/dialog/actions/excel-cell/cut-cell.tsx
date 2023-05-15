@@ -4,7 +4,7 @@ import {
     ExcelCellCutCell,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { setUpdatingProperty } from '../../../../../store'
+import store, { updatingProperty } from '../../../../../store'
 
 
 const CutCell: FC<IDialogProps> = (
@@ -17,14 +17,14 @@ const CutCell: FC<IDialogProps> = (
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selected = store.getState().actions.selected,
+            const selectedAction = store.getState().actions.selectedAction,
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['sourceAddress', 'destAddress'].includes(updating.which)
-                && action.index === selected
+                && action.index === selectedAction
             ) {
                 resetLayout()
-                setUpdatingProperty(null)
+                updatingProperty(null)
             }
         })
         return () => {
@@ -46,13 +46,11 @@ const CutCell: FC<IDialogProps> = (
     const onSourceAddressChange = (value: string) => {
         props.sourceAddress = value
         resetLayout()
-        act.ForceRedering()
     }
 
     const onDestAddressChange = (value: string) => {
         props.destAddress = value
         resetLayout()
-        act.ForceRedering()
     }
 
     return (
