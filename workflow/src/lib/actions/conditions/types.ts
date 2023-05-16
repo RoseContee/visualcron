@@ -37,7 +37,6 @@ class ConditionsIf extends Conditions {
     }
     AddActivity(which: IConditionsIfBodyField, where: IBlockAreaIndex, action: Base) {
         this.props[which] = super.GetNewActivity(action, where, this.props[which])
-        this.ForceRedering()
     }
     RemoveChild(activityId: string) {
         if (this.props.then?.activityId === activityId) this.props.then = null
@@ -111,7 +110,6 @@ class ConditionsSwitch extends Conditions {
                 return el
             })
         }
-        this.ForceRedering()
     }
     RemoveChild(activityId: string) {
         if (this.props.default?.activityId === activityId) this.props.default = null

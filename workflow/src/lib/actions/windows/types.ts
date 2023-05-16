@@ -37,7 +37,6 @@ class WindowsAttachWindow extends Windows {
     }
     AddActivity(action: Base) {
         this.props.activity = super.GetNewActivity(action)
-        this.ForceRedering()
     }
     RemoveChild(activityId: string) {
         if (this.props.activity?.activityId === activityId) this.props.activity = null
@@ -80,7 +79,6 @@ class WindowsGetActiveWindow extends Windows {
     }
     AddActivity(action: Base) {
         this.props.activity = super.GetNewActivity(action)
-        this.ForceRedering()
     }
     RemoveChild(activityId: string) {
         if (this.props.activity?.activityId === activityId) this.props.activity = null

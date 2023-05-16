@@ -39,7 +39,6 @@ class WebMacroOpenBrowser extends WebMacro {
     }
     AddActivity(action: Base) {
         this.props.activity = super.GetNewActivity(action)
-        this.ForceRedering()
     }
     RemoveChild(activityId: string) {
         if (this.props.activity?.activityId === activityId) this.props.activity = null
@@ -84,7 +83,6 @@ class WebMacroLaunchNewInstance extends WebMacro {
     }
     AddActivity(action: Base) {
         this.props.activity = super.GetNewActivity(action)
-        this.ForceRedering()
     }
     RemoveChild(activityId: string) {
         if (this.props.activity?.activityId === activityId) this.props.activity = null

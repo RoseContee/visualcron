@@ -12,9 +12,9 @@ import IconClear from '../../assets/icons/clear.png'
 interface Props {}
 
 const ActionsBox: FC<Props> = (): ReactElement => {
-    const [width, _setWidth] = useState(245),
-        [keyword, setKeyword] = useState(''),
+    const [keyword, setKeyword] = useState(''),
         [menu, setMenu] = useState(ActionsboxMenu),
+        [width, _setWidth] = useState(245),
         widthRef = useRef(width),
         setWidth = (width: number) => {
             widthRef.current = width
@@ -63,7 +63,8 @@ const ActionsBox: FC<Props> = (): ReactElement => {
             <div className="actions-box-area" style={{width: width}}>
                 <div className="input-group">
                     <input type="text" className="form-control" placeholder="Search..."
-                        value={keyword} onChange={onSearch}
+                        value={keyword}
+                        onChange={onSearch}
                     />
                     <div className="input-group-text form-button px-1 ms-1"
                         onClick={onClearFilter}

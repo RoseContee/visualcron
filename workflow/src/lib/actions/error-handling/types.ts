@@ -53,7 +53,6 @@ class ErrorHandlingTryCatch extends ErrorHandling {
     AddNewCatch(exception: string) {
         this.props.catches.push({exception: exception, name: 'exception', activity: null})
         this.props.catches = Array.from(this.props.catches)
-        this.ForceRedering()
     }
     UpdateExceptionName(index: number, name: string) {
         this.props.catches[index].name = name
@@ -71,7 +70,6 @@ class ErrorHandlingTryCatch extends ErrorHandling {
                 return el
             })
         }
-        this.ForceRedering()
     }
     RemoveChild(activityId: string) {
         if (this.props.try?.activityId === activityId) this.props.try = null

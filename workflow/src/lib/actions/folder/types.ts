@@ -173,7 +173,6 @@ class FolderGetFolders extends Folder {
     }
     AddActivity(where: IBlockAreaIndex, action: Base) {
         this.props.body = super.GetNewActivity(action, where, this.props.body)
-        this.ForceRedering()
     }
     RemoveChild(activityId: string) {
         if (this.props.body?.activityId === activityId) this.props.body = null

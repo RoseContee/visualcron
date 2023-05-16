@@ -65,7 +65,6 @@ class OtherSequence extends Other {
         if (fabric.get(newActivity.needAction)?.(this, which, action)) return
         this.props.activities.splice(which, 0, newActivity)
         this.props.activities = Array.from(this.props.activities)
-        this.ForceRedering()
     }
     AddFlowAction(sequence: OtherSequence, which: number, action: Base): boolean {
         const newFlow = newAction(LoopsFlow.name as IActionType) as LoopsFlow

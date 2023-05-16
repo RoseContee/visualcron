@@ -2,7 +2,7 @@ import React, { FC, ReactElement, useEffect, useRef, useState } from 'react'
 import PropertyGroup from './property-group'
 import ResizeHandler from '../resize-handler'
 import {
-    Base, IPropertyType, IPropertyTypes, IActionType
+    Base, IPropertyType, IActionType
 } from '../../lib/actions'
 import store from '../../store'
 
@@ -21,11 +21,12 @@ interface Props {
 const Properties: FC<Props> = (
     { root }: Props
 ): ReactElement => {
-    const [properties, setProperties] = useState<IPropertyTypes | null>(store.getState().actions.properties),
-        [width, _setWidth] = useState(245),
-        [sortByCategorized, setSortByCategorized] = useState(true),
+    const [sortByCategorized, setSortByCategorized] = useState(true),
+        [keyword, setKeyword] = useState(''),
+        [properties, setProperties] = useState(store.getState().actions.properties),
         [selectedAction, setSelectedAction] = useState(store.getState().actions.selectedAction),
         [propertyGroup, setPropertyGroup] = useState<IActionPropertyGroup>({}),
+        [width, _setWidth] = useState(245),
         widthRef = useRef(width),
         setWidth = (width: number) => {
             widthRef.current = width
@@ -61,15 +62,17 @@ const Properties: FC<Props> = (
                     return result
                 })
                 box.forEach(property => {
-                    const key = sortByCategorized ? property.groupName : ''
-                    if (!propertyGroup[key]) propertyGroup[key] = []
-                    propertyGroup[key].push(property)
+                    if (property.title.toLowerCase().includes(keyword.toLowerCase())) {
+                        const key = sortByCategorized ? property.groupName : ''
+                        if (!propertyGroup[key]) propertyGroup[key] = []
+                        propertyGroup[key].push(property)
+                    }
                 })
             }
             setPropertyGroup(propertyGroup)
         }
         // eslint-disable-next-line
-    }, [properties, selectedAction, sortByCategorized])
+    }, [sortByCategorized, keyword, properties, selectedAction])
 
     const onResize = (step: number) => {
         let width = widthRef.current + step
@@ -102,8 +105,13 @@ const Properties: FC<Props> = (
                         <div className="input-group-text me-1">
                             Search:
                         </div>
-                        <input type="text" className="form-control" placeholder="" />
-                        <div className="input-group-text form-button px-1 ms-0">
+                        <input type="text" className="form-control" placeholder=""
+                            value={keyword}
+                            onChange={e => setKeyword(e.target.value)}
+                        />
+                        <div className="input-group-text form-button px-1 ms-0"
+                            onClick={() => setKeyword('')}
+                        >
                             <img src={IconClear} className="icon" alt="Clear filter" />
                         </div>
                     </div>

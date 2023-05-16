@@ -5,7 +5,7 @@ import {
     Base, ConditionsIf, IConditionsIfBodyField,
     IDialogProps, IBlockAreaIndex
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -21,33 +21,23 @@ const If: FC<IDialogProps> = (
         [valueType, setValueType] = useState(props.valueType),
         [thenActivity, setThenActivity] = useState(props.then),
         [elseActivity, setElseActivity] = useState(props.else),
-        [hasChild, setHasChild] = useState(props.then || props.else)
+        [hasChild, setHasChild] = useState(props.then || props.else),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
-        console.log(654311)
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['leftOperand', 'operatorType', 'rightOperand', 'valueType'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                console.log(123456)
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
         }
         // eslint-disable-next-line
-    }, [action])
+    }, [])
 
     useEffect(() => {
-        console.log(456789)
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.then, props.else])
+    }, [rendering])
 
     const resetLayout = () => {
         setLeftOperand(props.leftOperand)
@@ -61,42 +51,27 @@ const If: FC<IDialogProps> = (
 
     const onLeftOperandChange = (value: string) => {
         props.leftOperand = value
-        resetLayout()
-        updatingProperty({
-            where: 'flow',
-            which: 'leftOperand'
-        })
+        action.ForceRedering()
     }
 
     const onOperatorTypeChange = (value: string) => {
         props.operatorType = value
-        resetLayout()
-        updatingProperty({
-            where: 'flow',
-            which: 'operatorType'
-        })
+        action.ForceRedering()
     }
 
     const onRightOperandChange = (value: string) => {
         props.rightOperand = value
-        resetLayout()
-        updatingProperty({
-            where: 'flow',
-            which: 'rightOperand'
-        })
+        action.ForceRedering()
     }
 
     const onValueTypeChange = (value: string) => {
         props.valueType = value
-        resetLayout()
-        updatingProperty({
-            where: 'flow',
-            which: 'valueType'
-        })
+        action.ForceRedering()
     }
 
     const onAddActivity = (which: IConditionsIfBodyField, where: IBlockAreaIndex, activity: Base) => {
         act.AddActivity(which, where, activity)
+        action.ForceRedering()
     }
 
     return (

@@ -37,7 +37,6 @@ class ExcelNewExcel extends Excel {
     }
     AddActivity(action: Base) {
         this.props.activity = super.GetNewActivity(action)
-        this.ForceRedering()
     }
     RemoveChild(activityId: string) {
         if (this.props.activity?.activityId === activityId) this.props.activity = null
@@ -80,7 +79,6 @@ class ExcelAttachToExcel extends Excel {
     }
     AddActivity(action: Base) {
         this.props.activity = super.GetNewActivity(action)
-        this.ForceRedering()
     }
     RemoveChild(activityId: string) {
         if (this.props.activity?.activityId === activityId) this.props.activity = null

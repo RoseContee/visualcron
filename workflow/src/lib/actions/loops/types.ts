@@ -56,7 +56,6 @@ class LoopsWhile extends Loops {
     }
     AddActivity(where: IBlockAreaIndex, action: Base) {
         this.props.body = super.GetNewActivity(action, where, this.props.body)
-        this.ForceRedering()
     }
     RemoveChild(activityId: string) {
         if (this.props.body?.activityId === activityId) this.props.body = null
@@ -100,7 +99,6 @@ class LoopsDoWhile extends Loops {
     }
     AddActivity(where: IBlockAreaIndex, action: Base) {
         this.props.body = super.GetNewActivity(action, where, this.props.body)
-        this.ForceRedering()
     }
     RemoveChild(activityId: string) {
         if (this.props.body?.activityId === activityId) this.props.body = null
@@ -143,7 +141,6 @@ class LoopsFor extends Loops {
     }
     AddActivity(where: IBlockAreaIndex, action: Base) {
         this.props.body = super.GetNewActivity(action, where, this.props.body)
-        this.ForceRedering()
     }
     RemoveChild(activityId: string) {
         if (this.props.body?.activityId === activityId) this.props.body = null
@@ -189,7 +186,6 @@ class LoopsForEach extends Loops {
     }
     AddActivity(where: IBlockAreaIndex, action: Base) {
         this.props.body = super.GetNewActivity(action, where, this.props.body)
-        this.ForceRedering()
     }
     RemoveChild(activityId: string) {
         if (this.props.body?.activityId === activityId) this.props.body = null
@@ -233,7 +229,6 @@ class LoopsFlow extends Loops {
         const newActivity = super.GetNewActivity(action)
         this.props.activities.splice(which, 0, newActivity)
         this.props.activities = Array.from(this.props.activities)
-        this.ForceRedering()
     }
     RemoveChild(activityId: string) {
         this.props.activities = this.props.activities.filter((el: Base) => {
