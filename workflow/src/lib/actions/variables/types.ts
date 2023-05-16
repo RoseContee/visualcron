@@ -1,8 +1,8 @@
 import { Base } from '../base'
 
 class Variables extends Base {
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.width = 320
     }
 }
@@ -17,8 +17,8 @@ interface IVariablesSetVariableProps {
 
 class VariablesSetVariable extends Variables {
     props: IVariablesSetVariableProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }

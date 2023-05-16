@@ -23,7 +23,7 @@ const DownloadFile: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['filePath'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -38,7 +38,7 @@ const DownloadFile: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.url, props.filePath])
+    }, [props])
 
     const resetLayout = () => {
         setURL(props.url)

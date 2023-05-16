@@ -23,7 +23,7 @@ const RenameFile: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['filePath', 'newName'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -38,7 +38,7 @@ const RenameFile: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.filePath, props.newName])
+    }, [props])
 
     const resetLayout = () => {
         setFilePath(props.filePath)

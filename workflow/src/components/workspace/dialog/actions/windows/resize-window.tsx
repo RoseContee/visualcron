@@ -23,7 +23,7 @@ const ResizeWindow: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['width', 'height'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -38,7 +38,7 @@ const ResizeWindow: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.width, props.height])
+    }, [props])
 
     const resetLayout = () => {
         setWidth(props.width)

@@ -1,8 +1,8 @@
 import { Base } from '../base'
 
 class Text extends Base {
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.width = 320
     }
 }
@@ -16,8 +16,8 @@ interface ITextSendTextProps {
 
 class TextSendText extends Text {
     props: ITextSendTextProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }

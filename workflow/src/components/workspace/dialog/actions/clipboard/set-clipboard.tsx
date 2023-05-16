@@ -20,7 +20,7 @@ const SetClipboard: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['value'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -35,7 +35,7 @@ const SetClipboard: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.value])
+    }, [props])
 
     const resetLayout = () => {
         setValue(props.value)

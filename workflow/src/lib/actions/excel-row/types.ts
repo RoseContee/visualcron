@@ -1,8 +1,8 @@
 import { Base } from '../base'
 
 class ExcelRow extends Base {
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.width = 320
     }
     GetError(): string {
@@ -28,8 +28,8 @@ interface IExcelRowSelectRowProps {
 
 class ExcelRowSelectRow extends ExcelRow {
     props: IExcelRowSelectRowProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -45,8 +45,8 @@ interface IExcelRowSetRowValueProps {
 
 class ExcelRowSetRowValue extends ExcelRow {
     props: IExcelRowSetRowValueProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -61,8 +61,8 @@ interface IExcelRowClearRowProps {
 
 class ExcelRowClearRow extends ExcelRow {
     props: IExcelRowClearRowProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -77,8 +77,8 @@ interface IExcelRowDeleteRowProps {
 
 class ExcelRowDeleteRow extends ExcelRow {
     props: IExcelRowDeleteRowProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -93,8 +93,8 @@ interface IExcelRowInsertRowProps {
 
 class ExcelRowInsertRow extends ExcelRow {
     props: IExcelRowInsertRowProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -110,8 +110,8 @@ interface IExcelRowCopyRowProps {
 
 class ExcelRowCopyRow extends ExcelRow {
     props: IExcelRowCopyRowProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {
             sourceRow: '',
@@ -133,8 +133,8 @@ interface IExcelRowCutRowProps {
 
 class ExcelRowCutRow extends ExcelRow {
     props: IExcelRowCutRowProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -153,8 +153,8 @@ interface IExcelRowMergeRowsProps {
 
 class ExcelRowMergeRows extends ExcelRow {
     props: IExcelRowMergeRowsProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -172,8 +172,8 @@ interface IExcelRowUnmergeRowsProps {
 
 class ExcelRowUnmergeRows extends ExcelRow {
     props: IExcelRowUnmergeRowsProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }

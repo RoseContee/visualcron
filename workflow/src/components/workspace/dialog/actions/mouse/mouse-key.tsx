@@ -21,7 +21,7 @@ const MouseKey: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['mouseButton', 'status'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -36,7 +36,7 @@ const MouseKey: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.mouseButton, props.status])
+    }, [props])
 
     const resetLayout = () => {
         setMouseButton(props.mouseButton)

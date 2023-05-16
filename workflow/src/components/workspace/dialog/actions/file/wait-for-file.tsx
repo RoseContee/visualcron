@@ -24,7 +24,7 @@ const WaitForFile: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['filePath', 'waitForFile', 'throwException'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -39,7 +39,7 @@ const WaitForFile: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.filePath, props.waitForFile, props.throwException])
+    }, [props])
 
     const resetLayout = () => {
         setFilePath(props.filePath)

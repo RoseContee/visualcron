@@ -1,8 +1,8 @@
 import { Base } from '../base'
 
 class ExcelColumn extends Base {
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.width = 320
     }
     GetError(): string {
@@ -28,8 +28,8 @@ interface IExcelColumnSelectColumnProps {
 
 class ExcelColumnSelectColumn extends ExcelColumn {
     props: IExcelColumnSelectColumnProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -45,8 +45,8 @@ interface IExcelColumnSetColumnValueProps {
 
 class ExcelColumnSetColumnValue extends ExcelColumn {
     props: IExcelColumnSetColumnValueProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -61,8 +61,8 @@ interface IExcelColumnClearColumnProps {
 
 class ExcelColumnClearColumn extends ExcelColumn {
     props: IExcelColumnClearColumnProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -77,8 +77,8 @@ interface IExcelColumnDeleteColumnProps {
 
 class ExcelColumnDeleteColumn extends ExcelColumn {
     props: IExcelColumnDeleteColumnProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -93,8 +93,8 @@ interface IExcelColumnInsertColumnProps {
 
 class ExcelColumnInsertColumn extends ExcelColumn {
     props: IExcelColumnInsertColumnProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -110,8 +110,8 @@ interface IExcelColumnCopyColumnProps {
 
 class ExcelColumnCopyColumn extends ExcelColumn {
     props: IExcelColumnCopyColumnProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -130,8 +130,8 @@ interface IExcelColumnCutColumnProps {
 
 class ExcelColumnCutColumn extends ExcelColumn {
     props: IExcelColumnCutColumnProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -150,8 +150,8 @@ interface IExcelColumnMergeColumnsProps {
 
 class ExcelColumnMergeColumns extends ExcelColumn {
     props: IExcelColumnMergeColumnsProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -169,8 +169,8 @@ interface IExcelColumnUnmergeColumnsProps {
 
 class ExcelColumnUnmergeColumns extends ExcelColumn {
     props: IExcelColumnUnmergeColumnsProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }

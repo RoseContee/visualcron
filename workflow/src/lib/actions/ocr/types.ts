@@ -1,8 +1,8 @@
 import { Base } from '../base'
 
 class OCR extends Base {
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.width = 320
     }
 }
@@ -18,8 +18,8 @@ interface IOCRSearchTextAndClickProps {
 
 class OCRSearchTextAndClick extends OCR {
     props: IOCRSearchTextAndClickProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -38,8 +38,8 @@ interface IOCRSearchTextAndHoverProps {
 
 class OCRSearchTextAndHover extends OCR {
     props: IOCRSearchTextAndHoverProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -58,8 +58,8 @@ interface IOCRRecognizeAndGetTextProps {
 
 class OCRRecognizeAndGetText extends OCR {
     props: IOCRRecognizeAndGetTextProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -78,8 +78,8 @@ interface IOCRWaitForTextProps {
 
 class OCRWaitForText extends OCR {
     props: IOCRWaitForTextProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {

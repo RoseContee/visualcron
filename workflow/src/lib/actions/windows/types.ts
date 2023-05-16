@@ -2,8 +2,8 @@ import { Base } from '../base'
 import { OtherSequence, IActionType, newAction } from '../index'
 
 class Windows extends Base {
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.width = 320
     }
 }
@@ -17,8 +17,8 @@ interface IWindowsAttachWindowProps {
 
 class WindowsAttachWindow extends Windows {
     props: IWindowsAttachWindowProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
 
         const activity = newAction(OtherSequence.name as IActionType)
         activity.props.displayName = 'Do'
@@ -39,11 +39,11 @@ class WindowsAttachWindow extends Windows {
         this.props.activity = super.GetNewActivity(action)
         this.ForceRedering()
     }
-    RemoveChild(index: number) {
-        if (this.props.activity?.index === index) this.props.activity = null
+    RemoveChild(activityId: string) {
+        if (this.props.activity?.activityId === activityId) this.props.activity = null
     }
-    Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.props.activity?.Search(index)
+    Search(activityId: string): Base | undefined {
+        return super.Search(activityId) ?? this.props.activity?.Search(activityId)
     }
     CheckError() {
         super.CheckError()
@@ -60,8 +60,8 @@ interface IWindowsGetActiveWindowProps {
 
 class WindowsGetActiveWindow extends Windows {
     props: IWindowsGetActiveWindowProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
 
         const activity = newAction(OtherSequence.name as IActionType)
         activity.props.displayName = 'Do'
@@ -82,11 +82,11 @@ class WindowsGetActiveWindow extends Windows {
         this.props.activity = super.GetNewActivity(action)
         this.ForceRedering()
     }
-    RemoveChild(index: number) {
-        if (this.props.activity?.index === index) this.props.activity = null
+    RemoveChild(activityId: string) {
+        if (this.props.activity?.activityId === activityId) this.props.activity = null
     }
-    Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.props.activity?.Search(index)
+    Search(activityId: string): Base | undefined {
+        return super.Search(activityId) ?? this.props.activity?.Search(activityId)
     }
     CheckError() {
         super.CheckError()
@@ -102,8 +102,8 @@ interface IWindowsCloseWindowProps {
 
 class WindowsCloseWindow extends Windows {
     props: IWindowsCloseWindowProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }
@@ -116,8 +116,8 @@ interface IWindowsHideWindowProps {
 
 class WindowsHideWindow extends Windows {
     props: IWindowsHideWindowProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }
@@ -130,8 +130,8 @@ interface IWindowsShowWindowProps {
 
 class WindowsShowWindow extends Windows {
     props: IWindowsShowWindowProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }
@@ -144,8 +144,8 @@ interface IWindowsMaximizeWindowProps {
 
 class WindowsMaximizeWindow extends Windows {
     props: IWindowsMaximizeWindowProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }
@@ -158,8 +158,8 @@ interface IWindowsMinimizeWindowProps {
 
 class WindowsMinimizeWindow extends Windows {
     props: IWindowsMinimizeWindowProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }
@@ -172,8 +172,8 @@ interface IWindowsRestoreWindowProps {
 
 class WindowsRestoreWindow extends Windows {
     props: IWindowsRestoreWindowProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }
@@ -188,8 +188,8 @@ interface IWindowsResizeWindowProps {
 
 class WindowsResizeWindow extends Windows {
     props: IWindowsResizeWindowProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }
@@ -204,8 +204,8 @@ interface IWindowsMoveWindowProps {
 
 class WindowsMoveWindow extends Windows {
     props: IWindowsMoveWindowProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }

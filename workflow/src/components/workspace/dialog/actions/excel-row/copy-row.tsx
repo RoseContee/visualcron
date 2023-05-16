@@ -21,7 +21,7 @@ const CopyRow: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['sourceRow', 'destRow'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -36,7 +36,7 @@ const CopyRow: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.sourceRow, props.destRow])
+    }, [props])
 
     const resetLayout = () => {
         setSourceRow(props.sourceRow)

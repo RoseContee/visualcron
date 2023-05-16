@@ -21,7 +21,7 @@ const SetColumnValue: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['column', 'value'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -36,7 +36,7 @@ const SetColumnValue: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.column, props.value])
+    }, [props])
 
     const resetLayout = () => {
         setColumn(props.column)

@@ -2,8 +2,8 @@ import { Base } from '../base'
 import { OtherSequence, IActionType, newAction } from '../index'
 
 class Excel extends Base {
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.width = 320
     }
 }
@@ -17,8 +17,8 @@ interface IExcelNewExcelProps {
 
 class ExcelNewExcel extends Excel {
     props: IExcelNewExcelProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
 
         const activity = newAction(OtherSequence.name as IActionType)
         activity.props.displayName = 'Do'
@@ -39,11 +39,11 @@ class ExcelNewExcel extends Excel {
         this.props.activity = super.GetNewActivity(action)
         this.ForceRedering()
     }
-    RemoveChild(index: number) {
-        if (this.props.activity?.index === index) this.props.activity = null
+    RemoveChild(activityId: string) {
+        if (this.props.activity?.activityId === activityId) this.props.activity = null
     }
-    Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.props.activity?.Search(index)
+    Search(activityId: string): Base | undefined {
+        return super.Search(activityId) ?? this.props.activity?.Search(activityId)
     }
     CheckError() {
         super.CheckError()
@@ -60,8 +60,8 @@ interface IExcelAttachToExcelProps {
 
 class ExcelAttachToExcel extends Excel {
     props: IExcelAttachToExcelProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
 
         const activity = newAction(OtherSequence.name as IActionType)
         activity.props.displayName = 'Do'
@@ -82,11 +82,11 @@ class ExcelAttachToExcel extends Excel {
         this.props.activity = super.GetNewActivity(action)
         this.ForceRedering()
     }
-    RemoveChild(index: number) {
-        if (this.props.activity?.index === index) this.props.activity = null
+    RemoveChild(activityId: string) {
+        if (this.props.activity?.activityId === activityId) this.props.activity = null
     }
-    Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.props.activity?.Search(index)
+    Search(activityId: string): Base | undefined {
+        return super.Search(activityId) ?? this.props.activity?.Search(activityId)
     }
     CheckError() {
         super.CheckError()
@@ -102,8 +102,8 @@ interface IExcelQuitExcelProps {
 
 class ExcelQuitExcel extends Excel {
     props: IExcelQuitExcelProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         delete this.width
         this.emptyBody = true
         this.needAction = 'Excel'
@@ -123,8 +123,8 @@ interface IExcelSetExcelVisibilityProps {
 
 class ExcelSetExcelVisibility extends Excel {
     props: IExcelSetExcelVisibilityProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -142,8 +142,8 @@ interface IExcelSetExcelInteractivityProps {
 
 class ExcelSetExcelInteractivity extends Excel {
     props: IExcelSetExcelInteractivityProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -161,8 +161,8 @@ interface IExcelSetDisplayAlertsProps {
 
 class ExcelSetDisplayAlerts extends Excel {
     props: IExcelSetDisplayAlertsProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -180,8 +180,8 @@ interface IExcelSetFullScreenModeProps {
 
 class ExcelSetFullScreenMode extends Excel {
     props: IExcelSetFullScreenModeProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }

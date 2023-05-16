@@ -21,7 +21,7 @@ const SaveAsWorkbook: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['workbook', 'fileName'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -36,7 +36,7 @@ const SaveAsWorkbook: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.workbook, props.fileName])
+    }, [props])
 
     const resetLayout = () => {
         setWorkbook(props.workbook)

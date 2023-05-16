@@ -43,16 +43,13 @@ const DropActivity: FC<Props> = (
             let activity: Base | undefined
             if (source === ACTIONSBOX) {
                 activity = newAction(type as IActionType)
-            } else if (source === DIALOG) {
-                const index = parseInt(type)
-                if (index !== action.index) {
-                    const root = action.Root()
-                    activity = root.Search(index)
-                }
+            } else if (source === DIALOG && type !== action.activityId) {
+                const root = action.Root()
+                activity = root.Search(action.activityId)
             }
             if (activity) {
                 onAdd(activity)
-                selectAction(activity.index)
+                selectAction(activity.activityId)
             }
             setDragEnd(e)
         }

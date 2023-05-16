@@ -8,7 +8,7 @@ interface IState {
     index: number
     rendering: number
     selectingAction: boolean
-    selectedAction: number
+    selectedAction: string
     updatingProperty: {where: string, which: string} | null
     properties: IPropertyTypes | null
     contextMenu: number
@@ -20,7 +20,7 @@ const initialState: IState = {
     index: 0,
     rendering: 0,
     selectingAction: false,
-    selectedAction: 0,
+    selectedAction: '',
     updatingProperty: null,
     properties: null,
     contextMenu: 0,

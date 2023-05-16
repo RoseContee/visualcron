@@ -27,7 +27,7 @@ const Switch: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['expression'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -42,10 +42,7 @@ const Switch: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [
-        props, props.expression,
-        props.default, props.cases
-    ])
+    }, [props, props.default, props.cases])
 
     const resetLayout = () => {
         setExpression(props.expression)

@@ -21,7 +21,7 @@ const CopyCell: FC<IDialogProps> = (
                     updating = store.getState().actions.updatingProperty
                 if (updating && updating.where === 'property'
                     && ['sourceAddress', 'destAddress'].includes(updating.which)
-                    && action.index === selectedAction
+                    && action.activityId === selectedAction
                 ) {
                     resetLayout()
                     updatingProperty(null)
@@ -36,7 +36,7 @@ const CopyCell: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.sourceAddress, props.destAddress])
+    }, [props])
 
     const resetLayout = () => {
         setSourceAddress(props.sourceAddress)

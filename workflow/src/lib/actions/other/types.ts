@@ -19,8 +19,8 @@ interface IOtherAssignProps {
 
 class OtherAssign extends Other {
     props: IOtherAssignProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.width = 395
         this.type = 'Assign'
         this.props = {}
@@ -36,8 +36,8 @@ interface IOtherSequenceProps {
 
 class OtherSequence extends Other {
     props: IOtherSequenceProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.type = 'Sequence'
         this.props = {
             activities: []
@@ -54,7 +54,7 @@ class OtherSequence extends Other {
         }
     }
     AddActivity(which: number, action: Base) {
-        if (this.props.activities.find((el: Base) => el.index === action.index)) return
+        if (this.props.activities.find((el: Base) => el.activityId === action.activityId)) return
         let newActivity = super.GetNewActivity(action)
         const fabric = new Map<INeedAction, (sequence: OtherSequence, which: number, action: Base) => boolean>([
             ['Flow', this.AddFlowAction],
@@ -117,19 +117,19 @@ class OtherSequence extends Other {
         }
         return false
     }
-    RemoveChild(index: number) {
+    RemoveChild(activityId: string) {
         this.props.activities = this.props.activities.filter((el: Base) => {
-            return el.index !== index
+            return el.activityId !== activityId
         })
     }
-    Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.SearchFromActivities(index)
+    Search(activityId: string): Base | undefined {
+        return super.Search(activityId) ?? this.SearchFromActivities(activityId)
     }
-    SearchFromActivities(index: number): Base | undefined {
+    SearchFromActivities(activityId: string): Base | undefined {
         let action: Base | undefined
         for (let i = 0; i < this.props.activities.length; i++) {
             action = this.props.activities[i]
-            if ((action = action.Search(index))) return action
+            if ((action = action.Search(activityId))) return action
         }
         return undefined
     }
@@ -153,8 +153,8 @@ interface IOtherWaitProps {
 
 class OtherWait extends Other {
     props: IOtherWaitProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.width = 240
         this.props = {}
     }

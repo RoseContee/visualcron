@@ -2,8 +2,8 @@ import { Base } from '../base'
 import { IBlockAreaIndex } from '../index'
 
 class File extends Base {
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.width = 320
     }
 }
@@ -18,8 +18,8 @@ interface IFileWriteFileProps {
 
 class FileWriteFile extends File {
     props: IFileWriteFileProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }
@@ -34,8 +34,8 @@ interface IFileAppendFileProps {
 
 class FileAppendFile extends File {
     props: IFileAppendFileProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }
@@ -49,8 +49,8 @@ interface IFileDeleteFileProps {
 
 class FileDeleteFile extends File {
     props: IFileDeleteFileProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }
@@ -65,8 +65,8 @@ interface IFileCopyFileProps {
 
 class FileCopyFile extends File {
     props: IFileCopyFileProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }
@@ -81,8 +81,8 @@ interface IFileMoveFileProps {
 
 class FileMoveFile extends File {
     props: IFileMoveFileProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }
@@ -96,8 +96,8 @@ interface IFileFileExistsProps {
 
 class FileFileExists extends File {
     props: IFileFileExistsProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }
@@ -112,8 +112,8 @@ interface IFileDownloadFileProps {
 
 class FileDownloadFile extends File {
     props: IFileDownloadFileProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }
@@ -127,8 +127,8 @@ interface IFileReadFileProps {
 
 class FileReadFile extends File {
     props: IFileReadFileProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }
@@ -142,8 +142,8 @@ interface IFileOpenFileProps {
 
 class FileOpenFile extends File {
     props: IFileOpenFileProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }
@@ -158,8 +158,8 @@ interface IFileRenameFileProps {
 
 class FileRenameFile extends File {
     props: IFileRenameFileProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }
@@ -173,8 +173,8 @@ interface IFileTouchFileProps {
 
 class FileTouchFile extends File {
     props: IFileTouchFileProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }
@@ -189,8 +189,8 @@ interface IFileGetFilesProps {
 
 class FileGetFiles extends File {
     props: IFileGetFilesProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {
             body: null
         }
@@ -207,11 +207,11 @@ class FileGetFiles extends File {
         this.props.body = super.GetNewActivity(action, where, this.props.body)
         this.ForceRedering()
     }
-    RemoveChild(index: number) {
-        if (this.props.body?.index === index) this.props.body = null
+    RemoveChild(activityId: string) {
+        if (this.props.body?.activityId === activityId) this.props.body = null
     }
-    Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.props.body?.Search(index)
+    Search(activityId: string): Base | undefined {
+        return super.Search(activityId) ?? this.props.body?.Search(activityId)
     }
     CheckError() {
         super.CheckError()
@@ -228,8 +228,8 @@ interface IFileArchiveCompressProps {
 
 class FileArchiveCompress extends File {
     props: IFileArchiveCompressProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }
@@ -244,8 +244,8 @@ interface IFileArchiveExtractProps {
 
 class FileArchiveExtract extends File {
     props: IFileArchiveExtractProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }
@@ -261,8 +261,8 @@ interface IFileWaitForFileProps {
 
 class FileWaitForFile extends File {
     props: IFileWaitForFileProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }
@@ -277,8 +277,8 @@ interface IFileCreateShortcutProps {
 
 class FileCreateShortcut extends File {
     props: IFileCreateShortcutProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
 }
@@ -291,8 +291,8 @@ interface IFileEmptyRecycleBinProps {
 
 class FileEmptyRecycleBin extends File {
     props: IFileEmptyRecycleBinProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.emptyBody = true
         this.props = {}
     }

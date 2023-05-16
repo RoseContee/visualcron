@@ -22,7 +22,7 @@ const RunMacro: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['macroName', 'arguments', 'argumentDelimiter'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -37,10 +37,7 @@ const RunMacro: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [
-        props, props.macroName, props.arguments,
-        props.argumentDelimiter
-    ])
+    }, [props])
 
     const resetLayout = () => {
         setMacroName(props.macroName)

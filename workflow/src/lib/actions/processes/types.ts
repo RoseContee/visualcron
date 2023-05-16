@@ -1,8 +1,8 @@
 import { Base } from '../base'
 
 class Processes extends Base {
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
     }
 }
 
@@ -16,8 +16,8 @@ interface IProcessesStartProcessProps {
 
 class ProcessesStartProcess extends Processes {
     props: IProcessesStartProcessProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.width = 260
         this.props = {}
     }
@@ -36,8 +36,8 @@ interface IProcessesCloseProcessProps {
 
 class ProcessesCloseProcess extends Processes {
     props: IProcessesCloseProcessProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.width = 250
         this.props = {}
     }

@@ -13,7 +13,7 @@ type INeedAction = 'Flow' | 'Excel' | 'Browser' | 'Instance' | undefined
 
 class Base {
     parent: IActionParent | null
-    index: number //Unique number
+    activityId: string
     icon?: string
     width?: number //Minimum width of dialog
     type?: string //Type for tooltip
@@ -23,9 +23,9 @@ class Base {
     needAction: INeedAction //need additional action(parent) only when drop in Sequence
     updated: boolean
     props: IActionProps
-    constructor(index: number) {
+    constructor(activityId: string) {
         this.parent = null
-        this.index = index
+        this.activityId = activityId
         this.collapsed = false
         this.error = ''
         this.updated = false
@@ -95,11 +95,11 @@ class Base {
     }
     Remove(needRendering: boolean = true) {
         if (!this.parent) return
-        this.parent.RemoveChild(this.index)
+        this.parent.RemoveChild(this.activityId)
         if (needRendering) this.ForceRedering()
     }
-    Search(index: number): Base | undefined {
-        if (this.index === index) return this
+    Search(activityId: string): Base | undefined {
+        if (this.activityId === activityId) return this
         return undefined
     }
     CheckError() {

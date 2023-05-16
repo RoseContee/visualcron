@@ -39,8 +39,8 @@ interface ILoopsWhileProps {
 
 class LoopsWhile extends Loops {
     props: ILoopsWhileProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.width = 275
         this.props = {
             body: null
@@ -58,11 +58,11 @@ class LoopsWhile extends Loops {
         this.props.body = super.GetNewActivity(action, where, this.props.body)
         this.ForceRedering()
     }
-    RemoveChild(index: number) {
-        if (this.props.body?.index === index) this.props.body = null
+    RemoveChild(activityId: string) {
+        if (this.props.body?.activityId === activityId) this.props.body = null
     }
-    Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.props.body?.Search(index)
+    Search(activityId: string): Base | undefined {
+        return super.Search(activityId) ?? this.props.body?.Search(activityId)
     }
     CheckError() {
         super.CheckError()
@@ -83,8 +83,8 @@ interface ILoopsDoWhileProps {
 
 class LoopsDoWhile extends Loops {
     props: ILoopsDoWhileProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.width = 275
         this.props = {
             body: null
@@ -102,11 +102,11 @@ class LoopsDoWhile extends Loops {
         this.props.body = super.GetNewActivity(action, where, this.props.body)
         this.ForceRedering()
     }
-    RemoveChild(index: number) {
-        if (this.props.body?.index === index) this.props.body = null
+    RemoveChild(activityId: string) {
+        if (this.props.body?.activityId === activityId) this.props.body = null
     }
-    Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.props.body?.Search(index)
+    Search(activityId: string): Base | undefined {
+        return super.Search(activityId) ?? this.props.body?.Search(activityId)
     }
     CheckError() {
         super.CheckError()
@@ -126,8 +126,8 @@ interface ILoopsForProps {
 
 class LoopsFor extends Loops {
     props: ILoopsForProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.width = 440
         this.props = {
             body: null
@@ -145,11 +145,11 @@ class LoopsFor extends Loops {
         this.props.body = super.GetNewActivity(action, where, this.props.body)
         this.ForceRedering()
     }
-    RemoveChild(index: number) {
-        if (this.props.body?.index === index) this.props.body = null
+    RemoveChild(activityId: string) {
+        if (this.props.body?.activityId === activityId) this.props.body = null
     }
-    Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.props.body?.Search(index)
+    Search(activityId: string): Base | undefined {
+        return super.Search(activityId) ?? this.props.body?.Search(activityId)
     }
     CheckError() {
         super.CheckError()
@@ -172,8 +172,8 @@ interface ILoopsForEachProps {
 
 class LoopsForEach extends Loops {
     props: ILoopsForEachProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.width = 540
         this.props = {
             body: null
@@ -191,11 +191,11 @@ class LoopsForEach extends Loops {
         this.props.body = super.GetNewActivity(action, where, this.props.body)
         this.ForceRedering()
     }
-    RemoveChild(index: number) {
-        if (this.props.body?.index === index) this.props.body = null
+    RemoveChild(activityId: string) {
+        if (this.props.body?.activityId === activityId) this.props.body = null
     }
-    Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.props.body?.Search(index)
+    Search(activityId: string): Base | undefined {
+        return super.Search(activityId) ?? this.props.body?.Search(activityId)
     }
     CheckError() {
         super.CheckError()
@@ -212,8 +212,8 @@ interface ILoopsFlowProps {
 
 class LoopsFlow extends Loops {
     props: ILoopsFlowProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {
             activities: []
         }
@@ -229,25 +229,25 @@ class LoopsFlow extends Loops {
         }
     }
     AddActivity(which: number, action: Base) {
-        if (this.props.activities.find((el: Base) => el.index === action.index)) return
+        if (this.props.activities.find((el: Base) => el.activityId === action.activityId)) return
         const newActivity = super.GetNewActivity(action)
         this.props.activities.splice(which, 0, newActivity)
         this.props.activities = Array.from(this.props.activities)
         this.ForceRedering()
     }
-    RemoveChild(index: number) {
+    RemoveChild(activityId: string) {
         this.props.activities = this.props.activities.filter((el: Base) => {
-            return el.index !== index
+            return el.activityId !== activityId
         })
     }
-    Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.SearchFromActivities(index)
+    Search(activityId: string): Base | undefined {
+        return super.Search(activityId) ?? this.SearchFromActivities(activityId)
     }
-    SearchFromActivities(index: number): Base | undefined {
+    SearchFromActivities(activityId: string): Base | undefined {
         let action: Base | undefined
         for (let i = 0; i < this.props.activities.length; i++) {
             action = this.props.activities[i]
-            if ((action = action.Search(index))) return action
+            if ((action = action.Search(activityId))) return action
         }
         return undefined
     }
@@ -267,8 +267,8 @@ interface ILoopsLabelProps {
 
 class LoopsLabel extends Loops {
     props: ILoopsLabelProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Flow'
         this.props = {}
     }
@@ -286,8 +286,8 @@ interface ILoopsGoToProps {
 
 class LoopsGoTo extends Loops {
     props: ILoopsGoToProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Flow'
         this.props = {}
     }
@@ -304,8 +304,8 @@ interface ILoopsEndLoopProps {
 
 class LoopsEndLoop extends Loops {
     props: ILoopsEndLoopProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -321,8 +321,8 @@ interface ILoopsContinueLoopProps {
 
 class LoopsContinueLoop extends Loops {
     props: ILoopsContinueLoopProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {

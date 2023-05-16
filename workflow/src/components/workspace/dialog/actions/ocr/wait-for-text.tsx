@@ -22,7 +22,7 @@ useEffect(() => {
             updating = store.getState().actions.updatingProperty
         if (updating && updating.where === 'property'
             && ['searchString', 'ocrLang', 'isCaseSensitive'].includes(updating.which)
-            && action.index === selectedAction
+            && action.activityId === selectedAction
         ) {
             resetLayout()
             updatingProperty(null)
@@ -37,7 +37,7 @@ useEffect(() => {
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.searchString, props.ocrLang, props.isCaseSensitive])
+    }, [props])
 
     const resetLayout = () => {
         setSearchString(props.searchString)

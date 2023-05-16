@@ -20,7 +20,7 @@ const DeleteSheet: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['sheet'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -35,7 +35,7 @@ const DeleteSheet: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.sheet])
+    }, [props])
 
     const resetLayout = () => {
         setSheet(props.sheet)

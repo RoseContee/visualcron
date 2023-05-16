@@ -1,8 +1,8 @@
 import { Base } from '../base'
 
 class ExcelCell extends Base {
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.width = 320
     }
     GetError(): string {
@@ -28,8 +28,8 @@ interface IExcelCellActivateCellProps {
 
 class ExcelCellActivateCell extends ExcelCell {
     props: IExcelCellActivateCellProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -44,8 +44,8 @@ interface IExcelCellSelectAddressProps {
 
 class ExcelCellSelectAddress extends ExcelCell {
     props: IExcelCellSelectAddressProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -59,8 +59,8 @@ interface IExcelCellSelectAllCellsProps {
 
 class ExcelCellSelectAllCells extends ExcelCell {
     props: IExcelCellSelectAllCellsProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         delete this.width
         this.needAction = 'Excel'
         this.props = {}
@@ -80,8 +80,8 @@ interface IExcelCellSetCellValueProps {
 
 class ExcelCellSetCellValue extends ExcelCell {
     props: IExcelCellSetCellValueProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -98,8 +98,8 @@ interface IExcelCellGetCellValueProps {
 
 class ExcelCellGetCellValue extends ExcelCell {
     props: IExcelCellGetCellValueProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -121,8 +121,8 @@ interface IExcelCellClearCellProps {
 
 class ExcelCellClearCell extends ExcelCell {
     props: IExcelCellClearCellProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -137,8 +137,8 @@ interface IExcelCellDeleteCellProps {
 
 class ExcelCellDeleteCell extends ExcelCell {
     props: IExcelCellDeleteCellProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -153,8 +153,8 @@ interface IExcelCellInsertCellProps {
 
 class ExcelCellInsertCell extends ExcelCell {
     props: IExcelCellInsertCellProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -170,8 +170,8 @@ interface IExcelCellCopyCellProps {
 
 class ExcelCellCopyCell extends ExcelCell {
     props: IExcelCellCopyCellProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -190,8 +190,8 @@ interface IExcelCellCutCellProps {
 
 class ExcelCellCutCell extends ExcelCell {
     props: IExcelCellCutCellProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -210,8 +210,8 @@ interface IExcelCellMergeCellsProps {
 
 class ExcelCellMergeCells extends ExcelCell {
     props: IExcelCellMergeCellsProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {
             sourceAddress: '',
@@ -232,8 +232,8 @@ interface IExcelCellUnmergeCellsProps {
 
 class ExcelCellUnmergeCells extends ExcelCell {
     props: IExcelCellUnmergeCellsProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -248,8 +248,8 @@ interface IExcelCellPasteToCellProps {
 
 class ExcelCellPasteToCell extends ExcelCell {
     props: IExcelCellPasteToCellProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }

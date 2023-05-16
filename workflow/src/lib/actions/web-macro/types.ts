@@ -4,8 +4,8 @@ import {
 } from '../index'
 
 class WebMacro extends Base {
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.width = 320
     }
 }
@@ -19,8 +19,8 @@ interface IWebMacroOpenBrowserProps {
 
 class WebMacroOpenBrowser extends WebMacro {
     props: IWebMacroOpenBrowserProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
 
         const activity = newAction(OtherSequence.name as IActionType)
         activity.props.displayName = 'Do'
@@ -41,11 +41,11 @@ class WebMacroOpenBrowser extends WebMacro {
         this.props.activity = super.GetNewActivity(action)
         this.ForceRedering()
     }
-    RemoveChild(index: number) {
-        if (this.props.activity?.index === index) this.props.activity = null
+    RemoveChild(activityId: string) {
+        if (this.props.activity?.activityId === activityId) this.props.activity = null
     }
-    Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.props.activity?.Search(index)
+    Search(activityId: string): Base | undefined {
+        return super.Search(activityId) ?? this.props.activity?.Search(activityId)
     }
     CheckError() {
         super.CheckError()
@@ -62,8 +62,8 @@ interface IWebMacroLaunchNewInstanceProps {
 
 class WebMacroLaunchNewInstance extends WebMacro {
     props: IWebMacroLaunchNewInstanceProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         delete this.width
         this.needAction = 'Browser'
 
@@ -86,11 +86,11 @@ class WebMacroLaunchNewInstance extends WebMacro {
         this.props.activity = super.GetNewActivity(action)
         this.ForceRedering()
     }
-    RemoveChild(index: number) {
-        if (this.props.activity?.index === index) this.props.activity = null
+    RemoveChild(activityId: string) {
+        if (this.props.activity?.activityId === activityId) this.props.activity = null
     }
-    Search(index: number): Base | undefined {
-        return super.Search(index) ?? this.props.activity?.Search(index)
+    Search(activityId: string): Base | undefined {
+        return super.Search(activityId) ?? this.props.activity?.Search(activityId)
     }
     CheckError() {
         super.CheckError()
@@ -106,8 +106,8 @@ interface IWebMacroCheckedElementProps {
 
 class WebMacroCheckedElement extends WebMacro {
     props: IWebMacroCheckedElementProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Instance'
         this.props = {}
     }
@@ -121,8 +121,8 @@ interface IWebMacroClickElementProps {
 
 class WebMacroClickElement extends WebMacro {
     props: IWebMacroClickElementProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Instance'
         this.props = {}
     }
@@ -136,8 +136,8 @@ interface IWebMacroCopyLinkProps {
 
 class WebMacroCopyLink extends WebMacro {
     props: IWebMacroCopyLinkProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Instance'
         this.props = {}
     }
@@ -151,8 +151,8 @@ interface IWebMacroCopyValueProps {
 
 class WebMacroCopyValue extends WebMacro {
     props: IWebMacroCopyValueProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Instance'
         this.props = {}
     }
@@ -166,8 +166,8 @@ interface IWebMacroDownloadFileProps {
 
 class WebMacroDownloadFile extends WebMacro {
     props: IWebMacroDownloadFileProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Instance'
         this.props = {}
     }
@@ -181,8 +181,8 @@ interface IWebMacroExtractDataProps {
 
 class WebMacroExtractData extends WebMacro {
     props: IWebMacroExtractDataProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Instance'
         this.props = {}
     }
@@ -196,8 +196,8 @@ interface IWebMacroInjectJSScriptProps {
 
 class WebMacroInjectJSScript extends WebMacro {
     props: IWebMacroInjectJSScriptProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Instance'
         this.props = {}
     }
@@ -211,8 +211,8 @@ interface IWebMacroRespondToJSDialogProps {
 
 class WebMacroRespondToJSDialog extends WebMacro {
     props: IWebMacroRespondToJSDialogProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Instance'
         this.props = {}
     }
@@ -226,8 +226,8 @@ interface IWebMacroPopulateFieldProps {
 
 class WebMacroPopulateField extends WebMacro {
     props: IWebMacroPopulateFieldProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Instance'
         this.props = {}
     }
@@ -241,8 +241,8 @@ interface IWebMacroPrintPageProps {
 
 class WebMacroPrintPage extends WebMacro {
     props: IWebMacroPrintPageProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Instance'
         this.props = {}
     }
@@ -256,8 +256,8 @@ interface IWebMacroSavePageSourceProps {
 
 class WebMacroSavePageSource extends WebMacro {
     props: IWebMacroSavePageSourceProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Instance'
         this.props = {}
     }
@@ -271,8 +271,8 @@ interface IWebMacroNavigateToURLProps {
 
 class WebMacroNavigateToURL extends WebMacro {
     props: IWebMacroNavigateToURLProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Instance'
         this.props = {}
     }
@@ -286,8 +286,8 @@ interface IWebMacroCreateTabProps {
 
 class WebMacroCreateTab extends WebMacro {
     props: IWebMacroCreateTabProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Instance'
         this.props = {}
     }
@@ -301,8 +301,8 @@ interface IWebMacroTakeScreenshotProps {
 
 class WebMacroTakeScreenshot extends WebMacro {
     props: IWebMacroTakeScreenshotProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Instance'
         this.props = {}
     }
@@ -316,8 +316,8 @@ interface IWebMacroUploadFileProps {
 
 class WebMacroUploadFile extends WebMacro {
     props: IWebMacroUploadFileProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Instance'
         this.props = {}
     }
@@ -331,8 +331,8 @@ interface IWebMacroSetProxyProps {
 
 class WebMacroSetProxy extends WebMacro {
     props: IWebMacroSetProxyProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Instance'
         this.props = {}
     }

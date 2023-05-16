@@ -22,7 +22,7 @@ const ArchiveCompress: FC<IDialogProps> = (
                     updating = store.getState().actions.updatingProperty
                 if (updating && updating.where === 'property'
                     && ['compressedFilePath'].includes(updating.which)
-                    && action.index === selectedAction
+                    && action.activityId === selectedAction
                 ) {
                     resetLayout()
                     updatingProperty(null)
@@ -37,7 +37,7 @@ const ArchiveCompress: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.compressedFilePath])
+    }, [props])
 
     const resetLayout = () => {
         setCompressedFilePath(props.compressedFilePath)

@@ -20,7 +20,7 @@ const PasteToCell: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['address'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -35,7 +35,7 @@ const PasteToCell: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.address])
+    }, [props])
 
     const resetLayout = () => {
         setAddress(props.address)

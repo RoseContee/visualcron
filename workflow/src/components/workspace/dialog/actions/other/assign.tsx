@@ -23,7 +23,7 @@ const Assign: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['to', 'value'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -38,7 +38,7 @@ const Assign: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.to, props.value])
+    }, [props])
 
     const resetLayout = () => {
         setTo(props.to)

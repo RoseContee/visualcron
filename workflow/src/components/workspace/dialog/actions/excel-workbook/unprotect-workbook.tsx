@@ -21,7 +21,7 @@ const UnprotectWorkbook: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['workbook', 'password'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -36,7 +36,7 @@ const UnprotectWorkbook: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.workbook, props.password])
+    }, [props])
 
     const resetLayout = () => {
         setWorkbook(props.workbook)

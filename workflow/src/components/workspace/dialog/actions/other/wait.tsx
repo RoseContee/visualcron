@@ -23,7 +23,7 @@ const Wait: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['hours', 'minutes', 'seconds', 'milliseconds'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -38,7 +38,7 @@ const Wait: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.hours, props.minutes, props.seconds, props.milliseconds])
+    }, [props])
 
     const resetLayout = () => {
         setHours(props.hours)

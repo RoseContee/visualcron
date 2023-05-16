@@ -1,8 +1,8 @@
 import { Base } from '../base'
 
 class ExcelWorkbook extends Base {
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.width = 320
     }
     GetError(): string {
@@ -28,8 +28,8 @@ interface IExcelWorkbookActivateWorkbookProps {
 
 class ExcelWorkbookActivateWorkbook extends ExcelWorkbook {
     props: IExcelWorkbookActivateWorkbookProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -44,8 +44,8 @@ interface IExcelWorkbookOpenWorkbookProps {
 
 class ExcelWorkbookOpenWorkbook extends ExcelWorkbook {
     props: IExcelWorkbookOpenWorkbookProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -65,8 +65,8 @@ interface IExcelWorkbookCloseWorkbookProps {
 
 class ExcelWorkbookCloseWorkbook extends ExcelWorkbook {
     props: IExcelWorkbookCloseWorkbookProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -80,8 +80,8 @@ interface IExcelWorkbookCloseWorkbooksProps {
 
 class ExcelWorkbookCloseWorkbooks extends ExcelWorkbook {
     props: IExcelWorkbookCloseWorkbooksProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         delete this.width
         this.emptyBody = true
         this.needAction = 'Excel'
@@ -100,8 +100,8 @@ interface IExcelWorkbookCreateWorkbookProps {
 
 class ExcelWorkbookCreateWorkbook extends ExcelWorkbook {
     props: IExcelWorkbookCreateWorkbookProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         delete this.width
         this.emptyBody = true
         this.needAction = 'Excel'
@@ -121,8 +121,8 @@ interface IExcelWorkbookSaveWorkbookProps {
 
 class ExcelWorkbookSaveWorkbook extends ExcelWorkbook {
     props: IExcelWorkbookSaveWorkbookProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -138,8 +138,8 @@ interface IExcelWorkbookSaveAsWorkbookProps {
 
 class ExcelWorkbookSaveAsWorkbook extends ExcelWorkbook {
     props: IExcelWorkbookSaveAsWorkbookProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -158,8 +158,8 @@ interface IExcelWorkbookSaveCopyAsWorkbookProps {
 
 class ExcelWorkbookSaveCopyAsWorkbook extends ExcelWorkbook {
     props: IExcelWorkbookSaveCopyAsWorkbookProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -178,8 +178,8 @@ interface IExcelWorkbookProtectWorkbookProps {
 
 class ExcelWorkbookProtectWorkbook extends ExcelWorkbook {
     props: IExcelWorkbookProtectWorkbookProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -195,8 +195,8 @@ interface IExcelWorkbookUnprotectWorkbookProps {
 
 class ExcelWorkbookUnprotectWorkbook extends ExcelWorkbook {
     props: IExcelWorkbookUnprotectWorkbookProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -211,8 +211,8 @@ interface IExcelWorkbookPrintWorkbookProps {
 
 class ExcelWorkbookPrintWorkbook extends ExcelWorkbook {
     props: IExcelWorkbookPrintWorkbookProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -228,8 +228,8 @@ interface IExcelWorkbookZoomWorkbookProps {
 
 class ExcelWorkbookZoomWorkbook extends ExcelWorkbook {
     props: IExcelWorkbookZoomWorkbookProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -244,8 +244,8 @@ interface IExcelWorkbookFreezeWorkbookPanesProps {
 
 class ExcelWorkbookFreezeWorkbookPanes extends ExcelWorkbook {
     props: IExcelWorkbookFreezeWorkbookPanesProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -260,8 +260,8 @@ interface IExcelWorkbookUnfreezeWorkbookPanesProps {
 
 class ExcelWorkbookUnfreezeWorkbookPanes extends ExcelWorkbook {
     props: IExcelWorkbookUnfreezeWorkbookPanesProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -279,8 +279,8 @@ interface IExcelWorkbookGetInfoWorkbookProps {
 
 class ExcelWorkbookGetInfoWorkbook extends ExcelWorkbook {
     props: IExcelWorkbookGetInfoWorkbookProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }

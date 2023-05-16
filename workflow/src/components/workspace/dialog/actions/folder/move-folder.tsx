@@ -23,7 +23,7 @@ const MoveFolder: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['sourceFolder', 'destinationFolder'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -38,7 +38,7 @@ const MoveFolder: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.sourceFolder, props.destinationFolder])
+    }, [props])
 
     const resetLayout = () => {
         setSourceFolder(props.sourceFolder)

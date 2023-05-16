@@ -22,7 +22,7 @@ const GetFiles: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['filePath'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -37,7 +37,7 @@ const GetFiles: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.filePath, props.body])
+    }, [props, props.body])
 
     const resetLayout = () => {
         setFilePath(props.filePath)

@@ -30,7 +30,7 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
     const [properties, setProperties] = useState<IPropertyTypes | null>(store.getState().actions.properties),
         actionType = action.constructor.name as IActionType,
         View = ActionsComponent[actionType as keyof typeof ActionsComponent],
-        { index, icon, width: w, type, emptyBody } = action,
+        { activityId, icon, width: w, type, emptyBody } = action,
         [active, setActive] = useState(!!isRoot),
         [menuPos, setMenuPos] = useState<IContextMenuPos>(null),
         [collapsed, setCollapsed] = useState(action.collapsed),
@@ -53,7 +53,7 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
     useEffect(() => {
         resetLayout()
         const unsubscribe = store.subscribe(() => {
-            const active = store.getState().actions.selectedAction === index
+            const active = store.getState().actions.selectedAction === activityId
             setActive(active)
             setProperties(store.getState().actions.properties)
             const updating = store.getState().actions.updatingProperty
@@ -85,7 +85,7 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
     const onSelect = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
         if (store.getState().actions.selectingAction) return
         selectingAction(true)
-        selectAction(index)
+        selectAction(activityId)
     }
 
     const onSelected = () => {
@@ -94,7 +94,7 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
 
     const onDragStart = (e: React.DragEvent<HTMLDivElement>) => {
         if (isRoot || store.getState().drag.source) return
-        setDragStart(e, DIALOG, index)
+        setDragStart(e, DIALOG, activityId)
     }
 
     const onDragEnd = (e: React.DragEvent<HTMLDivElement>) => {
@@ -107,7 +107,7 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
         const node = e.target as HTMLElement
         if (node.nodeName !== 'INPUT' && node.nodeName !== 'LI') {
             e.preventDefault()
-            setContextMenu(index)
+            setContextMenu(activityId)
             setMenuPos({x: e.clientX, y: e.clientY})
         }
     }
@@ -142,7 +142,7 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
                     : isRoot && (action as OtherSequence).props.activities.length ? 'auto'
                     : collapsed ? undefined : w
             }}
-            data-dialog={index} draggable={!isRoot}
+            data-uuid={activityId} draggable={!isRoot}
             onMouseDown={onSelect} onMouseUp={onSelected}
             onDragStart={onDragStart} onDragEnd={onDragEnd}
             onContextMenu={onContextMenu}
@@ -150,7 +150,7 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
             {
                 menuPos &&
                 <ContextMenu x={menuPos.x} y={menuPos.y}
-                    action={index}
+                    activityId={activityId}
                     root={isRoot}
                     collapsed={collapsed}
                     onClose={onContextMenuClose}

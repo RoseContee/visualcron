@@ -21,7 +21,7 @@ const MoveSheet: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['sheet', 'afterSheet'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -36,7 +36,7 @@ const MoveSheet: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.sheet, props.afterSheet])
+    }, [props])
 
     const resetLayout = () => {
         setSheet(props.sheet)

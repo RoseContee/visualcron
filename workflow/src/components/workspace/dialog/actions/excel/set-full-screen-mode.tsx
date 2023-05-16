@@ -20,7 +20,7 @@ const SetFullScreenMode: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['fullScreen'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -35,7 +35,7 @@ const SetFullScreenMode: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.fullScreen])
+    }, [props])
 
     const resetLayout = () => {
         setFullScreen(props.fullScreen)

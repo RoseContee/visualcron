@@ -23,7 +23,7 @@ const ArchiveExtract: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['fileToExtract', 'destinationFolder'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -38,7 +38,7 @@ const ArchiveExtract: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.fileToExtract, props.destinationFolder])
+    }, [props])
 
     const resetLayout = () => {
         setFileToExtract(props.fileToExtract)

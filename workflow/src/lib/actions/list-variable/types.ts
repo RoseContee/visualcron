@@ -1,8 +1,8 @@
 import { Base } from '../base'
 
 class List extends Base {
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.width = 320
     }
 }
@@ -15,8 +15,8 @@ interface IListCreateProps {
 
 class ListCreate extends List {
     props: IListCreateProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -32,8 +32,8 @@ interface IListUpdateProps {
 
 class ListUpdate extends List {
     props: IListUpdateProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -49,8 +49,8 @@ interface IListDeleteProps {
 
 class ListDelete extends List {
     props: IListDeleteProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -66,8 +66,8 @@ interface IListClearProps {
 
 class ListClear extends List {
     props: IListClearProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -83,8 +83,8 @@ interface IListSetValueProps {
 
 class ListSetValue extends List {
     props: IListSetValueProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -100,8 +100,8 @@ interface IListExistsProps {
 
 class ListExists extends List {
     props: IListExistsProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -117,8 +117,8 @@ interface IListDuplicateProps {
 
 class ListDuplicate extends List {
     props: IListDuplicateProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -134,8 +134,8 @@ interface IListMergeProps {
 
 class ListMerge extends List {
     props: IListMergeProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -151,8 +151,8 @@ interface IListRenameProps {
 
 class ListRename extends List {
     props: IListRenameProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -168,8 +168,8 @@ interface IListReverseProps {
 
 class ListReverse extends List {
     props: IListReverseProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -185,8 +185,8 @@ interface IListShuffleProps {
 
 class ListShuffle extends List {
     props: IListShuffleProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -202,8 +202,8 @@ interface IListSortProps {
 
 class ListSort extends List {
     props: IListSortProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -219,8 +219,8 @@ interface IListSubtractProps {
 
 class ListSubtract extends List {
     props: IListSubtractProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -236,8 +236,8 @@ interface IListDistinctProps {
 
 class ListDistinct extends List {
     props: IListDistinctProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -253,8 +253,8 @@ interface IListSaveProps {
 
 class ListSave extends List {
     props: IListSaveProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -270,8 +270,8 @@ interface IListGetInfoProps {
 
 class ListGetInfo extends List {
     props: IListGetInfoProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -287,8 +287,8 @@ interface IListColumnCreateProps {
 
 class ListColumnCreate extends List {
     props: IListColumnCreateProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -304,8 +304,8 @@ interface IListColumnDeleteProps {
 
 class ListColumnDelete extends List {
     props: IListColumnDeleteProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -321,8 +321,8 @@ interface IListColumnDuplicateProps {
 
 class ListColumnDuplicate extends List {
     props: IListColumnDuplicateProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -338,8 +338,8 @@ interface IListColumnClearProps {
 
 class ListColumnClear extends List {
     props: IListColumnClearProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -355,8 +355,8 @@ interface IListColumnExistsProps {
 
 class ListColumnExists extends List {
     props: IListColumnExistsProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -372,8 +372,8 @@ interface IListColumnMoveProps {
 
 class ListColumnMove extends List {
     props: IListColumnMoveProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -389,8 +389,8 @@ interface IListColumnRenameProps {
 
 class ListColumnRename extends List {
     props: IListColumnRenameProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -406,8 +406,8 @@ interface IListRowAddProps {
 
 class ListRowAdd extends List {
     props: IListRowAddProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -423,8 +423,8 @@ interface IListRowInsertProps {
 
 class ListRowInsert extends List {
     props: IListRowInsertProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -440,8 +440,8 @@ interface IListRowUpdateProps {
 
 class ListRowUpdate extends List {
     props: IListRowUpdateProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -457,8 +457,8 @@ interface IListRowDeleteProps {
 
 class ListRowDelete extends List {
     props: IListRowDeleteProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -474,8 +474,8 @@ interface IListRowClearProps {
 
 class ListRowClear extends List {
     props: IListRowClearProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {
@@ -491,8 +491,8 @@ interface IListRowMoveProps {
 
 class ListRowMove extends List {
     props: IListRowMoveProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {

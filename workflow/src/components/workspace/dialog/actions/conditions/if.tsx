@@ -24,13 +24,15 @@ const If: FC<IDialogProps> = (
         [hasChild, setHasChild] = useState(props.then || props.else)
 
     useEffect(() => {
+        console.log(654311)
         const unsubscribe = store.subscribe(() => {
             const selectedAction = store.getState().actions.selectedAction,
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['leftOperand', 'operatorType', 'rightOperand', 'valueType'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
+                console.log(123456)
                 resetLayout()
                 updatingProperty(null)
             }
@@ -39,16 +41,13 @@ const If: FC<IDialogProps> = (
             unsubscribe()
         }
         // eslint-disable-next-line
-    }, [])
+    }, [action])
 
     useEffect(() => {
+        console.log(456789)
         resetLayout()
         // eslint-disable-next-line
-    }, [
-        props, props.leftOperand, props.operatorType,
-        props.rightOperand, props.valueType,
-        props.then, props.else
-    ])
+    }, [props, props.then, props.else])
 
     const resetLayout = () => {
         setLeftOperand(props.leftOperand)

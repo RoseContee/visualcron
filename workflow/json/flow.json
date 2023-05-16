@@ -1,21 +1,24 @@
 ﻿{
   "type": "OtherSequence",
+  "activityId": "9b229b84-b114-4814-816d-f5f3247cc7ad",
   "properties": {
     "isActivityDisabled": false,
     "displayName": "Sequence",
     "activities": [
       {
         "type": "ConditionsIf",
+        "activityId": "d4192aea-7802-4750-bf03-f1c3c9ce85fe",
         "properties": {
           "isActivityDisabled": false,
           "displayName": "If (simple)",
           "errorSettings": null,
-          "leftOperand": "{USERVAR(RPA_RowCount)}",
-          "rightOperand": "10",
+          "leftOperand": "Value 1",
+          "rightOperand": "Value 2",
           "operatorType": "Equal",
-          "valueType": "Int32",
+          "valueType": "String",
           "then": {
             "type": "OtherWait",
+            "activityId": "3b50531a-8e27-4b00-a1cd-fe674bffccbd",
             "properties": {
               "isActivityDisabled": false,
               "displayName": "Wait",
@@ -27,25 +30,16 @@
             }
           },
           "else": {
-            "type": "LoopsFlow",
+            "type": "OtherWait",
+            "activityId": "1e6755da-034d-472c-a10d-497310c121ab",
             "properties": {
               "isActivityDisabled": false,
-              "displayName": "Flow",
+              "displayName": "Wait",
               "errorSettings": null,
-              "activities": [
-                {
-                  "type": "VariablesSetVariable",
-                  "properties": {
-                    "isActivityDisabled": false,
-                    "displayName": "Set Variable",
-                    "errorSettings": null,
-                    "variable": "RPA_RowCount",
-                    "value": "10",
-                    "typeOfVR": "User"
-                  }
-                }
-              ],
-              "variables": []
+              "hours": "0",
+              "minutes": "0",
+              "seconds": "5",
+              "milliseconds": "0"
             }
           }
         }

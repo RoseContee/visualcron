@@ -1,8 +1,8 @@
 import { Base } from '../base'
 
 class Image extends Base {
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
     }
 }
 
@@ -14,8 +14,8 @@ interface IImageTakeScreenshotProps {
 
 class ImageTakeScreenshot extends Image {
     props: IImageTakeScreenshotProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.props = {}
     }
     GetError(): string {

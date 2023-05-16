@@ -1,12 +1,11 @@
 import { dragStart, dragEnd } from '../store'
-import { IActionType } from './actions'
 import { DRAG_DATA_FORMAT } from './constants'
 
 export type ITheme = 'darkblue' | 'darkgrey' | 'lightgrey'
 
-export const setDragStart = (event: React.DragEvent<HTMLParagraphElement>, source: string, type: IActionType | number) => {
+export const setDragStart = (event: React.DragEvent<HTMLParagraphElement>, source: string, type: string) => {
     dragStart(source)
-    event.dataTransfer.setData(DRAG_DATA_FORMAT, type.toString())
+    event.dataTransfer.setData(DRAG_DATA_FORMAT, type)
     event.dataTransfer.effectAllowed = 'copy'
 }
 
@@ -15,6 +14,12 @@ export const setDragEnd = (event: React.DragEvent<HTMLParagraphElement>) => {
     event.dataTransfer.clearData(DRAG_DATA_FORMAT)
     event.dataTransfer.effectAllowed = 'none'
     event.dataTransfer.dropEffect = 'none'
+}
+
+const generateUUID = () => {
+	return "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx".replace(/[x]/g, function() {
+		return (16 * Math.random() | 0).toString(16)
+	})
 }
 
 

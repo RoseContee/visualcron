@@ -57,10 +57,10 @@ export const selectingAction = (selecting: boolean) => {
     })
 }
 
-export const selectAction = (index: number) => {
+export const selectAction = (activityId: string) => {
     store.dispatch({
         type: 'actions/SetSelectedAction',
-        payload: index
+        payload: activityId
     })
 }
 
@@ -71,17 +71,17 @@ export const updatingProperty = (updating: {where: string, which: string} | null
     })
 }
 
-export const setCopyAction = (index: number) => {
+export const setCopyAction = (activityId: string) => {
     store.dispatch({
         type: 'actions/CopyAction',
-        payload: index
+        payload: activityId
     })
 }
 
-export const setContextMenu = (index: number) => {
+export const setContextMenu = (activityId: string) => {
     store.dispatch({
         type: 'actions/OpenContextMenu',
-        payload: index
+        payload: activityId
     })
 }
 

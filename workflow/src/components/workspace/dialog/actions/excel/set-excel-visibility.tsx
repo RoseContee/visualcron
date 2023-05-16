@@ -20,7 +20,7 @@ const SetExcelVisibility: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['isVisible'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -35,7 +35,7 @@ const SetExcelVisibility: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.isVisible])
+    }, [props])
 
     const resetLayout = () => {
         setIsVisible(props.isVisible)

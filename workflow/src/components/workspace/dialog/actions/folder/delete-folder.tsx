@@ -23,7 +23,7 @@ const DeleteFolder: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['folderPath', 'recursive'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -38,7 +38,7 @@ const DeleteFolder: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.folderPath, props.recursive])
+    }, [props])
 
     const resetLayout = () => {
         setFolderPath(props.folderPath)

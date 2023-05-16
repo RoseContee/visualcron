@@ -1,8 +1,8 @@
 import { Base } from '../base'
 
 class ExcelMacros extends Base {
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.width = 320
     }
 }
@@ -18,8 +18,8 @@ interface IExcelMacrosRunMacroProps {
 
 class ExcelMacrosRunMacro extends ExcelMacros {
     props: IExcelMacrosRunMacroProps
-    constructor(index: number) {
-        super(index)
+    constructor(activityId: string) {
+        super(activityId)
         this.needAction = 'Excel'
         this.props = {}
     }

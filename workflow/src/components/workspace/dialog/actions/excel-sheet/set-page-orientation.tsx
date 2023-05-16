@@ -21,7 +21,7 @@ const SetPageOrientation: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['sheet', 'orientation'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -36,7 +36,7 @@ const SetPageOrientation: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.sheet, props.orientation])
+    }, [props])
 
     const resetLayout = () => {
         setSheet(props.sheet)

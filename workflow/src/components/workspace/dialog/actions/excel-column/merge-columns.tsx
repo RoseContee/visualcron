@@ -21,7 +21,7 @@ const MergeColumns: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['sourceColumn', 'destColumn'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -36,7 +36,7 @@ const MergeColumns: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.sourceColumn, props.destColumn])
+    }, [props])
 
     const resetLayout = () => {
         setSourceColumn(props.sourceColumn)

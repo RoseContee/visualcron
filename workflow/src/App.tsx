@@ -24,7 +24,7 @@ initProperties()
 interface Props {}
 
 window.root = newAction(OtherSequence.name as IActionType)
-selectAction(window.root.index)
+selectAction(window.root.activityId)
 
 const App: FC<Props> = (): ReactElement => {
     const [root, setRoot] = useState(window.root),
@@ -46,7 +46,7 @@ const App: FC<Props> = (): ReactElement => {
 	}, [])
 
 	useEffect(() => {
-		selectAction(root.index)
+		selectAction(root.activityId)
 	}, [root])
 
 	const resetTheme = (theme: ITheme) => {

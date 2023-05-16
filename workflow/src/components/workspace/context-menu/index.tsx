@@ -13,7 +13,7 @@ import IconDelete from '../../../assets/icons/context-menu/delete.png'
 interface Props {
     x: number,
     y: number,
-    action: number,
+    activityId: string,
     root?: boolean,
     collapsed?: boolean,
     onClose?: Function,
@@ -21,7 +21,7 @@ interface Props {
 }
 
 const ContextMenu: FC<Props> = (
-    {x, y, action, root, collapsed, onClose, onDelete}: Props
+    {x, y, activityId, root, collapsed, onClose, onDelete}: Props
 ): ReactElement => {
     const thisRef = useRef<HTMLDivElement>(null),
         storeState = store.getState().actions,
@@ -41,13 +41,13 @@ const ContextMenu: FC<Props> = (
     }
 
     const onCutClick = () => {
-        setCopyAction(action)
+        setCopyAction(activityId)
         onDelete && onDelete()
         onClose && onClose()
     }
 
     const onCopyClick = () => {
-        setCopyAction(action)
+        setCopyAction(activityId)
         onClose && onClose()
     }
 

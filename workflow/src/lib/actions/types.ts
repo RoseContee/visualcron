@@ -303,8 +303,8 @@ const ActionClasses = {
 
 const newAction = (type: IActionType): Base => {
     generateActionIndex()
-    const index = store.getState().actions.index,
-        control: Base = new ActionClasses[type](index)
+    const activityId = store.getState().actions.index.toString(),
+        control: Base = new ActionClasses[type](activityId)
     return control
 }
 

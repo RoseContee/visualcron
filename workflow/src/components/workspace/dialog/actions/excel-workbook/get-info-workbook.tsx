@@ -23,7 +23,7 @@ const GetInfoWorkbook: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['workbook', 'info', 'variableType', 'variableName'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -38,10 +38,7 @@ const GetInfoWorkbook: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [
-        props, props.workbook, props.info,
-        props.variableType, props.variableName
-    ])
+    }, [props])
 
     const resetLayout = () => {
         setWorkbook(props.workbook)

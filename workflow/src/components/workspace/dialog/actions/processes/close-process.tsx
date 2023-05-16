@@ -22,7 +22,7 @@ const CloseProcess: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['processName'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -37,7 +37,7 @@ const CloseProcess: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.processName])
+    }, [props])
 
     const resetLayout = () => {
         setProcessName(props.processName)

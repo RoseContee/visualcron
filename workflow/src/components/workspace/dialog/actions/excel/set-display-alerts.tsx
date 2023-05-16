@@ -20,7 +20,7 @@ const SetDisplayAlerts: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['displayAlerts'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -35,7 +35,7 @@ const SetDisplayAlerts: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.displayAlerts])
+    }, [props])
 
     const resetLayout = () => {
         setDisplayAlerts(props.displayAlerts)

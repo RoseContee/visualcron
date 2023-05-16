@@ -23,7 +23,7 @@ const CopyFile: FC<IDialogProps> = (
                 updating = store.getState().actions.updatingProperty
             if (updating && updating.where === 'property'
                 && ['sourceFilePath', 'destinationFilePath'].includes(updating.which)
-                && action.index === selectedAction
+                && action.activityId === selectedAction
             ) {
                 resetLayout()
                 updatingProperty(null)
@@ -38,7 +38,7 @@ const CopyFile: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.sourceFilePath, props.destinationFilePath])
+    }, [props])
 
     const resetLayout = () => {
         setSourceFilePath(props.sourceFilePath)
