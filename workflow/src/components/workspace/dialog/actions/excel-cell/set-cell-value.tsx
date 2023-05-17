@@ -4,7 +4,7 @@ import {
     ExcelCellSetCellValue,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const SelectAddress: FC<IDialogProps> = (
@@ -13,19 +13,12 @@ const SelectAddress: FC<IDialogProps> = (
     const act = action as ExcelCellSetCellValue,
         props = act.props,
         [address, setAddress] = useState(props.address),
-        [value, setValue] = useState(props.value)
+        [value, setValue] = useState(props.value),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['address', 'value'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -36,7 +29,7 @@ const SelectAddress: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setAddress(props.address)
@@ -45,12 +38,12 @@ const SelectAddress: FC<IDialogProps> = (
 
     const onAddressChange = (value: string) => {
         props.address = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onValueChange = (value: string) => {
         props.value = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

@@ -5,7 +5,7 @@ import {
     Base, LoopsForEach,
     IDialogProps, IBlockAreaIndex
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -21,19 +21,12 @@ const ForEach: FC<IDialogProps> = (
         [textQualifier, setTextQualifier] = useState(props.textQualifier),
         [lineBreak, setLineBreak] = useState(props.lineBreak),
         [startRow, setStartRow] = useState(props.startRow),
-        [bodyActivity, setBodyActivity] = useState(props.body)
+        [bodyActivity, setBodyActivity] = useState(props.body),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['values', 'column', 'fieldSeparator', 'textQualifier', 'lineBreak', 'startRow'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -44,7 +37,7 @@ const ForEach: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.body])
+    }, [rendering])
 
     const resetLayout = () => {
         setValues(props.values)
@@ -58,36 +51,37 @@ const ForEach: FC<IDialogProps> = (
 
     const onValuesChange = (value: string) => {
         props.values = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onColumnChange = (value: number) => {
         props.column = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onFieldSeparatorChange = (value: string) => {
         props.fieldSeparator = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onTextQualifierChange = (value: string) => {
         props.textQualifier = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onLineBreakChange = (value: string) => {
         props.lineBreak = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onStartRowChange = (value: number) => {
         props.startRow = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onAddActivity = (where: IBlockAreaIndex, activity: Base) => {
         act.AddActivity(where, activity)
+        act.ForceRendering()
     }
     
     return (

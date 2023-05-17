@@ -7,7 +7,6 @@ import ContextMenu from '../context-menu'
 import store, {
     selectingAction, selectAction,
     setContextMenu, clearContextMenu,
-    updatingProperty
 } from '../../../store'
 import {
     Base, OtherSequence, IActionType,
@@ -30,7 +29,7 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
     const [properties, setProperties] = useState<IPropertyTypes | null>(store.getState().actions.properties),
         actionType = action.constructor.name as IActionType,
         View = ActionsComponent[actionType as keyof typeof ActionsComponent],
-        { activityId, icon, width: w, type, emptyBody } = action,
+        { guid, icon, width: w, type, emptyBody } = action,
         [active, setActive] = useState(!!isRoot),
         [menuPos, setMenuPos] = useState<IContextMenuPos>(null),
         [collapsed, setCollapsed] = useState(action.collapsed),
@@ -43,6 +42,7 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
             setRendering(store.getState().actions.rendering)
+            setProperties(store.getState().actions.properties)
         })
         return () => {
             unsubscribe()
@@ -52,18 +52,13 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
 
     useEffect(() => {
         resetLayout()
+        // eslint-disable-next-line
+    }, [rendering])
+
+    useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const active = store.getState().actions.selectedAction === activityId
+            const active = store.getState().actions.selectedAction === guid
             setActive(active)
-            setProperties(store.getState().actions.properties)
-            const updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && updating.which === 'displayName'
-                && active
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
         })
         return () => {
             unsubscribe()
@@ -74,18 +69,13 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
     const resetLayout = () => {
         setCollapsed(action.collapsed)
         setError(action.error)
-        let title = action.props.displayName
-        if (title === undefined && properties && properties[actionType]) {
-            const property = properties[actionType].find(el => el.name === 'displayName')
-            if (property && property.default) title = property.default as string
-        }
-        setTitle(title)
+        setTitle(action.props.displayName)
     }
 
     const onSelect = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
         if (store.getState().actions.selectingAction) return
         selectingAction(true)
-        selectAction(activityId)
+        selectAction(guid)
     }
 
     const onSelected = () => {
@@ -94,7 +84,7 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
 
     const onDragStart = (e: React.DragEvent<HTMLDivElement>) => {
         if (isRoot || store.getState().drag.source) return
-        setDragStart(e, DIALOG, activityId)
+        setDragStart(e, DIALOG, guid)
     }
 
     const onDragEnd = (e: React.DragEvent<HTMLDivElement>) => {
@@ -107,7 +97,7 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
         const node = e.target as HTMLElement
         if (node.nodeName !== 'INPUT' && node.nodeName !== 'LI') {
             e.preventDefault()
-            setContextMenu(activityId)
+            setContextMenu(guid)
             setMenuPos({x: e.clientX, y: e.clientY})
         }
     }
@@ -124,11 +114,7 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
 
     const onTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         action.props.displayName = e.target.value
-        resetLayout()
-        updatingProperty({
-            where: 'flow',
-            which: 'displayName'
-        })
+        action.ForceRendering()
     }
 
     const onDelete = () => {
@@ -142,7 +128,7 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
                     : isRoot && (action as OtherSequence).props.activities.length ? 'auto'
                     : collapsed ? undefined : w
             }}
-            data-uuid={activityId} draggable={!isRoot}
+            data-guid={guid} draggable={!isRoot}
             onMouseDown={onSelect} onMouseUp={onSelected}
             onDragStart={onDragStart} onDragEnd={onDragEnd}
             onContextMenu={onContextMenu}
@@ -150,7 +136,7 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
             {
                 menuPos &&
                 <ContextMenu x={menuPos.x} y={menuPos.y}
-                    activityId={activityId}
+                    guid={guid}
                     root={isRoot}
                     collapsed={collapsed}
                     onClose={onContextMenuClose}

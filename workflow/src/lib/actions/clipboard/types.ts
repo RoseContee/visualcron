@@ -1,8 +1,8 @@
 import { Base } from '../base'
 
 class Clipboard extends Base {
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
     }
 }
 
@@ -15,8 +15,8 @@ interface IClipboardSetClipboardProps {
 
 class ClipboardSetClipboard extends Clipboard {
     props: IClipboardSetClipboardProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
 }
@@ -31,8 +31,8 @@ interface IClipboardGetClipboardProps {
 
 class ClipboardGetClipboard extends Clipboard {
     props: IClipboardGetClipboardProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
 }
@@ -45,8 +45,8 @@ interface IClipboardClearClipboardProps {
 
 class ClipboardClearClipboard extends Clipboard {
     props: IClipboardClearClipboardProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.emptyBody = true
         this.props = {}
     }

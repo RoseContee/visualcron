@@ -4,7 +4,7 @@ import {
     FileAppendFile,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -15,19 +15,12 @@ const AppendFile: FC<IDialogProps> = (
     const act = action as FileAppendFile,
         props = act.props,
         [filePath, setFilePath] = useState(props.filePath),
-        [text, setText] = useState(props.text)
+        [text, setText] = useState(props.text),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['filePath', 'text'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -38,7 +31,7 @@ const AppendFile: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setFilePath(props.filePath)
@@ -47,12 +40,12 @@ const AppendFile: FC<IDialogProps> = (
 
     const onFilePathChange = (value: string) => {
         props.filePath = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onTextChange = (value: string) => {
         props.text = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

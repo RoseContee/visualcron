@@ -5,7 +5,7 @@ import {
     Base, LoopsFor,
     IDialogProps, IBlockAreaIndex
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -18,19 +18,12 @@ const For: FC<IDialogProps> = (
         [from, setFrom] = useState(props.from),
         [to, setTo] = useState(props.to),
         [step, setStep] = useState(props.step),
-        [bodyActivity, setBodyActivity] = useState(props.body)
+        [bodyActivity, setBodyActivity] = useState(props.body),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['from', 'to', 'step'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -41,7 +34,7 @@ const For: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.body])
+    }, [rendering])
 
     const resetLayout = () => {
         setFrom(props.from)
@@ -52,21 +45,22 @@ const For: FC<IDialogProps> = (
 
     const onFromChange = (value: number) => {
         props.from = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onToChange = (value: number) => {
         props.to = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onStepChange = (value: number) => {
         props.step = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onAddActivity = (where: IBlockAreaIndex, activity: Base) => {
         act.AddActivity(where, activity)
+        act.ForceRendering()
     }
 
     return (

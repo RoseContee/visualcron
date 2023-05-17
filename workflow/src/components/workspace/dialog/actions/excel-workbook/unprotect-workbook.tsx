@@ -4,7 +4,7 @@ import {
     ExcelWorkbookUnprotectWorkbook,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const UnprotectWorkbook: FC<IDialogProps> = (
@@ -13,19 +13,12 @@ const UnprotectWorkbook: FC<IDialogProps> = (
     const act = action as ExcelWorkbookUnprotectWorkbook,
         props = act.props,
         [workbook, setWorkbook] = useState(props.workbook),
-        [password, setPassword] = useState(props.password)
+        [password, setPassword] = useState(props.password),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['workbook', 'password'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -36,7 +29,7 @@ const UnprotectWorkbook: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setWorkbook(props.workbook)
@@ -45,12 +38,12 @@ const UnprotectWorkbook: FC<IDialogProps> = (
 
     const onWorkbookChange = (value: string) => {
         props.workbook = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onPasswordChange = (value: string) => {
         props.password = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

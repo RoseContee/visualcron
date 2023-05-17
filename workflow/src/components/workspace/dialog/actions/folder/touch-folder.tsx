@@ -4,7 +4,7 @@ import {
     FolderTouchFolder,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -14,19 +14,12 @@ const TouchFolder: FC<IDialogProps> = (
 ): ReactElement => {
     const act = action as FolderTouchFolder,
         props = act.props,
-        [folderPath, setFolderPath] = useState(props.folderPath)
+        [folderPath, setFolderPath] = useState(props.folderPath),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['folderPath'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -37,7 +30,7 @@ const TouchFolder: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setFolderPath(props.folderPath)
@@ -45,7 +38,7 @@ const TouchFolder: FC<IDialogProps> = (
 
     const onFolderPathChange = (value: string) => {
         props.folderPath = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

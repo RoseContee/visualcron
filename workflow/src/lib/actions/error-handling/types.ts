@@ -20,8 +20,8 @@ interface IErrorHandlingTryCatchProps {
 
 class ErrorHandlingTryCatch extends ErrorHandling {
     props: IErrorHandlingTryCatchProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.width = 400
         this.type = 'TryCatch'
         this.props = {
@@ -71,25 +71,25 @@ class ErrorHandlingTryCatch extends ErrorHandling {
             })
         }
     }
-    RemoveChild(activityId: string) {
-        if (this.props.try?.activityId === activityId) this.props.try = null
-        else if (this.props.finally?.activityId === activityId) this.props.finally = null
-        else this.RemoveChildFromCatches(activityId)
+    RemoveChild(guid: string) {
+        if (this.props.try?.guid === guid) this.props.try = null
+        else if (this.props.finally?.guid === guid) this.props.finally = null
+        else this.RemoveChildFromCatches(guid)
     }
-    RemoveChildFromCatches(activityId: string) {
+    RemoveChildFromCatches(guid: string) {
         this.props.catches = this.props.catches.map((el: IErrorHandlingTryCatchItem) => {
-            if (el.activity?.activityId === activityId) el.activity = null
+            if (el.activity?.guid === guid) el.activity = null
             return el
         })
     }
-    Search(activityId: string): Base | undefined {
-        return super.Search(activityId) ?? this.props.try?.Search(activityId)
-            ?? this.props.finally?.Search(activityId) ?? this.SearchFromCatches(activityId)
+    Search(guid: string): Base | undefined {
+        return super.Search(guid) ?? this.props.try?.Search(guid)
+            ?? this.props.finally?.Search(guid) ?? this.SearchFromCatches(guid)
     }
-    SearchFromCatches(activityId: string): Base | undefined {
+    SearchFromCatches(guid: string): Base | undefined {
         let action: Base | undefined
         for (let i = 0; i < this.props.catches.length; i++) {
-            if ((action = this.props.catches[i].activity?.Search(activityId))) return action
+            if ((action = this.props.catches[i].activity?.Search(guid))) return action
         }
         return undefined
     }
@@ -111,8 +111,8 @@ interface IErrorHandlingRethrowProps {
 
 class ErrorHandlingRethrow extends ErrorHandling {
     props: IErrorHandlingRethrowProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.type = 'Rethrow'
         this.emptyBody = true
         this.props = {}
@@ -124,7 +124,7 @@ class ErrorHandlingRethrow extends ErrorHandling {
         }
         if (node) {
             for (let i = 0; i < node.props.catches.length; i++) {
-                if ((noError = !!node.props.catches[i].activity?.Search(this.activityId))) break
+                if ((noError = !!node.props.catches[i].activity?.Search(this.guid))) break
             }
         }
         return noError ? ''
@@ -140,8 +140,8 @@ interface IErrorHandlingThrowProps {
 
 class ErrorHandlingThrow extends ErrorHandling {
     props: IErrorHandlingThrowProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.type = 'Throw'
         this.emptyBody = true
         this.props = {}

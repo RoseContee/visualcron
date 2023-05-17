@@ -2,9 +2,9 @@ import { Base, INeedAction } from '../base'
 import {
     LoopsFlow, ExcelAttachToExcel, ExcelNewExcel, WebMacroOpenBrowser,
     WebMacroLaunchNewInstance,
-    newAction,
     IActionType
 } from '../index'
+import { newAction } from '../../utils'
 
 class Other extends Base {
 }
@@ -19,8 +19,8 @@ interface IOtherAssignProps {
 
 class OtherAssign extends Other {
     props: IOtherAssignProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.width = 395
         this.type = 'Assign'
         this.props = {}
@@ -36,8 +36,8 @@ interface IOtherSequenceProps {
 
 class OtherSequence extends Other {
     props: IOtherSequenceProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.type = 'Sequence'
         this.props = {
             activities: []
@@ -54,7 +54,7 @@ class OtherSequence extends Other {
         }
     }
     AddActivity(which: number, action: Base) {
-        if (this.props.activities.find((el: Base) => el.activityId === action.activityId)) return
+        if (this.props.activities.find((el: Base) => el.guid === action.guid)) return
         let newActivity = super.GetNewActivity(action)
         const fabric = new Map<INeedAction, (sequence: OtherSequence, which: number, action: Base) => boolean>([
             ['Flow', this.AddFlowAction],
@@ -116,19 +116,19 @@ class OtherSequence extends Other {
         }
         return false
     }
-    RemoveChild(activityId: string) {
+    RemoveChild(guid: string) {
         this.props.activities = this.props.activities.filter((el: Base) => {
-            return el.activityId !== activityId
+            return el.guid !== guid
         })
     }
-    Search(activityId: string): Base | undefined {
-        return super.Search(activityId) ?? this.SearchFromActivities(activityId)
+    Search(guid: string): Base | undefined {
+        return super.Search(guid) ?? this.SearchFromActivities(guid)
     }
-    SearchFromActivities(activityId: string): Base | undefined {
+    SearchFromActivities(guid: string): Base | undefined {
         let action: Base | undefined
         for (let i = 0; i < this.props.activities.length; i++) {
             action = this.props.activities[i]
-            if ((action = action.Search(activityId))) return action
+            if ((action = action.Search(guid))) return action
         }
         return undefined
     }
@@ -152,8 +152,8 @@ interface IOtherWaitProps {
 
 class OtherWait extends Other {
     props: IOtherWaitProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.width = 240
         this.props = {}
     }

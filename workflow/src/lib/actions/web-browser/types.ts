@@ -1,8 +1,8 @@
 import { Base } from '../base'
 
 class WebBrowser extends Base {
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.width = 320
     }
 }
@@ -15,8 +15,8 @@ interface IWebBrowserNewTabProps {
 
 class WebBrowserNewTab extends WebBrowser {
     props: IWebBrowserNewTabProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
 }
@@ -29,8 +29,8 @@ interface IWebBrowserChangeTabProps {
 
 class WebBrowserChangeTab extends WebBrowser {
     props: IWebBrowserChangeTabProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -46,8 +46,8 @@ interface IWebBrowserCloseTabProps {
 
 class WebBrowserCloseTab extends WebBrowser {
     props: IWebBrowserCloseTabProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
 }
@@ -60,8 +60,8 @@ interface IWebBrowserNavigateToURLProps {
 
 class WebBrowserNavigateToURL extends WebBrowser {
     props: IWebBrowserNavigateToURLProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -77,8 +77,8 @@ interface IWebBrowserClickElementProps {
 
 class WebBrowserClickElement extends WebBrowser {
     props: IWebBrowserClickElementProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -94,8 +94,8 @@ interface IWebBrowserCheckElementProps {
 
 class WebBrowserCheckElement extends WebBrowser {
     props: IWebBrowserCheckElementProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -111,8 +111,8 @@ interface IWebBrowserPopulateFieldProps {
 
 class WebBrowserPopulateField extends WebBrowser {
     props: IWebBrowserPopulateFieldProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -128,8 +128,8 @@ interface IWebBrowserDownloadFileProps {
 
 class WebBrowserDownloadFile extends WebBrowser {
     props: IWebBrowserDownloadFileProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -147,8 +147,8 @@ interface IWebBrowserExtractDataProps {
 
 class WebBrowserExtractData extends WebBrowser {
     props: IWebBrowserExtractDataProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -167,8 +167,8 @@ interface IWebBrowserTakeScreenshotProps {
 
 class WebBrowserTakeScreenshot extends WebBrowser {
     props: IWebBrowserTakeScreenshotProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -185,8 +185,8 @@ interface IWebBrowserFocusElementProps {
 
 class WebBrowserFocusElement extends WebBrowser {
     props: IWebBrowserFocusElementProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -202,8 +202,8 @@ interface IWebBrowserElementExistsProps {
 
 class WebBrowserElementExists extends WebBrowser {
     props: IWebBrowserElementExistsProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -221,8 +221,8 @@ interface IWebBrowserExtractTableProps {
 
 class WebBrowserExtractTable extends WebBrowser {
     props: IWebBrowserExtractTableProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -240,8 +240,8 @@ interface IWebBrowserSelectElementProps {
 
 class WebBrowserSelectElement extends WebBrowser {
     props: IWebBrowserSelectElementProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -257,8 +257,8 @@ interface IWebBrowserSavePageSourceProps {
 
 class WebBrowserSavePageSource extends WebBrowser {
     props: IWebBrowserSavePageSourceProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -275,8 +275,8 @@ interface IWebBrowserPrintPageProps {
 
 class WebBrowserPrintPage extends WebBrowser {
     props: IWebBrowserPrintPageProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         delete this.width
         this.props = {}
     }
@@ -290,8 +290,8 @@ interface IWebBrowserSetProxyProps {
 
 class WebBrowserSetProxy extends WebBrowser {
     props: IWebBrowserSetProxyProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -309,8 +309,8 @@ interface IWebBrowserWaitElementProps {
 
 class WebBrowserWaitElement extends WebBrowser {
     props: IWebBrowserWaitElementProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -326,8 +326,8 @@ interface IWebBrowserWaitAttributeChangeProps {
 
 class WebBrowserWaitAttributeChange extends WebBrowser {
     props: IWebBrowserWaitAttributeChangeProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -346,8 +346,8 @@ interface IWebBrowserGoBackProps {
 
 class WebBrowserGoBack extends WebBrowser {
     props: IWebBrowserGoBackProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         delete this.width
         this.props = {}
     }
@@ -361,8 +361,8 @@ interface IWebBrowserGoForwardProps {
 
 class WebBrowserGoForward extends WebBrowser {
     props: IWebBrowserGoForwardProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         delete this.width
         this.props = {}
     }
@@ -376,8 +376,8 @@ interface IWebBrowserReloadPageProps {
 
 class WebBrowserReloadPage extends WebBrowser {
     props: IWebBrowserReloadPageProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         delete this.width
         this.props = {}
     }
@@ -391,8 +391,8 @@ interface IWebBrowserSelectTextProps {
 
 class WebBrowserSelectText extends WebBrowser {
     props: IWebBrowserSelectTextProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -408,8 +408,8 @@ interface IWebBrowserCopyProps {
 
 class WebBrowserCopy extends WebBrowser {
     props: IWebBrowserCopyProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         delete this.width
         this.props = {}
     }
@@ -423,8 +423,8 @@ interface IWebBrowserCutProps {
 
 class WebBrowserCut extends WebBrowser {
     props: IWebBrowserCutProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         delete this.width
         this.props = {}
     }
@@ -438,8 +438,8 @@ interface IWebBrowserPasteProps {
 
 class WebBrowserPaste extends WebBrowser {
     props: IWebBrowserPasteProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         delete this.width
         this.props = {}
     }

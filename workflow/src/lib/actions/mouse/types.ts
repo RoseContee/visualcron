@@ -1,8 +1,8 @@
 import { Base } from '../base'
 
 class Mouse extends Base {
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.width = 320
     }
 }
@@ -15,8 +15,8 @@ interface IMouseClickProps {
 
 class MouseClick extends Mouse {
     props: IMouseClickProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -32,8 +32,8 @@ interface IMouseDoubleClickProps {
 
 class MouseDoubleClick extends Mouse {
     props: IMouseDoubleClickProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -49,8 +49,8 @@ interface IMouseMouseMoveProps {
 
 class MouseMouseMove extends Mouse {
     props: IMouseMouseMoveProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -68,8 +68,8 @@ interface IMouseMouseKeyProps {
 
 class MouseMouseKey extends Mouse {
     props: IMouseMouseKeyProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {

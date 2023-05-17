@@ -4,7 +4,7 @@ import {
     KeyboardKeyEvent,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const KeyEvent: FC<IDialogProps> = (
@@ -13,19 +13,12 @@ const KeyEvent: FC<IDialogProps> = (
     const act = action as KeyboardKeyEvent,
         props = act.props,
         [key, setKey] = useState(props.key),
-        [status, setStatus] = useState(props.status)
+        [status, setStatus] = useState(props.status),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['key', 'status'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -36,7 +29,7 @@ const KeyEvent: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setKey(props.key)
@@ -45,12 +38,12 @@ const KeyEvent: FC<IDialogProps> = (
 
     const onKeyChange = (value: string) => {
         props.key = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onStatusChange = (value: string) => {
         props.status = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

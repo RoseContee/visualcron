@@ -4,7 +4,7 @@ import {
     ExcelSetExcelVisibility,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const SetExcelVisibility: FC<IDialogProps> = (
@@ -12,19 +12,12 @@ const SetExcelVisibility: FC<IDialogProps> = (
 ): ReactElement => {
     const act = action as ExcelSetExcelVisibility,
         props = act.props,
-        [isVisible, setIsVisible] = useState(props.isVisible)
+        [isVisible, setIsVisible] = useState(props.isVisible),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['isVisible'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -35,7 +28,7 @@ const SetExcelVisibility: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setIsVisible(props.isVisible)
@@ -43,7 +36,7 @@ const SetExcelVisibility: FC<IDialogProps> = (
 
     const onIsVisibleChange = (value: boolean) => {
         props.isVisible = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

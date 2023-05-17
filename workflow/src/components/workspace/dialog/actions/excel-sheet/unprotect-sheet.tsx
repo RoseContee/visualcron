@@ -4,7 +4,7 @@ import {
     ExcelSheetUnprotectSheet,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const UnprotectSheet: FC<IDialogProps> = (
@@ -13,19 +13,12 @@ const UnprotectSheet: FC<IDialogProps> = (
     const act = action as ExcelSheetUnprotectSheet,
         props = act.props,
         [sheet, setSheet] = useState(props.sheet),
-        [password, setPassword] = useState(props.password)
+        [password, setPassword] = useState(props.password),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['sheet', 'password'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -36,7 +29,7 @@ const UnprotectSheet: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setSheet(props.sheet)
@@ -45,12 +38,12 @@ const UnprotectSheet: FC<IDialogProps> = (
 
     const onSheetChange = (value: string) => {
         props.sheet = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onPasswordChange = (value: string) => {
         props.password = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

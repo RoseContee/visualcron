@@ -1,8 +1,8 @@
 import { Base } from '../base'
 
 class ExcelSheet extends Base {
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.width = 320
     }
     GetError(): string {
@@ -21,8 +21,8 @@ interface IExcelSheetActivateSheetProps {
 
 class ExcelSheetActivateSheet extends ExcelSheet {
     props: IExcelSheetActivateSheetProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -36,8 +36,8 @@ interface IExcelSheetSelectAllSheetsProps {
 
 class ExcelSheetSelectAllSheets extends ExcelSheet {
     props: IExcelSheetSelectAllSheetsProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         delete this.width
         this.needAction = 'Excel'
         this.props = {}
@@ -56,8 +56,8 @@ interface IExcelSheetSelectSheetProps {
 
 class ExcelSheetSelectSheet extends ExcelSheet {
     props: IExcelSheetSelectSheetProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -72,8 +72,8 @@ interface IExcelSheetCreateSheetProps {
 
 class ExcelSheetCreateSheet extends ExcelSheet {
     props: IExcelSheetCreateSheetProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -88,8 +88,8 @@ interface IExcelSheetDeleteSheetProps {
 
 class ExcelSheetDeleteSheet extends ExcelSheet {
     props: IExcelSheetDeleteSheetProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -104,8 +104,8 @@ interface IExcelSheetHideSheetProps {
 
 class ExcelSheetHideSheet extends ExcelSheet {
     props: IExcelSheetHideSheetProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -120,8 +120,8 @@ interface IExcelSheetShowSheetProps {
 
 class ExcelSheetShowSheet extends ExcelSheet {
     props: IExcelSheetShowSheetProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -137,8 +137,8 @@ interface IExcelSheetCopySheetProps {
 
 class ExcelSheetCopySheet extends ExcelSheet {
     props: IExcelSheetCopySheetProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -161,8 +161,8 @@ interface IExcelSheetMoveSheetProps {
 
 class ExcelSheetMoveSheet extends ExcelSheet {
     props: IExcelSheetMoveSheetProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -185,8 +185,8 @@ interface IExcelSheetRenameSheetProps {
 
 class ExcelSheetRenameSheet extends ExcelSheet {
     props: IExcelSheetRenameSheetProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -209,8 +209,8 @@ interface IExcelSheetProtectSheetProps {
 
 class ExcelSheetProtectSheet extends ExcelSheet {
     props: IExcelSheetProtectSheetProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -226,8 +226,8 @@ interface IExcelSheetUnprotectSheetProps {
 
 class ExcelSheetUnprotectSheet extends ExcelSheet {
     props: IExcelSheetUnprotectSheetProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -243,8 +243,8 @@ interface IExcelSheetSetPageOrientationProps {
 
 class ExcelSheetSetPageOrientation extends ExcelSheet {
     props: IExcelSheetSetPageOrientationProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.needAction = 'Excel'
         this.props = {}
     }

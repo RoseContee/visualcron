@@ -5,6 +5,7 @@ import {
     Base, ErrorHandlingTryCatch,
     IDialogProps, IBlockAreaIndex
 } from '../../../../../../lib/actions'
+import store from '../../../../../../store'
 import { EXCEPTIONS } from '../../../../../../lib/constants'
 
 
@@ -18,7 +19,8 @@ const TryCatch: FC<IDialogProps> = (
         [catches, setCatches] = useState(props.catches),
         [exceptions, setExceptions] = useState(EXCEPTIONS),
         [active, setActive] = useState(0),
-        [addNew, setAddNew] = useState(false)
+        [addNew, setAddNew] = useState(false),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const init = () => {
@@ -29,13 +31,19 @@ const TryCatch: FC<IDialogProps> = (
             setExceptions(exceptions)
         }
         init()
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
         // eslint-disable-next-line
     }, [])
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.try, props.finally, props.catches])
+    }, [rendering])
 
     const resetLayout = () => {
         setTryActivity(props.try)
@@ -46,7 +54,7 @@ const TryCatch: FC<IDialogProps> = (
     const onAddNewCatch = (value: string) => {
         if (value && value !== 'Browse for Types...') {
             act.AddNewCatch(value)
-            resetLayout()
+            act.ForceRendering()
             setExceptions(exceptions.filter(el => el !== value))
             setActive(props.catches.length)
         }
@@ -59,6 +67,7 @@ const TryCatch: FC<IDialogProps> = (
 
     const onAddActivity = (which: number, where: IBlockAreaIndex, activity: Base) => {
         act.AddActivity(which, where, activity)
+        act.ForceRendering()
     }
 
     return (

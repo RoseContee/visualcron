@@ -4,7 +4,7 @@ import {
     WindowsResizeWindow,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -15,19 +15,12 @@ const ResizeWindow: FC<IDialogProps> = (
     const act = action as WindowsResizeWindow,
         props = act.props,
         [width, setWidth] = useState(props.width),
-        [height, setHeight] = useState(props.height)
+        [height, setHeight] = useState(props.height),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['width', 'height'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -38,7 +31,7 @@ const ResizeWindow: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setWidth(props.width)
@@ -47,12 +40,12 @@ const ResizeWindow: FC<IDialogProps> = (
 
     const onWidthChange = (value: number) => {
         props.width = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onHeightChange = (value: number) => {
         props.height = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

@@ -1,6 +1,5 @@
 import React, { FC, ReactElement, useEffect, useRef } from 'react'
 import Item from './item'
-import store, { setCopyAction } from '../../../store'
 
 import IconCollapse from '../../../assets/icons/context-menu/collapse.png'
 import IconExpand from '../../../assets/icons/context-menu/expand.png'
@@ -13,7 +12,7 @@ import IconDelete from '../../../assets/icons/context-menu/delete.png'
 interface Props {
     x: number,
     y: number,
-    activityId: string,
+    guid: string,
     root?: boolean,
     collapsed?: boolean,
     onClose?: Function,
@@ -21,11 +20,9 @@ interface Props {
 }
 
 const ContextMenu: FC<Props> = (
-    {x, y, activityId, root, collapsed, onClose, onDelete}: Props
+    {x, y, guid, root, collapsed, onClose, onDelete}: Props
 ): ReactElement => {
-    const thisRef = useRef<HTMLDivElement>(null),
-        storeState = store.getState().actions,
-        copyingCtrl = storeState.copying
+    const thisRef = useRef<HTMLDivElement>(null)
 
     useEffect(() => {
         document.addEventListener('mousedown', onClickOutsideMenu)
@@ -41,18 +38,15 @@ const ContextMenu: FC<Props> = (
     }
 
     const onCutClick = () => {
-        setCopyAction(activityId)
         onDelete && onDelete()
         onClose && onClose()
     }
 
     const onCopyClick = () => {
-        setCopyAction(activityId)
         onClose && onClose()
     }
 
     const onPasteClick = () => {
-        console.log(copyingCtrl)
         onClose && onClose()
     }
 
@@ -92,7 +86,7 @@ const ContextMenu: FC<Props> = (
             />
             <Item icon={IconPaste}
                 text="Paste"
-                disabled={!copyingCtrl}
+                //disabled={!copyingCtrl}
                 onClick={onPasteClick}
             />
             <Item icon={IconDelete}

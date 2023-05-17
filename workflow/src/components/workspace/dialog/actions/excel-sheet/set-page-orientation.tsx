@@ -4,7 +4,7 @@ import {
     ExcelSheetSetPageOrientation,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const SetPageOrientation: FC<IDialogProps> = (
@@ -13,19 +13,12 @@ const SetPageOrientation: FC<IDialogProps> = (
     const act = action as ExcelSheetSetPageOrientation,
         props = act.props,
         [sheet, setSheet] = useState(props.sheet),
-        [orientation, setOrientation] = useState(props.orientation)
+        [orientation, setOrientation] = useState(props.orientation),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['sheet', 'orientation'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -36,7 +29,7 @@ const SetPageOrientation: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setSheet(props.sheet)
@@ -45,12 +38,12 @@ const SetPageOrientation: FC<IDialogProps> = (
 
     const onSheetChange = (value: string) => {
         props.sheet = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onOrientationChange = (value: string) => {
         props.orientation = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

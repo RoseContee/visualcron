@@ -5,7 +5,7 @@ import {
     Base, ConditionsSwitch,
     IDialogProps, IBlockAreaIndex
 } from '../../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../../store'
+import store from '../../../../../../store'
 import { CASES } from '../../../../../../lib/constants'
 
 
@@ -14,45 +14,38 @@ const Switch: FC<IDialogProps> = (
 ): ReactElement => {
     const act = action as ConditionsSwitch,
         props = act.props,
-        [expression, setExpression] = useState(props.expression),
+        [value, setValue] = useState(props.value),
         [defaultActivity, setDefaultActivity] = useState(props.default),
         [cases, setCases] = useState(props.cases),
         [activeCase, setActiveCase] = useState(-1),
         [addNew, setAddNew] = useState(false),
-        [focusAddNew, setFocusAddNew] = useState(false)
+        [focusAddNew, setFocusAddNew] = useState(false),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['expression'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
         }
         // eslint-disable-next-line
     }, [])
-    
+
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.default, props.cases])
+    }, [rendering])
 
     const resetLayout = () => {
-        setExpression(props.expression)
+        setValue(props.value)
         setDefaultActivity(props.default)
         setCases(props.cases)
     }
 
-    const onExpressionChange = (value: string) => {
-        props.expression = value
-        resetLayout()
+    const onValueChange = (value: string) => {
+        props.value = value
+        act.ForceRendering()
     }
 
     const onAddNewCase = (value: string) => {
@@ -62,7 +55,7 @@ const Switch: FC<IDialogProps> = (
                 return
             }
             act.AddNewCase(value)
-            resetLayout()
+            act.ForceRendering()
             setActiveCase(props.cases.length)
         }
         setAddNew(false)
@@ -86,6 +79,7 @@ const Switch: FC<IDialogProps> = (
 
     const onAddActivity = (which: number, where: IBlockAreaIndex, activity: Base) => {
         act.AddActivity(which, where, activity)
+        act.ForceRendering()
     }
 
     return (
@@ -94,9 +88,9 @@ const Switch: FC<IDialogProps> = (
                 <span className="input-group-text me-1">Expression:</span>
                 <Form className="form-control border-0 p-0"
                     placeholder="Enter a VB expression"
-                    property={properties.expression}
-                    value={expression}
-                    onChange={onExpressionChange}
+                    property={properties.value}
+                    value={value}
+                    onChange={onValueChange}
                 />
             </div>
             <Activity action={act}

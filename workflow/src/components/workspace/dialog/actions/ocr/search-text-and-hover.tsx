@@ -4,7 +4,7 @@ import {
     OCRSearchTextAndHover,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const SearchTextAndHover: FC<IDialogProps> = (
@@ -14,19 +14,12 @@ const SearchTextAndHover: FC<IDialogProps> = (
         props = act.props,
         [searchString, setSearchString] = useState(props.searchString),
         [ocrLang, setOCRLang] = useState(props.ocrLang),
-        [isCaseSensitive, setIsCaseSensitive] = useState(props.isCaseSensitive)
+        [isCaseSensitive, setIsCaseSensitive] = useState(props.isCaseSensitive),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['searchString', 'ocrLang', 'isCaseSensitive'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -37,7 +30,7 @@ const SearchTextAndHover: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setSearchString(props.searchString)
@@ -47,17 +40,17 @@ const SearchTextAndHover: FC<IDialogProps> = (
 
     const onSearchStringChange = (value: string) => {
         props.searchString = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onOCRLangChange = (value: string) => {
         props.ocrLang = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onIsCaseSensitiveChange = (value: boolean) => {
         props.isCaseSensitive = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

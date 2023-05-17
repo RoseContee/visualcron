@@ -4,7 +4,7 @@ import {
     FolderDeleteFolder,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -15,19 +15,12 @@ const DeleteFolder: FC<IDialogProps> = (
     const act = action as FolderDeleteFolder,
         props = act.props,
         [folderPath, setFolderPath] = useState(props.folderPath),
-        [recursive, setRecursive] = useState(props.recursive)
+        [recursive, setRecursive] = useState(props.recursive),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['folderPath', 'recursive'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -38,7 +31,7 @@ const DeleteFolder: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setFolderPath(props.folderPath)
@@ -47,12 +40,12 @@ const DeleteFolder: FC<IDialogProps> = (
 
     const onFolderPathChange = (value: string) => {
         props.folderPath = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onRecursiveChange = (value: boolean) => {
         props.recursive = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

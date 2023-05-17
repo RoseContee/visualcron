@@ -3,18 +3,15 @@ import ActionsBox from './components/actions-box'
 import Workspace from './components/workspace'
 import PropertiesBox from './components/properties-box'
 import {
-    OtherSequence, IActionType, newAction
+    OtherSequence, IActionType
 } from './lib/actions'
 import store, {
 	resetActionsFlow, selectAction
 } from './store'
-import { ITheme } from './lib/utils'
+import { ITheme, newAction } from './lib/utils'
 import {
 	DarkblueScrollTheme, DarkgreyScrollTheme, LightgreyScrollTheme
 } from './lib/scrollbar-style'
-
-import IconLeft from './assets/icons/side-panel/left.png'
-import IconRight from './assets/icons/side-panel/right.png'
 
 
 import { initProperties } from './lib/utils'
@@ -24,16 +21,18 @@ initProperties()
 interface Props {}
 
 window.root = newAction(OtherSequence.name as IActionType)
-selectAction(window.root.activityId)
+selectAction(window.root.guid)
 
 const App: FC<Props> = (): ReactElement => {
     const [root, setRoot] = useState(window.root),
-		[openActions, setOpenActions] = useState(true),
-		[openPropertiesBox, setOpenPropertiesBox] = useState(true)
+		[showActions, setShowActions] = useState(store.getState().settings.showActions),
+		[showProperties, setShowProperties] = useState(store.getState().settings.showProperties)
 
 	useEffect(() => {
 		const unsubscribe = store.subscribe(() => {
 			resetTheme(store.getState().settings.theme as ITheme)
+			setShowActions(store.getState().settings.showActions)
+			setShowProperties(store.getState().settings.showProperties)
 			if (store.getState().actions.reset) {
 				setRoot(window.root)
 				resetActionsFlow(false)
@@ -46,7 +45,7 @@ const App: FC<Props> = (): ReactElement => {
 	}, [])
 
 	useEffect(() => {
-		selectAction(root.activityId)
+		selectAction(root.guid)
 	}, [root])
 
 	const resetTheme = (theme: ITheme) => {
@@ -67,35 +66,15 @@ const App: FC<Props> = (): ReactElement => {
 
 	return (
 		<div className="main-container">
-			<div className="side-panel left-panel">
-				<div className="panel-area">
-					<p className="side-button"
-						onClick={() => setOpenActions(!openActions)}
-					>
-						<img src={openActions ? IconLeft : IconRight} alt="" />
-						Actions
-					</p>
-				</div>
-			</div>
 			{
-				openActions &&
+				showActions &&
 				<ActionsBox />
 			}
 			<Workspace root={root} />
 			{
-				openPropertiesBox &&
+				showProperties &&
 				<PropertiesBox root={root} />
 			}
-			<div className="side-panel right-panel">
-				<div className="panel-area">
-					<p className="side-button"
-						onClick={() => setOpenPropertiesBox(!openPropertiesBox)}
-					>
-						<img src={openPropertiesBox ? IconRight : IconLeft} alt="" />
-						Properties
-					</p>
-				</div>
-			</div>
 		</div>
 	)
 }

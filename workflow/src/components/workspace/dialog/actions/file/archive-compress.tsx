@@ -4,7 +4,7 @@ import {
     FileArchiveCompress,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -14,30 +14,23 @@ const ArchiveCompress: FC<IDialogProps> = (
 ): ReactElement => {
     const act = action as FileArchiveCompress,
         props = act.props,
-        [compressedFilePath, setCompressedFilePath] = useState(props.compressedFilePath)
+        [compressedFilePath, setCompressedFilePath] = useState(props.compressedFilePath),
+        [rendering, setRendering] = useState(0)
 
-        useEffect(() => {
-            const unsubscribe = store.subscribe(() => {
-                const selectedAction = store.getState().actions.selectedAction,
-                    updating = store.getState().actions.updatingProperty
-                if (updating && updating.where === 'property'
-                    && ['compressedFilePath'].includes(updating.which)
-                    && action.activityId === selectedAction
-                ) {
-                    resetLayout()
-                    updatingProperty(null)
-                }
-            })
-            return () => {
-                unsubscribe()
-            }
-            // eslint-disable-next-line
-        }, [])
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setCompressedFilePath(props.compressedFilePath)
@@ -45,7 +38,7 @@ const ArchiveCompress: FC<IDialogProps> = (
 
     const onCompressedFilePathChange = (value: string) => {
         props.compressedFilePath = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

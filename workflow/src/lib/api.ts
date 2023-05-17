@@ -1,15 +1,14 @@
 import store, {
-    resetActionsFlow, resetIndex
+    resetActionsFlow
 } from '../store'
 import {
-    newAction,
     IActionType, IPropertyType, IPropertyTypes, IFlowType
 } from './actions'
-import { ITheme } from './utils'
+import { ITheme, newAction } from './utils'
 
 window['setTheme'] = (theme: ITheme) => {
     store.dispatch({
-        type: 'settings/setTheme',
+        type: 'settings/SetTheme',
         payload: theme
     })
 }
@@ -36,9 +35,9 @@ window['exportFlow'] = (): IFlowType => {
     //return JSON.stringify(window.root.ToJSON())
 }
 
-window['importFlow'] = ({ type, properties}: IFlowType) => {
-    resetIndex()
+window['importFlow'] = ({ type, activityId, properties}: IFlowType) => {
     const root = newAction(type)
+    root.guid = activityId
     root.SetProps(properties)
     window.root = root
     resetActionsFlow(true)

@@ -1,8 +1,8 @@
 import { Base } from '../base'
 
 class Keyboard extends Base {
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.width = 320
     }
 }
@@ -17,8 +17,8 @@ interface IKeyboardKeyEventProps {
 
 class KeyboardKeyEvent extends Keyboard {
     props: IKeyboardKeyEventProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
 }
@@ -33,8 +33,8 @@ interface IKeyboardPressKeyProps {
 
 class KeyboardPressKey extends Keyboard {
     props: IKeyboardPressKeyProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
 }

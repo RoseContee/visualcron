@@ -4,7 +4,7 @@ import {
     KeyboardPressKey,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -15,19 +15,12 @@ const PressKey: FC<IDialogProps> = (
     const act = action as KeyboardPressKey,
         props = act.props,
         [keys, setKeys] = useState(props.keys),
-        [isCombination, setIsCombination] = useState(props.isCombination)
+        [isCombination, setIsCombination] = useState(props.isCombination),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['keys', 'isCombination'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -38,7 +31,7 @@ const PressKey: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setKeys(props.keys)
@@ -47,12 +40,12 @@ const PressKey: FC<IDialogProps> = (
 
     const onKeysChange = (value: string) => {
         props.keys = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onIsCombinationChange = (value: boolean) => {
         props.isCombination = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

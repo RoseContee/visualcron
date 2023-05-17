@@ -4,7 +4,7 @@ import {
     ControlsGetValue,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const GetValue: FC<IDialogProps> = (
@@ -13,19 +13,12 @@ const GetValue: FC<IDialogProps> = (
     const act = action as ControlsGetValue,
         props = act.props,
         [variableType, setVariableType] = useState(props.variableType),
-        [variableName, setVariable] = useState(props.variableName)
+        [variableName, setVariable] = useState(props.variableName),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['variableType', 'variableName'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -36,7 +29,7 @@ const GetValue: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setVariableType(props.variableType)
@@ -45,12 +38,12 @@ const GetValue: FC<IDialogProps> = (
 
     const onVariableTypeChange = (value: string) => {
         props.variableType = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onVariableNameChange = (value: string) => {
         props.variableName = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

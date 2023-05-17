@@ -4,7 +4,7 @@ import {
     ClipboardSetClipboard,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const SetClipboard: FC<IDialogProps> = (
@@ -12,19 +12,12 @@ const SetClipboard: FC<IDialogProps> = (
 ): ReactElement => {
     const act = action as ClipboardSetClipboard,
         props = act.props,
-        [value, setValue] = useState(props.value)
+        [value, setValue] = useState(props.value),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['value'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -35,7 +28,7 @@ const SetClipboard: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setValue(props.value)
@@ -43,7 +36,7 @@ const SetClipboard: FC<IDialogProps> = (
 
     const onValueChange = (value: string) => {
         props.value = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

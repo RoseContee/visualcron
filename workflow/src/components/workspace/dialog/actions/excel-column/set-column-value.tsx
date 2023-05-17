@@ -4,7 +4,7 @@ import {
     ExcelColumnSetColumnValue,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const SetColumnValue: FC<IDialogProps> = (
@@ -13,19 +13,12 @@ const SetColumnValue: FC<IDialogProps> = (
     const act = action as ExcelColumnSetColumnValue,
         props = act.props,
         [column, setColumn] = useState(props.column),
-        [value, setValue] = useState(props.value)
+        [value, setValue] = useState(props.value),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['column', 'value'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -36,7 +29,7 @@ const SetColumnValue: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setColumn(props.column)
@@ -45,12 +38,12 @@ const SetColumnValue: FC<IDialogProps> = (
 
     const onColumnChange = (value: string) => {
         props.column = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onValueChange = (value: string) => {
         props.value = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

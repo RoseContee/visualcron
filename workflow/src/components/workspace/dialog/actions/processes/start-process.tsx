@@ -4,7 +4,7 @@ import {
     ProcessesStartProcess,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -15,19 +15,12 @@ const StartProcess: FC<IDialogProps> = (
     const act = action as ProcessesStartProcess,
         props = act.props,
         [fileName, setFileName] = useState(props.fileName),
-        [argument, setArgument] = useState(props.argument)
+        [argument, setArgument] = useState(props.argument),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['fileName', 'argument'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -38,7 +31,7 @@ const StartProcess: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setFileName(props.fileName)
@@ -47,12 +40,12 @@ const StartProcess: FC<IDialogProps> = (
 
     const onFileNameChange = (value: string) => {
         props.fileName = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onArgumentChange = (value: string) => {
         props.argument = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

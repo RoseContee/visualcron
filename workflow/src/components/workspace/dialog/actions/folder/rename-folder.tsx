@@ -4,7 +4,7 @@ import {
     FolderRenameFolder,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -15,19 +15,12 @@ const RenameFolder: FC<IDialogProps> = (
     const act = action as FolderRenameFolder,
         props = act.props,
         [folderPath, setFolderPath] = useState(props.folderPath),
-        [newName, setNewName] = useState(props.newName)
+        [newName, setNewName] = useState(props.newName),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['folderPath', 'newName'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -38,7 +31,7 @@ const RenameFolder: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setFolderPath(props.folderPath)
@@ -47,12 +40,12 @@ const RenameFolder: FC<IDialogProps> = (
 
     const onFolderPathChange = (value: string) => {
         props.folderPath = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onNewNameChange = (value: string) => {
         props.newName = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

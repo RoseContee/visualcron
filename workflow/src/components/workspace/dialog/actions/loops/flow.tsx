@@ -5,6 +5,7 @@ import {
     Base, LoopsFlow,
     IDialogProps
 } from '../../../../../lib/actions'
+import store from '../../../../../store'
 
 
 const Flow: FC<IDialogProps> = (
@@ -13,12 +14,23 @@ const Flow: FC<IDialogProps> = (
     const act = action as LoopsFlow,
         props = act.props,
         [activities, setActivites] = useState(props.activities),
-        [maxWidth, setMaxWidth] = useState<number | undefined>()
+        [maxWidth, setMaxWidth] = useState<number | undefined>(),
+        [rendering, setRendering] = useState(0)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.activities])
+    }, [rendering])
 
     const resetLayout = () => {
         let width: number | undefined
@@ -32,6 +44,7 @@ const Flow: FC<IDialogProps> = (
 
     const onAddActivity = (index: number, activity: Base) => {
         act.AddActivity(index, activity)
+        act.ForceRendering()
     }
 
     return (

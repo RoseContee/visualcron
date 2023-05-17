@@ -12,6 +12,20 @@ const store = configureStore({
 })
 export default store
 
+export const showActions = (show: boolean) => {
+    store.dispatch({
+        type: 'settings/SetShowActions',
+        payload: show
+    })
+}
+
+export const showProperties = (show: boolean) => {
+    store.dispatch({
+        type: 'settings/SetShowProperties',
+        payload: show
+    })
+}
+
 export const dragStart = (source: string) => {
     store.dispatch({
         type: 'drag/Start',
@@ -32,18 +46,6 @@ export const resetActionsFlow = (reset: boolean) => {
     })
 }
 
-export const resetIndex = () => {
-    store.dispatch({
-        type: 'actions/ResetIndex'
-    })
-}
-
-export const generateActionIndex = () => {
-    store.dispatch({
-        type: 'actions/IncreaseIndex'
-    })
-}
-
 export const renderDialog = () => {
     store.dispatch({
         type: 'actions/Rendering'
@@ -57,31 +59,17 @@ export const selectingAction = (selecting: boolean) => {
     })
 }
 
-export const selectAction = (activityId: string) => {
+export const selectAction = (guid: string) => {
     store.dispatch({
         type: 'actions/SetSelectedAction',
-        payload: activityId
+        payload: guid
     })
 }
 
-export const updatingProperty = (updating: {where: string, which: string} | null) => {
-    store.dispatch({
-        type: 'actions/UpdatingProperty',
-        payload: updating
-    })
-}
-
-export const setCopyAction = (activityId: string) => {
-    store.dispatch({
-        type: 'actions/CopyAction',
-        payload: activityId
-    })
-}
-
-export const setContextMenu = (activityId: string) => {
+export const setContextMenu = (guid: string) => {
     store.dispatch({
         type: 'actions/OpenContextMenu',
-        payload: activityId
+        payload: guid
     })
 }
 

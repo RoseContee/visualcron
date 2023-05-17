@@ -4,7 +4,7 @@ import {
     ExcelSheetMoveSheet,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const MoveSheet: FC<IDialogProps> = (
@@ -13,19 +13,12 @@ const MoveSheet: FC<IDialogProps> = (
     const act = action as ExcelSheetMoveSheet,
         props = act.props,
         [sheet, setSheet] = useState(props.sheet),
-        [afterSheet, setAfterSheet] = useState(props.afterSheet)
+        [afterSheet, setAfterSheet] = useState(props.afterSheet),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['sheet', 'afterSheet'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -36,7 +29,7 @@ const MoveSheet: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setSheet(props.sheet)
@@ -45,12 +38,12 @@ const MoveSheet: FC<IDialogProps> = (
 
     const onSheetChange = (value: string) => {
         props.sheet = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onAfterSheetChange = (value: string) => {
         props.afterSheet = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

@@ -4,7 +4,7 @@ import {
     ExcelSheetCopySheet,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const CopySheet: FC<IDialogProps> = (
@@ -13,19 +13,12 @@ const CopySheet: FC<IDialogProps> = (
     const act = action as ExcelSheetCopySheet,
         props = act.props,
         [sourceSheet, setSourceSheet] = useState(props.sourceSheet),
-        [destSheet, setDestSheet] = useState(props.destSheet)
+        [destSheet, setDestSheet] = useState(props.destSheet),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['sourceSheet', 'destSheet'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -36,7 +29,7 @@ const CopySheet: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setSourceSheet(props.sourceSheet)
@@ -45,12 +38,12 @@ const CopySheet: FC<IDialogProps> = (
 
     const onSourceSheetChange = (value: string) => {
         props.sourceSheet = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onDestSheetChange = (value: string) => {
         props.destSheet = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

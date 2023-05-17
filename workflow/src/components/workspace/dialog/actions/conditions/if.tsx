@@ -51,27 +51,27 @@ const If: FC<IDialogProps> = (
 
     const onLeftOperandChange = (value: string) => {
         props.leftOperand = value
-        action.ForceRedering()
+        act.ForceRendering()
     }
 
     const onOperatorTypeChange = (value: string) => {
         props.operatorType = value
-        action.ForceRedering()
+        act.ForceRendering()
     }
 
     const onRightOperandChange = (value: string) => {
         props.rightOperand = value
-        action.ForceRedering()
+        act.ForceRendering()
     }
 
     const onValueTypeChange = (value: string) => {
         props.valueType = value
-        action.ForceRedering()
+        act.ForceRendering()
     }
 
     const onAddActivity = (which: IConditionsIfBodyField, where: IBlockAreaIndex, activity: Base) => {
         act.AddActivity(which, where, activity)
-        action.ForceRedering()
+        act.ForceRendering()
     }
 
     return (

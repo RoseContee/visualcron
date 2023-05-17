@@ -2,8 +2,8 @@ import { Base } from '../base'
 import { IBlockAreaIndex } from '../index'
 
 class Folder extends Base {
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.width = 320
     }
 }
@@ -18,8 +18,8 @@ interface IFolderCopyFolderProps {
 
 class FolderCopyFolder extends Folder {
     props: IFolderCopyFolderProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
 }
@@ -33,8 +33,8 @@ interface IFolderCreateFolderProps {
 
 class FolderCreateFolder extends Folder {
     props: IFolderCreateFolderProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
 }
@@ -49,8 +49,8 @@ interface IFolderDeleteFolderProps {
 
 class FolderDeleteFolder extends Folder {
     props: IFolderDeleteFolderProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
 }
@@ -64,8 +64,8 @@ interface IFolderEmptyFolderProps {
 
 class FolderEmptyFolder extends Folder {
     props: IFolderEmptyFolderProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
 }
@@ -79,8 +79,8 @@ interface IFolderFolderExistsProps {
 
 class FolderFolderExists extends Folder {
     props: IFolderFolderExistsProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
 }
@@ -95,8 +95,8 @@ interface IFolderMoveFolderProps {
 
 class FolderMoveFolder extends Folder {
     props: IFolderMoveFolderProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
 }
@@ -110,8 +110,8 @@ interface IFolderOpenFolderProps {
 
 class FolderOpenFolder extends Folder {
     props: IFolderOpenFolderProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
 }
@@ -126,8 +126,8 @@ interface IFolderRenameFolderProps {
 
 class FolderRenameFolder extends Folder {
     props: IFolderRenameFolderProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
 }
@@ -141,8 +141,8 @@ interface IFolderTouchFolderProps {
 
 class FolderTouchFolder extends Folder {
     props: IFolderTouchFolderProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
 }
@@ -157,8 +157,8 @@ interface IFolderGetFoldersProps {
 
 class FolderGetFolders extends Folder {
     props: IFolderGetFoldersProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {
             body: null
         }
@@ -174,11 +174,11 @@ class FolderGetFolders extends Folder {
     AddActivity(where: IBlockAreaIndex, action: Base) {
         this.props.body = super.GetNewActivity(action, where, this.props.body)
     }
-    RemoveChild(activityId: string) {
-        if (this.props.body?.activityId === activityId) this.props.body = null
+    RemoveChild(guid: string) {
+        if (this.props.body?.guid === guid) this.props.body = null
     }
-    Search(activityId: string): Base | undefined {
-        return super.Search(activityId) ?? this.props.body?.Search(activityId)
+    Search(guid: string): Base | undefined {
+        return super.Search(guid) ?? this.props.body?.Search(guid)
     }
     CheckError() {
         super.CheckError()
@@ -197,8 +197,8 @@ interface IFolderWaitForFolderProps {
 
 class FolderWaitForFolder extends Folder {
     props: IFolderWaitForFolderProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
 }

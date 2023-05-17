@@ -218,7 +218,6 @@ import {
     IWebBrowserGoForwardProps, IWebBrowserReloadPageProps, IWebBrowserSelectTextProps,
     IWebBrowserCopyProps, IWebBrowserCutProps, IWebBrowserPasteProps
 } from './web-browser'
-import store, { generateActionIndex } from '../../store'
 
 const ActionClasses = {
     ConditionsIf, ConditionsSwitch,
@@ -299,13 +298,6 @@ const ActionClasses = {
         WebBrowserWaitElement, WebBrowserWaitAttributeChange, WebBrowserGoBack,
         WebBrowserGoForward, WebBrowserReloadPage, WebBrowserSelectText,
         WebBrowserCopy, WebBrowserCut, WebBrowserPaste
-}
-
-const newAction = (type: IActionType): Base => {
-    generateActionIndex()
-    const activityId = store.getState().actions.index.toString(),
-        control: Base = new ActionClasses[type](activityId)
-    return control
 }
 
 type IActionParent = ConditionsIf | ConditionsSwitch
@@ -554,12 +546,13 @@ const getProperties = (properties?: Array<IPropertyType> | null) => {
 
 interface IFlowType {
     type: IActionType
+    activityId: string
     properties: IActionProps
 }
 
 
 export {
-    Base, ActionClasses, newAction
+    Base, ActionClasses
 }
 export {
     type IActionParent, type IActionType,

@@ -4,40 +4,33 @@ import {
     OCRWaitForText,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const WaitForText: FC<IDialogProps> = (
     { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as OCRWaitForText,
-    props = act.props,
-    [searchString, setSearchString] = useState(props.searchString),
-    [ocrLang, setOCRLang] = useState(props.ocrLang),
-    [isCaseSensitive, setIsCaseSensitive] = useState(props.isCaseSensitive)
+        props = act.props,
+        [searchString, setSearchString] = useState(props.searchString),
+        [ocrLang, setOCRLang] = useState(props.ocrLang),
+        [isCaseSensitive, setIsCaseSensitive] = useState(props.isCaseSensitive),
+        [rendering, setRendering] = useState(0)
 
-useEffect(() => {
-    const unsubscribe = store.subscribe(() => {
-        const selectedAction = store.getState().actions.selectedAction,
-            updating = store.getState().actions.updatingProperty
-        if (updating && updating.where === 'property'
-            && ['searchString', 'ocrLang', 'isCaseSensitive'].includes(updating.which)
-            && action.activityId === selectedAction
-        ) {
-            resetLayout()
-            updatingProperty(null)
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
         }
-    })
-    return () => {
-        unsubscribe()
-    }
-    // eslint-disable-next-line
-}, [])
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setSearchString(props.searchString)
@@ -47,17 +40,17 @@ useEffect(() => {
 
     const onSearchStringChange = (value: string) => {
         props.searchString = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onOCRLangChange = (value: string) => {
         props.ocrLang = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onIsCaseSensitiveChange = (value: boolean) => {
         props.isCaseSensitive = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

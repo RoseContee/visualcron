@@ -4,7 +4,7 @@ import {
     ExcelColumnCutColumn,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const CutColumn: FC<IDialogProps> = (
@@ -13,19 +13,12 @@ const CutColumn: FC<IDialogProps> = (
     const act = action as ExcelColumnCutColumn,
         props = act.props,
         [sourceColumn, setSourceColumn] = useState(props.sourceColumn),
-        [destColumn, setDestColumn] = useState(props.destColumn)
+        [destColumn, setDestColumn] = useState(props.destColumn),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['sourceColumn', 'destColumn'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -36,7 +29,7 @@ const CutColumn: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setSourceColumn(props.sourceColumn)
@@ -45,12 +38,12 @@ const CutColumn: FC<IDialogProps> = (
 
     const onSourceColumnChange = (value: string) => {
         props.sourceColumn = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onDestColumnChange = (value: string) => {
         props.destColumn = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

@@ -4,7 +4,7 @@ import {
     ExcelWorkbookGetInfoWorkbook,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const GetInfoWorkbook: FC<IDialogProps> = (
@@ -15,19 +15,12 @@ const GetInfoWorkbook: FC<IDialogProps> = (
         [workbook, setWorkbook] = useState(props.workbook),
         [info, setInfo] = useState(props.info),
         [variableType, setVariableType] = useState(props.variableType),
-        [variableName, setVariableName] = useState(props.variableName)
+        [variableName, setVariableName] = useState(props.variableName),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['workbook', 'info', 'variableType', 'variableName'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -38,7 +31,7 @@ const GetInfoWorkbook: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setWorkbook(props.workbook)
@@ -49,22 +42,22 @@ const GetInfoWorkbook: FC<IDialogProps> = (
 
     const onWorkbookChange = (value: string) => {
         props.workbook = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onInfoChange = (value: string) => {
         props.info = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onVariableTypeChange = (value: string) => {
         props.variableType = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onVariableNameChange = (value: string) => {
         props.variableName = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

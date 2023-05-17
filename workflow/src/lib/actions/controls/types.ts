@@ -1,8 +1,8 @@
 import { Base } from '../base'
 
 class Controls extends Base {
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.width = 320
     }
 }
@@ -15,8 +15,8 @@ interface IControlsInvokeProps {
 
 class ControlsInvoke extends Controls {
     props: IControlsInvokeProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -33,8 +33,8 @@ interface IControlsSetValueProps {
 
 class ControlsSetValue extends Controls {
     props: IControlsSetValueProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -52,8 +52,8 @@ interface IControlsGetValueProps {
 
 class ControlsGetValue extends Controls {
     props: IControlsGetValueProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -69,8 +69,8 @@ interface IControlsSelectionStateProps {
 
 class ControlsSelectionState extends Controls {
     props: IControlsSelectionStateProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -86,8 +86,8 @@ interface IControlsExpandCollapseProps {
 
 class ControlsExpandCollapse extends Controls {
     props: IControlsExpandCollapseProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.props = {}
     }
     GetError(): string {
@@ -103,8 +103,8 @@ interface IControlsSetFocusProps {
 
 class ControlsSetFocus extends Controls {
     props: IControlsSetFocusProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         delete this.width
         this.emptyBody = true
         this.props = {}

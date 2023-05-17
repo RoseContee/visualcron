@@ -4,7 +4,7 @@ import {
     ExcelSetFullScreenMode,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const SetFullScreenMode: FC<IDialogProps> = (
@@ -12,19 +12,12 @@ const SetFullScreenMode: FC<IDialogProps> = (
 ): ReactElement => {
     const act = action as ExcelSetFullScreenMode,
         props = act.props,
-        [fullScreen, setFullScreen] = useState(props.fullScreen)
+        [fullScreen, setFullScreen] = useState(props.fullScreen),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['fullScreen'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -35,7 +28,7 @@ const SetFullScreenMode: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setFullScreen(props.fullScreen)
@@ -43,7 +36,7 @@ const SetFullScreenMode: FC<IDialogProps> = (
 
     const onFullScreenChange = (value: boolean) => {
         props.fullScreen = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

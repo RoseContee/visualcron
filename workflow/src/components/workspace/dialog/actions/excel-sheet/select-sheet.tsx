@@ -4,7 +4,7 @@ import {
     ExcelSheetSelectSheet,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const SelectSheet: FC<IDialogProps> = (
@@ -12,19 +12,12 @@ const SelectSheet: FC<IDialogProps> = (
 ): ReactElement => {
     const act = action as ExcelSheetSelectSheet,
         props = act.props,
-        [sheet, setSheet] = useState(props.sheet)
+        [sheet, setSheet] = useState(props.sheet),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['sheet'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -35,7 +28,7 @@ const SelectSheet: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setSheet(props.sheet)
@@ -43,7 +36,7 @@ const SelectSheet: FC<IDialogProps> = (
 
     const onSheetChange = (value: string) => {
         props.sheet = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

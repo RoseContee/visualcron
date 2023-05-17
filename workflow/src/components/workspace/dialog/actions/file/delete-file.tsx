@@ -4,7 +4,7 @@ import {
     FileDeleteFile,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -14,19 +14,12 @@ const DeleteFile: FC<IDialogProps> = (
 ): ReactElement => {
     const act = action as FileDeleteFile,
         props = act.props,
-        [filePath, setFilePath] = useState(props.filePath)
+        [filePath, setFilePath] = useState(props.filePath),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['filePath'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -37,7 +30,7 @@ const DeleteFile: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setFilePath(props.filePath)
@@ -45,7 +38,7 @@ const DeleteFile: FC<IDialogProps> = (
 
     const onFilePathChange = (value: string) => {
         props.filePath = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

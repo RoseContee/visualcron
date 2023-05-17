@@ -4,7 +4,7 @@ import {
     ExcelSetDisplayAlerts,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const SetDisplayAlerts: FC<IDialogProps> = (
@@ -12,19 +12,12 @@ const SetDisplayAlerts: FC<IDialogProps> = (
 ): ReactElement => {
     const act = action as ExcelSetDisplayAlerts,
         props = act.props,
-        [displayAlerts, setDisplayAlerts] = useState(props.displayAlerts)
+        [displayAlerts, setDisplayAlerts] = useState(props.displayAlerts),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['displayAlerts'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -35,7 +28,7 @@ const SetDisplayAlerts: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setDisplayAlerts(props.displayAlerts)
@@ -43,7 +36,7 @@ const SetDisplayAlerts: FC<IDialogProps> = (
 
     const onDisplayAlertsChange = (value: boolean) => {
         props.displayAlerts = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

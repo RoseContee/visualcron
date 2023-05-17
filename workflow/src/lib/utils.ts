@@ -1,4 +1,5 @@
-import { dragStart, dragEnd } from '../store'
+import store, { dragStart, dragEnd } from '../store'
+import { Base, ActionClasses, IActionType } from './actions'
 import { DRAG_DATA_FORMAT } from './constants'
 
 export type ITheme = 'darkblue' | 'darkgrey' | 'lightgrey'
@@ -16,10 +17,16 @@ export const setDragEnd = (event: React.DragEvent<HTMLParagraphElement>) => {
     event.dataTransfer.dropEffect = 'none'
 }
 
-const generateUUID = () => {
-	return "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx".replace(/[x]/g, function() {
-		return (16 * Math.random() | 0).toString(16)
-	})
+export const newAction = (type: IActionType): Base => {
+    const guid = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx".replace(/[x]/g, function() {
+			return (16 * Math.random() | 0).toString(16)
+		}),
+		properties = (store.getState().actions.properties || {})[type],
+    	action = new ActionClasses[type](guid)
+	if (properties) {
+		properties.map(el => action.props[el.name] = el.default)
+	}
+	return action
 }
 
 
@@ -176,7 +183,7 @@ export const initProperties = () => {
 				"default": "Switch"
 			  },
 			  {
-				"name": "expression",
+				"name": "value",
 				"groupName": "Input",
 				"title": "Value",
 				"type": "multiline",

@@ -4,7 +4,7 @@ import {
     WindowsMoveWindow,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -15,19 +15,12 @@ const MoveWindow: FC<IDialogProps> = (
     const act = action as WindowsMoveWindow,
         props = act.props,
         [x, setX] = useState(props.x),
-        [y, setY] = useState(props.y)
+        [y, setY] = useState(props.y),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['x', 'y'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -38,7 +31,7 @@ const MoveWindow: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setX(props.x)
@@ -47,12 +40,12 @@ const MoveWindow: FC<IDialogProps> = (
 
     const onXChange = (value: number) => {
         props.x = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onYChange = (value: number) => {
         props.y = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

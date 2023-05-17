@@ -4,7 +4,7 @@ import {
     ExcelSetExcelInteractivity,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const SetExcelInteractivity: FC<IDialogProps> = (
@@ -12,19 +12,12 @@ const SetExcelInteractivity: FC<IDialogProps> = (
 ): ReactElement => {
     const act = action as ExcelSetExcelInteractivity,
         props = act.props,
-        [isInteractive, setIsInteractive] = useState(props.isInteractive)
+        [isInteractive, setIsInteractive] = useState(props.isInteractive),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['isInteractive'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -35,7 +28,7 @@ const SetExcelInteractivity: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setIsInteractive(props.isInteractive)
@@ -43,7 +36,7 @@ const SetExcelInteractivity: FC<IDialogProps> = (
 
     const onIsInteractiveChange = (value: boolean) => {
         props.isInteractive = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

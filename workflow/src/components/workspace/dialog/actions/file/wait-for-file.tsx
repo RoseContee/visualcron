@@ -4,7 +4,7 @@ import {
     FileWaitForFile,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -16,19 +16,12 @@ const WaitForFile: FC<IDialogProps> = (
         props = act.props,
         [filePath, setFilePath] = useState(props.filePath),
         [waitForFile, setWaitForFile] = useState(props.waitForFile),
-        [throwException, setThrowException] = useState(props.throwException)
+        [throwException, setThrowException] = useState(props.throwException),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['filePath', 'waitForFile', 'throwException'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -39,7 +32,7 @@ const WaitForFile: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setFilePath(props.filePath)
@@ -49,17 +42,17 @@ const WaitForFile: FC<IDialogProps> = (
 
     const onFilePathChange = (value: string) => {
         props.filePath = value
-        resetLayout()
+        act.ForceRendering()
     }
     
     const onWaitForFileChange = (value: number) => {
         props.waitForFile = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onThrowExceptionChange = (value: boolean) => {
         props.throwException = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

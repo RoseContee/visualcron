@@ -4,7 +4,7 @@ import {
     ExcelCellGetCellValue,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const GetCellValue: FC<IDialogProps> = (
@@ -14,19 +14,12 @@ const GetCellValue: FC<IDialogProps> = (
         props = act.props,
         [address, setAddress] = useState(props.address),
         [variableType, setVariableType] = useState(props.variableType),
-        [variableName, setVariableName] = useState(props.variableName)
+        [variableName, setVariableName] = useState(props.variableName),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['variableType', 'variableName'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -37,7 +30,7 @@ const GetCellValue: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setAddress(props.address)
@@ -47,17 +40,17 @@ const GetCellValue: FC<IDialogProps> = (
 
     const onAddressChange = (value: string) => {
         props.address = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onVariableTypeChange = (value: string) => {
         props.variableType = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onVariableNameChange = (value: string) => {
         props.variableName = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

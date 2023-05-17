@@ -4,7 +4,7 @@ import {
     ExcelRowSetRowValue,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const SetRowValue: FC<IDialogProps> = (
@@ -13,19 +13,12 @@ const SetRowValue: FC<IDialogProps> = (
     const act = action as ExcelRowSetRowValue,
         props = act.props,
         [row, setRow] = useState(props.row),
-        [value, setValue] = useState(props.value)
+        [value, setValue] = useState(props.value),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['row', 'value'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -36,7 +29,7 @@ const SetRowValue: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setRow(props.row)
@@ -45,12 +38,12 @@ const SetRowValue: FC<IDialogProps> = (
 
     const onRowChange = (value: string) => {
         props.row = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onValueChange = (value: string) => {
         props.value = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

@@ -4,7 +4,7 @@ import {
     ProcessesCloseProcess,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -14,19 +14,12 @@ const CloseProcess: FC<IDialogProps> = (
 ): ReactElement => {
     const act = action as ProcessesCloseProcess,
         props = act.props,
-        [processName, setProcessName] = useState(props.processName)
+        [processName, setProcessName] = useState(props.processName),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['processName'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -37,7 +30,7 @@ const CloseProcess: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setProcessName(props.processName)
@@ -45,7 +38,7 @@ const CloseProcess: FC<IDialogProps> = (
 
     const onProcessNameChange = (value: string) => {
         props.processName = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

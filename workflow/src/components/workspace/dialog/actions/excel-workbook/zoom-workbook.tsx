@@ -4,7 +4,7 @@ import {
     ExcelWorkbookZoomWorkbook,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const ZoomWorkbook: FC<IDialogProps> = (
@@ -13,19 +13,12 @@ const ZoomWorkbook: FC<IDialogProps> = (
     const act = action as ExcelWorkbookZoomWorkbook,
         props = act.props,
         [workbook, setWorkbook] = useState(props.workbook),
-        [zoom, setZoom] = useState(props.zoom)
+        [zoom, setZoom] = useState(props.zoom),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['workbook', 'zoom'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -36,7 +29,7 @@ const ZoomWorkbook: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setWorkbook(props.workbook)
@@ -45,12 +38,12 @@ const ZoomWorkbook: FC<IDialogProps> = (
 
     const onWorkbookChange = (value: string) => {
         props.workbook = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onZoomChange = (value: number) => {
         props.zoom = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

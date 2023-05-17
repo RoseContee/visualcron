@@ -1,19 +1,19 @@
 import {
     ActionsboxMenu,
     OtherSequence, ExcelNewExcel, ExcelAttachToExcel,
-    newAction,
     IActionType, IActionParent, IActionProps,
     IBlockAreaIndex,
     IFlowType
 } from './index'
 import { renderDialog } from '../../store'
+import { newAction } from '../utils'
 
 
 type INeedAction = 'Flow' | 'Excel' | 'Browser' | 'Instance' | undefined
 
 class Base {
     parent: IActionParent | null
-    activityId: string
+    guid: string
     icon?: string
     width?: number //Minimum width of dialog
     type?: string //Type for tooltip
@@ -23,9 +23,9 @@ class Base {
     needAction: INeedAction //need additional action(parent) only when drop in Sequence
     updated: boolean
     props: IActionProps
-    constructor(activityId: string) {
+    constructor(guid: string) {
         this.parent = null
-        this.activityId = activityId
+        this.guid = guid
         this.collapsed = false
         this.error = ''
         this.updated = false
@@ -38,6 +38,7 @@ class Base {
     NewAction(flow: IFlowType | null) {
         if (flow) {
             const action = newAction(flow.type)
+            action.guid = flow.activityId
             action.SetProps(flow.properties)
             action.parent = this as unknown as IActionParent
             return action
@@ -68,13 +69,14 @@ class Base {
     ToJSON(): IFlowType {
         return {
             type: this.constructor.name as IActionType,
+            activityId: this.guid,
             properties: this.GetProps(this.props) as IActionProps
         }
     }
     Root(): Base {
         return this.parent ? this.parent.Root() : this
     }
-    ForceRedering() {
+    ForceRendering() {
         this.Root().CheckError()
         renderDialog()
     }
@@ -95,11 +97,11 @@ class Base {
     }
     Remove(needRendering: boolean = true) {
         if (!this.parent) return
-        this.parent.RemoveChild(this.activityId)
-        if (needRendering) this.ForceRedering()
+        this.parent.RemoveChild(this.guid)
+        if (needRendering) this.ForceRendering()
     }
-    Search(activityId: string): Base | undefined {
-        if (this.activityId === activityId) return this
+    Search(guid: string): Base | undefined {
+        if (this.guid === guid) return this
         return undefined
     }
     CheckError() {

@@ -4,7 +4,7 @@ import {
     ExcelMacrosRunMacro,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const RunMacro: FC<IDialogProps> = (
@@ -14,19 +14,12 @@ const RunMacro: FC<IDialogProps> = (
         props = act.props,
         [macroName, setMacroName] = useState(props.macroName),
         [args, setArgs] = useState(props.arguments),
-        [argumentDelimiter, setArgumentDelimiter] = useState(props.argumentDelimiter)
+        [argumentDelimiter, setArgumentDelimiter] = useState(props.argumentDelimiter),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['macroName', 'arguments', 'argumentDelimiter'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -37,7 +30,7 @@ const RunMacro: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setMacroName(props.macroName)
@@ -47,17 +40,17 @@ const RunMacro: FC<IDialogProps> = (
 
     const onMacroNameChange = (value: string) => {
         props.macroName = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onArgsChange = (value: string) => {
         props.arguments = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onArgumentDelimiterChange = (value: string) => {
         props.argumentDelimiter = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

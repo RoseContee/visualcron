@@ -4,7 +4,7 @@ import {
     ExcelRowUnmergeRows,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const UnmergeRows: FC<IDialogProps> = (
@@ -12,19 +12,12 @@ const UnmergeRows: FC<IDialogProps> = (
 ): ReactElement => {
     const act = action as ExcelRowUnmergeRows,
         props = act.props,
-        [row, setRow] = useState(props.row)
+        [row, setRow] = useState(props.row),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['row'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -35,7 +28,7 @@ const UnmergeRows: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setRow(props.row)
@@ -43,7 +36,7 @@ const UnmergeRows: FC<IDialogProps> = (
 
     const onRowChange = (value: string) => {
         props.row = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

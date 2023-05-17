@@ -4,7 +4,7 @@ import {
     FileDownloadFile,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -15,19 +15,12 @@ const DownloadFile: FC<IDialogProps> = (
     const act = action as FileDownloadFile,
         props = act.props,
         [url, setURL] = useState(props.url),
-        [filePath, setFilePath] = useState(props.filePath)
+        [filePath, setFilePath] = useState(props.filePath),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['filePath'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -38,7 +31,7 @@ const DownloadFile: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setURL(props.url)
@@ -47,12 +40,12 @@ const DownloadFile: FC<IDialogProps> = (
 
     const onURLChange = (value: string) => {
         props.url = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onFilePathChange = (value: string) => {
         props.filePath = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

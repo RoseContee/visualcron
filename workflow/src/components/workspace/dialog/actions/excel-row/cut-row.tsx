@@ -4,7 +4,7 @@ import {
     ExcelRowCutRow,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const CutRow: FC<IDialogProps> = (
@@ -13,19 +13,12 @@ const CutRow: FC<IDialogProps> = (
     const act = action as ExcelRowCutRow,
         props = act.props,
         [sourceRow, setSourceRow] = useState(props.sourceRow),
-        [destRow, setDestRow] = useState(props.destRow)
+        [destRow, setDestRow] = useState(props.destRow),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['sourceRow', 'destRow'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -36,7 +29,7 @@ const CutRow: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setSourceRow(props.sourceRow)
@@ -45,12 +38,12 @@ const CutRow: FC<IDialogProps> = (
 
     const onSourceRowChange = (value: string) => {
         props.sourceRow = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onDestRowChange = (value: string) => {
         props.destRow = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

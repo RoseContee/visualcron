@@ -275,7 +275,7 @@ export {
     type IWebBrowserCutProps, type IWebBrowserPasteProps
 } from './web-browser'
 export {
-    Base, ActionClasses, newAction
+    Base, ActionClasses
 } from './types'
 export {
     type IActionParent, type IActionType,

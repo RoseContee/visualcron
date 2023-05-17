@@ -4,7 +4,7 @@ import {
     ExcelWorkbookOpenWorkbook,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const OpenWorkbook: FC<IDialogProps> = (
@@ -12,19 +12,12 @@ const OpenWorkbook: FC<IDialogProps> = (
 ): ReactElement => {
     const act = action as ExcelWorkbookOpenWorkbook,
         props = act.props,
-        [fileName, setFileName] = useState(props.fileName)
+        [fileName, setFileName] = useState(props.fileName),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['fileName'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -35,7 +28,7 @@ const OpenWorkbook: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setFileName(props.fileName)
@@ -43,7 +36,7 @@ const OpenWorkbook: FC<IDialogProps> = (
 
     const onFileNameChange = (value: string) => {
         props.fileName = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

@@ -4,7 +4,7 @@ import {
     ExcelWorkbookSaveCopyAsWorkbook,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const SaveCopyAsWorkbook: FC<IDialogProps> = (
@@ -13,19 +13,12 @@ const SaveCopyAsWorkbook: FC<IDialogProps> = (
     const act = action as ExcelWorkbookSaveCopyAsWorkbook,
         props = act.props,
         [workbook, setWorkbook] = useState(props.workbook),
-        [fileName, setFileName] = useState(props.fileName)
+        [fileName, setFileName] = useState(props.fileName),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['workbook', 'fileName'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -36,7 +29,7 @@ const SaveCopyAsWorkbook: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setWorkbook(props.workbook)
@@ -45,12 +38,12 @@ const SaveCopyAsWorkbook: FC<IDialogProps> = (
 
     const onWorkbookChange = (value: string) => {
         props.workbook = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onFileNameChange = (value: string) => {
         props.fileName = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

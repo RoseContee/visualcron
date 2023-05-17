@@ -4,7 +4,7 @@ import {
     MouseMouseKey,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const MouseKey: FC<IDialogProps> = (
@@ -13,19 +13,12 @@ const MouseKey: FC<IDialogProps> = (
     const act = action as MouseMouseKey,
         props = act.props,
         [mouseButton, setMouseButton] = useState(props.mouseButton),
-        [status, setStatus] = useState(props.status)
+        [status, setStatus] = useState(props.status),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['mouseButton', 'status'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -36,7 +29,7 @@ const MouseKey: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setMouseButton(props.mouseButton)
@@ -45,12 +38,12 @@ const MouseKey: FC<IDialogProps> = (
 
     const onMouseButtonChange = (value: string) => {
         props.mouseButton = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onStatusChange = (value: string) => {
         props.status = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

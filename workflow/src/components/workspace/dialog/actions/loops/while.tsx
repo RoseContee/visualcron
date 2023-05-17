@@ -5,7 +5,7 @@ import {
     Base, LoopsWhile,
     IDialogProps, IBlockAreaIndex
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -19,19 +19,12 @@ const While: FC<IDialogProps> = (
         [operatorType, setOperatorType] = useState(props.operatorType),
         [rightOperand, setRightOperand] = useState(props.rightOperand),
         [valueType, setValueType] = useState(props.valueType),
-        [bodyActivity, setBodyActivity] = useState(props.body)
+        [bodyActivity, setBodyActivity] = useState(props.body),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['leftOperand', 'operatorType', 'rightOperand', 'valueType'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -42,7 +35,7 @@ const While: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.body])
+    }, [rendering])
 
     const resetLayout = () => {
         setLeftOperand(props.leftOperand)
@@ -54,26 +47,27 @@ const While: FC<IDialogProps> = (
 
     const onLeftOperandChange = (value: string) => {
         props.leftOperand = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onOperatorTypeChange = (value: string) => {
         props.operatorType = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onRightOperandChange = (value: string) => {
         props.rightOperand = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onValueTypeChange = (value: string) => {
         props.valueType = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onAddActivity = (where: IBlockAreaIndex, activity: Base) => {
         act.AddActivity(where, activity)
+        act.ForceRendering()
     }
 
     return (

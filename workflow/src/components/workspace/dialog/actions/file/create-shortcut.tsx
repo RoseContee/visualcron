@@ -4,7 +4,7 @@ import {
     FileCreateShortcut,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -15,19 +15,12 @@ const CreateShortcut: FC<IDialogProps> = (
     const act = action as FileCreateShortcut,
         props = act.props,
         [sourceFilePath, setSourceFilePath] = useState(props.sourceFilePath),
-        [destinationFilePath, setDestinationFilePath] = useState(props.destinationFilePath)
+        [destinationFilePath, setDestinationFilePath] = useState(props.destinationFilePath),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['sourceFilePath', 'destinationFilePath'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -38,7 +31,7 @@ const CreateShortcut: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setSourceFilePath(props.sourceFilePath)
@@ -47,12 +40,12 @@ const CreateShortcut: FC<IDialogProps> = (
 
     const onSourceFilePathChange = (value: string) => {
         props.sourceFilePath = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onDestinationFilePathChange = (value: string) => {
         props.destinationFilePath = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

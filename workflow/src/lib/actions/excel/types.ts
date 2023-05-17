@@ -1,9 +1,10 @@
 import { Base } from '../base'
-import { OtherSequence, IActionType, newAction } from '../index'
+import { OtherSequence, IActionType } from '../index'
+import { newAction } from '../../utils'
 
 class Excel extends Base {
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.width = 320
     }
 }
@@ -17,8 +18,8 @@ interface IExcelNewExcelProps {
 
 class ExcelNewExcel extends Excel {
     props: IExcelNewExcelProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
 
         const activity = newAction(OtherSequence.name as IActionType)
         activity.props.displayName = 'Do'
@@ -38,11 +39,11 @@ class ExcelNewExcel extends Excel {
     AddActivity(action: Base) {
         this.props.activity = super.GetNewActivity(action)
     }
-    RemoveChild(activityId: string) {
-        if (this.props.activity?.activityId === activityId) this.props.activity = null
+    RemoveChild(guid: string) {
+        if (this.props.activity?.guid === guid) this.props.activity = null
     }
-    Search(activityId: string): Base | undefined {
-        return super.Search(activityId) ?? this.props.activity?.Search(activityId)
+    Search(guid: string): Base | undefined {
+        return super.Search(guid) ?? this.props.activity?.Search(guid)
     }
     CheckError() {
         super.CheckError()
@@ -59,8 +60,8 @@ interface IExcelAttachToExcelProps {
 
 class ExcelAttachToExcel extends Excel {
     props: IExcelAttachToExcelProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
 
         const activity = newAction(OtherSequence.name as IActionType)
         activity.props.displayName = 'Do'
@@ -80,11 +81,11 @@ class ExcelAttachToExcel extends Excel {
     AddActivity(action: Base) {
         this.props.activity = super.GetNewActivity(action)
     }
-    RemoveChild(activityId: string) {
-        if (this.props.activity?.activityId === activityId) this.props.activity = null
+    RemoveChild(guid: string) {
+        if (this.props.activity?.guid === guid) this.props.activity = null
     }
-    Search(activityId: string): Base | undefined {
-        return super.Search(activityId) ?? this.props.activity?.Search(activityId)
+    Search(guid: string): Base | undefined {
+        return super.Search(guid) ?? this.props.activity?.Search(guid)
     }
     CheckError() {
         super.CheckError()
@@ -100,8 +101,8 @@ interface IExcelQuitExcelProps {
 
 class ExcelQuitExcel extends Excel {
     props: IExcelQuitExcelProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         delete this.width
         this.emptyBody = true
         this.needAction = 'Excel'
@@ -121,8 +122,8 @@ interface IExcelSetExcelVisibilityProps {
 
 class ExcelSetExcelVisibility extends Excel {
     props: IExcelSetExcelVisibilityProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -140,8 +141,8 @@ interface IExcelSetExcelInteractivityProps {
 
 class ExcelSetExcelInteractivity extends Excel {
     props: IExcelSetExcelInteractivityProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -159,8 +160,8 @@ interface IExcelSetDisplayAlertsProps {
 
 class ExcelSetDisplayAlerts extends Excel {
     props: IExcelSetDisplayAlertsProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.needAction = 'Excel'
         this.props = {}
     }
@@ -178,8 +179,8 @@ interface IExcelSetFullScreenModeProps {
 
 class ExcelSetFullScreenMode extends Excel {
     props: IExcelSetFullScreenModeProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.needAction = 'Excel'
         this.props = {}
     }

@@ -4,7 +4,7 @@ import {
     FileArchiveExtract,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -15,19 +15,12 @@ const ArchiveExtract: FC<IDialogProps> = (
     const act = action as FileArchiveExtract,
         props = act.props,
         [fileToExtract, setFileToExtract] = useState(props.fileToExtract),
-        [destinationFolder, setDestinationFolder] = useState(props.destinationFolder)
+        [destinationFolder, setDestinationFolder] = useState(props.destinationFolder),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['fileToExtract', 'destinationFolder'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -38,7 +31,7 @@ const ArchiveExtract: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setFileToExtract(props.fileToExtract)
@@ -47,12 +40,12 @@ const ArchiveExtract: FC<IDialogProps> = (
 
     const onFileToExtractChange = (value: string) => {
         props.fileToExtract = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onDestinationFolderChange = (value: string) => {
         props.destinationFolder = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

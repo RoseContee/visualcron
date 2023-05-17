@@ -4,7 +4,7 @@ import {
     ExcelCellCopyCell,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const CopyCell: FC<IDialogProps> = (
@@ -13,30 +13,23 @@ const CopyCell: FC<IDialogProps> = (
     const act = action as ExcelCellCopyCell,
         props = act.props,
         [sourceAddress, setSourceAddress] = useState(props.sourceAddress),
-        [destAddress, setDestAddress] = useState(props.destAddress)
+        [destAddress, setDestAddress] = useState(props.destAddress),
+        [rendering, setRendering] = useState(0)
 
-        useEffect(() => {
-            const unsubscribe = store.subscribe(() => {
-                const selectedAction = store.getState().actions.selectedAction,
-                    updating = store.getState().actions.updatingProperty
-                if (updating && updating.where === 'property'
-                    && ['sourceAddress', 'destAddress'].includes(updating.which)
-                    && action.activityId === selectedAction
-                ) {
-                    resetLayout()
-                    updatingProperty(null)
-                }
-            })
-            return () => {
-                unsubscribe()
-            }
-            // eslint-disable-next-line
-        }, [])
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setSourceAddress(props.sourceAddress)
@@ -45,12 +38,12 @@ const CopyCell: FC<IDialogProps> = (
 
     const onSourceAddressChange = (value: string) => {
         props.sourceAddress = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onDestAddressChange = (value: string) => {
         props.destAddress = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

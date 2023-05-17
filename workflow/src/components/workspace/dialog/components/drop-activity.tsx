@@ -2,9 +2,9 @@ import React, { FC, CSSProperties, ReactElement, useEffect, useState } from 'rea
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 import store, { selectAction } from '../../../../store'
-import { Base, IActionType, newAction } from '../../../../lib/actions'
+import { Base, IActionType } from '../../../../lib/actions'
 import { ACTIONSBOX, DIALOG, DRAG_DATA_FORMAT } from '../../../../lib/constants'
-import { setDragEnd } from '../../../../lib/utils'
+import { setDragEnd, newAction } from '../../../../lib/utils'
 
 
 interface Props {
@@ -43,13 +43,13 @@ const DropActivity: FC<Props> = (
             let activity: Base | undefined
             if (source === ACTIONSBOX) {
                 activity = newAction(type as IActionType)
-            } else if (source === DIALOG && type !== action.activityId) {
+            } else if (source === DIALOG && type !== action.guid) {
                 const root = action.Root()
-                activity = root.Search(action.activityId)
+                activity = root.Search(action.guid)
             }
             if (activity) {
                 onAdd(activity)
-                selectAction(activity.activityId)
+                selectAction(activity.guid)
             }
             setDragEnd(e)
         }

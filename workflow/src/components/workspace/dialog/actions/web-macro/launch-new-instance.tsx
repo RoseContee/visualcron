@@ -5,6 +5,7 @@ import {
     Base, WebMacroLaunchNewInstance,
     IDialogProps
 } from '../../../../../lib/actions'
+import store from '../../../../../store'
 
 
 const LaunchNewInstance: FC<IDialogProps> = (
@@ -12,12 +13,23 @@ const LaunchNewInstance: FC<IDialogProps> = (
 ): ReactElement => {
     const act = action as WebMacroLaunchNewInstance,
         props = act.props,
-        [activity, setActivity] = useState(props.activity)
+        [activity, setActivity] = useState(props.activity),
+        [rendering, setRendering] = useState(0)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.activity])
+    }, [rendering])
 
     const resetLayout = () => {
         setActivity(props.activity)
@@ -25,6 +37,7 @@ const LaunchNewInstance: FC<IDialogProps> = (
 
     const onAddActivity = (activity: Base) => {
         act.AddActivity(activity)
+        act.ForceRendering()
     }
 
     return (

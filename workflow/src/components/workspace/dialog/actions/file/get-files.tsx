@@ -5,7 +5,7 @@ import {
     Base, FileGetFiles,
     IDialogProps, IBlockAreaIndex
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const GetFiles: FC<IDialogProps> = (
@@ -14,19 +14,12 @@ const GetFiles: FC<IDialogProps> = (
     const act = action as FileGetFiles,
         props = act.props,
         [filePath, setFilePath] = useState(props.filePath),
-        [body, setBody] = useState(props.body)
+        [body, setBody] = useState(props.body),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['filePath'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -37,7 +30,7 @@ const GetFiles: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props, props.body])
+    }, [rendering])
 
     const resetLayout = () => {
         setFilePath(props.filePath)
@@ -46,11 +39,12 @@ const GetFiles: FC<IDialogProps> = (
 
     const onFilePathChange = (value: string) => {
         props.filePath = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     const onAddActivity = (where: IBlockAreaIndex, activity: Base) => {
         act.AddActivity(where, activity)
+        act.ForceRendering()
     }
 
     return (

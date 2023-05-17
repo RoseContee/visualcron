@@ -19,8 +19,8 @@ type IConditionsIfBodyField = 'then' | 'else'
 
 class ConditionsIf extends Conditions {
     props: IConditionsIfProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.width = 275
         this.props = {
             then: null,
@@ -38,13 +38,13 @@ class ConditionsIf extends Conditions {
     AddActivity(which: IConditionsIfBodyField, where: IBlockAreaIndex, action: Base) {
         this.props[which] = super.GetNewActivity(action, where, this.props[which])
     }
-    RemoveChild(activityId: string) {
-        if (this.props.then?.activityId === activityId) this.props.then = null
-        else if (this.props.else?.activityId === activityId) this.props.else = null
+    RemoveChild(guid: string) {
+        if (this.props.then?.guid === guid) this.props.then = null
+        else if (this.props.else?.guid === guid) this.props.else = null
     }
-    Search(activityId: string): Base | undefined {
-        return super.Search(activityId) ?? this.props.then?.Search(activityId)
-            ?? this.props.else?.Search(activityId)
+    Search(guid: string): Base | undefined {
+        return super.Search(guid) ?? this.props.then?.Search(guid)
+            ?? this.props.else?.Search(guid)
     }
     CheckError() {
         super.CheckError()
@@ -60,7 +60,7 @@ interface IConditionsSwitchCaseItem {
 }
 interface IConditionsSwitchProps {
     displayName?: string
-    expression?: string
+    value?: string
     default: Base | null
     cases: Array<IConditionsSwitchCaseItem>
     [key: string]: any
@@ -68,8 +68,8 @@ interface IConditionsSwitchProps {
 
 class ConditionsSwitch extends Conditions {
     props: IConditionsSwitchProps
-    constructor(activityId: string) {
-        super(activityId)
+    constructor(guid: string) {
+        super(guid)
         this.width = 400
         this.type = 'Switch<String>'
         this.props = {
@@ -111,24 +111,24 @@ class ConditionsSwitch extends Conditions {
             })
         }
     }
-    RemoveChild(activityId: string) {
-        if (this.props.default?.activityId === activityId) this.props.default = null
-        else this.RemoveChildFromCases(activityId)
+    RemoveChild(guid: string) {
+        if (this.props.default?.guid === guid) this.props.default = null
+        else this.RemoveChildFromCases(guid)
     }
-    RemoveChildFromCases(activityId: string) {
+    RemoveChildFromCases(guid: string) {
         this.props.cases = this.props.cases.map((el: IConditionsSwitchCaseItem) => {
-            if (el.activity?.activityId === activityId) el.activity = null
+            if (el.activity?.guid === guid) el.activity = null
             return el
         })
     }
-    Search(activityId: string): Base | undefined {
-        return super.Search(activityId) ?? this.props.default?.Search(activityId)
-            ?? this.SearchFromCases(activityId)
+    Search(guid: string): Base | undefined {
+        return super.Search(guid) ?? this.props.default?.Search(guid)
+            ?? this.SearchFromCases(guid)
     }
-    SearchFromCases(activityId: string): Base | undefined {
+    SearchFromCases(guid: string): Base | undefined {
         let action: Base | undefined
         for (let i = 0; i < this.props.cases.length; i++) {
-            if ((action = this.props.cases[i].activity?.Search(activityId))) return action
+            if ((action = this.props.cases[i].activity?.Search(guid))) return action
         }
         return undefined
     }

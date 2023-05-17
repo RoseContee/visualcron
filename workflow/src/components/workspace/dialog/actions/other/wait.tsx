@@ -4,7 +4,7 @@ import {
     OtherWait,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const Wait: FC<IDialogProps> = (
@@ -15,19 +15,12 @@ const Wait: FC<IDialogProps> = (
         [hours, setHours] = useState(props.hours),
         [minutes, setMinutes] = useState(props.minutes),
         [seconds, setSeconds] = useState(props.seconds),
-        [milliseconds, setMilliseconds] = useState(props.milliseconds)
+        [milliseconds, setMilliseconds] = useState(props.milliseconds),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['hours', 'minutes', 'seconds', 'milliseconds'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -38,7 +31,7 @@ const Wait: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setHours(props.hours)
@@ -49,22 +42,22 @@ const Wait: FC<IDialogProps> = (
     
     const onHoursChange = (value: number) => {
         props.hours = value
-        resetLayout()
+        act.ForceRendering()
     }
     
     const onMinutesChange = (value: number) => {
         props.minutes = value
-        resetLayout()
+        act.ForceRendering()
     }
     
     const onSecondsChange = (value: number) => {
         props.seconds = value
-        resetLayout()
+        act.ForceRendering()
     }
     
     const onMillisecondsChange = (value: number) => {
         props.milliseconds = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (

@@ -4,7 +4,7 @@ import {
     ExcelWorkbookActivateWorkbook,
     IDialogProps
 } from '../../../../../lib/actions'
-import store, { updatingProperty } from '../../../../../store'
+import store from '../../../../../store'
 
 
 const ActivateWorkbook: FC<IDialogProps> = (
@@ -12,19 +12,12 @@ const ActivateWorkbook: FC<IDialogProps> = (
 ): ReactElement => {
     const act = action as ExcelWorkbookActivateWorkbook,
         props = act.props,
-        [workbook, setWorkbook] = useState(props.workbook)
+        [workbook, setWorkbook] = useState(props.workbook),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
-            const selectedAction = store.getState().actions.selectedAction,
-                updating = store.getState().actions.updatingProperty
-            if (updating && updating.where === 'property'
-                && ['workbook'].includes(updating.which)
-                && action.activityId === selectedAction
-            ) {
-                resetLayout()
-                updatingProperty(null)
-            }
+            setRendering(store.getState().actions.rendering)
         })
         return () => {
             unsubscribe()
@@ -35,7 +28,7 @@ const ActivateWorkbook: FC<IDialogProps> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [props])
+    }, [rendering])
 
     const resetLayout = () => {
         setWorkbook(props.workbook)
@@ -43,7 +36,7 @@ const ActivateWorkbook: FC<IDialogProps> = (
 
     const onWorkbookChange = (value: string) => {
         props.workbook = value
-        resetLayout()
+        act.ForceRendering()
     }
 
     return (
