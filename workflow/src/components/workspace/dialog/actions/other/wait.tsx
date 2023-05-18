@@ -40,22 +40,22 @@ const Wait: FC<IDialogProps> = (
         setMilliseconds(props.milliseconds)
     }
     
-    const onHoursChange = (value: number) => {
+    const onHoursChange = (value: string) => {
         props.hours = value
         act.ForceRendering()
     }
     
-    const onMinutesChange = (value: number) => {
+    const onMinutesChange = (value: string) => {
         props.minutes = value
         act.ForceRendering()
     }
     
-    const onSecondsChange = (value: number) => {
+    const onSecondsChange = (value: string) => {
         props.seconds = value
         act.ForceRendering()
     }
     
-    const onMillisecondsChange = (value: number) => {
+    const onMillisecondsChange = (value: string) => {
         props.milliseconds = value
         act.ForceRendering()
     }

@@ -180,8 +180,8 @@ class WindowsRestoreWindow extends Windows {
 
 interface IWindowsResizeWindowProps {
     displayName?: string
-    width?: number
-    height?: number
+    width?: string
+    height?: string
     [key: string]: any
 }
 
@@ -196,8 +196,8 @@ class WindowsResizeWindow extends Windows {
 
 interface IWindowsMoveWindowProps {
     displayName?: string
-    x?: number
-    y?: number
+    x?: string
+    y?: string
     [key: string]: any
 }
 

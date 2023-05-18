@@ -23,6 +23,7 @@ import { Menu as ExcelSheet } from './excel-sheet'
 import { Menu as ExcelWorkbook } from './excel-workbook'
 import { Menu as ExcelMacros } from './excel-macros'
 import { Menu as WebMacro } from './web-macro'
+import { Menu as WebTrigger } from './web-trigger'
 import { Menu as WebBrowser } from './web-browser'
 
 import { IActionsBoxMenu } from './types'
@@ -32,7 +33,7 @@ const ActionsboxMenu: IActionsBoxMenu = [
     Text, Image, Controls, Mouse, OCR, Variables, Keyboard,
     Clipboard, File, Folder, List, Excel, ExcelCell, ExcelRow,
     ExcelColumn, ExcelSheet, ExcelWorkbook, ExcelMacros, WebMacro,
-    WebBrowser
+    WebTrigger, WebBrowser
 ]
 
 export default ActionsboxMenu

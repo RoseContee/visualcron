@@ -2,7 +2,7 @@ import store, {
 	dragStart, dragEnd
 } from '../store'
 import {
-	Base, ActionClasses, IActionType
+	Base, ActionClasses, IActionType, IPropertyType
 } from './actions'
 import { DRAG_DATA_FORMAT } from './constants'
 
@@ -21,6 +21,14 @@ export const setDragEnd = (event: React.DragEvent<HTMLParagraphElement>) => {
     event.dataTransfer.dropEffect = 'none'
 }
 
+export const defaultPropValue = (property: IPropertyType) => {
+	if (property.default !== undefined) return property.default
+	if (property.type === 'number') return 0
+	if (['string', 'multiline', 'combobox', 'keys'].includes(property.type)) return ''
+	if (property.type === 'checkbox') return false
+	return null
+}
+
 export const newAction = (type: IActionType): Base => {
     const guid = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx".replace(/[x]/g, function() {
 			return (16 * Math.random() | 0).toString(16)
@@ -28,7 +36,7 @@ export const newAction = (type: IActionType): Base => {
 		properties = (store.getState().actions.properties || {})[type],
     	action = new ActionClasses[type](guid)
 	if (properties) {
-		properties.map(el => action.props[el.name] = el.default)
+		properties.map(el => action.props[el.name] = defaultPropValue(el))
 	}
 	return action
 }
@@ -838,7 +846,7 @@ export const initProperties = () => {
 				"type": "additional"
 			  },
 			  {
-				"name": "label",
+				"name": "labelName",
 				"groupName": "Input",
 				"title": "Label name",
 				"type": "combobox"
@@ -2984,7 +2992,7 @@ export const initProperties = () => {
 				"type": "string"
 			  },
 			  {
-				"name": "oCRLang",
+				"name": "ocrLang",
 				"groupName": "Misc",
 				"title": "OCR lang",
 				"type": "string"
@@ -3180,7 +3188,7 @@ export const initProperties = () => {
 				"type": "string"
 			  },
 			  {
-				"name": "oCRLang",
+				"name": "ocrLang",
 				"groupName": "Misc",
 				"title": "OCR lang",
 				"type": "string"
@@ -3388,7 +3396,7 @@ export const initProperties = () => {
 				"type": "string"
 			  },
 			  {
-				"name": "oCRLang",
+				"name": "ocrLang",
 				"groupName": "Misc",
 				"title": "OCR lang",
 				"type": "string"
@@ -3596,7 +3604,7 @@ export const initProperties = () => {
 				"type": "string"
 			  },
 			  {
-				"name": "oCRLang",
+				"name": "ocrLang",
 				"groupName": "Misc",
 				"title": "OCR lang",
 				"type": "string"
@@ -4673,7 +4681,7 @@ export const initProperties = () => {
 				"name": "keys",
 				"groupName": "Misc",
 				"title": "Keys",
-				"type": "string"
+				"type": "keys"
 			  },
 			  {
 				"name": "isCombination",
@@ -8765,48 +8773,6 @@ export const initProperties = () => {
 				"name": "workbook",
 				"groupName": "Misc",
 				"title": "Workbook",
-				"type": "string"
-			  }
-			]
-		  },
-		  {
-			"type": "ExcelSendMailWorkbook",
-			"properties": [
-			  {
-				"name": "isActivityDisabled",
-				"groupName": "Activity",
-				"title": "Is activity disabled",
-				"type": "checkbox"
-			  },
-			  {
-				"name": "displayName",
-				"groupName": "Activity",
-				"title": "Display name",
-				"type": "string",
-				"default": "Send Workbook as mail"
-			  },
-			  {
-				"name": "errorSettings",
-				"groupName": "Error handling",
-				"title": "Error settings",
-				"type": "additional"
-			  },
-			  {
-				"name": "workbook",
-				"groupName": "Misc",
-				"title": "Workbook",
-				"type": "string"
-			  },
-			  {
-				"name": "recipient",
-				"groupName": "Misc",
-				"title": "Recipient",
-				"type": "string"
-			  },
-			  {
-				"name": "subject",
-				"groupName": "Misc",
-				"title": "Subject",
 				"type": "string"
 			  }
 			]
@@ -14646,547 +14612,7 @@ export const initProperties = () => {
 			]
 		  },
 		  {
-			"type": "WebMacroAuthenticate",
-			"properties": [
-			  {
-				"name": "isActivityDisabled",
-				"groupName": "Activity",
-				"title": "Is activity disabled",
-				"type": "checkbox"
-			  },
-			  {
-				"name": "displayName",
-				"groupName": "Activity",
-				"title": "Display name",
-				"type": "string",
-				"default": "Authenticate"
-			  },
-			  {
-				"name": "errorSettings",
-				"groupName": "Error handling",
-				"title": "Error settings",
-				"type": "additional"
-			  },
-			  {
-				"name": "authenticateThrough",
-				"groupName": "Misc",
-				"title": "Authenticate through",
-				"type": "enum",
-				"values": [
-				  {
-					"value": "Credential",
-					"text": "Credential"
-				  },
-				  {
-					"value": "UsernamePassword",
-					"text": "Username password"
-				  }
-				]
-			  },
-			  {
-				"name": "credentialId",
-				"groupName": "Misc",
-				"title": "Credential id",
-				"type": "string"
-			  },
-			  {
-				"name": "userName",
-				"groupName": "Misc",
-				"title": "User name",
-				"type": "additional"
-			  },
-			  {
-				"name": "password",
-				"groupName": "Misc",
-				"title": "Password",
-				"type": "additional"
-			  },
-			  {
-				"name": "elementPath",
-				"groupName": "Misc",
-				"title": "Element path",
-				"type": "string"
-			  },
-			  {
-				"name": "elementFrame",
-				"groupName": "Misc",
-				"title": "Element frame",
-				"type": "string"
-			  },
-			  {
-				"name": "x",
-				"groupName": "Misc",
-				"title": "X",
-				"type": "string"
-			  },
-			  {
-				"name": "y",
-				"groupName": "Misc",
-				"title": "Y",
-				"type": "string"
-			  },
-			  {
-				"name": "left",
-				"groupName": "Misc",
-				"title": "Left",
-				"type": "number"
-			  },
-			  {
-				"name": "top",
-				"groupName": "Misc",
-				"title": "Top",
-				"type": "number"
-			  },
-			  {
-				"name": "width",
-				"groupName": "Misc",
-				"title": "Width",
-				"type": "number"
-			  },
-			  {
-				"name": "height",
-				"groupName": "Misc",
-				"title": "Height",
-				"type": "number"
-			  },
-			  {
-				"name": "elementPathType",
-				"groupName": "Misc",
-				"title": "Element path type",
-				"type": "enum",
-				"values": [
-				  {
-					"value": "Relative",
-					"text": "Relative"
-				  },
-				  {
-					"value": "Search",
-					"text": "Search"
-				  },
-				  {
-					"value": "Position",
-					"text": "Position"
-				  }
-				]
-			  },
-			  {
-				"name": "searchSelector",
-				"groupName": "Misc",
-				"title": "Search selector",
-				"type": "string"
-			  },
-			  {
-				"name": "searchText",
-				"groupName": "Misc",
-				"title": "Search text",
-				"type": "string"
-			  },
-			  {
-				"name": "searchAttribute",
-				"groupName": "Misc",
-				"title": "Search attribute",
-				"type": "string"
-			  },
-			  {
-				"name": "searchPosition",
-				"groupName": "Misc",
-				"title": "Search position",
-				"type": "string"
-			  },
-			  {
-				"name": "waitElement",
-				"groupName": "Misc",
-				"title": "Wait element",
-				"type": "checkbox"
-			  },
-			  {
-				"name": "waitTimeout",
-				"groupName": "Misc",
-				"title": "Wait timeout",
-				"type": "number"
-			  },
-			  {
-				"name": "stepType",
-				"groupName": "Misc",
-				"title": "Step type",
-				"type": "enum",
-				"values": [
-				  {
-					"value": "Navigate",
-					"text": "Navigate"
-				  },
-				  {
-					"value": "Click",
-					"text": "Click"
-				  },
-				  {
-					"value": "Screenshot",
-					"text": "Screenshot"
-				  },
-				  {
-					"value": "Print",
-					"text": "Print"
-				  },
-				  {
-					"value": "Wait",
-					"text": "Wait"
-				  },
-				  {
-					"value": "Download",
-					"text": "Download"
-				  },
-				  {
-					"value": "Upload",
-					"text": "Upload"
-				  },
-				  {
-					"value": "Authenticate",
-					"text": "Authenticate"
-				  },
-				  {
-					"value": "PopulateText",
-					"text": "Populate text"
-				  },
-				  {
-					"value": "LaunchNewInstance",
-					"text": "Launch new instance"
-				  },
-				  {
-					"value": "CloseInstance",
-					"text": "Close instance"
-				  },
-				  {
-					"value": "Copy",
-					"text": "Copy"
-				  },
-				  {
-					"value": "Cut",
-					"text": "Cut"
-				  },
-				  {
-					"value": "CloseTab",
-					"text": "Close tab"
-				  },
-				  {
-					"value": "ChangeTab",
-					"text": "Change tab"
-				  },
-				  {
-					"value": "PageForward",
-					"text": "Page forward"
-				  },
-				  {
-					"value": "PageReload",
-					"text": "Page reload"
-				  },
-				  {
-					"value": "PageBack",
-					"text": "Page back"
-				  },
-				  {
-					"value": "InjectJSScript",
-					"text": "Inject JS script"
-				  },
-				  {
-					"value": "CreateTab",
-					"text": "Create tab"
-				  },
-				  {
-					"value": "SetDropDownListValue",
-					"text": "Set drop down list value"
-				  },
-				  {
-					"value": "CopyLink",
-					"text": "Copy link"
-				  },
-				  {
-					"value": "CreateIncognitoTab",
-					"text": "Create incognito tab"
-				  },
-				  {
-					"value": "ChangeProxy",
-					"text": "Change proxy"
-				  },
-				  {
-					"value": "ExtractData",
-					"text": "Extract data"
-				  },
-				  {
-					"value": "JsDialog",
-					"text": "Js dialog"
-				  },
-				  {
-					"value": "SaveSource",
-					"text": "Save source"
-				  },
-				  {
-					"value": "SelectRadioButton",
-					"text": "Select radio button"
-				  },
-				  {
-					"value": "EmulatedEnter",
-					"text": "Emulated enter"
-				  },
-				  {
-					"value": "SaveAsPDF",
-					"text": "Save as PDF"
-				  },
-				  {
-					"value": "SetCheckboxState",
-					"text": "Set checkbox state"
-				  },
-				  {
-					"value": "ExtractWizard",
-					"text": "Extract wizard"
-				  },
-				  {
-					"value": "ElementAttributeChanged",
-					"text": "Element attribute changed"
-				  },
-				  {
-					"value": "Delay",
-					"text": "Delay"
-				  }
-				]
-			  },
-			  {
-				"name": "instanceName",
-				"groupName": "Misc",
-				"title": "Instance name",
-				"type": "string"
-			  },
-			  {
-				"name": "elementName",
-				"groupName": "Misc",
-				"title": "Element name",
-				"type": "string"
-			  },
-			  {
-				"name": "description",
-				"groupName": "Misc",
-				"title": "Description",
-				"type": "string"
-			  },
-			  {
-				"name": "waitBefore",
-				"groupName": "Misc",
-				"title": "Wait before",
-				"type": "string"
-			  },
-			  {
-				"name": "waitAfter",
-				"groupName": "Misc",
-				"title": "Wait after",
-				"type": "string"
-			  }
-			]
-		  },
-		  {
-			"type": "WebMacroDelay",
-			"properties": [
-			  {
-				"name": "isActivityDisabled",
-				"groupName": "Activity",
-				"title": "Is activity disabled",
-				"type": "checkbox"
-			  },
-			  {
-				"name": "displayName",
-				"groupName": "Activity",
-				"title": "Display name",
-				"type": "string",
-				"default": "Delay"
-			  },
-			  {
-				"name": "errorSettings",
-				"groupName": "Error handling",
-				"title": "Error settings",
-				"type": "additional"
-			  },
-			  {
-				"name": "duration",
-				"groupName": "Misc",
-				"title": "Duration",
-				"type": "number"
-			  },
-			  {
-				"name": "stepType",
-				"groupName": "Misc",
-				"title": "Step type",
-				"type": "enum",
-				"values": [
-				  {
-					"value": "Navigate",
-					"text": "Navigate"
-				  },
-				  {
-					"value": "Click",
-					"text": "Click"
-				  },
-				  {
-					"value": "Screenshot",
-					"text": "Screenshot"
-				  },
-				  {
-					"value": "Print",
-					"text": "Print"
-				  },
-				  {
-					"value": "Wait",
-					"text": "Wait"
-				  },
-				  {
-					"value": "Download",
-					"text": "Download"
-				  },
-				  {
-					"value": "Upload",
-					"text": "Upload"
-				  },
-				  {
-					"value": "Authenticate",
-					"text": "Authenticate"
-				  },
-				  {
-					"value": "PopulateText",
-					"text": "Populate text"
-				  },
-				  {
-					"value": "LaunchNewInstance",
-					"text": "Launch new instance"
-				  },
-				  {
-					"value": "CloseInstance",
-					"text": "Close instance"
-				  },
-				  {
-					"value": "Copy",
-					"text": "Copy"
-				  },
-				  {
-					"value": "Cut",
-					"text": "Cut"
-				  },
-				  {
-					"value": "CloseTab",
-					"text": "Close tab"
-				  },
-				  {
-					"value": "ChangeTab",
-					"text": "Change tab"
-				  },
-				  {
-					"value": "PageForward",
-					"text": "Page forward"
-				  },
-				  {
-					"value": "PageReload",
-					"text": "Page reload"
-				  },
-				  {
-					"value": "PageBack",
-					"text": "Page back"
-				  },
-				  {
-					"value": "InjectJSScript",
-					"text": "Inject JS script"
-				  },
-				  {
-					"value": "CreateTab",
-					"text": "Create tab"
-				  },
-				  {
-					"value": "SetDropDownListValue",
-					"text": "Set drop down list value"
-				  },
-				  {
-					"value": "CopyLink",
-					"text": "Copy link"
-				  },
-				  {
-					"value": "CreateIncognitoTab",
-					"text": "Create incognito tab"
-				  },
-				  {
-					"value": "ChangeProxy",
-					"text": "Change proxy"
-				  },
-				  {
-					"value": "ExtractData",
-					"text": "Extract data"
-				  },
-				  {
-					"value": "JsDialog",
-					"text": "Js dialog"
-				  },
-				  {
-					"value": "SaveSource",
-					"text": "Save source"
-				  },
-				  {
-					"value": "SelectRadioButton",
-					"text": "Select radio button"
-				  },
-				  {
-					"value": "EmulatedEnter",
-					"text": "Emulated enter"
-				  },
-				  {
-					"value": "SaveAsPDF",
-					"text": "Save as PDF"
-				  },
-				  {
-					"value": "SetCheckboxState",
-					"text": "Set checkbox state"
-				  },
-				  {
-					"value": "ExtractWizard",
-					"text": "Extract wizard"
-				  },
-				  {
-					"value": "ElementAttributeChanged",
-					"text": "Element attribute changed"
-				  },
-				  {
-					"value": "Delay",
-					"text": "Delay"
-				  }
-				]
-			  },
-			  {
-				"name": "instanceName",
-				"groupName": "Misc",
-				"title": "Instance name",
-				"type": "string"
-			  },
-			  {
-				"name": "elementName",
-				"groupName": "Misc",
-				"title": "Element name",
-				"type": "string"
-			  },
-			  {
-				"name": "description",
-				"groupName": "Misc",
-				"title": "Description",
-				"type": "string"
-			  },
-			  {
-				"name": "waitBefore",
-				"groupName": "Misc",
-				"title": "Wait before",
-				"type": "string"
-			  },
-			  {
-				"name": "waitAfter",
-				"groupName": "Misc",
-				"title": "Wait after",
-				"type": "string"
-			  }
-			]
-		  },
-		  {
-			"type": "WebMacroElementAttributeChangedTrigger",
+			"type": "WebTriggerElementAttributeChanged",
 			"properties": [
 			  {
 				"name": "isActivityDisabled",

@@ -15,7 +15,7 @@ const WaitForFile: FC<IDialogProps> = (
     const act = action as FileWaitForFile,
         props = act.props,
         [filePath, setFilePath] = useState(props.filePath),
-        [waitForFile, setWaitForFile] = useState(props.waitForFile),
+        [waitForFileTime, setWaitForFileTime] = useState(props.waitForFileTime),
         [throwException, setThrowException] = useState(props.throwException),
         [rendering, setRendering] = useState(0)
 
@@ -36,7 +36,7 @@ const WaitForFile: FC<IDialogProps> = (
 
     const resetLayout = () => {
         setFilePath(props.filePath)
-        setWaitForFile(props.waitForFile)
+        setWaitForFileTime(props.waitForFileTime)
         setThrowException(props.throwException)
     }
 
@@ -45,8 +45,8 @@ const WaitForFile: FC<IDialogProps> = (
         act.ForceRendering()
     }
     
-    const onWaitForFileChange = (value: number) => {
-        props.waitForFile = value
+    const onWaitForFileTimeChange = (value: number) => {
+        props.waitForFileTime = value
         act.ForceRendering()
     }
 
@@ -69,9 +69,9 @@ const WaitForFile: FC<IDialogProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Wait for file:</span>
-                <Form property={properties.waitForFile}
-                    value={waitForFile}
-                    onChange={onWaitForFileChange}
+                <Form property={properties.waitForFileTime}
+                    value={waitForFileTime}
+                    onChange={onWaitForFileTimeChange}
                 />
                 <span className="input-group-text ms-1">ms</span>
             </div>

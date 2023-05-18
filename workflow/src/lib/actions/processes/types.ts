@@ -10,7 +10,7 @@ class Processes extends Base {
 interface IProcessesStartProcessProps {
     displayName?: string
     fileName?: string
-    argument?: string
+    arguments?: string
     [key: string]: any
 }
 

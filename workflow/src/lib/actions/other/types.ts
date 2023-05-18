@@ -12,8 +12,8 @@ class Other extends Base {
 
 interface IOtherAssignProps {
     displayName?: string
-    to?: string,
-    value?: string
+    assignTo?: string,
+    assignValue?: string
     [key: string]: any
 }
 
@@ -143,10 +143,10 @@ class OtherSequence extends Other {
 
 interface IOtherWaitProps {
     displayName?: string
-    hours?: number
-    minutes?: number
-    seconds?: number
-    milliseconds?: number
+    hours?: string
+    minutes?: string
+    seconds?: string
+    milliseconds?: string
     [key: string]: any
 }
 

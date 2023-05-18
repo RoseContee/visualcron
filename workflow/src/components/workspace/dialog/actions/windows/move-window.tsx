@@ -38,12 +38,12 @@ const MoveWindow: FC<IDialogProps> = (
         setY(props.y)
     }
 
-    const onXChange = (value: number) => {
+    const onXChange = (value: string) => {
         props.x = value
         act.ForceRendering()
     }
 
-    const onYChange = (value: number) => {
+    const onYChange = (value: string) => {
         props.y = value
         act.ForceRendering()
     }

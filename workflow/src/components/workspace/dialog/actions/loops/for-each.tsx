@@ -54,7 +54,7 @@ const ForEach: FC<IDialogProps> = (
         act.ForceRendering()
     }
 
-    const onColumnChange = (value: number) => {
+    const onColumnChange = (value: string) => {
         props.column = value
         act.ForceRendering()
     }
@@ -74,7 +74,7 @@ const ForEach: FC<IDialogProps> = (
         act.ForceRendering()
     }
 
-    const onStartRowChange = (value: number) => {
+    const onStartRowChange = (value: string) => {
         props.startRow = value
         act.ForceRendering()
     }

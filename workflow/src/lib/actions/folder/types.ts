@@ -190,7 +190,7 @@ class FolderGetFolders extends Folder {
 interface IFolderWaitForFolderProps {
     displayName?: string
     folderPath?: string
-    waitForFolder?: number
+    waitForFolderTime?: number
     throwException?: boolean
     [key: string]: any
 }

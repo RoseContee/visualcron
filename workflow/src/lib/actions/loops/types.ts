@@ -115,9 +115,9 @@ class LoopsDoWhile extends Loops {
 
 interface ILoopsForProps {
     displayName?: string
-    from?: number
-    to?: number
-    step?: number
+    from?: string
+    to?: string
+    step?: string
     body: Base | null
     [key: string]: any
 }
@@ -158,11 +158,11 @@ class LoopsFor extends Loops {
 interface ILoopsForEachProps {
     displayName?: string
     values?: string
-    column?: number
+    column?: string
     fieldSeparator?: string
     textQualifier?: string
     lineBreak?: string
-    startRow?: number
+    startRow?: string
     body: Base | null
     [key: string]: any
 }

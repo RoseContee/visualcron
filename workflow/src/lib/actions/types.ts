@@ -197,6 +197,10 @@ import {
     IWebMacroUploadFileProps, IWebMacroSetProxyProps
 } from './web-macro'
 import {
+    WebTriggerElementAttributeChanged,
+    IWebTriggerElementAttributeChangedProps
+} from './web-trigger'
+import {
     WebBrowserNewTab, WebBrowserChangeTab, WebBrowserCloseTab,
     WebBrowserNavigateToURL, WebBrowserClickElement, WebBrowserCheckElement,
     WebBrowserPopulateField, WebBrowserDownloadFile, WebBrowserExtractData,
@@ -289,6 +293,7 @@ const ActionClasses = {
         WebMacroRespondToJSDialog, WebMacroPopulateField, WebMacroPrintPage,
         WebMacroSavePageSource, WebMacroNavigateToURL, WebMacroCreateTab,
         WebMacroTakeScreenshot, WebMacroUploadFile, WebMacroSetProxy,
+    WebTriggerElementAttributeChanged,
     WebBrowserNewTab, WebBrowserChangeTab, WebBrowserCloseTab,
         WebBrowserNavigateToURL, WebBrowserClickElement, WebBrowserCheckElement,
         WebBrowserPopulateField, WebBrowserDownloadFile, WebBrowserExtractData,
@@ -385,6 +390,7 @@ type IActionType = 'ConditionsIf' | 'ConditionsSwitch'
         | 'WebMacroPopulateField' | 'WebMacroPrintPage' | 'WebMacroSavePageSource'
         | 'WebMacroNavigateToURL' | 'WebMacroCreateTab' | 'WebMacroTakeScreenshot'
         | 'WebMacroUploadFile' | 'WebMacroSetProxy'
+    | 'WebTriggerElementAttributeChanged'
     | 'WebBrowserNewTab' | 'WebBrowserChangeTab' | 'WebBrowserCloseTab'
         | 'WebBrowserNavigateToURL' | 'WebBrowserClickElement'
         | 'WebBrowserCheckElement' | 'WebBrowserPopulateField'
@@ -487,6 +493,7 @@ type IActionProps = IConditionsIfProps | IConditionsSwitchProps
         | IWebMacroSavePageSourceProps | IWebMacroNavigateToURLProps
         | IWebMacroCreateTabProps | IWebMacroTakeScreenshotProps
         | IWebMacroUploadFileProps | IWebMacroSetProxyProps
+    | IWebTriggerElementAttributeChangedProps
     | IWebBrowserNewTabProps | IWebBrowserChangeTabProps | IWebBrowserCloseTabProps
         | IWebBrowserNavigateToURLProps | IWebBrowserClickElementProps
         | IWebBrowserCheckElementProps | IWebBrowserPopulateFieldProps

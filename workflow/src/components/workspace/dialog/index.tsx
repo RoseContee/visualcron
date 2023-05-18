@@ -13,7 +13,9 @@ import {
     IPropertyTypes, getProperties
 } from '../../../lib/actions'
 import { DIALOG } from '../../../lib/constants'
-import { setDragStart, setDragEnd } from '../../../lib/utils'
+import {
+    setDragStart, setDragEnd, defaultPropValue
+} from '../../../lib/utils'
 
 import IconFailure from '../../../assets/icons/failure.png'
 
@@ -70,7 +72,7 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
         if (properties && properties[actionType]) {
             properties[actionType].map(el => {
                 if (action.props[el.name] === undefined) {
-                    action.props[el.name] = el.default
+                    action.props[el.name] = defaultPropValue(el)
                 }
                 return el
             })

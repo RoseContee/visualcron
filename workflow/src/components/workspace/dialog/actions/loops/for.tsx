@@ -43,17 +43,17 @@ const For: FC<IDialogProps> = (
         setBodyActivity(props.body)
     }
 
-    const onFromChange = (value: number) => {
+    const onFromChange = (value: string) => {
         props.from = value
         act.ForceRendering()
     }
 
-    const onToChange = (value: number) => {
+    const onToChange = (value: string) => {
         props.to = value
         act.ForceRendering()
     }
 
-    const onStepChange = (value: number) => {
+    const onStepChange = (value: string) => {
         props.step = value
         act.ForceRendering()
     }

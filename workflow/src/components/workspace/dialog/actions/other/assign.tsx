@@ -14,8 +14,8 @@ const Assign: FC<IDialogProps> = (
 ): ReactElement => {
     const act = action as OtherAssign,
         props = act.props,
-        [to, setTo] = useState(props.to),
-        [value, setValue] = useState(props.value),
+        [assignTo, setAssignTo] = useState(props.assignTo),
+        [assignValue, setAssignValue] = useState(props.assignValue),
         [rendering, setRendering] = useState(0)
 
     useEffect(() => {
@@ -34,35 +34,35 @@ const Assign: FC<IDialogProps> = (
     }, [rendering])
 
     const resetLayout = () => {
-        setTo(props.to)
-        setValue(props.value)
+        setAssignTo(props.assignTo)
+        setAssignValue(props.assignValue)
     }
 
-    const onToChange = (value: string) => {
-        props.to = value
+    const onAssignToChange = (value: string) => {
+        props.assignTo = value
         act.ForceRendering()
     }
 
-    const onValueChange = (value: string) => {
-        props.value = value
+    const onAssignValueChange = (value: string) => {
+        props.assignValue = value
         act.ForceRendering()
     }
 
     return (
         <div className="input-group">
             <Form placeholder="To"
-                property={properties.to}
-                value={to}
-                onChange={onToChange}
+                property={properties.assignTo}
+                value={assignTo}
+                onChange={onAssignToChange}
             />
             <div className="input-group-text form-button ms-1">
                 <img src={IconVariables} className="icon" alt="Variables" />
             </div>
             <span className="input-group-text mx-1">=</span>
             <Form placeholder="Enter a VB expression"
-                property={properties.value}
-                value={value}
-                onChange={onValueChange}
+                property={properties.assignValue}
+                value={assignValue}
+                onChange={onAssignValueChange}
             />
             <div className="input-group-text form-button ms-1">
                 <img src={IconVariables} className="icon" alt="Variables" />

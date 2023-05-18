@@ -236,8 +236,8 @@ class FileArchiveCompress extends File {
 
 interface IFileArchiveExtractProps {
     displayName?: string
-    fileToExtract?: string
-    destinationFolder?: string
+    sourceFilePath?: string
+    destinationFolderPath?: string
     [key: string]: any
 }
 
@@ -253,7 +253,7 @@ class FileArchiveExtract extends File {
 interface IFileWaitForFileProps {
     displayName?: string
     filePath?: string
-    waitForFile?: number
+    waitForFileTime?: number
     throwException?: boolean
     [key: string]: any
 }

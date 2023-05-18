@@ -38,12 +38,12 @@ const ResizeWindow: FC<IDialogProps> = (
         setHeight(props.height)
     }
 
-    const onWidthChange = (value: number) => {
+    const onWidthChange = (value: string) => {
         props.width = value
         act.ForceRendering()
     }
 
-    const onHeightChange = (value: number) => {
+    const onHeightChange = (value: string) => {
         props.height = value
         act.ForceRendering()
     }

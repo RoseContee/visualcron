@@ -15,7 +15,7 @@ const WaitForFolder: FC<IDialogProps> = (
     const act = action as FolderWaitForFolder,
         props = act.props,
         [folderPath, setFolderPath] = useState(props.folderPath),
-        [waitForFolder, setWaitForFolder] = useState(props.waitForFolder),
+        [waitForFolderTime, setWaitForFolderTime] = useState(props.waitForFolderTime),
         [throwException, setThrowException] = useState(props.throwException),
         [rendering, setRendering] = useState(0)
 
@@ -36,7 +36,7 @@ const WaitForFolder: FC<IDialogProps> = (
 
     const resetLayout = () => {
         setFolderPath(props.folderPath)
-        setWaitForFolder(props.waitForFolder)
+        setWaitForFolderTime(props.waitForFolderTime)
         setThrowException(props.throwException)
     }
 
@@ -45,8 +45,8 @@ const WaitForFolder: FC<IDialogProps> = (
         act.ForceRendering()
     }
 
-    const onWaitForFolderChange = (value: number) => {
-        props.waitForFolder = value
+    const onWaitForFolderTimeChange = (value: number) => {
+        props.waitForFolderTime = value
         act.ForceRendering()
     }
 
@@ -69,9 +69,9 @@ const WaitForFolder: FC<IDialogProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-30">Wait for folder:</span>
-                <Form property={properties.waitForFolder}
-                    value={waitForFolder}
-                    onChange={onWaitForFolderChange}
+                <Form property={properties.waitForFolderTime}
+                    value={waitForFolderTime}
+                    onChange={onWaitForFolderTimeChange}
                 />
                 <span className="input-group-text ms-1">ms</span>
             </div>

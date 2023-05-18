@@ -320,6 +320,10 @@
           "type": "enum",
           "values": [
             {
+              "value": "String",
+              "text": "String"
+            },
+            {
               "value": "Boolean",
               "text": "Boolean"
             },
@@ -346,10 +350,6 @@
             {
               "value": "Int64",
               "text": "Int64"
-            },
-            {
-              "value": "String",
-              "text": "String"
             }
           ],
           "default": "String"
@@ -466,6 +466,10 @@
           "type": "enum",
           "values": [
             {
+              "value": "String",
+              "text": "String"
+            },
+            {
               "value": "Boolean",
               "text": "Boolean"
             },
@@ -492,10 +496,6 @@
             {
               "value": "Int64",
               "text": "Int64"
-            },
-            {
-              "value": "String",
-              "text": "String"
             }
           ],
           "default": "String"
@@ -744,6 +744,12 @@
           "groupName": "Error handling",
           "title": "Error settings",
           "type": "additional"
+        },
+        {
+          "name": "variables",
+          "groupName": "Misc",
+          "title": "Variables",
+          "type": "additional"
         }
       ]
     },
@@ -872,6 +878,12 @@
           "type": "string"
         },
         {
+          "name": "assignToType",
+          "groupName": "Misc",
+          "title": "Assign to type",
+          "type": "string"
+        },
+        {
           "name": "assignValue",
           "groupName": "Input",
           "title": "Assign value",
@@ -894,6 +906,12 @@
           "title": "Display name",
           "type": "string",
           "default": "Sequence"
+        },
+        {
+          "name": "variables",
+          "groupName": "Misc",
+          "title": "Variables",
+          "type": "additional"
         }
       ]
     },
@@ -9276,6 +9294,168 @@
           "type": "additional"
         },
         {
+          "name": "stepType",
+          "groupName": "Misc",
+          "title": "Step type",
+          "type": "enum",
+          "values": [
+            {
+              "value": "Navigate",
+              "text": "Navigate"
+            },
+            {
+              "value": "Click",
+              "text": "Click"
+            },
+            {
+              "value": "Screenshot",
+              "text": "Screenshot"
+            },
+            {
+              "value": "Print",
+              "text": "Print"
+            },
+            {
+              "value": "Wait",
+              "text": "Wait"
+            },
+            {
+              "value": "Download",
+              "text": "Download"
+            },
+            {
+              "value": "Upload",
+              "text": "Upload"
+            },
+            {
+              "value": "Authenticate",
+              "text": "Authenticate"
+            },
+            {
+              "value": "PopulateText",
+              "text": "Populate text"
+            },
+            {
+              "value": "LaunchNewInstance",
+              "text": "Launch new instance"
+            },
+            {
+              "value": "CloseInstance",
+              "text": "Close instance"
+            },
+            {
+              "value": "Copy",
+              "text": "Copy"
+            },
+            {
+              "value": "Cut",
+              "text": "Cut"
+            },
+            {
+              "value": "CloseTab",
+              "text": "Close tab"
+            },
+            {
+              "value": "ChangeTab",
+              "text": "Change tab"
+            },
+            {
+              "value": "PageForward",
+              "text": "Page forward"
+            },
+            {
+              "value": "PageReload",
+              "text": "Page reload"
+            },
+            {
+              "value": "PageBack",
+              "text": "Page back"
+            },
+            {
+              "value": "InjectJSScript",
+              "text": "Inject JS script"
+            },
+            {
+              "value": "CreateTab",
+              "text": "Create tab"
+            },
+            {
+              "value": "SetDropDownListValue",
+              "text": "Set drop down list value"
+            },
+            {
+              "value": "CopyLink",
+              "text": "Copy link"
+            },
+            {
+              "value": "CreateIncognitoTab",
+              "text": "Create incognito tab"
+            },
+            {
+              "value": "ChangeProxy",
+              "text": "Change proxy"
+            },
+            {
+              "value": "ExtractData",
+              "text": "Extract data"
+            },
+            {
+              "value": "JsDialog",
+              "text": "Js dialog"
+            },
+            {
+              "value": "SaveSource",
+              "text": "Save source"
+            },
+            {
+              "value": "SelectRadioButton",
+              "text": "Select radio button"
+            },
+            {
+              "value": "EmulatedEnter",
+              "text": "Emulated enter"
+            },
+            {
+              "value": "SaveAsPDF",
+              "text": "Save as PDF"
+            },
+            {
+              "value": "SetCheckboxState",
+              "text": "Set checkbox state"
+            },
+            {
+              "value": "ExtractWizard",
+              "text": "Extract wizard"
+            },
+            {
+              "value": "ElementAttributeChanged",
+              "text": "Element attribute changed"
+            },
+            {
+              "value": "Delay",
+              "text": "Delay"
+            }
+          ]
+        },
+        {
+          "name": "instanceName",
+          "groupName": "Misc",
+          "title": "Instance name",
+          "type": "string"
+        },
+        {
+          "name": "elementName",
+          "groupName": "Misc",
+          "title": "Element name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "groupName": "Misc",
+          "title": "Description",
+          "type": "string"
+        },
+        {
           "name": "waitBefore",
           "groupName": "Misc",
           "title": "Wait before",
@@ -9384,6 +9564,168 @@
           "groupName": "Misc",
           "title": "Wait timeout",
           "type": "number"
+        },
+        {
+          "name": "stepType",
+          "groupName": "Misc",
+          "title": "Step type",
+          "type": "enum",
+          "values": [
+            {
+              "value": "Navigate",
+              "text": "Navigate"
+            },
+            {
+              "value": "Click",
+              "text": "Click"
+            },
+            {
+              "value": "Screenshot",
+              "text": "Screenshot"
+            },
+            {
+              "value": "Print",
+              "text": "Print"
+            },
+            {
+              "value": "Wait",
+              "text": "Wait"
+            },
+            {
+              "value": "Download",
+              "text": "Download"
+            },
+            {
+              "value": "Upload",
+              "text": "Upload"
+            },
+            {
+              "value": "Authenticate",
+              "text": "Authenticate"
+            },
+            {
+              "value": "PopulateText",
+              "text": "Populate text"
+            },
+            {
+              "value": "LaunchNewInstance",
+              "text": "Launch new instance"
+            },
+            {
+              "value": "CloseInstance",
+              "text": "Close instance"
+            },
+            {
+              "value": "Copy",
+              "text": "Copy"
+            },
+            {
+              "value": "Cut",
+              "text": "Cut"
+            },
+            {
+              "value": "CloseTab",
+              "text": "Close tab"
+            },
+            {
+              "value": "ChangeTab",
+              "text": "Change tab"
+            },
+            {
+              "value": "PageForward",
+              "text": "Page forward"
+            },
+            {
+              "value": "PageReload",
+              "text": "Page reload"
+            },
+            {
+              "value": "PageBack",
+              "text": "Page back"
+            },
+            {
+              "value": "InjectJSScript",
+              "text": "Inject JS script"
+            },
+            {
+              "value": "CreateTab",
+              "text": "Create tab"
+            },
+            {
+              "value": "SetDropDownListValue",
+              "text": "Set drop down list value"
+            },
+            {
+              "value": "CopyLink",
+              "text": "Copy link"
+            },
+            {
+              "value": "CreateIncognitoTab",
+              "text": "Create incognito tab"
+            },
+            {
+              "value": "ChangeProxy",
+              "text": "Change proxy"
+            },
+            {
+              "value": "ExtractData",
+              "text": "Extract data"
+            },
+            {
+              "value": "JsDialog",
+              "text": "Js dialog"
+            },
+            {
+              "value": "SaveSource",
+              "text": "Save source"
+            },
+            {
+              "value": "SelectRadioButton",
+              "text": "Select radio button"
+            },
+            {
+              "value": "EmulatedEnter",
+              "text": "Emulated enter"
+            },
+            {
+              "value": "SaveAsPDF",
+              "text": "Save as PDF"
+            },
+            {
+              "value": "SetCheckboxState",
+              "text": "Set checkbox state"
+            },
+            {
+              "value": "ExtractWizard",
+              "text": "Extract wizard"
+            },
+            {
+              "value": "ElementAttributeChanged",
+              "text": "Element attribute changed"
+            },
+            {
+              "value": "Delay",
+              "text": "Delay"
+            }
+          ]
+        },
+        {
+          "name": "instanceName",
+          "groupName": "Misc",
+          "title": "Instance name",
+          "type": "string"
+        },
+        {
+          "name": "elementName",
+          "groupName": "Misc",
+          "title": "Element name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "groupName": "Misc",
+          "title": "Description",
+          "type": "string"
         },
         {
           "name": "waitBefore",
@@ -9524,6 +9866,168 @@
           "groupName": "Misc",
           "title": "Wait timeout",
           "type": "number"
+        },
+        {
+          "name": "stepType",
+          "groupName": "Misc",
+          "title": "Step type",
+          "type": "enum",
+          "values": [
+            {
+              "value": "Navigate",
+              "text": "Navigate"
+            },
+            {
+              "value": "Click",
+              "text": "Click"
+            },
+            {
+              "value": "Screenshot",
+              "text": "Screenshot"
+            },
+            {
+              "value": "Print",
+              "text": "Print"
+            },
+            {
+              "value": "Wait",
+              "text": "Wait"
+            },
+            {
+              "value": "Download",
+              "text": "Download"
+            },
+            {
+              "value": "Upload",
+              "text": "Upload"
+            },
+            {
+              "value": "Authenticate",
+              "text": "Authenticate"
+            },
+            {
+              "value": "PopulateText",
+              "text": "Populate text"
+            },
+            {
+              "value": "LaunchNewInstance",
+              "text": "Launch new instance"
+            },
+            {
+              "value": "CloseInstance",
+              "text": "Close instance"
+            },
+            {
+              "value": "Copy",
+              "text": "Copy"
+            },
+            {
+              "value": "Cut",
+              "text": "Cut"
+            },
+            {
+              "value": "CloseTab",
+              "text": "Close tab"
+            },
+            {
+              "value": "ChangeTab",
+              "text": "Change tab"
+            },
+            {
+              "value": "PageForward",
+              "text": "Page forward"
+            },
+            {
+              "value": "PageReload",
+              "text": "Page reload"
+            },
+            {
+              "value": "PageBack",
+              "text": "Page back"
+            },
+            {
+              "value": "InjectJSScript",
+              "text": "Inject JS script"
+            },
+            {
+              "value": "CreateTab",
+              "text": "Create tab"
+            },
+            {
+              "value": "SetDropDownListValue",
+              "text": "Set drop down list value"
+            },
+            {
+              "value": "CopyLink",
+              "text": "Copy link"
+            },
+            {
+              "value": "CreateIncognitoTab",
+              "text": "Create incognito tab"
+            },
+            {
+              "value": "ChangeProxy",
+              "text": "Change proxy"
+            },
+            {
+              "value": "ExtractData",
+              "text": "Extract data"
+            },
+            {
+              "value": "JsDialog",
+              "text": "Js dialog"
+            },
+            {
+              "value": "SaveSource",
+              "text": "Save source"
+            },
+            {
+              "value": "SelectRadioButton",
+              "text": "Select radio button"
+            },
+            {
+              "value": "EmulatedEnter",
+              "text": "Emulated enter"
+            },
+            {
+              "value": "SaveAsPDF",
+              "text": "Save as PDF"
+            },
+            {
+              "value": "SetCheckboxState",
+              "text": "Set checkbox state"
+            },
+            {
+              "value": "ExtractWizard",
+              "text": "Extract wizard"
+            },
+            {
+              "value": "ElementAttributeChanged",
+              "text": "Element attribute changed"
+            },
+            {
+              "value": "Delay",
+              "text": "Delay"
+            }
+          ]
+        },
+        {
+          "name": "instanceName",
+          "groupName": "Misc",
+          "title": "Instance name",
+          "type": "string"
+        },
+        {
+          "name": "elementName",
+          "groupName": "Misc",
+          "title": "Element name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "groupName": "Misc",
+          "title": "Description",
+          "type": "string"
         },
         {
           "name": "waitBefore",
@@ -9734,6 +10238,168 @@
           "type": "number"
         },
         {
+          "name": "stepType",
+          "groupName": "Misc",
+          "title": "Step type",
+          "type": "enum",
+          "values": [
+            {
+              "value": "Navigate",
+              "text": "Navigate"
+            },
+            {
+              "value": "Click",
+              "text": "Click"
+            },
+            {
+              "value": "Screenshot",
+              "text": "Screenshot"
+            },
+            {
+              "value": "Print",
+              "text": "Print"
+            },
+            {
+              "value": "Wait",
+              "text": "Wait"
+            },
+            {
+              "value": "Download",
+              "text": "Download"
+            },
+            {
+              "value": "Upload",
+              "text": "Upload"
+            },
+            {
+              "value": "Authenticate",
+              "text": "Authenticate"
+            },
+            {
+              "value": "PopulateText",
+              "text": "Populate text"
+            },
+            {
+              "value": "LaunchNewInstance",
+              "text": "Launch new instance"
+            },
+            {
+              "value": "CloseInstance",
+              "text": "Close instance"
+            },
+            {
+              "value": "Copy",
+              "text": "Copy"
+            },
+            {
+              "value": "Cut",
+              "text": "Cut"
+            },
+            {
+              "value": "CloseTab",
+              "text": "Close tab"
+            },
+            {
+              "value": "ChangeTab",
+              "text": "Change tab"
+            },
+            {
+              "value": "PageForward",
+              "text": "Page forward"
+            },
+            {
+              "value": "PageReload",
+              "text": "Page reload"
+            },
+            {
+              "value": "PageBack",
+              "text": "Page back"
+            },
+            {
+              "value": "InjectJSScript",
+              "text": "Inject JS script"
+            },
+            {
+              "value": "CreateTab",
+              "text": "Create tab"
+            },
+            {
+              "value": "SetDropDownListValue",
+              "text": "Set drop down list value"
+            },
+            {
+              "value": "CopyLink",
+              "text": "Copy link"
+            },
+            {
+              "value": "CreateIncognitoTab",
+              "text": "Create incognito tab"
+            },
+            {
+              "value": "ChangeProxy",
+              "text": "Change proxy"
+            },
+            {
+              "value": "ExtractData",
+              "text": "Extract data"
+            },
+            {
+              "value": "JsDialog",
+              "text": "Js dialog"
+            },
+            {
+              "value": "SaveSource",
+              "text": "Save source"
+            },
+            {
+              "value": "SelectRadioButton",
+              "text": "Select radio button"
+            },
+            {
+              "value": "EmulatedEnter",
+              "text": "Emulated enter"
+            },
+            {
+              "value": "SaveAsPDF",
+              "text": "Save as PDF"
+            },
+            {
+              "value": "SetCheckboxState",
+              "text": "Set checkbox state"
+            },
+            {
+              "value": "ExtractWizard",
+              "text": "Extract wizard"
+            },
+            {
+              "value": "ElementAttributeChanged",
+              "text": "Element attribute changed"
+            },
+            {
+              "value": "Delay",
+              "text": "Delay"
+            }
+          ]
+        },
+        {
+          "name": "instanceName",
+          "groupName": "Misc",
+          "title": "Instance name",
+          "type": "string"
+        },
+        {
+          "name": "elementName",
+          "groupName": "Misc",
+          "title": "Element name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "groupName": "Misc",
+          "title": "Description",
+          "type": "string"
+        },
+        {
           "name": "waitBefore",
           "groupName": "Misc",
           "title": "Wait before",
@@ -9940,6 +10606,168 @@
           "groupName": "Misc",
           "title": "Wait timeout",
           "type": "number"
+        },
+        {
+          "name": "stepType",
+          "groupName": "Misc",
+          "title": "Step type",
+          "type": "enum",
+          "values": [
+            {
+              "value": "Navigate",
+              "text": "Navigate"
+            },
+            {
+              "value": "Click",
+              "text": "Click"
+            },
+            {
+              "value": "Screenshot",
+              "text": "Screenshot"
+            },
+            {
+              "value": "Print",
+              "text": "Print"
+            },
+            {
+              "value": "Wait",
+              "text": "Wait"
+            },
+            {
+              "value": "Download",
+              "text": "Download"
+            },
+            {
+              "value": "Upload",
+              "text": "Upload"
+            },
+            {
+              "value": "Authenticate",
+              "text": "Authenticate"
+            },
+            {
+              "value": "PopulateText",
+              "text": "Populate text"
+            },
+            {
+              "value": "LaunchNewInstance",
+              "text": "Launch new instance"
+            },
+            {
+              "value": "CloseInstance",
+              "text": "Close instance"
+            },
+            {
+              "value": "Copy",
+              "text": "Copy"
+            },
+            {
+              "value": "Cut",
+              "text": "Cut"
+            },
+            {
+              "value": "CloseTab",
+              "text": "Close tab"
+            },
+            {
+              "value": "ChangeTab",
+              "text": "Change tab"
+            },
+            {
+              "value": "PageForward",
+              "text": "Page forward"
+            },
+            {
+              "value": "PageReload",
+              "text": "Page reload"
+            },
+            {
+              "value": "PageBack",
+              "text": "Page back"
+            },
+            {
+              "value": "InjectJSScript",
+              "text": "Inject JS script"
+            },
+            {
+              "value": "CreateTab",
+              "text": "Create tab"
+            },
+            {
+              "value": "SetDropDownListValue",
+              "text": "Set drop down list value"
+            },
+            {
+              "value": "CopyLink",
+              "text": "Copy link"
+            },
+            {
+              "value": "CreateIncognitoTab",
+              "text": "Create incognito tab"
+            },
+            {
+              "value": "ChangeProxy",
+              "text": "Change proxy"
+            },
+            {
+              "value": "ExtractData",
+              "text": "Extract data"
+            },
+            {
+              "value": "JsDialog",
+              "text": "Js dialog"
+            },
+            {
+              "value": "SaveSource",
+              "text": "Save source"
+            },
+            {
+              "value": "SelectRadioButton",
+              "text": "Select radio button"
+            },
+            {
+              "value": "EmulatedEnter",
+              "text": "Emulated enter"
+            },
+            {
+              "value": "SaveAsPDF",
+              "text": "Save as PDF"
+            },
+            {
+              "value": "SetCheckboxState",
+              "text": "Set checkbox state"
+            },
+            {
+              "value": "ExtractWizard",
+              "text": "Extract wizard"
+            },
+            {
+              "value": "ElementAttributeChanged",
+              "text": "Element attribute changed"
+            },
+            {
+              "value": "Delay",
+              "text": "Delay"
+            }
+          ]
+        },
+        {
+          "name": "instanceName",
+          "groupName": "Misc",
+          "title": "Instance name",
+          "type": "string"
+        },
+        {
+          "name": "elementName",
+          "groupName": "Misc",
+          "title": "Element name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "groupName": "Misc",
+          "title": "Description",
+          "type": "string"
         },
         {
           "name": "waitBefore",
@@ -10312,6 +11140,168 @@
           "type": "number"
         },
         {
+          "name": "stepType",
+          "groupName": "Misc",
+          "title": "Step type",
+          "type": "enum",
+          "values": [
+            {
+              "value": "Navigate",
+              "text": "Navigate"
+            },
+            {
+              "value": "Click",
+              "text": "Click"
+            },
+            {
+              "value": "Screenshot",
+              "text": "Screenshot"
+            },
+            {
+              "value": "Print",
+              "text": "Print"
+            },
+            {
+              "value": "Wait",
+              "text": "Wait"
+            },
+            {
+              "value": "Download",
+              "text": "Download"
+            },
+            {
+              "value": "Upload",
+              "text": "Upload"
+            },
+            {
+              "value": "Authenticate",
+              "text": "Authenticate"
+            },
+            {
+              "value": "PopulateText",
+              "text": "Populate text"
+            },
+            {
+              "value": "LaunchNewInstance",
+              "text": "Launch new instance"
+            },
+            {
+              "value": "CloseInstance",
+              "text": "Close instance"
+            },
+            {
+              "value": "Copy",
+              "text": "Copy"
+            },
+            {
+              "value": "Cut",
+              "text": "Cut"
+            },
+            {
+              "value": "CloseTab",
+              "text": "Close tab"
+            },
+            {
+              "value": "ChangeTab",
+              "text": "Change tab"
+            },
+            {
+              "value": "PageForward",
+              "text": "Page forward"
+            },
+            {
+              "value": "PageReload",
+              "text": "Page reload"
+            },
+            {
+              "value": "PageBack",
+              "text": "Page back"
+            },
+            {
+              "value": "InjectJSScript",
+              "text": "Inject JS script"
+            },
+            {
+              "value": "CreateTab",
+              "text": "Create tab"
+            },
+            {
+              "value": "SetDropDownListValue",
+              "text": "Set drop down list value"
+            },
+            {
+              "value": "CopyLink",
+              "text": "Copy link"
+            },
+            {
+              "value": "CreateIncognitoTab",
+              "text": "Create incognito tab"
+            },
+            {
+              "value": "ChangeProxy",
+              "text": "Change proxy"
+            },
+            {
+              "value": "ExtractData",
+              "text": "Extract data"
+            },
+            {
+              "value": "JsDialog",
+              "text": "Js dialog"
+            },
+            {
+              "value": "SaveSource",
+              "text": "Save source"
+            },
+            {
+              "value": "SelectRadioButton",
+              "text": "Select radio button"
+            },
+            {
+              "value": "EmulatedEnter",
+              "text": "Emulated enter"
+            },
+            {
+              "value": "SaveAsPDF",
+              "text": "Save as PDF"
+            },
+            {
+              "value": "SetCheckboxState",
+              "text": "Set checkbox state"
+            },
+            {
+              "value": "ExtractWizard",
+              "text": "Extract wizard"
+            },
+            {
+              "value": "ElementAttributeChanged",
+              "text": "Element attribute changed"
+            },
+            {
+              "value": "Delay",
+              "text": "Delay"
+            }
+          ]
+        },
+        {
+          "name": "instanceName",
+          "groupName": "Misc",
+          "title": "Instance name",
+          "type": "string"
+        },
+        {
+          "name": "elementName",
+          "groupName": "Misc",
+          "title": "Element name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "groupName": "Misc",
+          "title": "Description",
+          "type": "string"
+        },
+        {
           "name": "waitBefore",
           "groupName": "Misc",
           "title": "Wait before",
@@ -10578,6 +11568,168 @@
           "type": "number"
         },
         {
+          "name": "stepType",
+          "groupName": "Misc",
+          "title": "Step type",
+          "type": "enum",
+          "values": [
+            {
+              "value": "Navigate",
+              "text": "Navigate"
+            },
+            {
+              "value": "Click",
+              "text": "Click"
+            },
+            {
+              "value": "Screenshot",
+              "text": "Screenshot"
+            },
+            {
+              "value": "Print",
+              "text": "Print"
+            },
+            {
+              "value": "Wait",
+              "text": "Wait"
+            },
+            {
+              "value": "Download",
+              "text": "Download"
+            },
+            {
+              "value": "Upload",
+              "text": "Upload"
+            },
+            {
+              "value": "Authenticate",
+              "text": "Authenticate"
+            },
+            {
+              "value": "PopulateText",
+              "text": "Populate text"
+            },
+            {
+              "value": "LaunchNewInstance",
+              "text": "Launch new instance"
+            },
+            {
+              "value": "CloseInstance",
+              "text": "Close instance"
+            },
+            {
+              "value": "Copy",
+              "text": "Copy"
+            },
+            {
+              "value": "Cut",
+              "text": "Cut"
+            },
+            {
+              "value": "CloseTab",
+              "text": "Close tab"
+            },
+            {
+              "value": "ChangeTab",
+              "text": "Change tab"
+            },
+            {
+              "value": "PageForward",
+              "text": "Page forward"
+            },
+            {
+              "value": "PageReload",
+              "text": "Page reload"
+            },
+            {
+              "value": "PageBack",
+              "text": "Page back"
+            },
+            {
+              "value": "InjectJSScript",
+              "text": "Inject JS script"
+            },
+            {
+              "value": "CreateTab",
+              "text": "Create tab"
+            },
+            {
+              "value": "SetDropDownListValue",
+              "text": "Set drop down list value"
+            },
+            {
+              "value": "CopyLink",
+              "text": "Copy link"
+            },
+            {
+              "value": "CreateIncognitoTab",
+              "text": "Create incognito tab"
+            },
+            {
+              "value": "ChangeProxy",
+              "text": "Change proxy"
+            },
+            {
+              "value": "ExtractData",
+              "text": "Extract data"
+            },
+            {
+              "value": "JsDialog",
+              "text": "Js dialog"
+            },
+            {
+              "value": "SaveSource",
+              "text": "Save source"
+            },
+            {
+              "value": "SelectRadioButton",
+              "text": "Select radio button"
+            },
+            {
+              "value": "EmulatedEnter",
+              "text": "Emulated enter"
+            },
+            {
+              "value": "SaveAsPDF",
+              "text": "Save as PDF"
+            },
+            {
+              "value": "SetCheckboxState",
+              "text": "Set checkbox state"
+            },
+            {
+              "value": "ExtractWizard",
+              "text": "Extract wizard"
+            },
+            {
+              "value": "ElementAttributeChanged",
+              "text": "Element attribute changed"
+            },
+            {
+              "value": "Delay",
+              "text": "Delay"
+            }
+          ]
+        },
+        {
+          "name": "instanceName",
+          "groupName": "Misc",
+          "title": "Instance name",
+          "type": "string"
+        },
+        {
+          "name": "elementName",
+          "groupName": "Misc",
+          "title": "Element name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "groupName": "Misc",
+          "title": "Description",
+          "type": "string"
+        },
+        {
           "name": "waitBefore",
           "groupName": "Misc",
           "title": "Wait before",
@@ -10617,6 +11769,168 @@
           "name": "scriptCode",
           "groupName": "Misc",
           "title": "Script code",
+          "type": "string"
+        },
+        {
+          "name": "stepType",
+          "groupName": "Misc",
+          "title": "Step type",
+          "type": "enum",
+          "values": [
+            {
+              "value": "Navigate",
+              "text": "Navigate"
+            },
+            {
+              "value": "Click",
+              "text": "Click"
+            },
+            {
+              "value": "Screenshot",
+              "text": "Screenshot"
+            },
+            {
+              "value": "Print",
+              "text": "Print"
+            },
+            {
+              "value": "Wait",
+              "text": "Wait"
+            },
+            {
+              "value": "Download",
+              "text": "Download"
+            },
+            {
+              "value": "Upload",
+              "text": "Upload"
+            },
+            {
+              "value": "Authenticate",
+              "text": "Authenticate"
+            },
+            {
+              "value": "PopulateText",
+              "text": "Populate text"
+            },
+            {
+              "value": "LaunchNewInstance",
+              "text": "Launch new instance"
+            },
+            {
+              "value": "CloseInstance",
+              "text": "Close instance"
+            },
+            {
+              "value": "Copy",
+              "text": "Copy"
+            },
+            {
+              "value": "Cut",
+              "text": "Cut"
+            },
+            {
+              "value": "CloseTab",
+              "text": "Close tab"
+            },
+            {
+              "value": "ChangeTab",
+              "text": "Change tab"
+            },
+            {
+              "value": "PageForward",
+              "text": "Page forward"
+            },
+            {
+              "value": "PageReload",
+              "text": "Page reload"
+            },
+            {
+              "value": "PageBack",
+              "text": "Page back"
+            },
+            {
+              "value": "InjectJSScript",
+              "text": "Inject JS script"
+            },
+            {
+              "value": "CreateTab",
+              "text": "Create tab"
+            },
+            {
+              "value": "SetDropDownListValue",
+              "text": "Set drop down list value"
+            },
+            {
+              "value": "CopyLink",
+              "text": "Copy link"
+            },
+            {
+              "value": "CreateIncognitoTab",
+              "text": "Create incognito tab"
+            },
+            {
+              "value": "ChangeProxy",
+              "text": "Change proxy"
+            },
+            {
+              "value": "ExtractData",
+              "text": "Extract data"
+            },
+            {
+              "value": "JsDialog",
+              "text": "Js dialog"
+            },
+            {
+              "value": "SaveSource",
+              "text": "Save source"
+            },
+            {
+              "value": "SelectRadioButton",
+              "text": "Select radio button"
+            },
+            {
+              "value": "EmulatedEnter",
+              "text": "Emulated enter"
+            },
+            {
+              "value": "SaveAsPDF",
+              "text": "Save as PDF"
+            },
+            {
+              "value": "SetCheckboxState",
+              "text": "Set checkbox state"
+            },
+            {
+              "value": "ExtractWizard",
+              "text": "Extract wizard"
+            },
+            {
+              "value": "ElementAttributeChanged",
+              "text": "Element attribute changed"
+            },
+            {
+              "value": "Delay",
+              "text": "Delay"
+            }
+          ]
+        },
+        {
+          "name": "instanceName",
+          "groupName": "Misc",
+          "title": "Instance name",
+          "type": "string"
+        },
+        {
+          "name": "elementName",
+          "groupName": "Misc",
+          "title": "Element name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "groupName": "Misc",
+          "title": "Description",
           "type": "string"
         },
         {
@@ -10711,6 +12025,168 @@
           "name": "prompt",
           "groupName": "Misc",
           "title": "Prompt",
+          "type": "string"
+        },
+        {
+          "name": "stepType",
+          "groupName": "Misc",
+          "title": "Step type",
+          "type": "enum",
+          "values": [
+            {
+              "value": "Navigate",
+              "text": "Navigate"
+            },
+            {
+              "value": "Click",
+              "text": "Click"
+            },
+            {
+              "value": "Screenshot",
+              "text": "Screenshot"
+            },
+            {
+              "value": "Print",
+              "text": "Print"
+            },
+            {
+              "value": "Wait",
+              "text": "Wait"
+            },
+            {
+              "value": "Download",
+              "text": "Download"
+            },
+            {
+              "value": "Upload",
+              "text": "Upload"
+            },
+            {
+              "value": "Authenticate",
+              "text": "Authenticate"
+            },
+            {
+              "value": "PopulateText",
+              "text": "Populate text"
+            },
+            {
+              "value": "LaunchNewInstance",
+              "text": "Launch new instance"
+            },
+            {
+              "value": "CloseInstance",
+              "text": "Close instance"
+            },
+            {
+              "value": "Copy",
+              "text": "Copy"
+            },
+            {
+              "value": "Cut",
+              "text": "Cut"
+            },
+            {
+              "value": "CloseTab",
+              "text": "Close tab"
+            },
+            {
+              "value": "ChangeTab",
+              "text": "Change tab"
+            },
+            {
+              "value": "PageForward",
+              "text": "Page forward"
+            },
+            {
+              "value": "PageReload",
+              "text": "Page reload"
+            },
+            {
+              "value": "PageBack",
+              "text": "Page back"
+            },
+            {
+              "value": "InjectJSScript",
+              "text": "Inject JS script"
+            },
+            {
+              "value": "CreateTab",
+              "text": "Create tab"
+            },
+            {
+              "value": "SetDropDownListValue",
+              "text": "Set drop down list value"
+            },
+            {
+              "value": "CopyLink",
+              "text": "Copy link"
+            },
+            {
+              "value": "CreateIncognitoTab",
+              "text": "Create incognito tab"
+            },
+            {
+              "value": "ChangeProxy",
+              "text": "Change proxy"
+            },
+            {
+              "value": "ExtractData",
+              "text": "Extract data"
+            },
+            {
+              "value": "JsDialog",
+              "text": "Js dialog"
+            },
+            {
+              "value": "SaveSource",
+              "text": "Save source"
+            },
+            {
+              "value": "SelectRadioButton",
+              "text": "Select radio button"
+            },
+            {
+              "value": "EmulatedEnter",
+              "text": "Emulated enter"
+            },
+            {
+              "value": "SaveAsPDF",
+              "text": "Save as PDF"
+            },
+            {
+              "value": "SetCheckboxState",
+              "text": "Set checkbox state"
+            },
+            {
+              "value": "ExtractWizard",
+              "text": "Extract wizard"
+            },
+            {
+              "value": "ElementAttributeChanged",
+              "text": "Element attribute changed"
+            },
+            {
+              "value": "Delay",
+              "text": "Delay"
+            }
+          ]
+        },
+        {
+          "name": "instanceName",
+          "groupName": "Misc",
+          "title": "Instance name",
+          "type": "string"
+        },
+        {
+          "name": "elementName",
+          "groupName": "Misc",
+          "title": "Element name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "groupName": "Misc",
+          "title": "Description",
           "type": "string"
         },
         {
@@ -10878,6 +12354,168 @@
           "type": "number"
         },
         {
+          "name": "stepType",
+          "groupName": "Misc",
+          "title": "Step type",
+          "type": "enum",
+          "values": [
+            {
+              "value": "Navigate",
+              "text": "Navigate"
+            },
+            {
+              "value": "Click",
+              "text": "Click"
+            },
+            {
+              "value": "Screenshot",
+              "text": "Screenshot"
+            },
+            {
+              "value": "Print",
+              "text": "Print"
+            },
+            {
+              "value": "Wait",
+              "text": "Wait"
+            },
+            {
+              "value": "Download",
+              "text": "Download"
+            },
+            {
+              "value": "Upload",
+              "text": "Upload"
+            },
+            {
+              "value": "Authenticate",
+              "text": "Authenticate"
+            },
+            {
+              "value": "PopulateText",
+              "text": "Populate text"
+            },
+            {
+              "value": "LaunchNewInstance",
+              "text": "Launch new instance"
+            },
+            {
+              "value": "CloseInstance",
+              "text": "Close instance"
+            },
+            {
+              "value": "Copy",
+              "text": "Copy"
+            },
+            {
+              "value": "Cut",
+              "text": "Cut"
+            },
+            {
+              "value": "CloseTab",
+              "text": "Close tab"
+            },
+            {
+              "value": "ChangeTab",
+              "text": "Change tab"
+            },
+            {
+              "value": "PageForward",
+              "text": "Page forward"
+            },
+            {
+              "value": "PageReload",
+              "text": "Page reload"
+            },
+            {
+              "value": "PageBack",
+              "text": "Page back"
+            },
+            {
+              "value": "InjectJSScript",
+              "text": "Inject JS script"
+            },
+            {
+              "value": "CreateTab",
+              "text": "Create tab"
+            },
+            {
+              "value": "SetDropDownListValue",
+              "text": "Set drop down list value"
+            },
+            {
+              "value": "CopyLink",
+              "text": "Copy link"
+            },
+            {
+              "value": "CreateIncognitoTab",
+              "text": "Create incognito tab"
+            },
+            {
+              "value": "ChangeProxy",
+              "text": "Change proxy"
+            },
+            {
+              "value": "ExtractData",
+              "text": "Extract data"
+            },
+            {
+              "value": "JsDialog",
+              "text": "Js dialog"
+            },
+            {
+              "value": "SaveSource",
+              "text": "Save source"
+            },
+            {
+              "value": "SelectRadioButton",
+              "text": "Select radio button"
+            },
+            {
+              "value": "EmulatedEnter",
+              "text": "Emulated enter"
+            },
+            {
+              "value": "SaveAsPDF",
+              "text": "Save as PDF"
+            },
+            {
+              "value": "SetCheckboxState",
+              "text": "Set checkbox state"
+            },
+            {
+              "value": "ExtractWizard",
+              "text": "Extract wizard"
+            },
+            {
+              "value": "ElementAttributeChanged",
+              "text": "Element attribute changed"
+            },
+            {
+              "value": "Delay",
+              "text": "Delay"
+            }
+          ]
+        },
+        {
+          "name": "instanceName",
+          "groupName": "Misc",
+          "title": "Instance name",
+          "type": "string"
+        },
+        {
+          "name": "elementName",
+          "groupName": "Misc",
+          "title": "Element name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "groupName": "Misc",
+          "title": "Description",
+          "type": "string"
+        },
+        {
           "name": "waitBefore",
           "groupName": "Misc",
           "title": "Wait before",
@@ -10991,6 +12629,168 @@
           "name": "pages",
           "groupName": "Misc",
           "title": "Pages",
+          "type": "string"
+        },
+        {
+          "name": "stepType",
+          "groupName": "Misc",
+          "title": "Step type",
+          "type": "enum",
+          "values": [
+            {
+              "value": "Navigate",
+              "text": "Navigate"
+            },
+            {
+              "value": "Click",
+              "text": "Click"
+            },
+            {
+              "value": "Screenshot",
+              "text": "Screenshot"
+            },
+            {
+              "value": "Print",
+              "text": "Print"
+            },
+            {
+              "value": "Wait",
+              "text": "Wait"
+            },
+            {
+              "value": "Download",
+              "text": "Download"
+            },
+            {
+              "value": "Upload",
+              "text": "Upload"
+            },
+            {
+              "value": "Authenticate",
+              "text": "Authenticate"
+            },
+            {
+              "value": "PopulateText",
+              "text": "Populate text"
+            },
+            {
+              "value": "LaunchNewInstance",
+              "text": "Launch new instance"
+            },
+            {
+              "value": "CloseInstance",
+              "text": "Close instance"
+            },
+            {
+              "value": "Copy",
+              "text": "Copy"
+            },
+            {
+              "value": "Cut",
+              "text": "Cut"
+            },
+            {
+              "value": "CloseTab",
+              "text": "Close tab"
+            },
+            {
+              "value": "ChangeTab",
+              "text": "Change tab"
+            },
+            {
+              "value": "PageForward",
+              "text": "Page forward"
+            },
+            {
+              "value": "PageReload",
+              "text": "Page reload"
+            },
+            {
+              "value": "PageBack",
+              "text": "Page back"
+            },
+            {
+              "value": "InjectJSScript",
+              "text": "Inject JS script"
+            },
+            {
+              "value": "CreateTab",
+              "text": "Create tab"
+            },
+            {
+              "value": "SetDropDownListValue",
+              "text": "Set drop down list value"
+            },
+            {
+              "value": "CopyLink",
+              "text": "Copy link"
+            },
+            {
+              "value": "CreateIncognitoTab",
+              "text": "Create incognito tab"
+            },
+            {
+              "value": "ChangeProxy",
+              "text": "Change proxy"
+            },
+            {
+              "value": "ExtractData",
+              "text": "Extract data"
+            },
+            {
+              "value": "JsDialog",
+              "text": "Js dialog"
+            },
+            {
+              "value": "SaveSource",
+              "text": "Save source"
+            },
+            {
+              "value": "SelectRadioButton",
+              "text": "Select radio button"
+            },
+            {
+              "value": "EmulatedEnter",
+              "text": "Emulated enter"
+            },
+            {
+              "value": "SaveAsPDF",
+              "text": "Save as PDF"
+            },
+            {
+              "value": "SetCheckboxState",
+              "text": "Set checkbox state"
+            },
+            {
+              "value": "ExtractWizard",
+              "text": "Extract wizard"
+            },
+            {
+              "value": "ElementAttributeChanged",
+              "text": "Element attribute changed"
+            },
+            {
+              "value": "Delay",
+              "text": "Delay"
+            }
+          ]
+        },
+        {
+          "name": "instanceName",
+          "groupName": "Misc",
+          "title": "Instance name",
+          "type": "string"
+        },
+        {
+          "name": "elementName",
+          "groupName": "Misc",
+          "title": "Element name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "groupName": "Misc",
+          "title": "Description",
           "type": "string"
         },
         {
@@ -11138,6 +12938,168 @@
           ]
         },
         {
+          "name": "stepType",
+          "groupName": "Misc",
+          "title": "Step type",
+          "type": "enum",
+          "values": [
+            {
+              "value": "Navigate",
+              "text": "Navigate"
+            },
+            {
+              "value": "Click",
+              "text": "Click"
+            },
+            {
+              "value": "Screenshot",
+              "text": "Screenshot"
+            },
+            {
+              "value": "Print",
+              "text": "Print"
+            },
+            {
+              "value": "Wait",
+              "text": "Wait"
+            },
+            {
+              "value": "Download",
+              "text": "Download"
+            },
+            {
+              "value": "Upload",
+              "text": "Upload"
+            },
+            {
+              "value": "Authenticate",
+              "text": "Authenticate"
+            },
+            {
+              "value": "PopulateText",
+              "text": "Populate text"
+            },
+            {
+              "value": "LaunchNewInstance",
+              "text": "Launch new instance"
+            },
+            {
+              "value": "CloseInstance",
+              "text": "Close instance"
+            },
+            {
+              "value": "Copy",
+              "text": "Copy"
+            },
+            {
+              "value": "Cut",
+              "text": "Cut"
+            },
+            {
+              "value": "CloseTab",
+              "text": "Close tab"
+            },
+            {
+              "value": "ChangeTab",
+              "text": "Change tab"
+            },
+            {
+              "value": "PageForward",
+              "text": "Page forward"
+            },
+            {
+              "value": "PageReload",
+              "text": "Page reload"
+            },
+            {
+              "value": "PageBack",
+              "text": "Page back"
+            },
+            {
+              "value": "InjectJSScript",
+              "text": "Inject JS script"
+            },
+            {
+              "value": "CreateTab",
+              "text": "Create tab"
+            },
+            {
+              "value": "SetDropDownListValue",
+              "text": "Set drop down list value"
+            },
+            {
+              "value": "CopyLink",
+              "text": "Copy link"
+            },
+            {
+              "value": "CreateIncognitoTab",
+              "text": "Create incognito tab"
+            },
+            {
+              "value": "ChangeProxy",
+              "text": "Change proxy"
+            },
+            {
+              "value": "ExtractData",
+              "text": "Extract data"
+            },
+            {
+              "value": "JsDialog",
+              "text": "Js dialog"
+            },
+            {
+              "value": "SaveSource",
+              "text": "Save source"
+            },
+            {
+              "value": "SelectRadioButton",
+              "text": "Select radio button"
+            },
+            {
+              "value": "EmulatedEnter",
+              "text": "Emulated enter"
+            },
+            {
+              "value": "SaveAsPDF",
+              "text": "Save as PDF"
+            },
+            {
+              "value": "SetCheckboxState",
+              "text": "Set checkbox state"
+            },
+            {
+              "value": "ExtractWizard",
+              "text": "Extract wizard"
+            },
+            {
+              "value": "ElementAttributeChanged",
+              "text": "Element attribute changed"
+            },
+            {
+              "value": "Delay",
+              "text": "Delay"
+            }
+          ]
+        },
+        {
+          "name": "instanceName",
+          "groupName": "Misc",
+          "title": "Instance name",
+          "type": "string"
+        },
+        {
+          "name": "elementName",
+          "groupName": "Misc",
+          "title": "Element name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "groupName": "Misc",
+          "title": "Description",
+          "type": "string"
+        },
+        {
           "name": "waitBefore",
           "groupName": "Misc",
           "title": "Wait before",
@@ -11186,6 +13148,168 @@
           "type": "string"
         },
         {
+          "name": "stepType",
+          "groupName": "Misc",
+          "title": "Step type",
+          "type": "enum",
+          "values": [
+            {
+              "value": "Navigate",
+              "text": "Navigate"
+            },
+            {
+              "value": "Click",
+              "text": "Click"
+            },
+            {
+              "value": "Screenshot",
+              "text": "Screenshot"
+            },
+            {
+              "value": "Print",
+              "text": "Print"
+            },
+            {
+              "value": "Wait",
+              "text": "Wait"
+            },
+            {
+              "value": "Download",
+              "text": "Download"
+            },
+            {
+              "value": "Upload",
+              "text": "Upload"
+            },
+            {
+              "value": "Authenticate",
+              "text": "Authenticate"
+            },
+            {
+              "value": "PopulateText",
+              "text": "Populate text"
+            },
+            {
+              "value": "LaunchNewInstance",
+              "text": "Launch new instance"
+            },
+            {
+              "value": "CloseInstance",
+              "text": "Close instance"
+            },
+            {
+              "value": "Copy",
+              "text": "Copy"
+            },
+            {
+              "value": "Cut",
+              "text": "Cut"
+            },
+            {
+              "value": "CloseTab",
+              "text": "Close tab"
+            },
+            {
+              "value": "ChangeTab",
+              "text": "Change tab"
+            },
+            {
+              "value": "PageForward",
+              "text": "Page forward"
+            },
+            {
+              "value": "PageReload",
+              "text": "Page reload"
+            },
+            {
+              "value": "PageBack",
+              "text": "Page back"
+            },
+            {
+              "value": "InjectJSScript",
+              "text": "Inject JS script"
+            },
+            {
+              "value": "CreateTab",
+              "text": "Create tab"
+            },
+            {
+              "value": "SetDropDownListValue",
+              "text": "Set drop down list value"
+            },
+            {
+              "value": "CopyLink",
+              "text": "Copy link"
+            },
+            {
+              "value": "CreateIncognitoTab",
+              "text": "Create incognito tab"
+            },
+            {
+              "value": "ChangeProxy",
+              "text": "Change proxy"
+            },
+            {
+              "value": "ExtractData",
+              "text": "Extract data"
+            },
+            {
+              "value": "JsDialog",
+              "text": "Js dialog"
+            },
+            {
+              "value": "SaveSource",
+              "text": "Save source"
+            },
+            {
+              "value": "SelectRadioButton",
+              "text": "Select radio button"
+            },
+            {
+              "value": "EmulatedEnter",
+              "text": "Emulated enter"
+            },
+            {
+              "value": "SaveAsPDF",
+              "text": "Save as PDF"
+            },
+            {
+              "value": "SetCheckboxState",
+              "text": "Set checkbox state"
+            },
+            {
+              "value": "ExtractWizard",
+              "text": "Extract wizard"
+            },
+            {
+              "value": "ElementAttributeChanged",
+              "text": "Element attribute changed"
+            },
+            {
+              "value": "Delay",
+              "text": "Delay"
+            }
+          ]
+        },
+        {
+          "name": "instanceName",
+          "groupName": "Misc",
+          "title": "Instance name",
+          "type": "string"
+        },
+        {
+          "name": "elementName",
+          "groupName": "Misc",
+          "title": "Element name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "groupName": "Misc",
+          "title": "Description",
+          "type": "string"
+        },
+        {
           "name": "waitBefore",
           "groupName": "Misc",
           "title": "Wait before",
@@ -11231,6 +13355,168 @@
           "name": "tabKey",
           "groupName": "Misc",
           "title": "Tab key",
+          "type": "string"
+        },
+        {
+          "name": "stepType",
+          "groupName": "Misc",
+          "title": "Step type",
+          "type": "enum",
+          "values": [
+            {
+              "value": "Navigate",
+              "text": "Navigate"
+            },
+            {
+              "value": "Click",
+              "text": "Click"
+            },
+            {
+              "value": "Screenshot",
+              "text": "Screenshot"
+            },
+            {
+              "value": "Print",
+              "text": "Print"
+            },
+            {
+              "value": "Wait",
+              "text": "Wait"
+            },
+            {
+              "value": "Download",
+              "text": "Download"
+            },
+            {
+              "value": "Upload",
+              "text": "Upload"
+            },
+            {
+              "value": "Authenticate",
+              "text": "Authenticate"
+            },
+            {
+              "value": "PopulateText",
+              "text": "Populate text"
+            },
+            {
+              "value": "LaunchNewInstance",
+              "text": "Launch new instance"
+            },
+            {
+              "value": "CloseInstance",
+              "text": "Close instance"
+            },
+            {
+              "value": "Copy",
+              "text": "Copy"
+            },
+            {
+              "value": "Cut",
+              "text": "Cut"
+            },
+            {
+              "value": "CloseTab",
+              "text": "Close tab"
+            },
+            {
+              "value": "ChangeTab",
+              "text": "Change tab"
+            },
+            {
+              "value": "PageForward",
+              "text": "Page forward"
+            },
+            {
+              "value": "PageReload",
+              "text": "Page reload"
+            },
+            {
+              "value": "PageBack",
+              "text": "Page back"
+            },
+            {
+              "value": "InjectJSScript",
+              "text": "Inject JS script"
+            },
+            {
+              "value": "CreateTab",
+              "text": "Create tab"
+            },
+            {
+              "value": "SetDropDownListValue",
+              "text": "Set drop down list value"
+            },
+            {
+              "value": "CopyLink",
+              "text": "Copy link"
+            },
+            {
+              "value": "CreateIncognitoTab",
+              "text": "Create incognito tab"
+            },
+            {
+              "value": "ChangeProxy",
+              "text": "Change proxy"
+            },
+            {
+              "value": "ExtractData",
+              "text": "Extract data"
+            },
+            {
+              "value": "JsDialog",
+              "text": "Js dialog"
+            },
+            {
+              "value": "SaveSource",
+              "text": "Save source"
+            },
+            {
+              "value": "SelectRadioButton",
+              "text": "Select radio button"
+            },
+            {
+              "value": "EmulatedEnter",
+              "text": "Emulated enter"
+            },
+            {
+              "value": "SaveAsPDF",
+              "text": "Save as PDF"
+            },
+            {
+              "value": "SetCheckboxState",
+              "text": "Set checkbox state"
+            },
+            {
+              "value": "ExtractWizard",
+              "text": "Extract wizard"
+            },
+            {
+              "value": "ElementAttributeChanged",
+              "text": "Element attribute changed"
+            },
+            {
+              "value": "Delay",
+              "text": "Delay"
+            }
+          ]
+        },
+        {
+          "name": "instanceName",
+          "groupName": "Misc",
+          "title": "Instance name",
+          "type": "string"
+        },
+        {
+          "name": "elementName",
+          "groupName": "Misc",
+          "title": "Element name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "groupName": "Misc",
+          "title": "Description",
           "type": "string"
         },
         {
@@ -11406,6 +13692,168 @@
           "type": "additional"
         },
         {
+          "name": "stepType",
+          "groupName": "Misc",
+          "title": "Step type",
+          "type": "enum",
+          "values": [
+            {
+              "value": "Navigate",
+              "text": "Navigate"
+            },
+            {
+              "value": "Click",
+              "text": "Click"
+            },
+            {
+              "value": "Screenshot",
+              "text": "Screenshot"
+            },
+            {
+              "value": "Print",
+              "text": "Print"
+            },
+            {
+              "value": "Wait",
+              "text": "Wait"
+            },
+            {
+              "value": "Download",
+              "text": "Download"
+            },
+            {
+              "value": "Upload",
+              "text": "Upload"
+            },
+            {
+              "value": "Authenticate",
+              "text": "Authenticate"
+            },
+            {
+              "value": "PopulateText",
+              "text": "Populate text"
+            },
+            {
+              "value": "LaunchNewInstance",
+              "text": "Launch new instance"
+            },
+            {
+              "value": "CloseInstance",
+              "text": "Close instance"
+            },
+            {
+              "value": "Copy",
+              "text": "Copy"
+            },
+            {
+              "value": "Cut",
+              "text": "Cut"
+            },
+            {
+              "value": "CloseTab",
+              "text": "Close tab"
+            },
+            {
+              "value": "ChangeTab",
+              "text": "Change tab"
+            },
+            {
+              "value": "PageForward",
+              "text": "Page forward"
+            },
+            {
+              "value": "PageReload",
+              "text": "Page reload"
+            },
+            {
+              "value": "PageBack",
+              "text": "Page back"
+            },
+            {
+              "value": "InjectJSScript",
+              "text": "Inject JS script"
+            },
+            {
+              "value": "CreateTab",
+              "text": "Create tab"
+            },
+            {
+              "value": "SetDropDownListValue",
+              "text": "Set drop down list value"
+            },
+            {
+              "value": "CopyLink",
+              "text": "Copy link"
+            },
+            {
+              "value": "CreateIncognitoTab",
+              "text": "Create incognito tab"
+            },
+            {
+              "value": "ChangeProxy",
+              "text": "Change proxy"
+            },
+            {
+              "value": "ExtractData",
+              "text": "Extract data"
+            },
+            {
+              "value": "JsDialog",
+              "text": "Js dialog"
+            },
+            {
+              "value": "SaveSource",
+              "text": "Save source"
+            },
+            {
+              "value": "SelectRadioButton",
+              "text": "Select radio button"
+            },
+            {
+              "value": "EmulatedEnter",
+              "text": "Emulated enter"
+            },
+            {
+              "value": "SaveAsPDF",
+              "text": "Save as PDF"
+            },
+            {
+              "value": "SetCheckboxState",
+              "text": "Set checkbox state"
+            },
+            {
+              "value": "ExtractWizard",
+              "text": "Extract wizard"
+            },
+            {
+              "value": "ElementAttributeChanged",
+              "text": "Element attribute changed"
+            },
+            {
+              "value": "Delay",
+              "text": "Delay"
+            }
+          ]
+        },
+        {
+          "name": "instanceName",
+          "groupName": "Misc",
+          "title": "Instance name",
+          "type": "string"
+        },
+        {
+          "name": "elementName",
+          "groupName": "Misc",
+          "title": "Element name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "groupName": "Misc",
+          "title": "Description",
+          "type": "string"
+        },
+        {
           "name": "waitBefore",
           "groupName": "Misc",
           "title": "Wait before",
@@ -11552,6 +14000,168 @@
           "type": "number"
         },
         {
+          "name": "stepType",
+          "groupName": "Misc",
+          "title": "Step type",
+          "type": "enum",
+          "values": [
+            {
+              "value": "Navigate",
+              "text": "Navigate"
+            },
+            {
+              "value": "Click",
+              "text": "Click"
+            },
+            {
+              "value": "Screenshot",
+              "text": "Screenshot"
+            },
+            {
+              "value": "Print",
+              "text": "Print"
+            },
+            {
+              "value": "Wait",
+              "text": "Wait"
+            },
+            {
+              "value": "Download",
+              "text": "Download"
+            },
+            {
+              "value": "Upload",
+              "text": "Upload"
+            },
+            {
+              "value": "Authenticate",
+              "text": "Authenticate"
+            },
+            {
+              "value": "PopulateText",
+              "text": "Populate text"
+            },
+            {
+              "value": "LaunchNewInstance",
+              "text": "Launch new instance"
+            },
+            {
+              "value": "CloseInstance",
+              "text": "Close instance"
+            },
+            {
+              "value": "Copy",
+              "text": "Copy"
+            },
+            {
+              "value": "Cut",
+              "text": "Cut"
+            },
+            {
+              "value": "CloseTab",
+              "text": "Close tab"
+            },
+            {
+              "value": "ChangeTab",
+              "text": "Change tab"
+            },
+            {
+              "value": "PageForward",
+              "text": "Page forward"
+            },
+            {
+              "value": "PageReload",
+              "text": "Page reload"
+            },
+            {
+              "value": "PageBack",
+              "text": "Page back"
+            },
+            {
+              "value": "InjectJSScript",
+              "text": "Inject JS script"
+            },
+            {
+              "value": "CreateTab",
+              "text": "Create tab"
+            },
+            {
+              "value": "SetDropDownListValue",
+              "text": "Set drop down list value"
+            },
+            {
+              "value": "CopyLink",
+              "text": "Copy link"
+            },
+            {
+              "value": "CreateIncognitoTab",
+              "text": "Create incognito tab"
+            },
+            {
+              "value": "ChangeProxy",
+              "text": "Change proxy"
+            },
+            {
+              "value": "ExtractData",
+              "text": "Extract data"
+            },
+            {
+              "value": "JsDialog",
+              "text": "Js dialog"
+            },
+            {
+              "value": "SaveSource",
+              "text": "Save source"
+            },
+            {
+              "value": "SelectRadioButton",
+              "text": "Select radio button"
+            },
+            {
+              "value": "EmulatedEnter",
+              "text": "Emulated enter"
+            },
+            {
+              "value": "SaveAsPDF",
+              "text": "Save as PDF"
+            },
+            {
+              "value": "SetCheckboxState",
+              "text": "Set checkbox state"
+            },
+            {
+              "value": "ExtractWizard",
+              "text": "Extract wizard"
+            },
+            {
+              "value": "ElementAttributeChanged",
+              "text": "Element attribute changed"
+            },
+            {
+              "value": "Delay",
+              "text": "Delay"
+            }
+          ]
+        },
+        {
+          "name": "instanceName",
+          "groupName": "Misc",
+          "title": "Instance name",
+          "type": "string"
+        },
+        {
+          "name": "elementName",
+          "groupName": "Misc",
+          "title": "Element name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "groupName": "Misc",
+          "title": "Description",
+          "type": "string"
+        },
+        {
           "name": "waitBefore",
           "groupName": "Misc",
           "title": "Wait before",
@@ -11598,6 +14208,168 @@
           "groupName": "Misc",
           "title": "Reload page after change",
           "type": "checkbox"
+        },
+        {
+          "name": "stepType",
+          "groupName": "Misc",
+          "title": "Step type",
+          "type": "enum",
+          "values": [
+            {
+              "value": "Navigate",
+              "text": "Navigate"
+            },
+            {
+              "value": "Click",
+              "text": "Click"
+            },
+            {
+              "value": "Screenshot",
+              "text": "Screenshot"
+            },
+            {
+              "value": "Print",
+              "text": "Print"
+            },
+            {
+              "value": "Wait",
+              "text": "Wait"
+            },
+            {
+              "value": "Download",
+              "text": "Download"
+            },
+            {
+              "value": "Upload",
+              "text": "Upload"
+            },
+            {
+              "value": "Authenticate",
+              "text": "Authenticate"
+            },
+            {
+              "value": "PopulateText",
+              "text": "Populate text"
+            },
+            {
+              "value": "LaunchNewInstance",
+              "text": "Launch new instance"
+            },
+            {
+              "value": "CloseInstance",
+              "text": "Close instance"
+            },
+            {
+              "value": "Copy",
+              "text": "Copy"
+            },
+            {
+              "value": "Cut",
+              "text": "Cut"
+            },
+            {
+              "value": "CloseTab",
+              "text": "Close tab"
+            },
+            {
+              "value": "ChangeTab",
+              "text": "Change tab"
+            },
+            {
+              "value": "PageForward",
+              "text": "Page forward"
+            },
+            {
+              "value": "PageReload",
+              "text": "Page reload"
+            },
+            {
+              "value": "PageBack",
+              "text": "Page back"
+            },
+            {
+              "value": "InjectJSScript",
+              "text": "Inject JS script"
+            },
+            {
+              "value": "CreateTab",
+              "text": "Create tab"
+            },
+            {
+              "value": "SetDropDownListValue",
+              "text": "Set drop down list value"
+            },
+            {
+              "value": "CopyLink",
+              "text": "Copy link"
+            },
+            {
+              "value": "CreateIncognitoTab",
+              "text": "Create incognito tab"
+            },
+            {
+              "value": "ChangeProxy",
+              "text": "Change proxy"
+            },
+            {
+              "value": "ExtractData",
+              "text": "Extract data"
+            },
+            {
+              "value": "JsDialog",
+              "text": "Js dialog"
+            },
+            {
+              "value": "SaveSource",
+              "text": "Save source"
+            },
+            {
+              "value": "SelectRadioButton",
+              "text": "Select radio button"
+            },
+            {
+              "value": "EmulatedEnter",
+              "text": "Emulated enter"
+            },
+            {
+              "value": "SaveAsPDF",
+              "text": "Save as PDF"
+            },
+            {
+              "value": "SetCheckboxState",
+              "text": "Set checkbox state"
+            },
+            {
+              "value": "ExtractWizard",
+              "text": "Extract wizard"
+            },
+            {
+              "value": "ElementAttributeChanged",
+              "text": "Element attribute changed"
+            },
+            {
+              "value": "Delay",
+              "text": "Delay"
+            }
+          ]
+        },
+        {
+          "name": "instanceName",
+          "groupName": "Misc",
+          "title": "Instance name",
+          "type": "string"
+        },
+        {
+          "name": "elementName",
+          "groupName": "Misc",
+          "title": "Element name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "groupName": "Misc",
+          "title": "Description",
+          "type": "string"
         },
         {
           "name": "waitBefore",
@@ -11658,6 +14430,168 @@
           "groupName": "Misc",
           "title": "Max page",
           "type": "number"
+        },
+        {
+          "name": "stepType",
+          "groupName": "Misc",
+          "title": "Step type",
+          "type": "enum",
+          "values": [
+            {
+              "value": "Navigate",
+              "text": "Navigate"
+            },
+            {
+              "value": "Click",
+              "text": "Click"
+            },
+            {
+              "value": "Screenshot",
+              "text": "Screenshot"
+            },
+            {
+              "value": "Print",
+              "text": "Print"
+            },
+            {
+              "value": "Wait",
+              "text": "Wait"
+            },
+            {
+              "value": "Download",
+              "text": "Download"
+            },
+            {
+              "value": "Upload",
+              "text": "Upload"
+            },
+            {
+              "value": "Authenticate",
+              "text": "Authenticate"
+            },
+            {
+              "value": "PopulateText",
+              "text": "Populate text"
+            },
+            {
+              "value": "LaunchNewInstance",
+              "text": "Launch new instance"
+            },
+            {
+              "value": "CloseInstance",
+              "text": "Close instance"
+            },
+            {
+              "value": "Copy",
+              "text": "Copy"
+            },
+            {
+              "value": "Cut",
+              "text": "Cut"
+            },
+            {
+              "value": "CloseTab",
+              "text": "Close tab"
+            },
+            {
+              "value": "ChangeTab",
+              "text": "Change tab"
+            },
+            {
+              "value": "PageForward",
+              "text": "Page forward"
+            },
+            {
+              "value": "PageReload",
+              "text": "Page reload"
+            },
+            {
+              "value": "PageBack",
+              "text": "Page back"
+            },
+            {
+              "value": "InjectJSScript",
+              "text": "Inject JS script"
+            },
+            {
+              "value": "CreateTab",
+              "text": "Create tab"
+            },
+            {
+              "value": "SetDropDownListValue",
+              "text": "Set drop down list value"
+            },
+            {
+              "value": "CopyLink",
+              "text": "Copy link"
+            },
+            {
+              "value": "CreateIncognitoTab",
+              "text": "Create incognito tab"
+            },
+            {
+              "value": "ChangeProxy",
+              "text": "Change proxy"
+            },
+            {
+              "value": "ExtractData",
+              "text": "Extract data"
+            },
+            {
+              "value": "JsDialog",
+              "text": "Js dialog"
+            },
+            {
+              "value": "SaveSource",
+              "text": "Save source"
+            },
+            {
+              "value": "SelectRadioButton",
+              "text": "Select radio button"
+            },
+            {
+              "value": "EmulatedEnter",
+              "text": "Emulated enter"
+            },
+            {
+              "value": "SaveAsPDF",
+              "text": "Save as PDF"
+            },
+            {
+              "value": "SetCheckboxState",
+              "text": "Set checkbox state"
+            },
+            {
+              "value": "ExtractWizard",
+              "text": "Extract wizard"
+            },
+            {
+              "value": "ElementAttributeChanged",
+              "text": "Element attribute changed"
+            },
+            {
+              "value": "Delay",
+              "text": "Delay"
+            }
+          ]
+        },
+        {
+          "name": "instanceName",
+          "groupName": "Misc",
+          "title": "Instance name",
+          "type": "string"
+        },
+        {
+          "name": "elementName",
+          "groupName": "Misc",
+          "title": "Element name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "groupName": "Misc",
+          "title": "Description",
+          "type": "string"
         },
         {
           "name": "waitBefore",
@@ -11834,6 +14768,168 @@
           "type": "number"
         },
         {
+          "name": "stepType",
+          "groupName": "Misc",
+          "title": "Step type",
+          "type": "enum",
+          "values": [
+            {
+              "value": "Navigate",
+              "text": "Navigate"
+            },
+            {
+              "value": "Click",
+              "text": "Click"
+            },
+            {
+              "value": "Screenshot",
+              "text": "Screenshot"
+            },
+            {
+              "value": "Print",
+              "text": "Print"
+            },
+            {
+              "value": "Wait",
+              "text": "Wait"
+            },
+            {
+              "value": "Download",
+              "text": "Download"
+            },
+            {
+              "value": "Upload",
+              "text": "Upload"
+            },
+            {
+              "value": "Authenticate",
+              "text": "Authenticate"
+            },
+            {
+              "value": "PopulateText",
+              "text": "Populate text"
+            },
+            {
+              "value": "LaunchNewInstance",
+              "text": "Launch new instance"
+            },
+            {
+              "value": "CloseInstance",
+              "text": "Close instance"
+            },
+            {
+              "value": "Copy",
+              "text": "Copy"
+            },
+            {
+              "value": "Cut",
+              "text": "Cut"
+            },
+            {
+              "value": "CloseTab",
+              "text": "Close tab"
+            },
+            {
+              "value": "ChangeTab",
+              "text": "Change tab"
+            },
+            {
+              "value": "PageForward",
+              "text": "Page forward"
+            },
+            {
+              "value": "PageReload",
+              "text": "Page reload"
+            },
+            {
+              "value": "PageBack",
+              "text": "Page back"
+            },
+            {
+              "value": "InjectJSScript",
+              "text": "Inject JS script"
+            },
+            {
+              "value": "CreateTab",
+              "text": "Create tab"
+            },
+            {
+              "value": "SetDropDownListValue",
+              "text": "Set drop down list value"
+            },
+            {
+              "value": "CopyLink",
+              "text": "Copy link"
+            },
+            {
+              "value": "CreateIncognitoTab",
+              "text": "Create incognito tab"
+            },
+            {
+              "value": "ChangeProxy",
+              "text": "Change proxy"
+            },
+            {
+              "value": "ExtractData",
+              "text": "Extract data"
+            },
+            {
+              "value": "JsDialog",
+              "text": "Js dialog"
+            },
+            {
+              "value": "SaveSource",
+              "text": "Save source"
+            },
+            {
+              "value": "SelectRadioButton",
+              "text": "Select radio button"
+            },
+            {
+              "value": "EmulatedEnter",
+              "text": "Emulated enter"
+            },
+            {
+              "value": "SaveAsPDF",
+              "text": "Save as PDF"
+            },
+            {
+              "value": "SetCheckboxState",
+              "text": "Set checkbox state"
+            },
+            {
+              "value": "ExtractWizard",
+              "text": "Extract wizard"
+            },
+            {
+              "value": "ElementAttributeChanged",
+              "text": "Element attribute changed"
+            },
+            {
+              "value": "Delay",
+              "text": "Delay"
+            }
+          ]
+        },
+        {
+          "name": "instanceName",
+          "groupName": "Misc",
+          "title": "Instance name",
+          "type": "string"
+        },
+        {
+          "name": "elementName",
+          "groupName": "Misc",
+          "title": "Element name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "groupName": "Misc",
+          "title": "Description",
+          "type": "string"
+        },
+        {
           "name": "waitBefore",
           "groupName": "Misc",
           "title": "Wait before",
@@ -11874,6 +14970,168 @@
           "groupName": "Misc",
           "title": "Duration",
           "type": "number"
+        },
+        {
+          "name": "stepType",
+          "groupName": "Misc",
+          "title": "Step type",
+          "type": "enum",
+          "values": [
+            {
+              "value": "Navigate",
+              "text": "Navigate"
+            },
+            {
+              "value": "Click",
+              "text": "Click"
+            },
+            {
+              "value": "Screenshot",
+              "text": "Screenshot"
+            },
+            {
+              "value": "Print",
+              "text": "Print"
+            },
+            {
+              "value": "Wait",
+              "text": "Wait"
+            },
+            {
+              "value": "Download",
+              "text": "Download"
+            },
+            {
+              "value": "Upload",
+              "text": "Upload"
+            },
+            {
+              "value": "Authenticate",
+              "text": "Authenticate"
+            },
+            {
+              "value": "PopulateText",
+              "text": "Populate text"
+            },
+            {
+              "value": "LaunchNewInstance",
+              "text": "Launch new instance"
+            },
+            {
+              "value": "CloseInstance",
+              "text": "Close instance"
+            },
+            {
+              "value": "Copy",
+              "text": "Copy"
+            },
+            {
+              "value": "Cut",
+              "text": "Cut"
+            },
+            {
+              "value": "CloseTab",
+              "text": "Close tab"
+            },
+            {
+              "value": "ChangeTab",
+              "text": "Change tab"
+            },
+            {
+              "value": "PageForward",
+              "text": "Page forward"
+            },
+            {
+              "value": "PageReload",
+              "text": "Page reload"
+            },
+            {
+              "value": "PageBack",
+              "text": "Page back"
+            },
+            {
+              "value": "InjectJSScript",
+              "text": "Inject JS script"
+            },
+            {
+              "value": "CreateTab",
+              "text": "Create tab"
+            },
+            {
+              "value": "SetDropDownListValue",
+              "text": "Set drop down list value"
+            },
+            {
+              "value": "CopyLink",
+              "text": "Copy link"
+            },
+            {
+              "value": "CreateIncognitoTab",
+              "text": "Create incognito tab"
+            },
+            {
+              "value": "ChangeProxy",
+              "text": "Change proxy"
+            },
+            {
+              "value": "ExtractData",
+              "text": "Extract data"
+            },
+            {
+              "value": "JsDialog",
+              "text": "Js dialog"
+            },
+            {
+              "value": "SaveSource",
+              "text": "Save source"
+            },
+            {
+              "value": "SelectRadioButton",
+              "text": "Select radio button"
+            },
+            {
+              "value": "EmulatedEnter",
+              "text": "Emulated enter"
+            },
+            {
+              "value": "SaveAsPDF",
+              "text": "Save as PDF"
+            },
+            {
+              "value": "SetCheckboxState",
+              "text": "Set checkbox state"
+            },
+            {
+              "value": "ExtractWizard",
+              "text": "Extract wizard"
+            },
+            {
+              "value": "ElementAttributeChanged",
+              "text": "Element attribute changed"
+            },
+            {
+              "value": "Delay",
+              "text": "Delay"
+            }
+          ]
+        },
+        {
+          "name": "instanceName",
+          "groupName": "Misc",
+          "title": "Instance name",
+          "type": "string"
+        },
+        {
+          "name": "elementName",
+          "groupName": "Misc",
+          "title": "Element name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "groupName": "Misc",
+          "title": "Description",
+          "type": "string"
         },
         {
           "name": "waitBefore",
@@ -11934,6 +15192,168 @@
           "groupName": "Misc",
           "title": "Refresh page",
           "type": "checkbox"
+        },
+        {
+          "name": "stepType",
+          "groupName": "Misc",
+          "title": "Step type",
+          "type": "enum",
+          "values": [
+            {
+              "value": "Navigate",
+              "text": "Navigate"
+            },
+            {
+              "value": "Click",
+              "text": "Click"
+            },
+            {
+              "value": "Screenshot",
+              "text": "Screenshot"
+            },
+            {
+              "value": "Print",
+              "text": "Print"
+            },
+            {
+              "value": "Wait",
+              "text": "Wait"
+            },
+            {
+              "value": "Download",
+              "text": "Download"
+            },
+            {
+              "value": "Upload",
+              "text": "Upload"
+            },
+            {
+              "value": "Authenticate",
+              "text": "Authenticate"
+            },
+            {
+              "value": "PopulateText",
+              "text": "Populate text"
+            },
+            {
+              "value": "LaunchNewInstance",
+              "text": "Launch new instance"
+            },
+            {
+              "value": "CloseInstance",
+              "text": "Close instance"
+            },
+            {
+              "value": "Copy",
+              "text": "Copy"
+            },
+            {
+              "value": "Cut",
+              "text": "Cut"
+            },
+            {
+              "value": "CloseTab",
+              "text": "Close tab"
+            },
+            {
+              "value": "ChangeTab",
+              "text": "Change tab"
+            },
+            {
+              "value": "PageForward",
+              "text": "Page forward"
+            },
+            {
+              "value": "PageReload",
+              "text": "Page reload"
+            },
+            {
+              "value": "PageBack",
+              "text": "Page back"
+            },
+            {
+              "value": "InjectJSScript",
+              "text": "Inject JS script"
+            },
+            {
+              "value": "CreateTab",
+              "text": "Create tab"
+            },
+            {
+              "value": "SetDropDownListValue",
+              "text": "Set drop down list value"
+            },
+            {
+              "value": "CopyLink",
+              "text": "Copy link"
+            },
+            {
+              "value": "CreateIncognitoTab",
+              "text": "Create incognito tab"
+            },
+            {
+              "value": "ChangeProxy",
+              "text": "Change proxy"
+            },
+            {
+              "value": "ExtractData",
+              "text": "Extract data"
+            },
+            {
+              "value": "JsDialog",
+              "text": "Js dialog"
+            },
+            {
+              "value": "SaveSource",
+              "text": "Save source"
+            },
+            {
+              "value": "SelectRadioButton",
+              "text": "Select radio button"
+            },
+            {
+              "value": "EmulatedEnter",
+              "text": "Emulated enter"
+            },
+            {
+              "value": "SaveAsPDF",
+              "text": "Save as PDF"
+            },
+            {
+              "value": "SetCheckboxState",
+              "text": "Set checkbox state"
+            },
+            {
+              "value": "ExtractWizard",
+              "text": "Extract wizard"
+            },
+            {
+              "value": "ElementAttributeChanged",
+              "text": "Element attribute changed"
+            },
+            {
+              "value": "Delay",
+              "text": "Delay"
+            }
+          ]
+        },
+        {
+          "name": "instanceName",
+          "groupName": "Misc",
+          "title": "Instance name",
+          "type": "string"
+        },
+        {
+          "name": "elementName",
+          "groupName": "Misc",
+          "title": "Element name",
+          "type": "string"
+        },
+        {
+          "name": "description",
+          "groupName": "Misc",
+          "title": "Description",
+          "type": "string"
         },
         {
           "name": "waitBefore",

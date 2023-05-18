@@ -15,7 +15,7 @@ const StartProcess: FC<IDialogProps> = (
     const act = action as ProcessesStartProcess,
         props = act.props,
         [fileName, setFileName] = useState(props.fileName),
-        [argument, setArgument] = useState(props.argument),
+        [args, setArgs] = useState(props.arguments),
         [rendering, setRendering] = useState(0)
 
     useEffect(() => {
@@ -35,7 +35,7 @@ const StartProcess: FC<IDialogProps> = (
 
     const resetLayout = () => {
         setFileName(props.fileName)
-        setArgument(props.argument)
+        setArgs(props.arguments)
     }
 
     const onFileNameChange = (value: string) => {
@@ -43,8 +43,8 @@ const StartProcess: FC<IDialogProps> = (
         act.ForceRendering()
     }
 
-    const onArgumentChange = (value: string) => {
-        props.argument = value
+    const onArgsChange = (value: string) => {
+        props.arguments = value
         act.ForceRendering()
     }
 
@@ -62,9 +62,9 @@ const StartProcess: FC<IDialogProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text w-30">Arguments:</span>
-                <Form property={properties.argument}
-                    value={argument}
-                    onChange={onArgumentChange}
+                <Form property={properties.arguments}
+                    value={args}
+                    onChange={onArgsChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

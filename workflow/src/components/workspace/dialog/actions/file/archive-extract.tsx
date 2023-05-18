@@ -14,8 +14,8 @@ const ArchiveExtract: FC<IDialogProps> = (
 ): ReactElement => {
     const act = action as FileArchiveExtract,
         props = act.props,
-        [fileToExtract, setFileToExtract] = useState(props.fileToExtract),
-        [destinationFolder, setDestinationFolder] = useState(props.destinationFolder),
+        [sourceFilePath, setSourceFilePath] = useState(props.sourceFilePath),
+        [destinationFolderPath, setDestinationFolderPath] = useState(props.destinationFolderPath),
         [rendering, setRendering] = useState(0)
 
     useEffect(() => {
@@ -34,17 +34,17 @@ const ArchiveExtract: FC<IDialogProps> = (
     }, [rendering])
 
     const resetLayout = () => {
-        setFileToExtract(props.fileToExtract)
-        setDestinationFolder(props.destinationFolder)
+        setSourceFilePath(props.sourceFilePath)
+        setDestinationFolderPath(props.destinationFolderPath)
     }
 
-    const onFileToExtractChange = (value: string) => {
-        props.fileToExtract = value
+    const onSourceFilePathChange = (value: string) => {
+        props.sourceFilePath = value
         act.ForceRendering()
     }
 
-    const onDestinationFolderChange = (value: string) => {
-        props.destinationFolder = value
+    const onDestinationFolderPathChange = (value: string) => {
+        props.destinationFolderPath = value
         act.ForceRendering()
     }
 
@@ -52,9 +52,9 @@ const ArchiveExtract: FC<IDialogProps> = (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text w-45">Source file path:</span>
-                <Form property={properties.fileToExtract}
-                    value={fileToExtract}
-                    onChange={onFileToExtractChange}
+                <Form property={properties.sourceFilePath}
+                    value={sourceFilePath}
+                    onChange={onSourceFilePathChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -62,9 +62,9 @@ const ArchiveExtract: FC<IDialogProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text w-45">Destination folder path:</span>
-                <Form property={properties.destinationFolder}
-                    value={destinationFolder}
-                    onChange={onDestinationFolderChange}
+                <Form property={properties.destinationFolderPath}
+                    value={destinationFolderPath}
+                    onChange={onDestinationFolderPathChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

@@ -7,7 +7,7 @@ import IconClickElement from '../../../assets/icons/actions/web-macro/click-elem
 import IconCopyLink from '../../../assets/icons/actions/web-macro/copy-link.png'
 import IconCopyValue from '../../../assets/icons/actions/web-macro/copy-value.png'
 import IconDownloadFile from '../../../assets/icons/actions/web-macro/download-file.png'
-import IconExtractProperties from '../../../assets/icons/actions/web-macro/extract-data.png'
+import IconExtractData from '../../../assets/icons/actions/web-macro/extract-data.png'
 import IconInjectJSScript from '../../../assets/icons/actions/web-macro/inject-js-script.png'
 import IconRespondToJSDialog from '../../../assets/icons/actions/web-macro/respond-to-js-dialog.png'
 import IconPopulateField from '../../../assets/icons/actions/web-macro/populate-field.png'
@@ -58,8 +58,8 @@ const Menu: IActionGroup = {
             tooltip: 'Force download at the specified URL address or click on the specified web element to start downloading.'
         },
         WebMacroExtractData: {
-            icon: IconExtractProperties,
-            title: 'Extract Properties',
+            icon: IconExtractData,
+            title: 'Extract Data',
             tooltip: 'Extract data from the specified web element.'
         },
         WebMacroInjectJSScript: {

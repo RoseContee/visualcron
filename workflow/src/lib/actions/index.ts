@@ -248,6 +248,8 @@ export {
     type IWebMacroCreateTabProps, type IWebMacroTakeScreenshotProps,
     type IWebMacroUploadFileProps, type IWebMacroSetProxyProps
 } from './web-macro'
+export { WebTriggerElementAttributeChanged } from './web-trigger'
+export { type IWebTriggerElementAttributeChangedProps } from './web-trigger'
 export {
     WebBrowserNewTab, WebBrowserChangeTab, WebBrowserCloseTab,
     WebBrowserNavigateToURL, WebBrowserClickElement, WebBrowserCheckElement,

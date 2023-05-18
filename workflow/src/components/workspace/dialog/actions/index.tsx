@@ -99,6 +99,9 @@ import {
     WebMacroTakeScreenshot, WebMacroUploadFile, WebMacroSetProxy
 } from './web-macro'
 import {
+    WebTriggerElementAttributeChanged
+} from './web-trigger'
+import {
     WebBrowserNewTab, WebBrowserChangeTab, WebBrowserCloseTab,
     WebBrowserNavigateToURL, WebBrowserClickElement, WebBrowserCheckElement,
     WebBrowserPopulateField, WebBrowserDownloadFile, WebBrowserExtractData,
@@ -183,6 +186,7 @@ const ActionsComponent: IDialogComponents = {
         WebMacroRespondToJSDialog, WebMacroPopulateField, WebMacroPrintPage,
         WebMacroSavePageSource, WebMacroNavigateToURL, WebMacroCreateTab,
         WebMacroTakeScreenshot, WebMacroUploadFile, WebMacroSetProxy,
+    WebTriggerElementAttributeChanged,
     WebBrowserNewTab, WebBrowserChangeTab, WebBrowserCloseTab,
         WebBrowserNavigateToURL, WebBrowserClickElement, WebBrowserCheckElement,
         WebBrowserPopulateField, WebBrowserDownloadFile, WebBrowserExtractData,
