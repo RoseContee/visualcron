@@ -1,4 +1,4 @@
-import React, { FC, ReactElement, useEffect, useState } from 'react'
+import React, { FC, ReactElement, useEffect, useState, useRef } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faAnglesUp, faAnglesDown, faTimes } from '@fortawesome/free-solid-svg-icons'
 import ActionsComponent from './actions'
@@ -26,7 +26,8 @@ interface Props {
 }
 
 const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
-    const [properties, setProperties] = useState<IPropertyTypes | null>(store.getState().actions.properties),
+    const dialogRef = useRef<HTMLDivElement | null>(null),
+        [properties, setProperties] = useState<IPropertyTypes | null>(store.getState().actions.properties),
         actionType = action.constructor.name as IActionType,
         View = ActionsComponent[actionType as keyof typeof ActionsComponent],
         { guid, icon, width: w, type, emptyBody } = action,
@@ -36,13 +37,14 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
         [error, setError] = useState(action.error),
         [title, setTitle] = useState(action.props.displayName),
         [editTitle, setEditTitle] = useState(false),
-        // eslint-disable-next-line
-        [rendering, setRendering] = useState(0)
+        [rendering, setRendering] = useState(0),
+        [playback, setPlayback] = useState(false)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
             setRendering(store.getState().actions.rendering)
             setProperties(store.getState().actions.properties)
+            setPlayback(store.getState().actions.playback)
         })
         return () => {
             unsubscribe()
@@ -51,20 +53,36 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
     }, [])
 
     useEffect(() => {
-        resetLayout()
-        // eslint-disable-next-line
-    }, [rendering])
-
-    useEffect(() => {
         const unsubscribe = store.subscribe(() => {
             const active = store.getState().actions.selectedAction === guid
             setActive(active)
+            if (active && store.getState().actions.playback) {
+                dialogRef.current?.scrollIntoView()
+            }
         })
         return () => {
             unsubscribe()
         }
         // eslint-disable-next-line
     }, [action])
+
+    useEffect(() => {
+        if (properties && properties[actionType]) {
+            properties[actionType].map(el => {
+                if (action.props[el.name] === undefined) {
+                    action.props[el.name] = el.default
+                }
+                return el
+            })
+            action.ForceRendering()
+        }
+        // eslint-disable-next-line
+    }, [properties])
+
+    useEffect(() => {
+        resetLayout()
+        // eslint-disable-next-line
+    }, [rendering])
 
     const resetLayout = () => {
         setCollapsed(action.collapsed)
@@ -73,7 +91,7 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
     }
 
     const onSelect = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-        if (store.getState().actions.selectingAction) return
+        if (store.getState().actions.selectingAction || playback) return
         selectingAction(true)
         selectAction(guid)
     }
@@ -83,17 +101,17 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
     }
 
     const onDragStart = (e: React.DragEvent<HTMLDivElement>) => {
-        if (isRoot || store.getState().drag.source) return
+        if (isRoot || store.getState().drag.source || playback) return
         setDragStart(e, DIALOG, guid)
     }
 
     const onDragEnd = (e: React.DragEvent<HTMLDivElement>) => {
-        if (isRoot) return
+        if (isRoot || playback) return
         setDragEnd(e)
     }
 
     const onContextMenu = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-        if (store.getState().actions.contextMenu) return
+        if (store.getState().actions.contextMenu || playback) return
         const node = e.target as HTMLElement
         if (node.nodeName !== 'INPUT' && node.nodeName !== 'LI') {
             e.preventDefault()
@@ -108,17 +126,21 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
     }
 
     const onToggleCollapse = () => {
+        if (playback) return
         action.collapsed = !action.collapsed
         resetLayout()
     }
 
     const onTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        if (playback) return
         action.props.displayName = e.target.value
         action.ForceRendering()
     }
 
     const onDelete = () => {
+        if (playback) return
         action.Remove()
+        selectAction(window.root.guid)
     }
 
     return (
@@ -128,7 +150,7 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
                     : isRoot && (action as OtherSequence).props.activities.length ? 'auto'
                     : collapsed ? undefined : w
             }}
-            data-guid={guid} draggable={!isRoot}
+            ref={dialogRef} data-guid={guid} draggable={!isRoot && !playback}
             onMouseDown={onSelect} onMouseUp={onSelected}
             onDragStart={onDragStart} onDragEnd={onDragEnd}
             onContextMenu={onContextMenu}

@@ -26,14 +26,10 @@ const Keys: FC<Props> = (
         // eslint-disable-next-line
     }, [value])
 
-    useEffect(() => {
-        onChange && onChange(val)
-        // eslint-disable-next-line
-    }, [val])
-
     const onValChange = (value: string) => {
         setVal(value)
         setText(value)
+        onChange && onChange(value)
     }
 
     const onKeyAdd = (code: string) => {
@@ -43,6 +39,7 @@ const Keys: FC<Props> = (
     const onOKClick = () => {
         setVal(text)
         setOpen(false)
+        onChange && onChange(text)
     }
 
     const onModalClose = () => {

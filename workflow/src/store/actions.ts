@@ -10,6 +10,7 @@ interface IState {
     selectedAction: string
     properties: IPropertyTypes | null
     contextMenu: number
+    playback: boolean
 }
 
 const initialState: IState = {
@@ -18,7 +19,8 @@ const initialState: IState = {
     selectingAction: false,
     selectedAction: '',
     properties: null,
-    contextMenu: 0
+    contextMenu: 0,
+    playback: false
 }
 
 const actionsSlice = createSlice({
@@ -45,6 +47,9 @@ const actionsSlice = createSlice({
         },
         CloseContextMenu(state) {
             state.contextMenu = 0
+        },
+        SetPlayback(state, action) {
+            state.playback = action.payload
         }
     }
 })

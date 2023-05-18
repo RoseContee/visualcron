@@ -18,13 +18,9 @@ const String: FC<Props> = (
         // eslint-disable-next-line
     }, [value])
 
-    useEffect(() => {
-        onChange && onChange(val)
-        // eslint-disable-next-line
-    }, [val])
-
     const onValChange = (value: string) => {
         setVal(value)
+        onChange && onChange(value)
     }
 
     return (

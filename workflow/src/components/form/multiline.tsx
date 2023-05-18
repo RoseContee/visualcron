@@ -25,19 +25,16 @@ const Multiline: FC<Props> = (
         setText(value)
     }, [value])
 
-    useEffect(() => {
-        onChange && onChange(val)
-        // eslint-disable-next-line
-    }, [val])
-
     const onValChange = (value: string) => {
         setVal(value)
         setText(value)
+        onChange && onChange(value)
     }
 
     const onOKClick = () => {
         setVal(text)
         setOpen(false)
+        onChange && onChange(text)
     }
 
     const onModalClose = () => {

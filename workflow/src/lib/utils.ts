@@ -1,5 +1,9 @@
-import store, { dragStart, dragEnd } from '../store'
-import { Base, ActionClasses, IActionType } from './actions'
+import store, {
+	dragStart, dragEnd
+} from '../store'
+import {
+	Base, ActionClasses, IActionType
+} from './actions'
 import { DRAG_DATA_FORMAT } from './constants'
 
 export type ITheme = 'darkblue' | 'darkgrey' | 'lightgrey'

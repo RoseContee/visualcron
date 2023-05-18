@@ -78,3 +78,10 @@ export const clearContextMenu = () => {
         type: 'actions/CloseContextMenu'
     })
 }
+
+export const setPlayback = (status: boolean) => {
+    store.dispatch({
+        type: 'actions/SetPlayback',
+        payload: status
+    })
+}

@@ -46,6 +46,7 @@ const App: FC<Props> = (): ReactElement => {
 
 	useEffect(() => {
 		selectAction(root.guid)
+		root.ForceRendering()
 	}, [root])
 
 	const resetTheme = (theme: ITheme) => {

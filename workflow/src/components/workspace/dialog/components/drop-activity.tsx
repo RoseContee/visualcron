@@ -45,7 +45,7 @@ const DropActivity: FC<Props> = (
                 activity = newAction(type as IActionType)
             } else if (source === DIALOG && type !== action.guid) {
                 const root = action.Root()
-                activity = root.Search(action.guid)
+                activity = root.Search(type)
             }
             if (activity) {
                 onAdd(activity)

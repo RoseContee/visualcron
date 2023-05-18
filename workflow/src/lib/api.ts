@@ -1,5 +1,5 @@
 import store, {
-    resetActionsFlow
+    resetActionsFlow, selectAction, setPlayback, showActions
 } from '../store'
 import {
     IActionType, IPropertyType, IPropertyTypes, IFlowType
@@ -41,4 +41,23 @@ window['importFlow'] = ({ type, activityId, properties}: IFlowType) => {
     root.SetProps(properties)
     window.root = root
     resetActionsFlow(true)
+}
+
+window['playbackActions'] = ({ type, activityId, properties}: IFlowType) => {
+    const root = newAction(type)
+    root.guid = activityId
+    root.SetProps(properties)
+    window.root = root
+    resetActionsFlow(true)
+    setPlayback(true)
+    showActions(false)
+}
+
+window['stopPlaybackActions'] = () => {
+    setPlayback(false)
+    showActions(true)
+}
+
+window['highlightAction'] = (guid: string) => {
+    selectAction(guid)
 }
