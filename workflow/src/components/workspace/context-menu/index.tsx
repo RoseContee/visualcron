@@ -1,5 +1,9 @@
-import React, { FC, ReactElement, useEffect, useRef } from 'react'
+import React, { FC, ReactElement, useEffect, useRef, useState } from 'react'
 import Item from './item'
+import { Base } from '../../../lib/actions'
+import store, {
+    copyAction, pastingAction
+} from '../../../store'
 
 import IconCollapse from '../../../assets/icons/context-menu/collapse.png'
 import IconExpand from '../../../assets/icons/context-menu/expand.png'
@@ -10,26 +14,33 @@ import IconDelete from '../../../assets/icons/context-menu/delete.png'
 
 
 interface Props {
-    x: number,
-    y: number,
-    guid: string,
-    root?: boolean,
-    collapsed?: boolean,
-    onClose?: Function,
+    x: number
+    y: number
+    isRoot?: boolean
+    action: Base
+    onCollapse?: Function
+    onClose?: Function
     onDelete?: Function
 }
 
 const ContextMenu: FC<Props> = (
-    {x, y, guid, root, collapsed, onClose, onDelete}: Props
+    {x, y, isRoot, action, onCollapse, onClose, onDelete}: Props
 ): ReactElement => {
-    const thisRef = useRef<HTMLDivElement>(null)
+    const thisRef = useRef<HTMLDivElement>(null),
+        copyingAction = store.getState().actions.copyingAction,
+        [selectedParent, setSelectedParent] = useState(store.getState().actions.selectedParent)
 
     useEffect(() => {
         document.addEventListener('mousedown', onClickOutsideMenu)
+        const unsubscribe = store.subscribe(() => {
+            setSelectedParent(store.getState().actions.selectedParent)
+        })
         return () => {
             document.removeEventListener('mousedown', onClickOutsideMenu)
+            unsubscribe()
         }
-    })
+        // eslint-disable-next-line
+    }, [])
 
     const onClickOutsideMenu = (e: MouseEvent) => {
         if (!thisRef.current?.contains(e.target as Node) && onClose) {
@@ -37,16 +48,23 @@ const ContextMenu: FC<Props> = (
         }
     }
 
-    const onCutClick = () => {
-        onDelete && onDelete()
+    const onToggleCollapse = () => {
+        onCollapse && onCollapse()
         onClose && onClose()
     }
 
+    const onCutClick = () => {
+        copyAction(action)
+        onDeleteClick()
+    }
+
     const onCopyClick = () => {
+        copyAction(action)
         onClose && onClose()
     }
 
     const onPasteClick = () => {
+        pastingAction(true)
         onClose && onClose()
     }
 
@@ -62,22 +80,24 @@ const ContextMenu: FC<Props> = (
             onContextMenu={e => e.preventDefault()}
         >
             {
-                !root &&
+                !isRoot &&
                 <>
                     <Item icon={IconCollapse}
                         text="Collapse"
-                        disabled={!!collapsed}
+                        disabled={!!action.collapsed}
+                        onClick={onToggleCollapse}
                     />
                     <Item icon={IconExpand}
                         text="Expand"
-                        disabled={!collapsed}
+                        disabled={!action.collapsed}
+                        onClick={onToggleCollapse}
                     />
                     <div className="menu-divider" />
                 </>
             }
             <Item icon={IconCut}
                 text="Cut"
-                disabled={!!root}
+                disabled={!!isRoot}
                 onClick={onCutClick}
             />
             <Item icon={IconCopy}
@@ -86,12 +106,12 @@ const ContextMenu: FC<Props> = (
             />
             <Item icon={IconPaste}
                 text="Paste"
-                //disabled={!copyingCtrl}
+                disabled={!selectedParent || !copyingAction}
                 onClick={onPasteClick}
             />
             <Item icon={IconDelete}
                 text="Delete"
-                disabled={!!root}
+                disabled={!!isRoot}
                 onClick={onDeleteClick}
             />
         </div>

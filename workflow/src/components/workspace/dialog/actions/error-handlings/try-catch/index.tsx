@@ -5,8 +5,11 @@ import {
     Base, ErrorHandlingTryCatch,
     IDialogProps, IBlockAreaIndex
 } from '../../../../../../lib/actions'
-import store from '../../../../../../store'
+import store, {
+    selectParent, pastingAction
+} from '../../../../../../store'
 import { EXCEPTIONS } from '../../../../../../lib/constants'
+import { newActionFromJSON } from '../../../../../../lib/utils'
 
 
 const TryCatch: FC<IDialogProps> = (
@@ -41,6 +44,27 @@ const TryCatch: FC<IDialogProps> = (
     }, [])
 
     useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selectedParent = store.getState().actions.selectedParent,
+                copyingAction = JSON.parse(JSON.stringify(store.getState().actions.copyingAction))
+            if (store.getState().actions.pastingAction
+                && selectedParent
+                && selectedParent.guid === action.guid
+                && copyingAction
+            ) {
+                pastingAction(false)
+                const which = selectedParent.which as number,
+                    where = selectedParent.where as IBlockAreaIndex
+                onAddActivity(which, where, newActionFromJSON(copyingAction))
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [action])
+
+    useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
     }, [rendering])
@@ -65,6 +89,14 @@ const TryCatch: FC<IDialogProps> = (
         act.UpdateExceptionName(index, name)
     }
 
+    const onContextMenu = (which: number, where: IBlockAreaIndex) => {
+        selectParent({
+            guid: action.guid,
+            which: which,
+            where: where
+        })
+    }
+
     const onAddActivity = (which: number, where: IBlockAreaIndex, activity: Base) => {
         act.AddActivity(which, where, activity)
         act.ForceRendering()
@@ -80,6 +112,9 @@ const TryCatch: FC<IDialogProps> = (
                 onAddActivity={(where: IBlockAreaIndex, activity: Base) => {
                     onAddActivity(0, where, activity)
                 }}
+                onContextMenu={(where: IBlockAreaIndex) => {
+                    onContextMenu(0, where)
+                }}
             />
             <p className="fw-bold border-bottom m-0 mt-2">Catch</p>
             {
@@ -94,6 +129,9 @@ const TryCatch: FC<IDialogProps> = (
                         onUpdateName={(name: string) => onUpdateExceptionName(index, name)}
                         onAddActivity={(where: IBlockAreaIndex, activity: Base) => {
                             onAddActivity(index + 1, where, activity)
+                        }}
+                        onContextMenu={(where: IBlockAreaIndex) => {
+                            onContextMenu(index + 1, where)
                         }}
                     />
                 ))
@@ -123,6 +161,9 @@ const TryCatch: FC<IDialogProps> = (
                 activity={finallyActivity}
                 onAddActivity={(where: IBlockAreaIndex, activity: Base) => {
                     onAddActivity(catches.length + 1, where, activity)
+                }}
+                onContextMenu={(where: IBlockAreaIndex) => {
+                    onContextMenu(catches.length + 1, where)
                 }}
             />
         </>

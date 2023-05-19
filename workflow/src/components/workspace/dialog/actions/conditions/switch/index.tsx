@@ -5,8 +5,11 @@ import {
     Base, ConditionsSwitch,
     IDialogProps, IBlockAreaIndex
 } from '../../../../../../lib/actions'
-import store from '../../../../../../store'
+import store, {
+    selectParent, pastingAction
+} from '../../../../../../store'
 import { CASES } from '../../../../../../lib/constants'
+import { newActionFromJSON } from '../../../../../../lib/utils'
 
 
 const Switch: FC<IDialogProps> = (
@@ -31,6 +34,27 @@ const Switch: FC<IDialogProps> = (
         }
         // eslint-disable-next-line
     }, [])
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selectedParent = store.getState().actions.selectedParent,
+                copyingAction = JSON.parse(JSON.stringify(store.getState().actions.copyingAction))
+            if (store.getState().actions.pastingAction
+                && selectedParent
+                && selectedParent.guid === action.guid
+                && copyingAction
+            ) {
+                pastingAction(false)
+                const which = selectedParent.which as number,
+                    where = selectedParent.where as IBlockAreaIndex
+                onAddActivity(which, where, newActionFromJSON(copyingAction))
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [action])
 
     useEffect(() => {
         resetLayout()
@@ -77,6 +101,14 @@ const Switch: FC<IDialogProps> = (
         act.UpdateCaseValue(index, value)
     }
 
+    const onContextMenu = (which: number, where: IBlockAreaIndex) => {
+        selectParent({
+            guid: action.guid,
+            which: which,
+            where: where
+        })
+    }
+
     const onAddActivity = (which: number, where: IBlockAreaIndex, activity: Base) => {
         act.AddActivity(which, where, activity)
         act.ForceRendering()
@@ -100,6 +132,9 @@ const Switch: FC<IDialogProps> = (
                 onAddActivity={(where: IBlockAreaIndex, activity: Base) => {
                     onAddActivity(0, where, activity)
                 }}
+                onContextMenu={(where: IBlockAreaIndex) => {
+                    onContextMenu(0, where)
+                }}
             />
             {
                 cases.map((el: {value: string, activity: Base | null}, index: number) => (
@@ -112,6 +147,9 @@ const Switch: FC<IDialogProps> = (
                         onUpdateCaseValue={(value: string) => onUpdateCaseValue(index, value)}
                         onAddActivity={(where: IBlockAreaIndex, activity: Base) => {
                             onAddActivity(index + 1, where, activity)
+                        }}
+                        onContextMenu={(where: IBlockAreaIndex) => {
+                            onContextMenu(index + 1, where)
                         }}
                         existsCaseValue={(value: string) => existsCaseValue(value, index + 1)}
                     />

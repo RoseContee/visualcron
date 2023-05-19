@@ -38,24 +38,26 @@ class Base {
     NewAction(flow: IFlowType | null) {
         if (flow) {
             const action = newAction(flow.type)
-            action.guid = flow.activityId
+            if (flow.activityId) {
+                action.guid = flow.activityId
+            }
             action.SetProps(flow.properties)
             action.parent = this as unknown as IActionParent
             return action
         }
         return null
     }
-    GetProps(props: IActionProps): any {
+    GetProps(props: IActionProps, copying?: true): any {
         if (props instanceof Base) {
-            return props.ToJSON()
+            return props.ToJSON(copying)
         } else if (Array.isArray(props)) {
             return props.map(el => {
-                return this.GetProps(el)
+                return this.GetProps(el, copying)
             })
         } else if (props instanceof Object) {
             const prop: any = {}
             for (const key in props) {
-                prop[key] = this.GetProps(props[key])
+                prop[key] = this.GetProps(props[key], copying)
             }
             return prop
         }
@@ -66,11 +68,11 @@ class Base {
             this.props[key] = props[key]
         }
     }
-    ToJSON(): IFlowType {
+    ToJSON(copying?: true): IFlowType {
         return {
             type: this.constructor.name as IActionType,
-            activityId: this.guid,
-            properties: this.GetProps(this.props) as IActionProps
+            ...(copying ? {} : {activityId: this.guid}),
+            properties: this.GetProps(this.props, copying) as IActionProps,
         }
     }
     Root(): Base {

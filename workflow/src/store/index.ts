@@ -2,6 +2,9 @@ import { configureStore } from '@reduxjs/toolkit'
 import settingsReducer from './settings'
 import dragReducer from './drag'
 import actionsReducer from './actions'
+import {
+    ISelectedParent, Base
+} from '../lib/actions'
 
 const store = configureStore({
     reducer: {
@@ -23,6 +26,13 @@ export const showProperties = (show: boolean) => {
     store.dispatch({
         type: 'settings/SetShowProperties',
         payload: show
+    })
+}
+
+export const setPlayback = (status: boolean) => {
+    store.dispatch({
+        type: 'settings/SetPlayback',
+        payload: status
     })
 }
 
@@ -66,22 +76,30 @@ export const selectAction = (guid: string) => {
     })
 }
 
-export const setContextMenu = (guid: string) => {
+export const openContextMenu = (open: boolean) => {
     store.dispatch({
         type: 'actions/OpenContextMenu',
-        payload: guid
+        payload: open
     })
 }
 
-export const clearContextMenu = () => {
+export const selectParent = (parent: ISelectedParent | null) => {
     store.dispatch({
-        type: 'actions/CloseContextMenu'
+        type: 'actions/SetSelectedParent',
+        payload: parent
     })
 }
 
-export const setPlayback = (status: boolean) => {
+export const copyAction = (action: Base) => {
     store.dispatch({
-        type: 'actions/SetPlayback',
-        payload: status
+        type: 'actions/SetCopyingAction',
+        payload: action.ToJSON(true)
+    })
+}
+
+export const pastingAction = (paste: boolean) => {
+    store.dispatch({
+        type: 'actions/SetPastingAction',
+        payload: paste
     })
 }

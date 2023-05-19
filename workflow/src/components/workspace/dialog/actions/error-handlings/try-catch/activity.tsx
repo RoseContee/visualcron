@@ -8,11 +8,14 @@ import IconVariables from '../../../../../../assets/icons/variables.png'
 
 interface Props {
     action: Base, type: string, name?: string, activity: Base | null, active: boolean,
-    onActivate?: Function, onUpdateName?: Function, onAddActivity?: Function
+    onActivate?: Function, onUpdateName?: Function, onAddActivity?: Function, onContextMenu?: Function
 }
 
 const TryCatchActivity: FC<Props> = (
-    {action, type, name, activity, active, onActivate, onUpdateName, onAddActivity}: Props
+    {
+        action, type, name, activity, active,
+        onActivate, onUpdateName, onAddActivity, onContextMenu
+    }: Props
 ): ReactElement => {
     const [exceptionName, setExceptionName] = useState(name)
 
@@ -57,6 +60,7 @@ const TryCatchActivity: FC<Props> = (
                 <BlockArea action={action}
                     activity={activity}
                     onAdd={onAddActivity}
+                    onContextMenu={onContextMenu}
                 />
             }
         </div>

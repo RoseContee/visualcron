@@ -4,7 +4,7 @@ import store, {
 import {
     IActionType, IPropertyType, IPropertyTypes, IFlowType
 } from './actions'
-import { ITheme, newAction } from './utils'
+import { ITheme, newActionFromJSON } from './utils'
 
 window['setTheme'] = (theme: ITheme) => {
     store.dispatch({
@@ -35,19 +35,13 @@ window['exportFlow'] = (): IFlowType => {
     //return JSON.stringify(window.root.ToJSON())
 }
 
-window['importFlow'] = ({ type, activityId, properties}: IFlowType) => {
-    const root = newAction(type)
-    root.guid = activityId
-    root.SetProps(properties)
-    window.root = root
+window['importFlow'] = (flow: IFlowType) => {
+    window.root = newActionFromJSON(flow)
     resetActionsFlow(true)
 }
 
-window['playbackActions'] = ({ type, activityId, properties}: IFlowType) => {
-    const root = newAction(type)
-    root.guid = activityId
-    root.SetProps(properties)
-    window.root = root
+window['playbackActions'] = (flow: IFlowType) => {
+    window.root = newActionFromJSON(flow)
     resetActionsFlow(true)
     setPlayback(true)
     showActions(false)

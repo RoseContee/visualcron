@@ -1,32 +1,41 @@
 import { createSlice } from '@reduxjs/toolkit'
-import { IPropertyTypes } from '../lib/actions'
+import {
+    IPropertyTypes, ISelectedParent, IFlowType
+} from '../lib/actions'
 
 const MAX_LIMIT = 32767
 
 interface IState {
+    properties: IPropertyTypes | null
     reset: boolean
     rendering: number
     selectingAction: boolean
     selectedAction: string
-    properties: IPropertyTypes | null
-    contextMenu: number
-    playback: boolean
+    openContextMenu: boolean
+    selectedParent: ISelectedParent | null
+    copyingAction: IFlowType | null
+    pastingAction: boolean
 }
 
 const initialState: IState = {
+    properties: null,
     reset: false,
     rendering: 0,
     selectingAction: false,
     selectedAction: '',
-    properties: null,
-    contextMenu: 0,
-    playback: false
+    openContextMenu: false,
+    selectedParent: null,
+    copyingAction: null,
+    pastingAction: false
 }
 
 const actionsSlice = createSlice({
     name: 'actions',
     initialState,
     reducers: {
+        LoadProperties(state, action) {
+            state.properties = action.payload
+        },
         Reset(state, action) {
             state.reset = !!action.payload
         },
@@ -39,17 +48,17 @@ const actionsSlice = createSlice({
         SetSelectedAction(state, action) {
             state.selectedAction = action.payload
         },
-        LoadProperties(state, action) {
-            state.properties = action.payload
-        },
         OpenContextMenu(state, action) {
-            state.contextMenu = action.payload
+            state.openContextMenu = action.payload
         },
-        CloseContextMenu(state) {
-            state.contextMenu = 0
+        SetSelectedParent(state, action) {
+            state.selectedParent = action.payload
         },
-        SetPlayback(state, action) {
-            state.playback = action.payload
+        SetCopyingAction(state, action) {
+            state.copyingAction = action.payload
+        },
+        SetPastingAction(state, action) {
+            state.pastingAction = action.payload
         }
     }
 })

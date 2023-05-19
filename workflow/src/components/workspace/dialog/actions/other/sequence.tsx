@@ -5,7 +5,10 @@ import {
     Base, OtherSequence,
     IDialogProps
 } from '../../../../../lib/actions'
-import store from '../../../../../store'
+import store, {
+    selectParent, pastingAction
+} from '../../../../../store'
+import { newActionFromJSON } from '../../../../../lib/utils'
 
 
 const Sequence: FC<IDialogProps> = (
@@ -28,6 +31,26 @@ const Sequence: FC<IDialogProps> = (
     }, [])
 
     useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selectedParent = store.getState().actions.selectedParent,
+                copyingAction = JSON.parse(JSON.stringify(store.getState().actions.copyingAction))
+            if (store.getState().actions.pastingAction
+                && selectedParent
+                && selectedParent.guid === action.guid
+                && copyingAction
+            ) {
+                pastingAction(false)
+                const index = selectedParent.which as number
+                onAddActivity(index, newActionFromJSON(copyingAction))
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [action])
+
+    useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
     }, [rendering])
@@ -42,6 +65,13 @@ const Sequence: FC<IDialogProps> = (
         setActivites(props.activities)
     }
 
+    const onContextMenu = (which: number) => {
+        selectParent({
+            guid: action.guid,
+            which: which
+        })
+    }
+
     const onAddActivity = (index: number, activity: Base) => {
         act.AddActivity(index, activity)
         act.ForceRendering()
@@ -53,6 +83,7 @@ const Sequence: FC<IDialogProps> = (
                 hover={true}
                 label={!activities.length}
                 onAdd={(activity: Base) => onAddActivity(0, activity)}
+                onContextMenu={() => onContextMenu(0)}
             />
             {
                 activities.map((el: Base, index: number) => (
@@ -63,6 +94,7 @@ const Sequence: FC<IDialogProps> = (
                         <DropActivity action={act}
                             hover={true}
                             onAdd={(activity: Base) => onAddActivity(index + 1, activity)}
+                            onContextMenu={() => onContextMenu(index + 1)}
                         />
                     </React.Fragment>
                 ))

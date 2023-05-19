@@ -5,8 +5,7 @@ import ActionsComponent from './actions'
 import ContextMenu from '../context-menu'
 
 import store, {
-    selectingAction, selectAction,
-    setContextMenu, clearContextMenu,
+    selectingAction, openContextMenu, selectAction, selectParent
 } from '../../../store'
 import {
     Base, OtherSequence, IActionType,
@@ -28,25 +27,25 @@ interface Props {
 }
 
 const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
-    const dialogRef = useRef<HTMLDivElement | null>(null),
+    const dialogRef = useRef<HTMLDivElement>(null),
         [properties, setProperties] = useState<IPropertyTypes | null>(store.getState().actions.properties),
+        [playback, setPlayback] = useState(store.getState().settings.playback),
+        [rendering, setRendering] = useState(0),
+        [active, setActive] = useState(!!isRoot),
+        [menuPos, setMenuPos] = useState<IContextMenuPos>(null),
         actionType = action.constructor.name as IActionType,
         View = ActionsComponent[actionType as keyof typeof ActionsComponent],
         { guid, icon, width: w, type, emptyBody } = action,
-        [active, setActive] = useState(!!isRoot),
-        [menuPos, setMenuPos] = useState<IContextMenuPos>(null),
         [collapsed, setCollapsed] = useState(action.collapsed),
         [error, setError] = useState(action.error),
         [title, setTitle] = useState(action.props.displayName),
-        [editTitle, setEditTitle] = useState(false),
-        [rendering, setRendering] = useState(0),
-        [playback, setPlayback] = useState(false)
+        [editTitle, setEditTitle] = useState(false)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
+            setPlayback(store.getState().settings.playback)
             setRendering(store.getState().actions.rendering)
             setProperties(store.getState().actions.properties)
-            setPlayback(store.getState().actions.playback)
         })
         return () => {
             unsubscribe()
@@ -58,7 +57,7 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
         const unsubscribe = store.subscribe(() => {
             const active = store.getState().actions.selectedAction === guid
             setActive(active)
-            if (active && store.getState().actions.playback) {
+            if (active && store.getState().settings.playback) {
                 dialogRef.current?.scrollIntoView()
             }
         })
@@ -92,8 +91,18 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
         setTitle(action.props.displayName)
     }
 
+    const onDragStart = (e: React.DragEvent<HTMLDivElement>) => {
+        if (playback || isRoot || store.getState().drag.source) return
+        setDragStart(e, DIALOG, guid)
+    }
+
+    const onDragEnd = (e: React.DragEvent<HTMLDivElement>) => {
+        if (playback || isRoot) return
+        setDragEnd(e)
+    }
+
     const onSelect = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-        if (store.getState().actions.selectingAction || playback) return
+        if (playback || store.getState().actions.selectingAction) return
         selectingAction(true)
         selectAction(guid)
     }
@@ -102,28 +111,19 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
         selectingAction(false)
     }
 
-    const onDragStart = (e: React.DragEvent<HTMLDivElement>) => {
-        if (isRoot || store.getState().drag.source || playback) return
-        setDragStart(e, DIALOG, guid)
-    }
-
-    const onDragEnd = (e: React.DragEvent<HTMLDivElement>) => {
-        if (isRoot || playback) return
-        setDragEnd(e)
-    }
-
     const onContextMenu = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-        if (store.getState().actions.contextMenu || playback) return
+        if (playback || store.getState().actions.openContextMenu) return
         const node = e.target as HTMLElement
         if (node.nodeName !== 'INPUT' && node.nodeName !== 'LI') {
             e.preventDefault()
-            setContextMenu(guid)
+            openContextMenu(true)
             setMenuPos({x: e.clientX, y: e.clientY})
         }
     }
 
     const onContextMenuClose = () => {
-        clearContextMenu()
+        openContextMenu(false)
+        selectParent(null)
         setMenuPos(null)
     }
 
@@ -153,16 +153,15 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
                     : collapsed ? undefined : w
             }}
             ref={dialogRef} data-guid={guid} draggable={!isRoot && !playback}
-            onMouseDown={onSelect} onMouseUp={onSelected}
             onDragStart={onDragStart} onDragEnd={onDragEnd}
             onContextMenu={onContextMenu}
+            onMouseDown={onSelect} onMouseUp={onSelected}
         >
             {
                 menuPos &&
                 <ContextMenu x={menuPos.x} y={menuPos.y}
-                    guid={guid}
-                    root={isRoot}
-                    collapsed={collapsed}
+                    isRoot={isRoot} action={action}
+                    onCollapse={onToggleCollapse}
                     onClose={onContextMenuClose}
                     onDelete={onDelete}
                 />
@@ -179,7 +178,7 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
                         <img src={icon} className="icon" alt="Dialog" />
                     </div>
                     {
-                        editTitle ?
+                        !playback && editTitle ?
                         <input type="text"
                             className="form-control px-0"
                             autoFocus={true}
@@ -188,7 +187,9 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
                             onBlur={() => setEditTitle(false)}
                         />
                         :
-                        <span onClick={() => setEditTitle(true)}>{ title }&nbsp;</span>
+                        <span onClick={() => !playback && setEditTitle(true)}>
+                            { title }&nbsp;
+                        </span>
                     }
                 </div>
                 <div className="dialog-toolbox">

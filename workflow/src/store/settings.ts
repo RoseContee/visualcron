@@ -5,12 +5,14 @@ interface IState {
     theme: ITheme
     showActions: boolean
     showProperties: boolean
+    playback: boolean
 }
 
 const initialState: IState = {
     theme: 'darkblue',
     showActions: true,
-    showProperties: true
+    showProperties: true,
+    playback: false
 }
 
 const settingsSlice = createSlice({
@@ -25,6 +27,9 @@ const settingsSlice = createSlice({
         },
         SetShowProperties(state, action) {
             state.showProperties = action.payload
+        },
+        SetPlayback(state, action) {
+            state.playback = action.payload
         }
     }
 })

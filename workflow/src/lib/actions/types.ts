@@ -1,7 +1,8 @@
 import { Base } from './base'
 import {
     ConditionsIf, ConditionsSwitch,
-    IConditionsIfProps, IConditionsSwitchProps
+    IConditionsIfProps, IConditionsSwitchProps,
+    IConditionsIfBodyField
 } from './conditions'
 import {
     ErrorHandlingTryCatch, ErrorHandlingRethrow, ErrorHandlingThrow,
@@ -514,7 +515,6 @@ interface IProps {
 interface IDialogProps {
     action: Base
     properties: IProps
-    onOpenContextMenu?: Function
 }
 type IBlockAreaIndex = 0 | 1
 
@@ -551,9 +551,17 @@ const getProperties = (properties?: Array<IPropertyType> | null) => {
     return props
 }
 
+
+interface ISelectedParent {
+    guid: string
+    which?: IConditionsIfBodyField | number
+    where?: IBlockAreaIndex
+}
+
+
 interface IFlowType {
     type: IActionType
-    activityId: string
+    activityId?: string
     properties: IActionProps
 }
 
@@ -575,6 +583,9 @@ export {
 export {
     type IPropertyType, type IPropertyTypes,
     getProperties
+}
+export {
+    type ISelectedParent
 }
 export {
     type IFlowType

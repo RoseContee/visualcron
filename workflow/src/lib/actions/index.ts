@@ -295,5 +295,8 @@ export {
     getProperties
 } from './types'
 export {
+    type ISelectedParent
+} from './types'
+export {
     type IFlowType
 } from './types'

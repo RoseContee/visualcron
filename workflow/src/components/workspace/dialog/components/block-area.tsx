@@ -6,11 +6,11 @@ import { Base } from '../../../../lib/actions'
 
 interface Props {
     action: Base, className?: string, placeholder?: string, activity: Base | null,
-    onAdd?: Function
+    onAdd?: Function, onContextMenu?: Function
 }
 
 const BlockArea: FC<Props> = (
-    {action, className, placeholder, activity, onAdd}: Props
+    {action, className, placeholder, activity, onAdd, onContextMenu}: Props
 ): ReactElement => {
     const [hovered, setHovered] = useState(false)
 
@@ -26,6 +26,7 @@ const BlockArea: FC<Props> = (
                             bar={true}
                             onAdd={(activity: Base) => onAdd && onAdd(0, activity)}
                             onHover={setHovered}
+                            onContextMenu={() => onContextMenu && onContextMenu(0)}
                         />
                         <Dialog action={activity} />
                         <DropActivity action={action}
@@ -34,6 +35,7 @@ const BlockArea: FC<Props> = (
                             bar={true}
                             onAdd={(activity: Base) => onAdd && onAdd(1, activity)}
                             onHover={setHovered}
+                            onContextMenu={() => onContextMenu && onContextMenu(1)}
                         />
                     </div>
                 </div>
@@ -45,6 +47,7 @@ const BlockArea: FC<Props> = (
                     placeholder={placeholder}
                     onAdd={(activity: Base) => onAdd && onAdd(0, activity)}
                     onHover={setHovered}
+                    onContextMenu={() => onContextMenu && onContextMenu(0)}
                 />
             }
         </div>

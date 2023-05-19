@@ -2,7 +2,7 @@ import store, {
 	dragStart, dragEnd
 } from '../store'
 import {
-	Base, ActionClasses, IActionType, IPropertyType
+	Base, ActionClasses, IActionType, IPropertyType, IFlowType
 } from './actions'
 import { DRAG_DATA_FORMAT } from './constants'
 
@@ -38,6 +38,15 @@ export const newAction = (type: IActionType): Base => {
 	if (properties) {
 		properties.map(el => action.props[el.name] = defaultPropValue(el))
 	}
+	return action
+}
+
+export const newActionFromJSON = (flow: IFlowType) => {
+	const action = newAction(flow.type)
+	if (flow.activityId) {
+		action.guid = flow.activityId
+	}
+	action.SetProps(flow.properties)
 	return action
 }
 

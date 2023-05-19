@@ -10,11 +10,11 @@ import { setDragEnd, newAction } from '../../../../lib/utils'
 interface Props {
     action: Base, className?: string, style?: CSSProperties, hover?: boolean,
     label?: boolean, placeholder?: string, bar?: boolean,
-    onAdd?: Function, onHover?: Function
+    onAdd?: Function, onHover?: Function, onContextMenu?: Function
 }
 
 const DropActivity: FC<Props> = (
-    {action, className, style, hover, label, placeholder, bar, onAdd, onHover}: Props
+    {action, className, style, hover, label, placeholder, bar, onAdd, onHover, onContextMenu}: Props
 ): ReactElement => {
     const [hovered, setHovered] = useState(false)
 
@@ -59,6 +59,7 @@ const DropActivity: FC<Props> = (
         <div className={`drop-activity ${className || ''} ${hovered ? 'active' : ''}`}
             style={style}
             onDragOver={onDragOver} onDragLeave={onDragLeave} onDrop={onDrop}
+            onContextMenu={() => onContextMenu && onContextMenu()}
         >
             {
                 !bar && hover &&

@@ -5,7 +5,10 @@ import {
     Base, LoopsFor,
     IDialogProps, IBlockAreaIndex
 } from '../../../../../lib/actions'
-import store from '../../../../../store'
+import store, {
+    selectParent, pastingAction
+} from '../../../../../store'
+import { newActionFromJSON } from '../../../../../lib/utils'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
@@ -32,6 +35,26 @@ const For: FC<IDialogProps> = (
     }, [])
 
     useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selectedParent = store.getState().actions.selectedParent,
+                copyingAction = JSON.parse(JSON.stringify(store.getState().actions.copyingAction))
+            if (store.getState().actions.pastingAction
+                && selectedParent
+                && selectedParent.guid === action.guid
+                && copyingAction
+            ) {
+                pastingAction(false)
+                const where = selectedParent.where as IBlockAreaIndex
+                onAddActivity(where, newActionFromJSON(copyingAction))
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [action])
+
+    useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
     }, [rendering])
@@ -56,6 +79,13 @@ const For: FC<IDialogProps> = (
     const onStepChange = (value: string) => {
         props.step = value
         act.ForceRendering()
+    }
+
+    const onContextMenu = (where: IBlockAreaIndex) => {
+        selectParent({
+            guid: action.guid,
+            where: where
+        })
     }
 
     const onAddActivity = (where: IBlockAreaIndex, activity: Base) => {
@@ -110,6 +140,7 @@ const For: FC<IDialogProps> = (
                 placeholder="Drop Sequence Here"
                 activity={bodyActivity}
                 onAdd={onAddActivity}
+                onContextMenu={onContextMenu}
             />
         </div>
     )

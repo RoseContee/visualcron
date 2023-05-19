@@ -7,11 +7,15 @@ import { CASES } from '../../../../../../lib/constants'
 
 interface Props {
     action: Base, value?: string, active?: boolean, activity: Base | null,
-    onActivate?: Function, onUpdateCaseValue?: Function, onAddActivity?: Function, existsCaseValue?: Function
+    onActivate?: Function, onUpdateCaseValue?: Function, onAddActivity?: Function, onContextMenu?: Function,
+    existsCaseValue?: Function
 }
 
 const SwitchCaseActivity: FC<Props> = (
-    {action, value, active, activity, onActivate, onUpdateCaseValue, onAddActivity, existsCaseValue}: Props
+    {
+        action, value, active, activity,
+        onActivate, onUpdateCaseValue, onAddActivity, onContextMenu, existsCaseValue
+    }: Props
 ): ReactElement => {
     const [caseValue, setCaseValue] = useState(value),
         [focus, setFocus] = useState(false)
@@ -67,6 +71,7 @@ const SwitchCaseActivity: FC<Props> = (
                 <BlockArea action={action}
                     activity={activity}
                     onAdd={onAddActivity}
+                    onContextMenu={onContextMenu}
                 />
             }
         </div>
