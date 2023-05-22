@@ -2,12 +2,12 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import { DragDropContext, Draggable, DropResult } from 'react-beautiful-dnd'
 import Droppable from './droppable'
 import Dialog from '../dialog'
-import { IDeck, IDecks } from '../../lib/decks'
+import { IDeck, IDecks } from '../../lib/cards'
 
 
 interface Props {
     pinned: boolean
-    decks: IDecks,
+    decks: IDecks
     onTogglePin?: Function
 }
 

@@ -3,10 +3,19 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 0 30px;
-        margin-bottom: .5rem;
+        padding: .5rem 1rem;
         .form-button {
             height: auto;
+        }
+    }
+    .workspace-area {
+        height: calc(100vh - 8px - 28px - 8px);
+        padding: .5rem;
+        overflow: auto;
+        .cards-container {
+            position: relative;
+            // display: flex;
+            // flex-wrap: wrap;
         }
     }
     .carousel {

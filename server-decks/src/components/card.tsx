@@ -1,25 +1,29 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { useXarrow } from 'react-xarrows'
+import Draggable from 'react-draggable'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faXmark } from '@fortawesome/free-solid-svg-icons'
 import DragDropArea from './drag-drop-area'
 import Menu from './menu'
 import {
-    newDeck, IDeckType, IDeck, ICard,
+    newCard, ICardType, IDeck, ICard,
     Menu as MainMenu
-} from '../lib/decks'
+} from '../lib/cards'
 
 
 interface Props {
-    width: number,
-    height: number,
-    card: ICard,
+    id: string
+    card: ICard
+    width: number
+    height: number
     onClose?: Function
 }
 
 const Card: FC<Props> = (
-    { width, height, card, onClose }: Props
+    { id, card, width, height, onClose }: Props
 ): ReactElement => {
-    const [pinned, setPinned] = useState(card.pinned),
+    const updateXarrow = useXarrow(),
+        [pinned, setPinned] = useState(card.pinned),
         [unpinned, setUnpinned] = useState(card.unpinned)
 
     useEffect(() => {
@@ -43,40 +47,45 @@ const Card: FC<Props> = (
         resetLayout()
     }
 
-    const onMenuClick = (type: IDeckType) => {
-        addDeck(newDeck(type), true)
+    const onMenuClick = (type: ICardType) => {
+        addDeck(newCard(type), true)
     }
 
     return (
-        <div className="card" style={{width: width, height: height}}>
-            <div className="card-header">
-                <span className="card-title">
-                    Server Card Decks
-                </span>
-                <div className="card-tools">
-                    <span className="dialog-button close"
-                        onClick={() => onClose && onClose()}
-                    >
-                        <FontAwesomeIcon icon={faXmark} />
+        <Draggable handle=".card-header"
+            bounds=".cards-container"
+            onDrag={updateXarrow} onStop={updateXarrow}
+        >
+            <div id={id} className="card" style={{width: width, height: height}}>
+                <div className="card-header">
+                    <span className="card-title">
+                        Server Card Decks
                     </span>
+                    <div className="card-tools">
+                        <span className="dialog-button close"
+                            onClick={() => onClose && onClose()}
+                        >
+                            <FontAwesomeIcon icon={faXmark} />
+                        </span>
+                    </div>
+                </div>
+                <div className="card-body">
+                    <DragDropArea pinned={true}
+                        decks={pinned}
+                        onTogglePin={(deck: IDeck) => addDeck(deck, false)}
+                    />
+                    <DragDropArea pinned={false}
+                        decks={unpinned}
+                        onTogglePin={(deck: IDeck) => addDeck(deck, true)}
+                    />
+                </div>
+                <div className="card-footer">
+                    <Menu menu={MainMenu}
+                        onMenuClick={onMenuClick}
+                    />
                 </div>
             </div>
-            <div className="card-body">
-                <DragDropArea pinned={true}
-                    decks={pinned}
-                    onTogglePin={(deck: IDeck) => addDeck(deck, false)}
-                />
-                <DragDropArea pinned={false}
-                    decks={unpinned}
-                    onTogglePin={(deck: IDeck) => addDeck(deck, true)}
-                />
-            </div>
-            <div className="card-footer">
-                <Menu menu={MainMenu}
-                    onMenuClick={onMenuClick}
-                />
-            </div>
-        </div>
+        </Draggable>
     )
 }
 export default Card

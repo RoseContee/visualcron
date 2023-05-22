@@ -1,14 +1,14 @@
 import React, { FC, ReactElement } from 'react'
 import { Dropdown } from 'react-bootstrap'
 import DropdownItem from './item'
-import { IMenuItem } from '../../lib/decks'
+import { IMenuItem } from '../../lib/cards'
 
 import IconFolder from '../../assets/icons/folder.png'
 import IconFile from '../../assets/icons/file.png'
 
 
 interface Props {
-    menu: IMenuItem,
+    menu: IMenuItem
     onMenuClick?: Function
 }
 

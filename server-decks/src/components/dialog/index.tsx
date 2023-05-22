@@ -1,21 +1,21 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGear, faThumbTack, faXmark } from '@fortawesome/free-solid-svg-icons'
-import DeckComponents from './decks'
-import { IDeck, IDeckType } from '../../lib/decks'
+import DeckComponents from './cards'
+import { IDeck, ICardType } from '../../lib/cards'
 
 
 interface Props {
-    pinned: boolean,
-    deck: IDeck,
-    onTogglePin?: Function,
+    pinned: boolean
+    deck: IDeck
+    onTogglePin?: Function
     onClose?: Function
 }
 
 const Deck: FC<Props> = (
     { pinned, deck, onTogglePin, onClose }: Props
 ): ReactElement => {
-    const type = deck.constructor.name as IDeckType,
+    const type = deck.constructor.name as ICardType,
         View = DeckComponents[type],
         [title, setTitle] = useState(deck.title)
 
@@ -59,7 +59,7 @@ const Deck: FC<Props> = (
                 </div>
             </div>
             <div className="dialog-body" style={{minHeight: deck.height}}>
-                <View deck={deck}
+                <View card={deck}
                     onTitleUpdate={(title: string) => setTitle(title)}
                 />
             </div>

@@ -1,7 +1,7 @@
 import React, { FC, ReactElement, useState } from 'react'
-import Slider from './slider'
+import Xarrow, { Xwrapper } from 'react-xarrows'
 import Card from './card'
-import { ICards } from '../lib/decks'
+import { ICards } from '../lib/cards'
 
 import IconAdd from '../assets/icons/add.png'
 import IconSettings from '../assets/icons/settings.png'
@@ -13,7 +13,7 @@ const Workspace: FC<Props> = (): ReactElement => {
     const newCard = () => ({pinned: [], unpinned: []}),
         [cardWidth] = useState(400),
         [cardHeight] = useState(700),
-        [cards, setCards] = useState<ICards>([newCard()])
+        [cards, setCards] = useState<ICards>([newCard(), newCard(), newCard(), newCard(), newCard()])
 
     const onAddCard = () => {
         cards.push(newCard())
@@ -37,19 +37,27 @@ const Workspace: FC<Props> = (): ReactElement => {
                     <img src={IconSettings} className="me-1" alt="Settings" /> Settings
                 </div>
             </div>
-            <Slider slideWidth={cardWidth}>
-                {
-                    cards.map((card, index) => {
-                        return (
-                            <Card key={index}
-                                width={cardWidth} height={cardHeight}
-                                card={card}
-                                onClose={() => onCardClose(index)}
-                            />
-                        )
-                    })
-                }
-            </Slider>
+            <div className="workspace-area">
+                <div className="cards-container">
+                    <Xwrapper>
+                        {
+                            cards.map((card, index) => {
+                                return (
+                                    <Card key={index} id={`card-${index}`}
+                                        card={card}
+                                        width={cardWidth} height={cardHeight}
+                                        onClose={() => onCardClose(index)}
+                                    />
+                                )
+                            })
+                        }
+                        <Xarrow path={"grid"}
+                            start="card-0"
+                            end="card-1"
+                        />
+                    </Xwrapper>
+                </div>
+            </div>
         </div>
 	)
 }

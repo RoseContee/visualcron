@@ -1,11 +1,11 @@
 import { configureStore } from '@reduxjs/toolkit'
-import settingsReducer from './settings'
-import decksReducer from './decks'
+import settings from './settings'
+import cards from './cards'
 
 const store = configureStore({
     reducer: {
-        settings: settingsReducer,
-        decks: decksReducer
+        settings: settings,
+        cards: cards
     }
 })
 export default store

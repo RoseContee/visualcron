@@ -14,13 +14,13 @@ body {
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 	font-size: 12px;
+    overflow: hidden;
 } 
 code {
     font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
 .main-container {
-	height: 100vh;
-	padding: .5rem;
+	min-height: 100vh;
     background-color: var(--body-bg);
     color: var(--body-text);
 }

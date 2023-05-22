@@ -5,12 +5,13 @@ import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
 
 type SelectOption = {text: string, value: string} | string
 interface Props {
-    className?: string, autoFocus?: boolean, value?: string | null, options: Array<SelectOption>,
+    className?: string, autoFocus?: boolean,
+    value?: string | null, options?: Array<SelectOption>,
     onChange?: Function, onBlur?: Function
 }
 
 const Select: FC<Props> = (
-    {className, autoFocus, value, options, onChange, onBlur}: Props
+    { className, autoFocus, value, options, onChange, onBlur }: Props
 ): ReactElement => {
     const thisRef = useRef<HTMLDivElement>(null),
         [focus, setFocus] = useState(!!autoFocus),
@@ -38,22 +39,22 @@ const Select: FC<Props> = (
     }, [])
 
     useEffect(() => {
-        const index = options.findIndex((el: SelectOption) => {
+        const index = options?.findIndex(el => {
             return (!el || typeof el === 'string' ? el : el.value) === value
         })
-        setSelectedIndex(index)
+        setSelectedIndex(index !== undefined ? index : -1)
     }, [value, options])
 
     useEffect(() => {
         if (!focus && onBlur) {
-            const option = options[selectedIndex]
+            const option = !options ? '' : options[selectedIndex]
             onBlur(!option || typeof option === 'string' ? option : option.value)
         }
         // eslint-disable-next-line
     }, [focus])
 
     useEffect(() => {
-        const option = options[selectedIndex]
+        const option = !options ? '' : options[selectedIndex]
         setText(!option || typeof option === 'string' ? option : option.text)
         // eslint-disable-next-line
     }, [selectedIndex])
@@ -72,7 +73,7 @@ const Select: FC<Props> = (
 
     const onClickValue = (index: number) => {
         if (onChange) {
-            const option = options[index]
+            const option = !options ? '' : options[index]
             onChange(!option || typeof option === 'string' ? option : option.value)
         }
         setSelectedIndex(index)
@@ -93,9 +94,9 @@ const Select: FC<Props> = (
                     <FontAwesomeIcon icon={faCaretDown} />
                 </div>
             </div>
-            <ul className="custom-select-options">
+            <ul className="custom-select-options" style={{width: thisRef.current?.clientWidth}}>
                 {
-                    options.length ?
+                    options && options.length ?
                         options.map((option, index) => {
                             return (
                                 <li key={index} className={hover === index ? 'selected' : undefined}
@@ -113,4 +114,5 @@ const Select: FC<Props> = (
         </div>
     )
 }
+
 export default Select

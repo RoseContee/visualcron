@@ -1,6 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit'
 
-const settingsSlice = createSlice({
+const Slice = createSlice({
     name: 'settings',
     initialState: {
         theme: 'darkblue',
@@ -11,4 +11,4 @@ const settingsSlice = createSlice({
         }
     }
 })
-export default settingsSlice.reducer
+export default Slice.reducer

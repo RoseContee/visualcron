@@ -11,6 +11,7 @@ interface Props {}
 
 const App: FC<Props> = (): ReactElement => {
 	useEffect(() => {
+		resetTheme(store.getState().settings.theme as ITheme)
         const unsubscribe = store.subscribe(() => {
 			resetTheme(store.getState().settings.theme as ITheme)
         })
@@ -30,12 +31,10 @@ const App: FC<Props> = (): ReactElement => {
 		themeStyle.innerHTML = theme === 'darkblue' ? DarkblueScrollTheme
 						: theme === 'darkgrey' ? DarkgreyScrollTheme
 						: LightgreyScrollTheme
-		const mainContainer = document.querySelector('.main-container')
-		if (mainContainer) {
-			mainContainer.className = `main-container ${theme}`
-		}
+		const body = document.body
+		body.classList.remove('darkblue', 'darkgrey', 'lightgrey')
+		body.classList.add(theme)
 	}
-	resetTheme(store.getState().settings.theme as ITheme)
 
 	return (
 		<div className="main-container">

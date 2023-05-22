@@ -4,9 +4,9 @@ import { faPlus } from '@fortawesome/free-solid-svg-icons'
 
 
 interface IDropdownItemProps {
-    icon?: string,
-    title: string,
-    className?: string,
+    icon?: string
+    title: string
+    className?: string
     onClick?: Function
 }
 
