@@ -1,4 +1,4 @@
-import Base from '../../base'
+import Card from '../../base'
 
 
 type IVisualcronServerEventsData = Array<{
@@ -8,7 +8,7 @@ type IVisualcronServerEventsData = Array<{
     message: string
 }>
 
-class VisualcronServerEvents extends Base {
+class VisualcronServerEvents extends Card {
     data: IVisualcronServerEventsData
     constructor(index: number) {
         super(index)

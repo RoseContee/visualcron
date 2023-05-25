@@ -1,9 +1,9 @@
-import Base from '../../base'
+import Card from '../../base'
 
 
 type IVisualcronServerHealthData = number
 
-class VisualcronServerHealth extends Base {
+class VisualcronServerHealth extends Card {
     data: IVisualcronServerHealthData
     constructor(index: number) {
         super(index)
@@ -18,7 +18,7 @@ type IVisualcronServerHealthChartData = Array<{
     y: number
 }>
 
-class VisualcronServerHealthChart extends Base {
+class VisualcronServerHealthChart extends Card {
     data: IVisualcronServerHealthChartData
     constructor(index: number) {
         super(index)
@@ -35,7 +35,7 @@ type IVisualcronServerHealthLogData = Array<{
     reason: string
 }>
 
-class VisualcronServerHealthLog extends Base {
+class VisualcronServerHealthLog extends Card {
     data: IVisualcronServerHealthLogData
     constructor(index: number) {
         super(index)

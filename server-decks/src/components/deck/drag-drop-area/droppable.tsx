@@ -22,4 +22,5 @@ const StrictModeDroppable: FC<DroppableProps> = (
         </Droppable>
     )
 }
+
 export default StrictModeDroppable

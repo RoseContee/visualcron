@@ -1,4 +1,4 @@
-import Base from '../../base'
+import Card from '../../base'
 
 
 type IVisualcronROIAmountData = number
@@ -7,7 +7,7 @@ interface IVisualcronROIAmountSettings {
     to: string
 }
 
-class VisualcronROIAmount extends Base {
+class VisualcronROIAmount extends Card {
     data: IVisualcronROIAmountData
     settings: IVisualcronROIAmountSettings
     constructor(index: number) {
@@ -28,7 +28,7 @@ interface IVisualcronROITimeSettings {
     to: string
 }
 
-class VisualcronROITime extends Base {
+class VisualcronROITime extends Card {
     data: IVisualcronROITimeData
     settings: IVisualcronROITimeSettings
     constructor(index: number) {

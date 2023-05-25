@@ -1,5 +1,4 @@
 export { default as Menu } from './menu'
-export { default as Base } from './base'
 export {
     ServerOSInfo, ServerNetworkInfo, ServerCPUUsage, ServerMemoryUsage,
     ServerUptime, ServerComputerInfo
@@ -46,8 +45,7 @@ export {
     type IVisualcronNextRunJobItem, type IVisualcronJobRunsItem,
     type IVisualcronJobSuccessRatioField, type IVisualcronJobSuccessRatioDataItem
 } from './visualcron-server'
-export { CardClasses, newCard } from './types'
+export { Card, CardClasses } from './types'
 export { type ICardType, type ICardData, type ICardSettings } from './types'
 export { type IViewProps } from './types'
-export { type IDeck, type IDecks, type ICard, type ICards } from './types'
 export { type IMenuItem } from './types'

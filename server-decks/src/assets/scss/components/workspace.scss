@@ -8,24 +8,62 @@
             height: auto;
         }
     }
-    .workspace-area {
-        height: calc(100vh - 8px - 28px - 8px);
+    .workspace-body {
+        height: calc(100vh - 44px - 36px);
         padding: .5rem;
         overflow: auto;
-        .cards-container {
+        .decks-container {
             position: relative;
-            // display: flex;
-            // flex-wrap: wrap;
         }
     }
-    .carousel {
-        &.carousel-slider {
-            padding: 0 30px;
+    .workspace-footer {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        padding: .5rem 1rem;
+        .workspace-footer-middle {
+            position: absolute;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin-left: -1rem;
         }
-        .slider-wrapper {
-            height: auto !important;
-            .slide {
-                min-width: auto;
+        .workspace-footer-left {
+            z-index: 1;
+        }
+        .workspace-footer-right {
+            display: flex;
+            z-index: 1;
+            .slider {
+                width: 200px;
+                .rc-slider {
+                    padding: 6px 0;
+                    .rc-slider-rail,
+                    .rc-slider-track {
+                        height: 2px;
+                        border-radius: 0;
+                        background-color: var(--body-text);
+                    }
+                    .rc-slider-step {
+                        height: 2px;
+                        .rc-slider-dot {
+                            width: 1px;
+                            height: 10px;
+                            bottom: -4px;
+                            border: 0;
+                            border-radius: 0;
+                        }
+                    }
+                    .rc-slider-handle {
+                        width: 6px;
+                        margin-top: -6px;
+                        background-color: var(--body-text);
+                        border: none;
+                        border-radius: 0;
+                        box-shadow: none !important;
+                        opacity: 1;
+                    }
+                }
             }
         }
     }

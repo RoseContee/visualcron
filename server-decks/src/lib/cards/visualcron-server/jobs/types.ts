@@ -1,4 +1,4 @@
-import Base from '../../base'
+import Card from '../../base'
 
 
 interface IVisualcronRunningJobsData {
@@ -6,7 +6,7 @@ interface IVisualcronRunningJobsData {
     total: number
 }
 
-class VisualcronRunningJobs extends Base {
+class VisualcronRunningJobs extends Card {
     data: IVisualcronRunningJobsData
     constructor(index: number) {
         super(index)
@@ -28,7 +28,7 @@ interface IVisualcronNextRunJobSettings {
     job: string | undefined
 }
 
-class VisualcronNextRunJob extends Base {
+class VisualcronNextRunJob extends Card {
     data: IVisualcronNextRunJobData
     settings: IVisualcronNextRunJobSettings
     constructor(index: number) {
@@ -53,7 +53,7 @@ interface IVisualcronJobRunsSettings {
     job: string | undefined
 }
 
-class VisualcronJobRuns extends Base {
+class VisualcronJobRuns extends Card {
     data: IVisualcronJobRunsData
     settings: IVisualcronJobRunsSettings
     constructor(index: number) {
@@ -72,7 +72,7 @@ interface IVisualcronJobsRunningData {
     total: number
 }
 
-class VisualcronJobsRunning extends Base {
+class VisualcronJobsRunning extends Card {
     data: IVisualcronJobsRunningData
     constructor(index: number) {
         super(index)
@@ -87,7 +87,7 @@ class VisualcronJobsRunning extends Base {
 
 type IVisualcronJobCountData = number
 
-class VisualcronJobCount extends Base {
+class VisualcronJobCount extends Card {
     data: IVisualcronJobCountData
     constructor(index: number) {
         super(index)
@@ -113,7 +113,7 @@ interface IVisualcronJobSuccessRatioSettings {
     interval: IVisualcronJobSuccessRatioField
 }
 
-class VisualcronJobSuccessRatio extends Base {
+class VisualcronJobSuccessRatio extends Card {
     data: IVisualcronJobSuccessRatioData
     settings: IVisualcronJobSuccessRatioSettings
     constructor(index: number) {
@@ -134,7 +134,7 @@ type IVisualcronNextExecutionData = Array<{
     nextExecution: string
 }>
 
-class VisualcronNextExecution extends Base {
+class VisualcronNextExecution extends Card {
     data: IVisualcronNextExecutionData
     constructor(index: number) {
         super(index)

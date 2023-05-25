@@ -1,9 +1,9 @@
-import Base from '../base'
+import Card from '../base'
 
 
 type IServerCPUUsageData = number
 
-class ServerCPUUsage extends Base {
+class ServerCPUUsage extends Card {
     data: IServerCPUUsageData
     constructor(index: number) {
         super(index)
@@ -18,7 +18,7 @@ interface IServerMemoryUsageData {
     total: number
 }
 
-class ServerMemoryUsage extends Base {
+class ServerMemoryUsage extends Card {
     data: IServerMemoryUsageData
     constructor(index: number) {
         super(index)
@@ -33,7 +33,7 @@ class ServerMemoryUsage extends Base {
 
 type IServerUptimeData = string
 
-class ServerUptime extends Base {
+class ServerUptime extends Card {
     data: IServerUptimeData
     constructor(index: number) {
         super(index)
@@ -48,7 +48,7 @@ interface IServerComputerInfoData {
     ram: string
 }
 
-class ServerComputerInfo extends Base {
+class ServerComputerInfo extends Card {
     data: IServerComputerInfoData
     constructor(index: number) {
         super(index)

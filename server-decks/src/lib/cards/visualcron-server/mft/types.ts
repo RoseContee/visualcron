@@ -1,4 +1,4 @@
-import Base from '../../base'
+import Card from '../../base'
 
 
 type IVisualcronMFTServersData = Array<{
@@ -10,7 +10,7 @@ type IVisualcronMFTServersData = Array<{
     status: string
 }>
 
-class VisualcronMFTServers extends Base {
+class VisualcronMFTServers extends Card {
     data: IVisualcronMFTServersData
     constructor(index: number) {
         super(index)
@@ -28,7 +28,7 @@ type IVisualcronMFTUsersData = Array<{
     lastAccess: string
 }>
 
-class VisualcronMFTUsers extends Base {
+class VisualcronMFTUsers extends Card {
     data: IVisualcronMFTUsersData
     constructor(index: number) {
         super(index)

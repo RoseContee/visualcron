@@ -1,4 +1,4 @@
-import Base from '../../base'
+import Card from '../../base'
 
 
 type IVisualcronClientsListData = Array<{
@@ -10,7 +10,7 @@ type IVisualcronClientsListData = Array<{
     address: string
 }>
 
-class VisualcronClientsList extends Base {
+class VisualcronClientsList extends Card {
     data: IVisualcronClientsListData
     constructor(index: number) {
         super(index)
@@ -26,7 +26,7 @@ interface IVisualcronClientsCountData {
     users: number
 }
 
-class VisualcronClientsCount extends Base {
+class VisualcronClientsCount extends Card {
     data: IVisualcronClientsCountData
     constructor(index: number) {
         super(index)

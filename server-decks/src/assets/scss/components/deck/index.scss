@@ -1,0 +1,41 @@
+@import './menu.scss';
+
+.deck {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    border: solid 1px var(--deck-border);
+    border-radius: 0;
+    & > * {
+        padding: .25rem !important;
+        border: none !important;
+        border-radius: 0 !important;
+    }
+    .deck-header {
+        text-align: center;
+        color: var(--deck-header-text);
+        background-color: var(--deck-header-bg);
+        cursor: default;
+        .deck-title {
+            margin: 0;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .deck-tools {
+            float: right;
+        }
+    }
+    .deck-body {
+        flex: 1 1 auto;
+        background-color: var(--body-bg);
+        overflow: auto;
+    }
+    .deck-footer {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        padding: .25rem 1rem !important;
+        background-color: var(--deck-footer-bg);
+    }
+}

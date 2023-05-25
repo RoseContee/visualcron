@@ -1,4 +1,4 @@
-import Base from '../../base'
+import Card from '../../base'
 
 
 interface IVisualcronVersionData {
@@ -6,7 +6,7 @@ interface IVisualcronVersionData {
     date: string
 }
 
-class VisualcronVersion extends Base {
+class VisualcronVersion extends Card {
     data: IVisualcronVersionData
     constructor(index: number) {
         super(index)

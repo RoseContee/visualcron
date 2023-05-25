@@ -1,4 +1,4 @@
-import Base from '../../../base'
+import Card from '../../../base'
 
 
 type IVisualcronROIChartAmountData = null
@@ -10,7 +10,7 @@ interface IVisualcronROIChartAmountSettings {
     accumulate: boolean
 }
 
-class VisualcronROIChartAmount extends Base {
+class VisualcronROIChartAmount extends Card {
     data: IVisualcronROIChartAmountData
     settings: IVisualcronROIChartAmountSettings
     constructor(index: number) {
@@ -44,7 +44,7 @@ interface IVisualcronROIChartTimeSettings {
     accumulate: boolean
 }
 
-class VisualcronROIChartTime extends Base {
+class VisualcronROIChartTime extends Card {
     data: IVisualcronROIChartTimeData
     settings: IVisualcronROIChartTimeSettings
     constructor(index: number) {

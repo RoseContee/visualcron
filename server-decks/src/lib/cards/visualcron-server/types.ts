@@ -1,9 +1,9 @@
-import Base from '../base'
+import Card from '../base'
 
 
 type IVisualcronCPUUsageData = number
 
-class VisualcronCPUUsage extends Base {
+class VisualcronCPUUsage extends Card {
     data: IVisualcronCPUUsageData
     constructor(index: number) {
         super(index)
@@ -18,7 +18,7 @@ interface IVisualcronMemoryUsageData {
     total: number
 }
 
-class VisualcronMemoryUsage extends Base {
+class VisualcronMemoryUsage extends Card {
     data: IVisualcronMemoryUsageData
     constructor(index: number) {
         super(index)
@@ -33,7 +33,7 @@ class VisualcronMemoryUsage extends Base {
 
 type IVisualcronUptimeData = string
 
-class VisualcronUptime extends Base {
+class VisualcronUptime extends Card {
     data: IVisualcronUptimeData
     constructor(index: number) {
         super(index)
@@ -50,7 +50,7 @@ interface IVisualcronDatabaseData {
     delete: {second: number, minute: number, hour: number, day: number}
 }
 
-class VisualcronDatabase extends Base {
+class VisualcronDatabase extends Card {
     data: IVisualcronDatabaseData
     constructor(index: number) {
         super(index)
@@ -70,7 +70,7 @@ interface IVisualcronMessagesData {
     received: {month: number, day: number, hour: number, minute: number, second: number}
 }
 
-class VisualcronMessages extends Base {
+class VisualcronMessages extends Card {
     data: IVisualcronMessagesData
     constructor(index: number) {
         super(index)
@@ -88,7 +88,7 @@ interface IVisualcronDataData {
     received: {month: number, day: number, hour: number, minute: number, second: number}
 }
 
-class VisualcronData extends Base {
+class VisualcronData extends Card {
     data: IVisualcronDataData
     constructor(index: number) {
         super(index)
@@ -103,7 +103,7 @@ class VisualcronData extends Base {
 
 type IVisualcronRolesData = Array<string>
 
-class VisualcronRoles extends Base {
+class VisualcronRoles extends Card {
     data: IVisualcronRolesData
     constructor(index: number) {
         super(index)
@@ -120,7 +120,7 @@ interface IVisualcronLicenseData {
     expires: string
 }
 
-class VisualcronLicense extends Base {
+class VisualcronLicense extends Card {
     data: IVisualcronLicenseData
     constructor(index: number) {
         super(index)

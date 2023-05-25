@@ -2,37 +2,37 @@ import React, { FC, ReactElement, useEffect, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGear, faThumbTack, faXmark } from '@fortawesome/free-solid-svg-icons'
 import DeckComponents from './cards'
-import { IDeck, ICardType } from '../../lib/cards'
+import { Card, ICardType } from '../../lib/cards'
 
 
 interface Props {
     pinned: boolean
-    deck: IDeck
+    card: Card
     onTogglePin?: Function
     onClose?: Function
 }
 
 const Deck: FC<Props> = (
-    { pinned, deck, onTogglePin, onClose }: Props
+    { pinned, card, onTogglePin, onClose }: Props
 ): ReactElement => {
-    const type = deck.constructor.name as ICardType,
+    const type = card.constructor.name as ICardType,
         View = DeckComponents[type],
-        [title, setTitle] = useState(deck.title)
+        [title, setTitle] = useState(card.title)
 
     useEffect(() => {
-        setTitle(deck.title)
-    }, [deck])
+        setTitle(card.title)
+    }, [card])
 
     return (
-        <div className="dialog" data-dialog={deck.index}>
+        <div className="dialog" data-dialog={card.index}>
             <div className="dialog-header">
                 <p className="dialog-title">{ title }</p>
                 <div className="dialog-tools">
                     {
-                        deck.settings &&
+                        card.settings &&
                         <span className="dialog-button"
                             data-bs-toggle="collapse"
-                            data-bs-target={`#deck-setting-${deck.index}`}
+                            data-bs-target={`#deck-setting-${card.index}`}
                             aria-expanded="false"
                         >
                             <FontAwesomeIcon icon={faGear}
@@ -58,12 +58,13 @@ const Deck: FC<Props> = (
                     </span>
                 </div>
             </div>
-            <div className="dialog-body" style={{minHeight: deck.height}}>
-                <View card={deck}
+            <div className="dialog-body" style={{minHeight: card.height}}>
+                <View card={card}
                     onTitleUpdate={(title: string) => setTitle(title)}
                 />
             </div>
         </div>
     )
 }
+
 export default Deck

@@ -1,4 +1,4 @@
-import Base from '../../base'
+import Card from '../../base'
 
 
 interface IServerNetworkInfoData {
@@ -6,7 +6,7 @@ interface IServerNetworkInfoData {
     domain: string
 }
 
-class ServerNetworkInfo extends Base {
+class ServerNetworkInfo extends Card {
     data: IServerNetworkInfoData
     constructor(index: number) {
         super(index)

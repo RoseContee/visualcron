@@ -1,4 +1,4 @@
-import Base from './base'
+import Card from './base'
 import {
     ServerOSInfo, ServerNetworkInfo, ServerCPUUsage, ServerMemoryUsage,
     ServerUptime, ServerComputerInfo,
@@ -35,7 +35,7 @@ import {
     IVisualcronROITimeSettings, IVisualcronROIChartAmountSettings,
     IVisualcronROIChartTimeSettings
 } from './visualcron-server'
-import store from '../../store'
+
 
 const CardClasses = {
     ServerOSInfo, ServerNetworkInfo, ServerCPUUsage, ServerMemoryUsage,
@@ -49,15 +49,6 @@ const CardClasses = {
         VisualcronROIChartAmount, VisualcronROIChartTime, VisualcronCPUUsage,
         VisualcronMemoryUsage, VisualcronUptime, VisualcronDatabase,
         VisualcronMessages, VisualcronData, VisualcronRoles, VisualcronLicense
-}
-
-const newCard = (type: ICardType): IDeck => {
-    store.dispatch({
-        type: 'decks/increaseIndex'
-    })
-    const index = store.getState().cards.index,
-        control = new CardClasses[type](index)
-    return control
 }
 
 type ICardType = 'ServerOSInfo' | 'ServerNetworkInfo' | 'ServerCPUUsage'
@@ -74,6 +65,7 @@ type ICardType = 'ServerOSInfo' | 'ServerNetworkInfo' | 'ServerCPUUsage'
         | 'VisualcronMemoryUsage' | 'VisualcronUptime' | 'VisualcronDatabase'
         | 'VisualcronMessages' | 'VisualcronData' | 'VisualcronRoles'
         | 'VisualcronLicense'
+
 type ICardData = IServerOSInfoData | IServerNetworkInfoData | IServerCPUUsageData
         | IServerMemoryUsageData | IServerUptimeData | IServerComputerInfoData
     | IVisualcronClientsListData | IVisualcronClientsCountData
@@ -96,18 +88,12 @@ type ICardSettings = IVisualcronNextRunJobSettings | IVisualcronJobRunsSettings
         | IVisualcronROITimeSettings | IVisualcronROIChartAmountSettings
         | IVisualcronROIChartTimeSettings
 
+
 interface IViewProps {
-    card: Base,
+    card: Card,
     onTitleUpdate?: Function
 }
 
-type IDeck = Base
-type IDecks = Array<IDeck>
-interface ICard {
-    pinned: IDecks,
-    unpinned: IDecks
-}
-type ICards = Array<ICard>
 
 interface IMenuItem {
     icon?: string,
@@ -116,8 +102,7 @@ interface IMenuItem {
     items?: Array<IMenuItem>
 }
 
-export { CardClasses, newCard }
+export { Card, CardClasses }
 export { type ICardType, type ICardData, type ICardSettings }
 export { type IViewProps }
-export { type IDeck, type IDecks, type ICard, type ICards }
 export { type IMenuItem }

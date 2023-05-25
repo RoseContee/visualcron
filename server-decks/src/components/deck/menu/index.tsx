@@ -1,10 +1,10 @@
 import React, { FC, ReactElement } from 'react'
 import { Dropdown } from 'react-bootstrap'
 import DropdownItem from './item'
-import { IMenuItem } from '../../lib/cards'
+import { IMenuItem } from '../../../lib/cards'
 
-import IconFolder from '../../assets/icons/folder.png'
-import IconFile from '../../assets/icons/file.png'
+import IconFolder from '../../../assets/icons/folder.png'
+import IconFile from '../../../assets/icons/file.png'
 
 
 interface Props {
@@ -46,4 +46,5 @@ const Menu: FC<Props> = (
         </Dropdown>
     )
 }
+
 export default Menu

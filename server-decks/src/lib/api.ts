@@ -32,7 +32,7 @@ window['updateServerOSInfo'] = (data: IServerOSInfoData) => {
         installed_at: '9/16/2021',
     }
     store.dispatch({
-        type: 'cards/updateServerOSInfo',
+        type: 'cards/UpdateServerOSInfo',
         payload: data
     })
 }
@@ -43,7 +43,7 @@ window['updateServerNetworkInfo'] = (data: IServerNetworkInfoData) => {
         domain: 'WORKGROUP',
     }
     store.dispatch({
-        type: 'cards/updateServerNetworkInfo',
+        type: 'cards/UpdateServerNetworkInfo',
         payload: data
     })
 }
@@ -51,7 +51,7 @@ window['updateServerNetworkInfo'] = (data: IServerNetworkInfoData) => {
 window['updateServerCPUUsage'] = (data: IServerCPUUsageData) => {
     data = 30.33
     store.dispatch({
-        type: 'cards/updateServerCPUUsage',
+        type: 'cards/UpdateServerCPUUsage',
         payload: data
     })
 }
@@ -62,7 +62,7 @@ window['updateServerMemoryUsage'] = (data: IServerMemoryUsageData) => {
         total: 11.89
     }
     store.dispatch({
-        type: 'cards/updateServerMemoryUsage',
+        type: 'cards/UpdateServerMemoryUsage',
         payload: data
     })
 }
@@ -70,7 +70,7 @@ window['updateServerMemoryUsage'] = (data: IServerMemoryUsageData) => {
 window['updateServerUptime'] = (data: IServerUptimeData) => {
     data = '03:58:00:0'
     store.dispatch({
-        type: 'cards/updateServerUptime',
+        type: 'cards/UpdateServerUptime',
         payload: data
     })
 }
@@ -81,7 +81,7 @@ window['updateServerComputerInfo'] = (data: IServerComputerInfoData) => {
         ram: '12.00 GB'
     }
     store.dispatch({
-        type: 'cards/updateServerComputerInfo',
+        type: 'cards/UpdateServerComputerInfo',
         payload: data
     })
 }
@@ -103,7 +103,7 @@ window['updateVisualcronClientsList'] = (data: IVisualcronClientsListData) => {
         address: '192.168.1.30',
     }]
     store.dispatch({
-        type: 'cards/updateVisualcronClientsList',
+        type: 'cards/UpdateVisualcronClientsList',
         payload: data
     })
 }
@@ -114,7 +114,7 @@ window['updateVisualcronClientsCount'] = (data: IVisualcronClientsCountData) => 
         users: 1,
     }
     store.dispatch({
-        type: 'cards/updateVisualcronClientsCount',
+        type: 'cards/UpdateVisualcronClientsCount',
         payload: data
     })
 }
@@ -125,7 +125,7 @@ window['updateVisualcronVersion'] = (data: IVisualcronVersionData) => {
         date: '2022-11-02',
     }
     store.dispatch({
-        type: 'cards/updateVisualcronVersion',
+        type: 'cards/UpdateVisualcronVersion',
         payload: data
     })
 }
@@ -138,7 +138,7 @@ window['updateVisualcronServerEvents'] = (data: IVisualcronServerEventsData) => 
         message: "User 'Visualcron Default Admin' logged in successfully through Windows Client from DESKTOP-PV06J73",
     }]
     store.dispatch({
-        type: 'cards/updateVisualcronServerEvents',
+        type: 'cards/UpdateVisualcronServerEvents',
         payload: data
     })
 }
@@ -149,7 +149,7 @@ window['updateVisualcronRunningJobs'] = (data: IVisualcronRunningJobsData) => {
         total: 728,
     }
     store.dispatch({
-        type: 'cards/updateVisualcronRunningJobs',
+        type: 'cards/UpdateVisualcronRunningJobs',
         payload: data
     })
 }
@@ -163,7 +163,7 @@ window['updateVisualcronNextRunJob'] = (data: IVisualcronNextRunJobData) => {
         nextRun: 'Server off',
     }]
     store.dispatch({
-        type: 'cards/updateVisualcronNextRunJob',
+        type: 'cards/UpdateVisualcronNextRunJob',
         payload: data
     })
 }
@@ -181,7 +181,7 @@ window['updateVisualcronJobRuns'] = (data: IVisualcronJobRunsData) => {
         lastMonth: 0,
     }]
     store.dispatch({
-        type: 'cards/updateVisualcronJobRuns',
+        type: 'cards/UpdateVisualcronJobRuns',
         payload: data
     })
 }
@@ -192,7 +192,7 @@ window['updateVisualcronJobsRunning'] = (data: IVisualcronJobsRunningData) => {
         total: 0,
     }
     store.dispatch({
-        type: 'cards/updateVisualcronJobsRunning',
+        type: 'cards/UpdateVisualcronJobsRunning',
         payload: data
     })
 }
@@ -200,7 +200,7 @@ window['updateVisualcronJobsRunning'] = (data: IVisualcronJobsRunningData) => {
 window['updateVisualcronJobCount'] = (data: IVisualcronJobCountData) => {
     data = 0
     store.dispatch({
-        type: 'cards/updateVisualcronJobCount',
+        type: 'cards/UpdateVisualcronJobCount',
         payload: data
     })
 }
@@ -222,7 +222,7 @@ window['updateVisualcronJobSuccessRatio'] = (data: IVisualcronJobSuccessRatioDat
         all: {success: 0, total: 0},
     }]
     store.dispatch({
-        type: 'cards/updateVisualcronJobSuccessRatio',
+        type: 'cards/UpdateVisualcronJobSuccessRatio',
         payload: data
     })
 }
@@ -236,7 +236,7 @@ window['updateVisualcronNextExecution'] = (data: IVisualcronNextExecutionData) =
         nextExecution: 'Server off',
     }]
     store.dispatch({
-        type: 'cards/updateVisualcronNextExecution',
+        type: 'cards/UpdateVisualcronNextExecution',
         payload: data
     })
 }
@@ -251,7 +251,7 @@ window['updateVisualcronMFTServers'] = (data: IVisualcronMFTServersData) => {
         status: '',
     }]
     store.dispatch({
-        type: 'cards/updateVisualcronMFTServers',
+        type: 'cards/UpdateVisualcronMFTServers',
         payload: data
     })
 }
@@ -264,7 +264,7 @@ window['updateVisualcronMFTUsers'] = (data: IVisualcronMFTUsersData) => {
         lastAccess: '',
     }]
     store.dispatch({
-        type: 'cards/updateVisualcronMFTUsers',
+        type: 'cards/UpdateVisualcronMFTUsers',
         payload: data
     })
 }
@@ -272,7 +272,7 @@ window['updateVisualcronMFTUsers'] = (data: IVisualcronMFTUsersData) => {
 window['updateVisualcronServerHealth'] = (data: IVisualcronServerHealthData) => {
     data = 5
     store.dispatch({
-        type: 'cards/updateVisualcronServerHealth',
+        type: 'cards/UpdateVisualcronServerHealth',
         payload: data
     })
 }
@@ -295,7 +295,7 @@ window['updateVisualcronServerHealthChart'] = (data: IVisualcronServerHealthChar
         y: 3
     }]
     store.dispatch({
-        type: 'cards/updateVisualcronServerHealthChart',
+        type: 'cards/UpdateVisualcronServerHealthChart',
         payload: data
     })
 }
@@ -308,7 +308,7 @@ window['updateVisualcronServerHealthLog'] = (data: IVisualcronServerHealthLogDat
         reason: 'Default Condition (Root Condition): (10.49 <= 25 AND 10.49 >= 0)'
     }]
     store.dispatch({
-        type: 'cards/updateVisualcronServerHealthLog',
+        type: 'cards/UpdateVisualcronServerHealthLog',
         payload: data
     })
 }
@@ -316,7 +316,7 @@ window['updateVisualcronServerHealthLog'] = (data: IVisualcronServerHealthLogDat
 window['updateVisualcronROIAmount'] = (data: IVisualcronROIAmountData) => {
     data = 750
     store.dispatch({
-        type: 'cards/updateVisualcronROIAmount',
+        type: 'cards/UpdateVisualcronROIAmount',
         payload: data
     })
 }
@@ -324,21 +324,21 @@ window['updateVisualcronROIAmount'] = (data: IVisualcronROIAmountData) => {
 window['updateVisualcronROITime'] = (data: IVisualcronROITimeData) => {
     data = 54000000
     store.dispatch({
-        type: 'cards/updateVisualcronROITime',
+        type: 'cards/UpdateVisualcronROITime',
         payload: data
     })
 }
 
 window['updateVisualcronROIChartAmount'] = (data: IVisualcronROIChartAmountData) => {
     store.dispatch({
-        type: 'cards/updateVisualcronROIChartAmount',
+        type: 'cards/UpdateVisualcronROIChartAmount',
         payload: data
     })
 }
 
 window['updateVisualcronROIChartTime'] = (data: IVisualcronROIChartTimeData) => {
     store.dispatch({
-        type: 'cards/updateVisualcronROIChartTime',
+        type: 'cards/UpdateVisualcronROIChartTime',
         payload: data
     })
 }
@@ -346,7 +346,7 @@ window['updateVisualcronROIChartTime'] = (data: IVisualcronROIChartTimeData) => 
 window['updateVisualcronCPUUsage'] = (data: IVisualcronCPUUsageData) => {
     data = 1.12
     store.dispatch({
-        type: 'cards/updateVisualcronCPUUsage',
+        type: 'cards/UpdateVisualcronCPUUsage',
         payload: data
     })
 }
@@ -357,7 +357,7 @@ window['updateVisualcronMemoryUsage'] = (data: IVisualcronMemoryUsageData) => {
         total: 11.89
     }
     store.dispatch({
-        type: 'cards/updateVisualcronMemoryUsage',
+        type: 'cards/UpdateVisualcronMemoryUsage',
         payload: data
     })
 }
@@ -365,7 +365,7 @@ window['updateVisualcronMemoryUsage'] = (data: IVisualcronMemoryUsageData) => {
 window['updateVisualcronUptime'] = (data: IVisualcronUptimeData) => {
     data = '03:58:00:0'
     store.dispatch({
-        type: 'cards/updateVisualcronUptime',
+        type: 'cards/UpdateVisualcronUptime',
         payload: data
     })
 }
@@ -398,7 +398,7 @@ window['updateVisualcronDatabase'] = (data: IVisualcronDatabaseData) => {
         }
     }
     store.dispatch({
-        type: 'cards/updateVisualcronDatabase',
+        type: 'cards/UpdateVisualcronDatabase',
         payload: data
     })
 }
@@ -421,7 +421,7 @@ window['updateVisualcronMessages'] = (data: IVisualcronMessagesData) => {
         }
     }
     store.dispatch({
-        type: 'cards/updateVisualcronMessages',
+        type: 'cards/UpdateVisualcronMessages',
         payload: data
     })
 }
@@ -444,7 +444,7 @@ window['updateVisualcronData'] = (data: IVisualcronDataData) => {
         }
     }
     store.dispatch({
-        type: 'cards/updateVisualcronData',
+        type: 'cards/UpdateVisualcronData',
         payload: data
     })
 }
@@ -452,7 +452,7 @@ window['updateVisualcronData'] = (data: IVisualcronDataData) => {
 window['updateVisualcronRoles'] = (data: IVisualcronRolesData) => {
     data = ['SCHEDULER']
     store.dispatch({
-        type: 'cards/updateVisualcronRoles',
+        type: 'cards/UpdateVisualcronRoles',
         payload: data
     })
 }
@@ -465,7 +465,7 @@ window['updateVisualcronLicense'] = (data: IVisualcronLicenseData) => {
         expires: '3/2/2025 8:11:25 AM'
     }
     store.dispatch({
-        type: 'cards/updateVisualcronLicense',
+        type: 'cards/UpdateVisualcronLicense',
         payload: data
     })
 }

@@ -1,4 +1,4 @@
-import Base from '../../base'
+import Card from '../../base'
 
 
 interface IServerOSInfoData {
@@ -6,7 +6,7 @@ interface IServerOSInfoData {
     installed_at: string
 }
 
-class ServerOSInfo extends Base {
+class ServerOSInfo extends Card {
     data: IServerOSInfoData
     constructor(index: number) {
         super(index)

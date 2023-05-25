@@ -83,109 +83,109 @@ const Slice = createSlice({
         }
     },
     reducers: {
-        increaseIndex(state) {
+        IncreaseIndex(state) {
             state.index++
         },
-        updateServerOSInfo(state, action) {
+        UpdateServerOSInfo(state, action) {
             state.ServerOSInfo = action.payload
         },
-        updateServerNetworkInfo(state, action) {
+        UpdateServerNetworkInfo(state, action) {
             state.ServerNetworkInfo = action.payload
         },
-        updateServerCPUUsage(state, action) {
+        UpdateServerCPUUsage(state, action) {
             state.ServerCPUUsage = action.payload
         },
-        updateServerMemoryUsage(state, action) {
+        UpdateServerMemoryUsage(state, action) {
             state.ServerMemoryUsage = action.payload
         },
-        updateServerUptime(state, action) {
+        UpdateServerUptime(state, action) {
             state.ServerUptime = action.payload
         },
-        updateServerComputerInfo(state, action) {
+        UpdateServerComputerInfo(state, action) {
             state.ServerComputerInfo = action.payload
         },
-        updateVisualcronClientsList(state, action) {
+        UpdateVisualcronClientsList(state, action) {
             state.VisualcronClientsList = action.payload
         },
-        updateVisualcronClientsCount(state, action) {
+        UpdateVisualcronClientsCount(state, action) {
             state.VisualcronClientsCount = action.payload
         },
-        updateVisualcronVersion(state, action) {
+        UpdateVisualcronVersion(state, action) {
             state.VisualcronVersion = action.payload
         },
-        updateVisualcronServerEvents(state, action) {
+        UpdateVisualcronServerEvents(state, action) {
             state.VisualcronServerEvents = action.payload
         },
-        updateVisualcronRunningJobs(state, action) {
+        UpdateVisualcronRunningJobs(state, action) {
             state.VisualcronRunningJobs = action.payload
         },
-        updateVisualcronNextRunJob(state, action) {
+        UpdateVisualcronNextRunJob(state, action) {
             state.VisualcronNextRunJob = action.payload
         },
-        updateVisualcronJobRuns(state, action) {
+        UpdateVisualcronJobRuns(state, action) {
             state.VisualcronJobRuns = action.payload
         },
-        updateVisualcronJobsRunning(state, action) {
+        UpdateVisualcronJobsRunning(state, action) {
             state.VisualcronJobsRunning = action.payload
         },
-        updateVisualcronJobCount(state, action) {
+        UpdateVisualcronJobCount(state, action) {
             state.VisualcronJobCount = action.payload
         },
-        updateVisualcronJobSuccessRatio(state, action) {
+        UpdateVisualcronJobSuccessRatio(state, action) {
             state.VisualcronJobSuccessRatio = action.payload
         },
-        updateVisualcronNextExecution(state, action) {
+        UpdateVisualcronNextExecution(state, action) {
             state.VisualcronNextExecution = action.payload
         },
-        updateVisualcronMFTServers(state, action) {
+        UpdateVisualcronMFTServers(state, action) {
             state.VisualcronMFTServers = action.payload
         },
-        updateVisualcronMFTUsers(state, action) {
+        UpdateVisualcronMFTUsers(state, action) {
             state.VisualcronMFTUsers = action.payload
         },
-        updateVisualcronServerHealth(state, action) {
+        UpdateVisualcronServerHealth(state, action) {
             state.VisualcronServerHealth = action.payload
         },
-        updateVisualcronServerHealthChart(state, action) {
+        UpdateVisualcronServerHealthChart(state, action) {
             state.VisualcronServerHealthChart = action.payload
         },
-        updateVisualcronServerHealthLog(state, action) {
+        UpdateVisualcronServerHealthLog(state, action) {
             state.VisualcronServerHealthLog = action.payload
         },
-        updateVisualcronROIAmount(state, action) {
+        UpdateVisualcronROIAmount(state, action) {
             state.VisualcronROIAmount = action.payload
         },
-        updateVisualcronROITime(state, action) {
+        UpdateVisualcronROITime(state, action) {
             state.VisualcronROITime = action.payload
         },
-        updateVisualcronROIChartAmount(state, action) {
+        UpdateVisualcronROIChartAmount(state, action) {
             state.VisualcronROIChartAmount = action.payload
         },
-        updateVisualcronROIChartTime(state, action) {
+        UpdateVisualcronROIChartTime(state, action) {
             state.VisualcronROIChartTime = action.payload
         },
-        updateVisualcronCPUUsage(state, action) {
+        UpdateVisualcronCPUUsage(state, action) {
             state.VisualcronCPUUsage = action.payload
         },
-        updateVisualcronMemoryUsage(state, action) {
+        UpdateVisualcronMemoryUsage(state, action) {
             state.VisualcronMemoryUsage = action.payload
         },
-        updateVisualcronUptime(state, action) {
+        UpdateVisualcronUptime(state, action) {
             state.VisualcronUptime = action.payload
         },
-        updateVisualcronDatabase(state, action) {
+        UpdateVisualcronDatabase(state, action) {
             state.VisualcronDatabase = action.payload
         },
-        updateVisualcronMessages(state, action) {
+        UpdateVisualcronMessages(state, action) {
             state.VisualcronMessages = action.payload
         },
-        updateVisualcronData(state, action) {
+        UpdateVisualcronData(state, action) {
             state.VisualcronData = action.payload
         },
-        updateVisualcronRoles(state, action) {
+        UpdateVisualcronRoles(state, action) {
             state.VisualcronRoles = action.payload
         },
-        updateVisualcronLicense(state, action) {
+        UpdateVisualcronLicense(state, action) {
             state.VisualcronLicense = action.payload
         }
     }
