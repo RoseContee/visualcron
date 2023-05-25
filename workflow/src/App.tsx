@@ -29,6 +29,7 @@ const App: FC<Props> = (): ReactElement => {
 		[showProperties, setShowProperties] = useState(store.getState().settings.showProperties)
 
 	useEffect(() => {
+		resetTheme(store.getState().settings.theme as ITheme)
 		const unsubscribe = store.subscribe(() => {
 			resetTheme(store.getState().settings.theme as ITheme)
 			setShowActions(store.getState().settings.showActions)
@@ -63,7 +64,6 @@ const App: FC<Props> = (): ReactElement => {
 		body.classList.remove('darkblue', 'darkgrey', 'lightgrey')
 		body.classList.add(theme)
 	}
-	resetTheme(store.getState().settings.theme as ITheme)
 
 	return (
 		<div className="main-container">

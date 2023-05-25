@@ -2,7 +2,7 @@ import store, {
     resetActionsFlow, selectAction, setPlayback, showActions
 } from '../store'
 import {
-    IActionType, IPropertyType, IPropertyTypes, IFlowType
+    IActionType, IPropertyType, IPropertiesType, IFlowType
 } from './actions'
 import { ITheme, newActionFromJSON } from './utils'
 
@@ -20,7 +20,7 @@ interface IProperties {
     }>
 }
 window['loadProperties'] = ({ activities }: IProperties) => {
-    const properties = {} as IPropertyTypes
+    const properties = {} as IPropertiesType
     activities.forEach(activity => {
         properties[activity.type] = activity.properties
     })

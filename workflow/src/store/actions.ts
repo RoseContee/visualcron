@@ -1,12 +1,12 @@
 import { createSlice } from '@reduxjs/toolkit'
 import {
-    IPropertyTypes, ISelectedParent, IFlowType
+    IPropertiesType, ISelectedParent, IFlowType
 } from '../lib/actions'
 
 const MAX_LIMIT = 32767
 
 interface IState {
-    properties: IPropertyTypes | null
+    properties: IPropertiesType | null
     reset: boolean
     rendering: number
     selectingAction: boolean

@@ -542,7 +542,7 @@ interface IPropertyType {
     values?: Array<{value: string, text: string} | string>
     default?: string | number | boolean
 }
-type IPropertyTypes = {
+type IPropertiesType = {
     [type in IActionType]: Array<IPropertyType>
 }
 const getProperties = (properties?: Array<IPropertyType> | null) => {
@@ -581,7 +581,7 @@ export {
     type IActionGroup, type IActionsBoxMenu
 }
 export {
-    type IPropertyType, type IPropertyTypes,
+    type IPropertyType, type IPropertiesType,
     getProperties
 }
 export {

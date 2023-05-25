@@ -9,7 +9,7 @@ import store, {
 } from '../../../store'
 import {
     Base, OtherSequence, IActionType,
-    IPropertyTypes, getProperties
+    IPropertiesType, getProperties
 } from '../../../lib/actions'
 import { DIALOG } from '../../../lib/constants'
 import {
@@ -28,7 +28,7 @@ interface Props {
 
 const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
     const dialogRef = useRef<HTMLDivElement>(null),
-        [properties, setProperties] = useState<IPropertyTypes | null>(store.getState().actions.properties),
+        [properties, setProperties] = useState<IPropertiesType | null>(store.getState().actions.properties),
         [playback, setPlayback] = useState(store.getState().settings.playback),
         [rendering, setRendering] = useState(0),
         [active, setActive] = useState(!!isRoot),
