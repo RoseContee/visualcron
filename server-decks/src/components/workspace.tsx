@@ -1,4 +1,4 @@
-import React, { FC, ReactElement, useState } from 'react'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Xarrow, { Xwrapper } from 'react-xarrows'
 import Slider from 'rc-slider'
 import Deck from './deck'
@@ -9,6 +9,7 @@ import {
     iconFreeResize, iconFreeResizeActive,
     newDeck, newCard
 } from '../lib/utils'
+import store, { forceRendering } from '../store'
 
 import IconAdd from '../assets/icons/add.png'
 import IconSettings from '../assets/icons/settings.png'
@@ -19,16 +20,30 @@ const app = new App()
 interface Props {}
 
 const Workspace: FC<Props> = (): ReactElement => {
-    const [deckWidth, setDeckWidth] = useState(app.settings.width),
-        [deckHeight, setDeckHeight] = useState(app.settings.height),
+    const [rendering, setRendering] = useState(store.getState().settings.rendering),
+        [zoom, setZoom] = useState(app.zoom),
+        [arrange, setArrange] = useState(app.arrange),
         [decks, setDecks] = useState(app.decks),
-        [arrows, setArrows] = useState(app.arrows),
-        [arrange, setArrange] = useState(1),
-        [zoom, setZoom] = useState(app.zoom)
+        [arrows, setArrows] = useState(app.arrows)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().settings.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
+
+    useEffect(() => {
+        resetLayout()
+        // eslint-disable-next-line
+    }, [rendering])
 
     const resetLayout = () => {
-        setDeckWidth(app.settings.width)
-        setDeckHeight(app.settings.height)
+        setZoom(app.zoom)
+        setArrange(app.arrange)
         setDecks(app.decks)
         setArrows(app.arrows)
     }
@@ -39,26 +54,27 @@ const Workspace: FC<Props> = (): ReactElement => {
         deck.AddCard(newCard('VisualcronServerHealth'), false)
         deck.AddCard(newCard('VisualcronRoles'), false)
         app.AddDeck(deck)
-        resetLayout()
+        forceRendering()
     }
 
     const onDeckClose = (index: number) => {
         app.RemoveDeck(index)
-        resetLayout()
+        forceRendering()
     }
 
     const onArrangeClick = (arrange: number) => {
-        setArrange(arrange)
+        app.UpdateArrange(arrange)
+        forceRendering()
     }
 
     const onZoomChange = (value: number) => {
         app.UpdateZoom(value)
-        setZoom(value)
+        forceRendering()
     }
 
     const onFitScreenClick = () => {
         app.UpdateZoom(100)
-        setZoom(100)
+        forceRendering()
     }
 
 	return (
@@ -67,7 +83,7 @@ const Workspace: FC<Props> = (): ReactElement => {
                 <div className="form-button p-1" onClick={onAddDeck}>
                     <img src={IconAdd} className="me-1" alt="Add" /> Add New
                 </div>
-                <div className="form-button p-1">
+                <div className="form-button p-1" onClick={() => {}}>
                     <img src={IconSettings} className="me-1" alt="Settings" /> Settings
                 </div>
             </div>
@@ -77,10 +93,9 @@ const Workspace: FC<Props> = (): ReactElement => {
                         {
                             decks.map((deck, index) => {
                                 return (
-                                    <Deck key={index} id={deck.guid}
-                                        width={deckWidth * zoom / 100}
-                                        height={deckHeight * zoom / 100}
-                                        zoom={zoom}
+                                    <Deck key={index}
+                                        id={deck.guid}
+                                        app={app}
                                         deck={deck}
                                         onClose={() => onDeckClose(index)}
                                     />

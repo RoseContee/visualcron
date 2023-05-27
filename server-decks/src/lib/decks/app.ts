@@ -1,24 +1,29 @@
 import Deck from './deck'
 
 class App {
+    width: number
+    height: number
     zoom: number
+    arrange: number
     decks: Array<Deck>
     arrows: Array<{start: string, end: string}>
-    settings: {
-        width: number
-        height: number
-    }
     constructor() {
+        this.width = 400
+        this.height = 700
         this.zoom = 100
+        this.arrange = 1
         this.decks = []
         this.arrows = []
-        this.settings = {
-            width: 400,
-            height: 700
-        }
+    }
+    UpdateSize(width: number, height: number) {
+        this.width = width
+        this.height = height
     }
     UpdateZoom(zoom: number) {
         this.zoom = zoom
+    }
+    UpdateArrange(arrange: number) {
+        this.arrange = arrange
     }
     AddDeck(deck: Deck) {
         this.decks.push(deck)
@@ -35,10 +40,6 @@ class App {
     AddArrow(start: string, end: string) {
         this.arrows.push({start, end})
         this.arrows = Array.from(this.arrows)
-    }
-    UpdateSize(width: number, height: number) {
-        this.settings.width = width
-        this.settings.height = height
     }
 }
 

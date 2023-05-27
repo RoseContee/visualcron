@@ -9,3 +9,9 @@ const store = configureStore({
     }
 })
 export default store
+
+export const forceRendering = () => {
+    store.dispatch({
+        type: 'settings/Rendering'
+    })
+}

@@ -12,6 +12,9 @@
         border-radius: 0 !important;
     }
     .deck-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
         text-align: center;
         color: var(--deck-header-text);
         background-color: var(--deck-header-bg);
@@ -19,8 +22,8 @@
         .deck-title {
             margin: 0;
             white-space: nowrap;
-            overflow: hidden;
             text-overflow: ellipsis;
+            overflow: hidden;
         }
         .deck-tools {
             float: right;

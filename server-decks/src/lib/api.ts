@@ -21,7 +21,7 @@ import { ITheme } from './utils'
 
 window['setTheme'] = (theme: ITheme) => {
     store.dispatch({
-        type: 'settings/setTheme',
+        type: 'settings/SetTheme',
         payload: theme
     })
 }
