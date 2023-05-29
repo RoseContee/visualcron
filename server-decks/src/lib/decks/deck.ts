@@ -32,11 +32,13 @@ class Deck {
     }
     RemoveCard(index: number, pin: boolean) {
         if (pin) {
-            this.pinned.splice(index, 1)
+            const [card] = this.pinned.splice(index, 1)
             this.pinned = Array.from(this.pinned)
+            return card
         } else {
-            this.unpinned.splice(index, 1)
+            const [card] = this.unpinned.splice(index, 1)
             this.unpinned = Array.from(this.unpinned)
+            return card
         }
     }
 }

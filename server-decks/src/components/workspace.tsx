@@ -50,8 +50,8 @@ const Workspace: FC<Props> = (): ReactElement => {
 
     const onAddDeck = () => {
         const deck = newDeck()
-        deck.AddCard(newCard('ServerNetworkInfo'), false)
-        deck.AddCard(newCard('VisualcronServerHealth'), false)
+        deck.AddCard(newCard('ServerNetworkInfo'), true)
+        deck.AddCard(newCard('VisualcronServerHealth'), true)
         deck.AddCard(newCard('VisualcronRoles'), false)
         app.AddDeck(deck)
         forceRendering()

@@ -9,10 +9,10 @@ import DragDropArea from './drag-drop-area'
 import Menu from './menu'
 import { App, Deck as IDeck } from '../../lib/decks'
 import {
-    Card, ICardType, Menu as MainMenu
+    ICardType, Menu as MainMenu
 } from '../../lib/cards'
 import { newCard } from '../../lib/utils'
-import store from '../../store'
+import store, { forceRendering } from '../../store'
 
 
 interface Props {
@@ -27,12 +27,12 @@ const Deck: FC<Props> = (
 ): ReactElement => {
     const updateXarrow = useXarrow(),
         [rendering, setRendering] = useState(store.getState().settings.rendering),
+        [arrange, setArrange] = useState(app.arrange),
         [x, setX] = useState(deck.x * app.zoom / 100),
         [y, setY] = useState(deck.y * app.zoom / 100),
         [width, setWidth] = useState(app.width * app.zoom / 100),
         [height, setHeight] = useState(app.height * app.zoom / 100),
-        [pinned, setPinned] = useState(deck.pinned),
-        [unpinned, setUnpinned] = useState(deck.unpinned)
+        [menuOpen, setMenuOpen] = useState(false)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
@@ -50,12 +50,11 @@ const Deck: FC<Props> = (
     }, [rendering, deck])
 
     const resetLayout = () => {
+        setArrange(app.arrange)
         setX(deck.x * app.zoom / 100)
         setY(deck.y * app.zoom / 100)
         setWidth(app.width * app.zoom / 100)
         setHeight(app.height * app.zoom / 100)
-        setPinned(deck.pinned)
-        setUnpinned(deck.unpinned)
     }
 
     const onDeckDrag = (e: DraggableEvent, data: DraggableData) => {
@@ -65,13 +64,9 @@ const Deck: FC<Props> = (
         setY(data.y)
     }
 
-    const addCard = (card: Card, pinned: boolean) => {
-        deck.AddCard(card, pinned)
-        resetLayout()
-    }
-
     const onMenuClick = (type: ICardType) => {
-        addCard(newCard(type), false)
+        deck.AddCard(newCard(type), false)
+        forceRendering()
     }
 
     return (
@@ -81,7 +76,10 @@ const Deck: FC<Props> = (
             onDrag={onDeckDrag}
             onStop={updateXarrow}
         >
-            <div id={id} className="deck" style={{width: width, height: height}}>
+            <div id={id}
+                className={`deck ${menuOpen ? 'dropdown-show' : ''}`}
+                style={{width: width, height: height}}
+            >
                 <div className="deck-header">
                     <span className="deck-title">
                         Server Card Decks
@@ -94,18 +92,12 @@ const Deck: FC<Props> = (
                         </span>
                     </div>
                 </div>
-                <div className="deck-body">
-                    <DragDropArea pinned={true}
-                        cards={pinned}
-                        onTogglePin={(card: Card) => addCard(card, false)}
-                    />
-                    <DragDropArea pinned={false}
-                        cards={unpinned}
-                        onTogglePin={(card: Card) => addCard(card, true)}
-                    />
+                <div className={`deck-body ${arrange === 0 ? 'fixed-width' : arrange === 1 ? 'auto-width' : 'free-resize'}`}>
+                    <DragDropArea deck={deck}/>
                 </div>
                 <div className="deck-footer">
                     <Menu menu={MainMenu}
+                        onOpen={setMenuOpen}
                         onMenuClick={onMenuClick}
                     />
                 </div>

@@ -9,16 +9,23 @@ import IconFile from '../../../assets/icons/file.png'
 
 interface Props {
     menu: IMenuItem
+    onOpen?: Function
     onMenuClick?: Function
 }
 
 const Menu: FC<Props> = (
-    { menu, onMenuClick }: Props
+    { menu, onOpen, onMenuClick }: Props
 ): ReactElement => {
     const {icon, title, items} = menu
 
+    const onMenuOpen = (show: boolean) => {
+        if (!title && onOpen) onOpen(show)
+    }
+
     return (
-        <Dropdown className="dropdown" drop="end">
+        <Dropdown className="dropdown" drop="end"
+            onToggle={onMenuOpen}
+        >
             <Dropdown.Toggle as={DropdownItem}
                 icon={icon || IconFolder} title={title}
                 className={title ? 'dropdown-item' : 'main-toggle'}

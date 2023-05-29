@@ -11,6 +11,9 @@
         border: none !important;
         border-radius: 0 !important;
     }
+    &.dropdown-show {
+        z-index: 1;
+    }
     .deck-header {
         display: flex;
         justify-content: space-between;
@@ -33,6 +36,24 @@
         flex: 1 1 auto;
         background-color: var(--body-bg);
         overflow: auto;
+        &.auto-width {
+            .draggable {
+                width: 100%;
+            }
+        }
+        &.fixed-width, &.free-resize {
+            .drag-drop-context {
+                display: flex;
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+        }
+        .drag-drop-context {
+            position: relative;
+            .draggable {
+                margin-bottom: .5rem;
+            }
+        }
     }
     .deck-footer {
         display: flex;
