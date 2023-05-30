@@ -1,16 +1,16 @@
 import { configureStore } from '@reduxjs/toolkit'
-import settingsReducer from './settings'
-import dragReducer from './drag'
-import actionsReducer from './actions'
+import settings from './settings'
+import drag from './drag'
+import actions from './actions'
 import {
     ISelectedParent, Base
 } from '../lib/actions'
 
 const store = configureStore({
     reducer: {
-        settings: settingsReducer,
-        drag: dragReducer,
-        actions: actionsReducer
+        settings: settings,
+        drag: drag,
+        actions: actions
     }
 })
 export default store

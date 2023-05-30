@@ -1,4 +1,5 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
+import { DraggableProvidedDragHandleProps } from 'react-beautiful-dnd'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faGear, faThumbTack, faXmark } from '@fortawesome/free-solid-svg-icons'
 import DeckComponents from './cards'
@@ -8,12 +9,13 @@ import { Card, ICardType } from '../../lib/cards'
 interface Props {
     pinned: boolean
     card: Card
+    dragHandleProps?: DraggableProvidedDragHandleProps | null
     onTogglePin?: Function
     onClose?: Function
 }
 
 const Deck: FC<Props> = (
-    { pinned, card, onTogglePin, onClose }: Props
+    { pinned, card, dragHandleProps, onTogglePin, onClose }: Props
 ): ReactElement => {
     const type = card.constructor.name as ICardType,
         View = DeckComponents[type],
@@ -25,7 +27,9 @@ const Deck: FC<Props> = (
 
     return (
         <div className="dialog" data-dialog={card.index}>
-            <div className="dialog-header">
+            <div className="dialog-header"
+                {...dragHandleProps}
+            >
                 <p className="dialog-title">{ title }</p>
                 <div className="dialog-tools">
                     {

@@ -8,7 +8,7 @@ const initialState: IState = {
     source: null
 }
 
-const dragSlice = createSlice({
+const Slice = createSlice({
     name: 'drag',
     initialState,
     reducers: {
@@ -20,4 +20,4 @@ const dragSlice = createSlice({
         }
     }
 })
-export default dragSlice.reducer
+export default Slice.reducer

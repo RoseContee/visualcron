@@ -21,7 +21,7 @@
         text-align: center;
         color: var(--deck-header-text);
         background-color: var(--deck-header-bg);
-        cursor: default;
+        cursor: move;
         .deck-title {
             margin: 0;
             white-space: nowrap;
@@ -51,7 +51,7 @@
         .drag-drop-context {
             position: relative;
             .draggable {
-                margin-bottom: .5rem;
+                padding-bottom: .5rem;
             }
         }
     }
@@ -61,5 +61,6 @@
         align-items: center;
         padding: .25rem 1rem !important;
         background-color: var(--deck-footer-bg);
+        cursor: move;
     }
 }

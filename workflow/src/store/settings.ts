@@ -15,7 +15,7 @@ const initialState: IState = {
     playback: false
 }
 
-const settingsSlice = createSlice({
+const Slice = createSlice({
     name: 'settings',
     initialState,
     reducers: {
@@ -33,4 +33,4 @@ const settingsSlice = createSlice({
         }
     }
 })
-export default settingsSlice.reducer
+export default Slice.reducer

@@ -1,5 +1,7 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
-import { DragDropContext, DropResult } from 'react-beautiful-dnd'
+import {
+    DragDropContext, DragStart, DragUpdate, DropResult
+} from 'react-beautiful-dnd'
 import Droppable from './droppable'
 import Draggable from './draggable'
 import { Deck } from '../../../lib/decks'
@@ -37,6 +39,13 @@ const DragDropArea: FC<Props> = (
         setUnpinned(deck.unpinned)
     }
 
+    const onDialogDragStart = (start: DragStart) => {
+        console.log(start)
+    }
+
+    const onDialogDragUpdate = (update: DragUpdate) => {
+    }
+
     const onDialogDragEnd = (result: DropResult) => {
         if (!result.destination) return
         if (result.source.index < deck.pinned.length) {
@@ -62,11 +71,13 @@ const DragDropArea: FC<Props> = (
 
     return (
         <DragDropContext
-            onBeforeCapture={() => console.log(123456)}
-            onBeforeDragStart={() => console.log(456123)}
+            onDragStart={onDialogDragStart}
+            onDragUpdate={onDialogDragUpdate}
             onDragEnd={onDialogDragEnd}
         >
-            <Droppable droppableId="decks">
+            <Droppable droppableId="decks"
+                direction="horizontal"
+            >
                 {
                     provided => (
                         <div className="drag-drop-context"

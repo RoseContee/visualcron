@@ -29,7 +29,7 @@ const initialState: IState = {
     pastingAction: false
 }
 
-const actionsSlice = createSlice({
+const Slice = createSlice({
     name: 'actions',
     initialState,
     reducers: {
@@ -62,4 +62,4 @@ const actionsSlice = createSlice({
         }
     }
 })
-export default actionsSlice.reducer
+export default Slice.reducer
