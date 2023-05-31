@@ -41,6 +41,20 @@ class App {
         this.arrows.push({start, end})
         this.arrows = Array.from(this.arrows)
     }
+
+    AddRandomArrows() {
+        if (!this.decks.length) return
+        const number = Math.floor(Math.random() * this.decks.length) + 1
+        for (let i = 0; i < number; i++) {
+            const start = Math.floor(Math.random() * this.decks.length),
+                end = Math.floor(Math.random() * this.decks.length)
+            if (start === end) {
+                i--
+                continue
+            }
+            this.AddArrow(this.decks[start].guid, this.decks[end].guid)
+        }
+    }
 }
 
 export default App

@@ -11,7 +11,12 @@ import { App, Deck as IDeck } from '../../lib/decks'
 import {
     ICardType, Menu as MainMenu
 } from '../../lib/cards'
-import { newCard } from '../../lib/utils'
+import {
+    iconAutoWidth, iconAutoWidthActive,
+    iconFixedWidth, iconFixedWidthActive,
+    iconFreeResize, iconFreeResizeActive,
+    newCard
+} from '../../lib/utils'
 import store, { forceRendering } from '../../store'
 
 
@@ -27,11 +32,12 @@ const Deck: FC<Props> = (
 ): ReactElement => {
     const updateXarrow = useXarrow(),
         [rendering, setRendering] = useState(store.getState().settings.rendering),
-        [arrange, setArrange] = useState(app.arrange),
+        [title, setTitle] = useState(deck.title),
         [x, setX] = useState(deck.x * app.zoom / 100),
         [y, setY] = useState(deck.y * app.zoom / 100),
         [width, setWidth] = useState(app.width * app.zoom / 100),
         [height, setHeight] = useState(app.height * app.zoom / 100),
+        [arrange, setArrange] = useState(deck.arrange),
         [menuOpen, setMenuOpen] = useState(false)
 
     useEffect(() => {
@@ -50,11 +56,12 @@ const Deck: FC<Props> = (
     }, [rendering, deck])
 
     const resetLayout = () => {
-        setArrange(app.arrange)
+        setTitle(deck.title)
         setX(deck.x * app.zoom / 100)
         setY(deck.y * app.zoom / 100)
         setWidth(app.width * app.zoom / 100)
         setHeight(app.height * app.zoom / 100)
+        setArrange(deck.arrange)
     }
 
     const onDeckDrag = (e: DraggableEvent, data: DraggableData) => {
@@ -64,13 +71,18 @@ const Deck: FC<Props> = (
         setY(data.y)
     }
 
+    const onArrangeClick = (arrange: number) => {
+        deck.UpdateArrange(arrange)
+        forceRendering()
+    }
+
     const onMenuClick = (type: ICardType) => {
-        deck.AddCard(newCard(type), false)
+        deck.AddCard(newCard(type))
         forceRendering()
     }
 
     return (
-        <Draggable handle=".deck-header, .deck-footer"
+        <Draggable handle=".deck-header"
             bounds={{top: 0, left: 0}}
             position={{x: x, y: y}}
             onDrag={onDeckDrag}
@@ -82,7 +94,7 @@ const Deck: FC<Props> = (
             >
                 <div className="deck-header">
                     <span className="deck-title">
-                        Server Card Decks
+                        { title }
                     </span>
                     <div className="deck-tools">
                         <span className="dialog-button close"
@@ -96,10 +108,47 @@ const Deck: FC<Props> = (
                     <DragDropArea deck={deck}/>
                 </div>
                 <div className="deck-footer">
-                    <Menu menu={MainMenu}
-                        onOpen={setMenuOpen}
-                        onMenuClick={onMenuClick}
-                    />
+                    <div className="deck-footer-left"></div>
+                    <div className="deck-footer-middle">
+                        <div className="deck-arrange-buttons-container">
+                            <div className="form-button deck-arrange-main-button">
+                                <img src={
+                                        arrange === 0 ? iconAutoWidthActive
+                                        : arrange === 1 ? iconFixedWidthActive
+                                        : iconFreeResizeActive
+                                    }
+                                    alt="Arrange"
+                                    className="icon"
+                                />
+                            </div>
+                            <div className="deck-arrange-buttons-group">
+                                <div className="form-button">
+                                    <img src={arrange === 0 ? iconAutoWidthActive : iconAutoWidth} alt="Auto width"
+                                        className="icon"
+                                        onClick={() => onArrangeClick(0)}
+                                    />
+                                </div>
+                                <div className="form-button mx-1">
+                                    <img src={arrange === 1 ? iconFixedWidthActive : iconFixedWidth} alt="Fixed width"
+                                        className="icon"
+                                        onClick={() => onArrangeClick(1)}
+                                    />
+                                </div>
+                                <div className="form-button">
+                                    <img src={arrange === 2 ? iconFreeResizeActive : iconFreeResize} alt="Free resize"
+                                        className="icon"
+                                        onClick={() => onArrangeClick(2)}
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div className="deck-footer-right">
+                        <Menu menu={MainMenu}
+                            onOpen={setMenuOpen}
+                            onMenuClick={onMenuClick}
+                        />
+                    </div>
                 </div>
             </div>
         </Draggable>

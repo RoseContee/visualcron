@@ -50,10 +50,15 @@ const Workspace: FC<Props> = (): ReactElement => {
 
     const onAddDeck = () => {
         const deck = newDeck()
-        deck.AddCard(newCard('ServerNetworkInfo'), true)
-        deck.AddCard(newCard('VisualcronServerHealth'), true)
-        deck.AddCard(newCard('VisualcronRoles'), false)
+        deck.AddCard(newCard('ServerNetworkInfo'))
+        deck.AddCard(newCard('VisualcronServerHealth'))
+        deck.AddCard(newCard('VisualcronRoles'))
         app.AddDeck(deck)
+        forceRendering()
+    }
+
+    const onAddArrows = () => {
+        app.AddRandomArrows()
         forceRendering()
     }
 
@@ -83,8 +88,13 @@ const Workspace: FC<Props> = (): ReactElement => {
                 <div className="form-button p-1" onClick={onAddDeck}>
                     <img src={IconAdd} className="me-1" alt="Add" /> Add New
                 </div>
-                <div className="form-button p-1" onClick={() => {}}>
-                    <img src={IconSettings} className="me-1" alt="Settings" /> Settings
+                <div className="d-flex">
+                    <div className="form-button p-1 me-1" onClick={onAddArrows}>
+                        <img src={IconAdd} className="me-1" alt="Add" /> Add Arrows
+                    </div>
+                    <div className="form-button p-1" onClick={() => {}}>
+                        <img src={IconSettings} className="me-1" alt="Settings" /> Settings
+                    </div>
                 </div>
             </div>
             <div className="workspace-body">
