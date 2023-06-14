@@ -1,15 +1,20 @@
-import React, { FC, ReactElement } from 'react'
+import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Dialog from './dialog'
-import { Base } from '../../lib/actions'
+import { useAppSelector } from '../../store'
+import { getResetRoot } from '../../store/settings'
+import { AppService } from '../../services'
 
 
-interface Props {
-    root: Base
-}
+interface Props {}
 
-const Workspace: FC<Props> = (
-    { root }: Props
-): ReactElement => {
+const Workspace: FC<Props> = ({}: Props): ReactElement => {
+    const resetRoot = useAppSelector(getResetRoot),
+        [root, setRoot] = useState(AppService.root())
+
+    useEffect(() => {
+        setRoot(AppService.root())
+		// eslint-disable-next-line
+    }, [resetRoot])
 
     return (
         <div className="workspace">

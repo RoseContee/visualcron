@@ -1,12 +1,10 @@
 import React, { FC, ReactElement } from 'react'
-import {
-    //WebBrowserNavigateToURL,
-    IDialogProps
-} from '../../../../../lib/actions'
+// import { WebBrowserNavigateToURL } from '../../../../../services'
+import { IDialogProps } from '../../../../../types'
 
 
 const NavigateToURL: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

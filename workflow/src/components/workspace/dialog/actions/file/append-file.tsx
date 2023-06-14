@@ -1,32 +1,26 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
+import { useAppSelector } from '../../../../../store'
+import { getRendering } from '../../../../../store/settings'
 import {
-    FileAppendFile,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+    FileAppendFile, PropertiesService
+} from '../../../../../services'
+import {
+    IActionType, IDialogProps
+} from '../../../../../types'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const AppendFile: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     const act = action as FileAppendFile,
         props = act.props,
+        actionType = act.constructor.name as IActionType,
+        rendering = useAppSelector(getRendering),
         [filePath, setFilePath] = useState(props.filePath),
-        [text, setText] = useState(props.text),
-        [rendering, setRendering] = useState(0)
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+        [text, setText] = useState(props.text)
 
     useEffect(() => {
         resetLayout()
@@ -38,23 +32,17 @@ const AppendFile: FC<IDialogProps> = (
         setText(props.text)
     }
 
-    const onFilePathChange = (value: string) => {
-        props.filePath = value
-        act.ForceRendering()
-    }
-
-    const onTextChange = (value: string) => {
-        props.text = value
-        act.ForceRendering()
+    const onValueChange = (key: string, value: string) => {
+        act.SetProp(key, value)
     }
 
     return (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text w-20">File path:</span>
-                <Form property={properties.filePath}
+                <Form property={PropertiesService.property(actionType, 'filePath')}
                     value={filePath}
-                    onChange={onFilePathChange}
+                    onChange={(value: string) => onValueChange('filePath', value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -62,9 +50,9 @@ const AppendFile: FC<IDialogProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text w-20">Text:</span>
-                <Form property={properties.text}
+                <Form property={PropertiesService.property(actionType, 'text')}
                     value={text}
-                    onChange={onTextChange}
+                    onChange={(value: string) => onValueChange('text', value)}
                 />
             </div>
         </>

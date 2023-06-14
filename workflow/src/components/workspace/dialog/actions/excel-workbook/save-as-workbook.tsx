@@ -1,30 +1,24 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
+import { useAppSelector } from '../../../../../store'
+import { getRendering } from '../../../../../store/settings'
 import {
-    ExcelWorkbookSaveAsWorkbook,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+    ExcelWorkbookSaveAsWorkbook, PropertiesService
+} from '../../../../../services'
+import {
+    IActionType, IDialogProps
+} from '../../../../../types'
 
 
 const SaveAsWorkbook: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelWorkbookSaveAsWorkbook,
         props = act.props,
+        actionType = act.constructor.name as IActionType,
+        rendering = useAppSelector(getRendering),
         [workbook, setWorkbook] = useState(props.workbook),
-        [fileName, setFileName] = useState(props.fileName),
-        [rendering, setRendering] = useState(0)
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+        [fileName, setFileName] = useState(props.fileName)
 
     useEffect(() => {
         resetLayout()
@@ -36,14 +30,8 @@ const SaveAsWorkbook: FC<IDialogProps> = (
         setFileName(props.fileName)
     }
 
-    const onWorkbookChange = (value: string) => {
-        props.workbook = value
-        act.ForceRendering()
-    }
-
-    const onFileNameChange = (value: string) => {
-        props.fileName = value
-        act.ForceRendering()
+    const onValueChange = (key: string, value: string) => {
+        act.SetProp(key, value)
     }
 
     return (
@@ -53,16 +41,16 @@ const SaveAsWorkbook: FC<IDialogProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-20">Workbook:</span>
-                <Form property={properties.workbook}
+                <Form property={PropertiesService.property(actionType, 'workbook')}
                     value={workbook}
-                    onChange={onWorkbookChange}
+                    onChange={(value: string) => onValueChange('workbook', value)}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-20">File name:</span>
-                <Form property={properties.fileName}
+                <Form property={PropertiesService.property(actionType, 'fileName')}
                     value={fileName}
-                    onChange={onFileNameChange}
+                    onChange={(value: string) => onValueChange('fileName', value)}
                 />
             </div>
         </>

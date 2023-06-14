@@ -5,13 +5,15 @@ class Deck {
     title: string
     x: number
     y: number
+    width: number
+    height: number
     arrange: number
     pinned: Array<Card>
     unpinned: Array<Card>
     constructor(guid: string) {
         this.guid = guid
         this.title = 'Server Decks'
-        this.x = this.y = 0
+        this.x = this.y = this.width = this.height = 0
         this.arrange = 1
         this.pinned = []
         this.unpinned = []

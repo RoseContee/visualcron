@@ -1,31 +1,25 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
+import { useAppSelector } from '../../../../../store'
+import { getRendering } from '../../../../../store/settings'
 import {
-    ExcelMacrosRunMacro,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+    ExcelMacrosRunMacro, PropertiesService
+} from '../../../../../services'
+import {
+    IActionType, IDialogProps
+} from '../../../../../types'
 
 
 const RunMacro: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelMacrosRunMacro,
         props = act.props,
+        actionType = act.constructor.name as IActionType,
+        rendering = useAppSelector(getRendering),
         [macroName, setMacroName] = useState(props.macroName),
         [args, setArgs] = useState(props.arguments),
-        [argumentDelimiter, setArgumentDelimiter] = useState(props.argumentDelimiter),
-        [rendering, setRendering] = useState(0)
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+        [argumentDelimiter, setArgumentDelimiter] = useState(props.argumentDelimiter)
 
     useEffect(() => {
         resetLayout()
@@ -38,19 +32,8 @@ const RunMacro: FC<IDialogProps> = (
         setArgumentDelimiter(props.argumentDelimiter)
     }
 
-    const onMacroNameChange = (value: string) => {
-        props.macroName = value
-        act.ForceRendering()
-    }
-
-    const onArgsChange = (value: string) => {
-        props.arguments = value
-        act.ForceRendering()
-    }
-
-    const onArgumentDelimiterChange = (value: string) => {
-        props.argumentDelimiter = value
-        act.ForceRendering()
+    const onValueChange = (key: string, value: string) => {
+        act.SetProp(key, value)
     }
 
     return (
@@ -60,23 +43,23 @@ const RunMacro: FC<IDialogProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-40">Macro name:</span>
-                <Form property={properties.macroName}
+                <Form property={PropertiesService.property(actionType, 'macroName')}
                     value={macroName}
-                    onChange={onMacroNameChange}
+                    onChange={(value: string) => onValueChange('macroName', value)}
                 />
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-40">Arguments:</span>
-                <Form property={properties.arguments}
+                <Form property={PropertiesService.property(actionType, 'arguments')}
                     value={args}
-                    onChange={onArgsChange}
+                    onChange={(value: string) => onValueChange('arguments', value)}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-40">Argument delimiter:</span>
-                <Form property={properties.argumentDelimiter}
+                <Form property={PropertiesService.property(actionType, 'argumentDelimiter')}
                     value={argumentDelimiter}
-                    onChange={onArgumentDelimiterChange}
+                    onChange={(value: string) => onValueChange('argumentDelimiter', value)}
                 />
             </div>
         </>

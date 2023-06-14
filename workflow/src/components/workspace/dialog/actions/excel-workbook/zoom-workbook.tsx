@@ -1,30 +1,24 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
+import { useAppSelector } from '../../../../../store'
+import { getRendering } from '../../../../../store/settings'
 import {
-    ExcelWorkbookZoomWorkbook,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+    ExcelWorkbookZoomWorkbook, PropertiesService
+} from '../../../../../services'
+import {
+    IActionType, IDialogProps
+} from '../../../../../types'
 
 
 const ZoomWorkbook: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelWorkbookZoomWorkbook,
         props = act.props,
+        actionType = act.constructor.name as IActionType,
+        rendering = useAppSelector(getRendering),
         [workbook, setWorkbook] = useState(props.workbook),
-        [zoom, setZoom] = useState(props.zoom),
-        [rendering, setRendering] = useState(0)
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+        [zoom, setZoom] = useState(props.zoom)
 
     useEffect(() => {
         resetLayout()
@@ -36,14 +30,8 @@ const ZoomWorkbook: FC<IDialogProps> = (
         setZoom(props.zoom)
     }
 
-    const onWorkbookChange = (value: string) => {
-        props.workbook = value
-        act.ForceRendering()
-    }
-
-    const onZoomChange = (value: number) => {
-        props.zoom = value
-        act.ForceRendering()
+    const onValueChange = (key: string, value: string) => {
+        act.SetProp(key, value)
     }
 
     return (
@@ -53,16 +41,16 @@ const ZoomWorkbook: FC<IDialogProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-20">Workbook:</span>
-                <Form property={properties.workbook}
+                <Form property={PropertiesService.property(actionType, 'workbook')}
                     value={workbook}
-                    onChange={onWorkbookChange}
+                    onChange={(value: string) => onValueChange('workbook', value)}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-20">Zoom:</span>
-                <Form property={properties.zoom}
+                <Form property={PropertiesService.property(actionType, 'zoom')}
                     value={zoom}
-                    onChange={onZoomChange}
+                    onChange={(value: string) => onValueChange('zoom', value)}
                 />
             </div>
         </>

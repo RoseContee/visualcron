@@ -1,12 +1,10 @@
 import React, { FC, ReactElement } from 'react'
-import {
-    //WebBrowserGoBack,
-    IDialogProps
-} from '../../../../../lib/actions'
+// import { WebBrowserGoBack } from '../../../../../services'
+import { IDialogProps } from '../../../../../types'
 
 
 const GoBack: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     return (
         <></>

@@ -28,7 +28,7 @@
         cursor: default;
     }
     .action-group {
-        &.active {
+        &.open {
             .action-group-title {
                 &:before {
                     top: 12px;

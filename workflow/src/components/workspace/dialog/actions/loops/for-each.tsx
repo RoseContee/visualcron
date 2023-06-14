@@ -1,61 +1,49 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import BlockArea from '../../components/block-area'
 import Form from '../../../../form'
+import { useAppSelector } from '../../../../../store'
+import { getRendering } from '../../../../../store/settings'
 import {
-    Base, LoopsForEach,
-    IDialogProps, IBlockAreaIndex
-} from '../../../../../lib/actions'
-import store, {
-    selectParent, pastingAction
-} from '../../../../../store'
-import { newActionFromJSON } from '../../../../../lib/utils'
+    getCopyingAction, getPastingAction, getSelectedParent
+} from '../../../../../store/action'
+import {
+    Action, LoopsForEach,
+    ActionService, PropertiesService
+} from '../../../../../services'
+import {
+    IActionType,
+    IBlockAreaIndex, IDialogProps
+} from '../../../../../types'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const ForEach: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     const act = action as LoopsForEach,
         props = act.props,
+        actionType = act.constructor.name as IActionType,
+        rendering = useAppSelector(getRendering),
+        selectedParent = useAppSelector(getSelectedParent),
+        copyingAction = JSON.parse(JSON.stringify(useAppSelector(getCopyingAction))),
+        pastingAction = useAppSelector(getPastingAction),
         [values, setValues] = useState(props.values),
         [column, setColumn] = useState(props.column),
         [fieldSeparator, setFieldSeparator] = useState(props.fieldSeparator),
         [textQualifier, setTextQualifier] = useState(props.textQualifier),
         [lineBreak, setLineBreak] = useState(props.lineBreak),
         [startRow, setStartRow] = useState(props.startRow),
-        [bodyActivity, setBodyActivity] = useState(props.body),
-        [rendering, setRendering] = useState(0)
+        [bodyActivity, setBodyActivity] = useState(props.body)
 
     useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
+        if (pastingAction && copyingAction && selectedParent && selectedParent.guid === act.guid) {
+            ActionService.pasteAction(false)
+            const where = selectedParent.where as IBlockAreaIndex
+            onAddActivity(where, ActionService.newActionFromJSON(copyingAction))
         }
         // eslint-disable-next-line
-    }, [])
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            const selectedParent = store.getState().actions.selectedParent,
-                copyingAction = JSON.parse(JSON.stringify(store.getState().actions.copyingAction))
-            if (store.getState().actions.pastingAction
-                && selectedParent
-                && selectedParent.guid === action.guid
-                && copyingAction
-            ) {
-                pastingAction(false)
-                const where = selectedParent.where as IBlockAreaIndex
-                onAddActivity(where, newActionFromJSON(copyingAction))
-            }
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [action])
+    }, [pastingAction])
 
     useEffect(() => {
         resetLayout()
@@ -72,46 +60,19 @@ const ForEach: FC<IDialogProps> = (
         setBodyActivity(props.body)
     }
 
-    const onValuesChange = (value: string) => {
-        props.values = value
-        act.ForceRendering()
-    }
-
-    const onColumnChange = (value: string) => {
-        props.column = value
-        act.ForceRendering()
-    }
-
-    const onFieldSeparatorChange = (value: string) => {
-        props.fieldSeparator = value
-        act.ForceRendering()
-    }
-
-    const onTextQualifierChange = (value: string) => {
-        props.textQualifier = value
-        act.ForceRendering()
-    }
-
-    const onLineBreakChange = (value: string) => {
-        props.lineBreak = value
-        act.ForceRendering()
-    }
-
-    const onStartRowChange = (value: string) => {
-        props.startRow = value
-        act.ForceRendering()
+    const onValueChange = (key: string, value: string) => {
+        act.SetProp(key, value)
     }
 
     const onContextMenu = (where: IBlockAreaIndex) => {
-        selectParent({
+        ActionService.selectParent({
             guid: action.guid,
             where: where
         })
     }
 
-    const onAddActivity = (where: IBlockAreaIndex, activity: Base) => {
+    const onAddActivity = (where: IBlockAreaIndex, activity: Action) => {
         act.AddActivity(where, activity)
-        act.ForceRendering()
     }
     
     return (
@@ -120,9 +81,9 @@ const ForEach: FC<IDialogProps> = (
                 <div className="col-6">
                     <div className="input-group mb-2">
                         <span className="input-group-text w-40">For each row x in:</span>
-                        <Form property={properties.values}
+                        <Form property={PropertiesService.property(actionType, 'values')}
                             value={values}
-                            onChange={onValuesChange}
+                            onChange={(value: string) => onValueChange('values', value)}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />
@@ -132,9 +93,9 @@ const ForEach: FC<IDialogProps> = (
                 <div className="col-6">
                     <div className="input-group mb-2">
                         <div className="input-group-text w-40">Use column:</div>
-                        <Form property={properties.column}
+                        <Form property={PropertiesService.property(actionType, 'column')}
                             value={column}
-                            onChange={onColumnChange}
+                            onChange={(value: string) => onValueChange('column', value)}
                         />
                         <div className="input-group-text form-button ms-1 invisible" />
                     </div>
@@ -144,9 +105,9 @@ const ForEach: FC<IDialogProps> = (
                 <div className="col-6">
                     <div className="input-group mb-2">
                         <span className="input-group-text w-40">Field separator:</span>
-                        <Form property={properties.fieldSeparator}
+                        <Form property={PropertiesService.property(actionType, 'fieldSeparator')}
                             value={fieldSeparator}
-                            onChange={onFieldSeparatorChange}
+                            onChange={(value: string) => onValueChange('fieldSeparator', value)}
                         />
                         <div className="input-group-text form-button ms-1 invisible" />
                     </div>
@@ -154,9 +115,9 @@ const ForEach: FC<IDialogProps> = (
                 <div className="col-6">
                     <div className="input-group mb-2">
                         <div className="input-group-text w-40">Text qualifier:</div>
-                        <Form property={properties.textQualifier}
+                        <Form property={PropertiesService.property(actionType, 'textQualifier')}
                             value={textQualifier}
-                            onChange={onTextQualifierChange}
+                            onChange={(value: string) => onValueChange('textQualifier', value)}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />
@@ -168,9 +129,9 @@ const ForEach: FC<IDialogProps> = (
                 <div className="col-6">
                     <div className="input-group mb-2">
                         <span className="input-group-text w-40">Line break:</span>
-                        <Form property={properties.lineBreak}
+                        <Form property={PropertiesService.property(actionType, 'lineBreak')}
                             value={lineBreak}
-                            onChange={onLineBreakChange}
+                            onChange={(value: string) => onValueChange('lineBreak', value)}
                         />
                         <div className="input-group-text form-button ms-1 invisible" />
                     </div>
@@ -178,9 +139,9 @@ const ForEach: FC<IDialogProps> = (
                 <div className="col-6">
                     <div className="input-group mb-2">
                         <div className="input-group-text w-40">Start row:</div>
-                        <Form property={properties.startRow}
+                        <Form property={PropertiesService.property(actionType, 'startRow')}
                             value={startRow}
-                            onChange={onStartRowChange}
+                            onChange={(value: string) => onValueChange('startRow', value)}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />

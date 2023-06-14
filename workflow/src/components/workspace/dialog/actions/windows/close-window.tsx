@@ -1,12 +1,10 @@
 import React, { FC, ReactElement } from 'react'
-import {
-    //WindowsCloseWindow,
-    IDialogProps
-} from '../../../../../lib/actions'
+// import { WindowsCloseWindow } from '../../../../../services'
+import { IDialogProps } from '../../../../../types'
 
 
 const CloseWindow: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

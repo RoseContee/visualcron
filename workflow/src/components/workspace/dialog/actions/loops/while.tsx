@@ -1,59 +1,47 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import BlockArea from '../../components/block-area'
 import Form from '../../../../form'
+import { useAppSelector } from '../../../../../store'
+import { getRendering } from '../../../../../store/settings'
 import {
-    Base, LoopsWhile,
-    IDialogProps, IBlockAreaIndex
-} from '../../../../../lib/actions'
-import store, {
-    selectParent, pastingAction
-} from '../../../../../store'
-import { newActionFromJSON } from '../../../../../lib/utils'
+    getCopyingAction, getPastingAction, getSelectedParent
+} from '../../../../../store/action'
+import {
+    Action, LoopsWhile,
+    ActionService, PropertiesService
+} from '../../../../../services'
+import {
+    IActionType,
+    IBlockAreaIndex, IDialogProps
+} from '../../../../../types'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const While: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     const act = action as LoopsWhile,
         props = act.props,
+        actionType = act.constructor.name as IActionType,
+        rendering = useAppSelector(getRendering),
+        selectedParent = useAppSelector(getSelectedParent),
+        copyingAction = JSON.parse(JSON.stringify(useAppSelector(getCopyingAction))),
+        pastingAction = useAppSelector(getPastingAction),
         [leftOperand, setLeftOperand] = useState(props.leftOperand),
         [operatorType, setOperatorType] = useState(props.operatorType),
         [rightOperand, setRightOperand] = useState(props.rightOperand),
         [valueType, setValueType] = useState(props.valueType),
-        [bodyActivity, setBodyActivity] = useState(props.body),
-        [rendering, setRendering] = useState(0)
+        [bodyActivity, setBodyActivity] = useState(props.body)
 
     useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
+        if (pastingAction && copyingAction && selectedParent && selectedParent.guid === act.guid) {
+            ActionService.pasteAction(false)
+            const where = selectedParent.where as IBlockAreaIndex
+            onAddActivity(where, ActionService.newActionFromJSON(copyingAction))
         }
         // eslint-disable-next-line
-    }, [])
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            const selectedParent = store.getState().actions.selectedParent,
-                copyingAction = JSON.parse(JSON.stringify(store.getState().actions.copyingAction))
-            if (store.getState().actions.pastingAction
-                && selectedParent
-                && selectedParent.guid === action.guid
-                && copyingAction
-            ) {
-                pastingAction(false)
-                const where = selectedParent.where as IBlockAreaIndex
-                onAddActivity(where, newActionFromJSON(copyingAction))
-            }
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [action])
+    }, [pastingAction])
 
     useEffect(() => {
         resetLayout()
@@ -68,45 +56,28 @@ const While: FC<IDialogProps> = (
         setBodyActivity(props.body)
     }
 
-    const onLeftOperandChange = (value: string) => {
-        props.leftOperand = value
-        act.ForceRendering()
-    }
-
-    const onOperatorTypeChange = (value: string) => {
-        props.operatorType = value
-        act.ForceRendering()
-    }
-
-    const onRightOperandChange = (value: string) => {
-        props.rightOperand = value
-        act.ForceRendering()
-    }
-
-    const onValueTypeChange = (value: string) => {
-        props.valueType = value
-        act.ForceRendering()
+    const onValueChange = (key: string, value: string) => {
+        act.SetProp(key, value)
     }
 
     const onContextMenu = (where: IBlockAreaIndex) => {
-        selectParent({
+        ActionService.selectParent({
             guid: action.guid,
             where: where
         })
     }
 
-    const onAddActivity = (where: IBlockAreaIndex, activity: Base) => {
+    const onAddActivity = (where: IBlockAreaIndex, activity: Action) => {
         act.AddActivity(where, activity)
-        act.ForceRendering()
     }
 
     return (
         <div className="py-2">
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Left operand:</span>
-                <Form property={properties.leftOperand}
+                <Form property={PropertiesService.property(actionType, 'leftOperand')}
                     value={leftOperand}
-                    onChange={onLeftOperandChange}
+                    onChange={(value: string) => onValueChange('leftOperand', value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -114,17 +85,17 @@ const While: FC<IDialogProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Operator:</span>
-                <Form property={properties.operatorType}
+                <Form property={PropertiesService.property(actionType, 'operatorType')}
                     value={operatorType}
-                    onChange={onOperatorTypeChange}
+                    onChange={(value: string) => onValueChange('operatorType', value)}
                 />
                 <div className="input-group-text form-button ms-1 invisible" />
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Right operand:</span>
-                <Form property={properties.rightOperand}
+                <Form property={PropertiesService.property(actionType, 'rightOperand')}
                     value={rightOperand}
-                    onChange={onRightOperandChange}
+                    onChange={(value: string) => onValueChange('rightOperand', value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -132,9 +103,9 @@ const While: FC<IDialogProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Type:</span>
-                <Form property={properties.valueType}
+                <Form property={PropertiesService.property(actionType, 'valueType')}
                     value={valueType}
-                    onChange={onValueTypeChange}
+                    onChange={(value: string) => onValueChange('valueType', value)}
                 />
                 <div className="input-group-text form-button ms-1 invisible" />
             </div>

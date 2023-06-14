@@ -1,58 +1,46 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import BlockArea from '../../components/block-area'
 import Form from '../../../../form'
+import { useAppSelector } from '../../../../../store'
+import { getRendering } from '../../../../../store/settings'
 import {
-    Base, LoopsFor,
-    IDialogProps, IBlockAreaIndex
-} from '../../../../../lib/actions'
-import store, {
-    selectParent, pastingAction
-} from '../../../../../store'
-import { newActionFromJSON } from '../../../../../lib/utils'
+    getCopyingAction, getPastingAction, getSelectedParent
+} from '../../../../../store/action'
+import {
+    Action, LoopsFor,
+    ActionService, PropertiesService
+} from '../../../../../services'
+import {
+    IActionType,
+    IBlockAreaIndex, IDialogProps
+} from '../../../../../types'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const For: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     const act = action as LoopsFor,
         props = act.props,
+        actionType = act.constructor.name as IActionType,
+        rendering = useAppSelector(getRendering),
+        selectedParent = useAppSelector(getSelectedParent),
+        copyingAction = JSON.parse(JSON.stringify(useAppSelector(getCopyingAction))),
+        pastingAction = useAppSelector(getPastingAction),
         [from, setFrom] = useState(props.from),
         [to, setTo] = useState(props.to),
         [step, setStep] = useState(props.step),
-        [bodyActivity, setBodyActivity] = useState(props.body),
-        [rendering, setRendering] = useState(0)
+        [bodyActivity, setBodyActivity] = useState(props.body)
 
     useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
+        if (pastingAction && copyingAction && selectedParent && selectedParent.guid === act.guid) {
+            ActionService.pasteAction(false)
+            const where = selectedParent.where as IBlockAreaIndex
+            onAddActivity(where, ActionService.newActionFromJSON(copyingAction))
         }
         // eslint-disable-next-line
-    }, [])
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            const selectedParent = store.getState().actions.selectedParent,
-                copyingAction = JSON.parse(JSON.stringify(store.getState().actions.copyingAction))
-            if (store.getState().actions.pastingAction
-                && selectedParent
-                && selectedParent.guid === action.guid
-                && copyingAction
-            ) {
-                pastingAction(false)
-                const where = selectedParent.where as IBlockAreaIndex
-                onAddActivity(where, newActionFromJSON(copyingAction))
-            }
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [action])
+    }, [pastingAction])
 
     useEffect(() => {
         resetLayout()
@@ -66,31 +54,19 @@ const For: FC<IDialogProps> = (
         setBodyActivity(props.body)
     }
 
-    const onFromChange = (value: string) => {
-        props.from = value
-        act.ForceRendering()
-    }
-
-    const onToChange = (value: string) => {
-        props.to = value
-        act.ForceRendering()
-    }
-
-    const onStepChange = (value: string) => {
-        props.step = value
-        act.ForceRendering()
+    const onValueChange = (key: string, value: string) => {
+        act.SetProp(key, value)
     }
 
     const onContextMenu = (where: IBlockAreaIndex) => {
-        selectParent({
+        ActionService.selectParent({
             guid: action.guid,
             where: where
         })
     }
 
-    const onAddActivity = (where: IBlockAreaIndex, activity: Base) => {
+    const onAddActivity = (where: IBlockAreaIndex, activity: Action) => {
         act.AddActivity(where, activity)
-        act.ForceRendering()
     }
 
     return (
@@ -99,9 +75,9 @@ const For: FC<IDialogProps> = (
                 <div className="col-6">
                     <div className="input-group mb-2">
                         <span className="input-group-text w-20">For X:</span>
-                        <Form property={properties.from}
+                        <Form property={PropertiesService.property(actionType, 'from')}
                             value={from}
-                            onChange={onFromChange}
+                            onChange={(value: string) => onValueChange('from', value)}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />
@@ -111,9 +87,9 @@ const For: FC<IDialogProps> = (
                 <div className="col-6">
                     <div className="input-group mb-2">
                         <span className="input-group-text w-20">For Y:</span>
-                        <Form property={properties.to}
+                        <Form property={PropertiesService.property(actionType, 'to')}
                             value={to}
-                            onChange={onToChange}
+                            onChange={(value: string) => onValueChange('to', value)}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />
@@ -125,9 +101,9 @@ const For: FC<IDialogProps> = (
                 <div className="col-6">
                     <div className="input-group mb-2">
                         <span className="input-group-text w-20">Step:</span>
-                        <Form property={properties.step}
+                        <Form property={PropertiesService.property(actionType, 'step')}
                             value={step}
-                            onChange={onStepChange}
+                            onChange={(value: string) => onValueChange('step', value)}
                         />
                         <div className="input-group-text form-button ms-1">
                             <img src={IconVariables} className="icon" alt="Variables" />

@@ -1,30 +1,24 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
+import { useAppSelector } from '../../../../../store'
+import { getRendering } from '../../../../../store/settings'
 import {
-    ExcelColumnSetColumnValue,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+    ExcelColumnSetColumnValue, PropertiesService
+} from '../../../../../services'
+import {
+    IActionType, IDialogProps
+} from '../../../../../types'
 
 
 const SetColumnValue: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelColumnSetColumnValue,
         props = act.props,
+        actionType = act.constructor.name as IActionType,
+        rendering = useAppSelector(getRendering),
         [column, setColumn] = useState(props.column),
-        [value, setValue] = useState(props.value),
-        [rendering, setRendering] = useState(0)
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+        [value, setValue] = useState(props.value)
 
     useEffect(() => {
         resetLayout()
@@ -36,14 +30,8 @@ const SetColumnValue: FC<IDialogProps> = (
         setValue(props.value)
     }
 
-    const onColumnChange = (value: string) => {
-        props.column = value
-        act.ForceRendering()
-    }
-
-    const onValueChange = (value: string) => {
-        props.value = value
-        act.ForceRendering()
+    const onValueChange = (key: string, value: string) => {
+        act.SetProp(key, value)
     }
 
     return (
@@ -53,16 +41,16 @@ const SetColumnValue: FC<IDialogProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-15">Column:</span>
-                <Form property={properties.column}
+                <Form property={PropertiesService.property(actionType, 'column')}
                     value={column}
-                    onChange={onColumnChange}
+                    onChange={(value: string) => onValueChange('column', value)}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-15">Value:</span>
-                <Form property={properties.value}
+                <Form property={PropertiesService.property(actionType, 'value')}
                     value={value}
-                    onChange={onValueChange}
+                    onChange={(value: string) => onValueChange('value', value)}
                 />
             </div>
         </>

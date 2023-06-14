@@ -1,12 +1,10 @@
 import React, { FC, ReactElement } from 'react'
-import {
-    //ImageTakeScreenshot,
-    IDialogProps
-} from '../../../../../lib/actions'
+// import { ImageTakeScreenshot } from '../../../../../services'
+import { IDialogProps } from '../../../../../types'
 
 
 const TakeScreenshot: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

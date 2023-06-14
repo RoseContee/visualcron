@@ -1,32 +1,26 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
+import { useAppSelector } from '../../../../../store'
+import { getRendering } from '../../../../../store/settings'
 import {
-    FolderMoveFolder,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+    FolderMoveFolder, PropertiesService
+} from '../../../../../services'
+import {
+    IActionType, IDialogProps
+} from '../../../../../types'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const MoveFolder: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     const act = action as FolderMoveFolder,
         props = act.props,
+        actionType = act.constructor.name as IActionType,
+        rendering = useAppSelector(getRendering),
         [sourceFolder, setSourceFolder] = useState(props.sourceFolder),
-        [destinationFolder, setDestinationFolder] = useState(props.destinationFolder),
-        [rendering, setRendering] = useState(0)
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+        [destinationFolder, setDestinationFolder] = useState(props.destinationFolder)
 
     useEffect(() => {
         resetLayout()
@@ -38,23 +32,17 @@ const MoveFolder: FC<IDialogProps> = (
         setDestinationFolder(props.destinationFolder)
     }
 
-    const onSourceFolderChange = (value: string) => {
-        props.sourceFolder = value
-        act.ForceRendering()
-    }
-
-    const onDestinationFolderChange = (value: string) => {
-        props.destinationFolder = value
-        act.ForceRendering()
+    const onValueChange = (key: string, value: string) => {
+        act.SetProp(key, value)
     }
 
     return (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Source folder:</span>
-                <Form property={properties.sourceFolder}
+                <Form property={PropertiesService.property(actionType, 'sourceFolder')}
                     value={sourceFolder}
-                    onChange={onSourceFolderChange}
+                    onChange={(value: string) => onValueChange('sourceFolder', value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -62,9 +50,9 @@ const MoveFolder: FC<IDialogProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text w-35">Destination folder:</span>
-                <Form property={properties.destinationFolder}
+                <Form property={PropertiesService.property(actionType, 'destinationFolder')}
                     value={destinationFolder}
-                    onChange={onDestinationFolderChange}
+                    onChange={(value: string) => onValueChange('destinationFolder', value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

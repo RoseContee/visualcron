@@ -1,12 +1,10 @@
 import React, { FC, ReactElement } from 'react'
-import {
-    //WebBrowserExtractTable,
-    IDialogProps
-} from '../../../../../lib/actions'
+// import { WebBrowserExtractTable } from '../../../../../services'
+import { IDialogProps } from '../../../../../types'
 
 
 const ExtractTable: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

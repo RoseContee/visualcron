@@ -1,12 +1,10 @@
 import React, { FC, ReactElement } from 'react'
-import {
-    //LoopsLabel,
-    IDialogProps
-} from '../../../../../lib/actions'
+// import { LoopsLabel } from '../../../../../services'
+import { IDialogProps } from '../../../../../types'
 
 
 const Label: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     return (
         <></>

@@ -1,12 +1,10 @@
 import React, { FC, ReactElement } from 'react'
-import {
-    //MouseDoubleClick,
-    IDialogProps
-} from '../../../../../lib/actions'
+// import { MouseDoubleClick } from '../../../../../services'
+import { IDialogProps } from '../../../../../types'
 
 
 const DoubleClick: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

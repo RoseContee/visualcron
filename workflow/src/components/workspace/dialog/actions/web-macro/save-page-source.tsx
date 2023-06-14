@@ -1,12 +1,10 @@
 import React, { FC, ReactElement } from 'react'
-import {
-    //WebMacroSavePageSource,
-    IDialogProps
-} from '../../../../../lib/actions'
+// import { WebMacroSavePageSource } from '../../../../../services'
+import { IDialogProps } from '../../../../../types'
 
 
 const SavePageSource: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     return (
         <></>

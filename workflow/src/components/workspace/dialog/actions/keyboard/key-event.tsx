@@ -1,30 +1,24 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
+import { useAppSelector } from '../../../../../store'
+import { getRendering } from '../../../../../store/settings'
 import {
-    KeyboardKeyEvent,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+    KeyboardKeyEvent, PropertiesService
+} from '../../../../../services'
+import {
+    IActionType, IDialogProps
+} from '../../../../../types'
 
 
 const KeyEvent: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     const act = action as KeyboardKeyEvent,
         props = act.props,
+        actionType = act.constructor.name as IActionType,
+        rendering = useAppSelector(getRendering),
         [key, setKey] = useState(props.key),
-        [status, setStatus] = useState(props.status),
-        [rendering, setRendering] = useState(0)
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+        [status, setStatus] = useState(props.status)
 
     useEffect(() => {
         resetLayout()
@@ -36,30 +30,24 @@ const KeyEvent: FC<IDialogProps> = (
         setStatus(props.status)
     }
 
-    const onKeyChange = (value: string) => {
-        props.key = value
-        act.ForceRendering()
-    }
-
-    const onStatusChange = (value: string) => {
-        props.status = value
-        act.ForceRendering()
+    const onValueChange = (key: string, value: string) => {
+        act.SetProp(key, value)
     }
 
     return (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text w-15">Key:</span>
-                <Form property={properties.key}
+                <Form property={PropertiesService.property(actionType, 'key')}
                     value={key}
-                    onChange={onKeyChange}
+                    onChange={(value: string) => onValueChange('key', value)}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-15">Status:</span>
-                <Form property={properties.statue}
+                <Form property={PropertiesService.property(actionType, 'status')}
                     value={status}
-                    onChange={onStatusChange}
+                    onChange={(value: string) => onValueChange('status', value)}
                 />
             </div>
         </>

@@ -1,12 +1,10 @@
 import React, { FC, ReactElement } from 'react'
-import {
-    //WebBrowserCheckElement,
-    IDialogProps
-} from '../../../../../lib/actions'
+// import { WebBrowserCheckElement } from '../../../../../services'
+import { IDialogProps } from '../../../../../types'
 
 
 const CheckElement: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

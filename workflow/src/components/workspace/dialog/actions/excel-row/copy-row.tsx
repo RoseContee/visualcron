@@ -1,30 +1,24 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
+import { useAppSelector } from '../../../../../store'
+import { getRendering } from '../../../../../store/settings'
 import {
-    ExcelRowCopyRow,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+    ExcelRowCopyRow, PropertiesService
+} from '../../../../../services'
+import {
+    IActionType, IDialogProps
+} from '../../../../../types'
 
 
 const CopyRow: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelRowCopyRow,
         props = act.props,
+        actionType = act.constructor.name as IActionType,
+        rendering = useAppSelector(getRendering),
         [sourceRow, setSourceRow] = useState(props.sourceRow),
-        [destRow, setDestRow] = useState(props.destRow),
-        [rendering, setRendering] = useState(0)
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+        [destRow, setDestRow] = useState(props.destRow)
 
     useEffect(() => {
         resetLayout()
@@ -36,14 +30,8 @@ const CopyRow: FC<IDialogProps> = (
         setDestRow(props.destRow)
     }
 
-    const onSourceRowChange = (value: string) => {
-        props.sourceRow = value
-        act.ForceRendering()
-    }
-
-    const onDestRowChange = (value: string) => {
-        props.destRow = value
-        act.ForceRendering()
+    const onValueChange = (key: string, value: string) => {
+        act.SetProp(key, value)
     }
 
     return (
@@ -53,16 +41,16 @@ const CopyRow: FC<IDialogProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Source:</span>
-                <Form property={properties.sourceRow}
+                <Form property={PropertiesService.property(actionType, 'sourceRow')}
                     value={sourceRow}
-                    onChange={onSourceRowChange}
+                    onChange={(value: string) => onValueChange('sourceRow', value)}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-25">Destination:</span>
-                <Form property={properties.destRow}
+                <Form property={PropertiesService.property(actionType, 'destRow')}
                     value={destRow}
-                    onChange={onDestRowChange}
+                    onChange={(value: string) => onValueChange('destRow', value)}
                 />
             </div>
         </>
