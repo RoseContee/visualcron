@@ -1,23 +1,29 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    ExcelSetDisplayAlerts, PropertiesService
-} from '../../../../../services'
-import {
-    IActionType, IDialogProps
-} from '../../../../../types'
+    ExcelSetDisplayAlerts,
+    IDialogProps
+} from '../../../../../lib/actions'
+import store from '../../../../../store'
 
 
 const SetDisplayAlerts: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelSetDisplayAlerts,
         props = act.props,
-        actionType = act.constructor.name as IActionType,
-        rendering = useAppSelector(getRendering),
-        [displayAlerts, setDisplayAlerts] = useState(props.displayAlerts)
+        [displayAlerts, setDisplayAlerts] = useState(props.displayAlerts),
+        [rendering, setRendering] = useState(0)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -28,17 +34,18 @@ const SetDisplayAlerts: FC<IDialogProps> = (
         setDisplayAlerts(props.displayAlerts)
     }
 
-    const onValueChange = (key: string, value: boolean) => {
-        act.SetProp(key, value)
+    const onDisplayAlertsChange = (value: boolean) => {
+        props.displayAlerts = value
+        act.ForceRendering()
     }
 
     return (
         <div>
             <label className="form-check">
                 <span className="form-check-label me-1">Display alerts:</span>
-                <Form property={PropertiesService.property(actionType, 'displayAlerts')}
+                <Form property={properties.displayAlerts}
                     value={displayAlerts}
-                    onChange={(value: boolean) => onValueChange('displayAlerts', value)}
+                    onChange={onDisplayAlertsChange}
                 />
             </label>
         </div>

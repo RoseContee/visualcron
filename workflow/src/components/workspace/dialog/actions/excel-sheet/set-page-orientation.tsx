@@ -1,24 +1,30 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    ExcelSheetSetPageOrientation, PropertiesService
-} from '../../../../../services'
-import {
-    IActionType, IDialogProps
-} from '../../../../../types'
+    ExcelSheetSetPageOrientation,
+    IDialogProps
+} from '../../../../../lib/actions'
+import store from '../../../../../store'
 
 
 const SetPageOrientation: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelSheetSetPageOrientation,
         props = act.props,
-        actionType = act.constructor.name as IActionType,
-        rendering = useAppSelector(getRendering),
         [sheet, setSheet] = useState(props.sheet),
-        [orientation, setOrientation] = useState(props.orientation)
+        [orientation, setOrientation] = useState(props.orientation),
+        [rendering, setRendering] = useState(0)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -30,8 +36,14 @@ const SetPageOrientation: FC<IDialogProps> = (
         setOrientation(props.orientation)
     }
 
-    const onValueChange = (key: string, value: string) => {
-        act.SetProp(key, value)
+    const onSheetChange = (value: string) => {
+        props.sheet = value
+        act.ForceRendering()
+    }
+
+    const onOrientationChange = (value: string) => {
+        props.orientation = value
+        act.ForceRendering()
     }
 
     return (
@@ -41,16 +53,16 @@ const SetPageOrientation: FC<IDialogProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-20">Sheet:</span>
-                <Form property={PropertiesService.property(actionType, 'sheet')}
+                <Form property={properties.sheet}
                     value={sheet}
-                    onChange={(value: string) => onValueChange('sheet', value)}
+                    onChange={onSheetChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-20">Orientaion:</span>
-                <Form property={PropertiesService.property(actionType, 'orientation')}
+                <Form property={properties.orientation}
                     value={orientation}
-                    onChange={(value: string) => onValueChange('orientation', value)}
+                    onChange={onOrientationChange}
                 />
             </div>
         </>

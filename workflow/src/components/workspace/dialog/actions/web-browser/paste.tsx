@@ -1,10 +1,12 @@
 import React, { FC, ReactElement } from 'react'
-// import { WebBrowserPaste } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import {
+    //WebBrowserPaste,
+    IDialogProps
+} from '../../../../../lib/actions'
 
 
 const Paste: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <></>

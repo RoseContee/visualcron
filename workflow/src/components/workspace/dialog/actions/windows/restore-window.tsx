@@ -1,10 +1,12 @@
 import React, { FC, ReactElement } from 'react'
-// import { WindowsRestoreWindow } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import {
+    //WindowsRestoreWindow,
+    IDialogProps
+} from '../../../../../lib/actions'
 
 
 const RestoreWindow: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

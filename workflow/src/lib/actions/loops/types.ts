@@ -1,0 +1,337 @@
+import { Base } from '../base'
+import {
+    FileGetFiles, FolderGetFolders,
+    IBlockAreaIndex
+} from '../index'
+
+class Loops extends Base {
+    GetGotoLabelError(which: string): string {
+        let node = this.parent
+        while (node && !(node instanceof LoopsFlow)) {
+            node = node.parent
+        }
+        return node ? ''
+            : `${which} has to be inside a Flow action.`
+    }
+    GetEndContinueLoopError(which: string): string {
+        let node = this.parent
+        while (node && !(node instanceof LoopsWhile) && !(node instanceof LoopsDoWhile)
+            && !(node instanceof LoopsFor) && !(node instanceof LoopsForEach)
+            && !(node instanceof FileGetFiles) && !(node instanceof FolderGetFolders)
+        ) {
+            node = node.parent
+        }
+        return node ? ''
+            : `${which} has to be inside a Loop (While, Do While, For, For Each, Get Files, Get Folders) action.`
+    }
+}
+
+
+interface ILoopsWhileProps {
+    displayName?: string
+    leftOperand?: string
+    operatorType?: string
+    rightOperand?: string
+    valueType?: string
+    body: Base | null
+    [key: string]: any
+}
+
+class LoopsWhile extends Loops {
+    props: ILoopsWhileProps
+    constructor(guid: string) {
+        super(guid)
+        this.width = 275
+        this.props = {
+            body: null
+        }
+    }
+    SetProps(props: ILoopsWhileProps) {
+        for (const key in props) {
+            if (['body'].includes(key)) {
+                props[key] = this.NewAction(props[key])
+            }
+            this.props[key] = props[key]
+        }
+    }
+    AddActivity(where: IBlockAreaIndex, action: Base) {
+        this.props.body = super.GetNewActivity(action, where, this.props.body)
+    }
+    RemoveChild(guid: string) {
+        if (this.props.body?.guid === guid) this.props.body = null
+    }
+    Search(guid: string): Base | undefined {
+        return super.Search(guid) ?? this.props.body?.Search(guid)
+    }
+    CheckError() {
+        super.CheckError()
+        this.props.body?.CheckError()
+    }
+}
+
+
+interface ILoopsDoWhileProps {
+    displayName?: string
+    body: Base | null
+    leftOperand?: string
+    operatorType?: string
+    rightOperand?: string
+    valueType?: string
+    [key: string]: any
+}
+
+class LoopsDoWhile extends Loops {
+    props: ILoopsDoWhileProps
+    constructor(guid: string) {
+        super(guid)
+        this.width = 275
+        this.props = {
+            body: null
+        }
+    }
+    SetProps(props: ILoopsDoWhileProps) {
+        for (const key in props) {
+            if (['body'].includes(key)) {
+                props[key] = this.NewAction(props[key])
+            }
+            this.props[key] = props[key]
+        }
+    }
+    AddActivity(where: IBlockAreaIndex, action: Base) {
+        this.props.body = super.GetNewActivity(action, where, this.props.body)
+    }
+    RemoveChild(guid: string) {
+        if (this.props.body?.guid === guid) this.props.body = null
+    }
+    Search(guid: string): Base | undefined {
+        return super.Search(guid) ?? this.props.body?.Search(guid)
+    }
+    CheckError() {
+        super.CheckError()
+        this.props.body?.CheckError()
+    }
+}
+
+
+interface ILoopsForProps {
+    displayName?: string
+    from?: string
+    to?: string
+    step?: string
+    body: Base | null
+    [key: string]: any
+}
+
+class LoopsFor extends Loops {
+    props: ILoopsForProps
+    constructor(guid: string) {
+        super(guid)
+        this.width = 440
+        this.props = {
+            body: null
+        }
+    }
+    SetProps(props: ILoopsForProps) {
+        for (const key in props) {
+            if (['body'].includes(key)) {
+                props[key] = this.NewAction(props[key])
+            }
+            this.props[key] = props[key]
+        }
+    }
+    AddActivity(where: IBlockAreaIndex, action: Base) {
+        this.props.body = super.GetNewActivity(action, where, this.props.body)
+    }
+    RemoveChild(guid: string) {
+        if (this.props.body?.guid === guid) this.props.body = null
+    }
+    Search(guid: string): Base | undefined {
+        return super.Search(guid) ?? this.props.body?.Search(guid)
+    }
+    CheckError() {
+        super.CheckError()
+        this.props.body?.CheckError()
+    }
+}
+
+
+interface ILoopsForEachProps {
+    displayName?: string
+    values?: string
+    column?: string
+    fieldSeparator?: string
+    textQualifier?: string
+    lineBreak?: string
+    startRow?: string
+    body: Base | null
+    [key: string]: any
+}
+
+class LoopsForEach extends Loops {
+    props: ILoopsForEachProps
+    constructor(guid: string) {
+        super(guid)
+        this.width = 540
+        this.props = {
+            body: null
+        }
+    }
+    SetProps(props: ILoopsForEachProps) {
+        for (const key in props) {
+            if (['body'].includes(key)) {
+                props[key] = this.NewAction(props[key])
+            }
+            this.props[key] = props[key]
+        }
+    }
+    AddActivity(where: IBlockAreaIndex, action: Base) {
+        this.props.body = super.GetNewActivity(action, where, this.props.body)
+    }
+    RemoveChild(guid: string) {
+        if (this.props.body?.guid === guid) this.props.body = null
+    }
+    Search(guid: string): Base | undefined {
+        return super.Search(guid) ?? this.props.body?.Search(guid)
+    }
+    CheckError() {
+        super.CheckError()
+        this.props.body?.CheckError()
+    }
+}
+
+
+interface ILoopsFlowProps {
+    displayName?: string
+    activities: Array<Base>
+    [key: string]: any
+}
+
+class LoopsFlow extends Loops {
+    props: ILoopsFlowProps
+    constructor(guid: string) {
+        super(guid)
+        this.props = {
+            activities: []
+        }
+    }
+    SetProps(props: ILoopsFlowProps) {
+        for (const key in props) {
+            if (['activities'].includes(key)) {
+                props[key] = props.activities.map((el: any) => {
+                    return this.NewAction(el) as Base
+                })
+            }
+            this.props[key] = props[key]
+        }
+    }
+    AddActivity(which: number, action: Base) {
+        if (this.props.activities.find((el: Base) => el.guid === action.guid)) return
+        const newActivity = super.GetNewActivity(action)
+        this.props.activities.splice(which, 0, newActivity)
+        this.props.activities = Array.from(this.props.activities)
+    }
+    RemoveChild(guid: string) {
+        this.props.activities = this.props.activities.filter((el: Base) => {
+            return el.guid !== guid
+        })
+    }
+    Search(guid: string): Base | undefined {
+        return super.Search(guid) ?? this.SearchFromActivities(guid)
+    }
+    SearchFromActivities(guid: string): Base | undefined {
+        let action: Base | undefined
+        for (let i = 0; i < this.props.activities.length; i++) {
+            action = this.props.activities[i]
+            if ((action = action.Search(guid))) return action
+        }
+        return undefined
+    }
+    CheckError() {
+        super.CheckError()
+        for (let i = 0; i < this.props.activities.length; i++) {
+            this.props.activities[i].CheckError()
+        }
+    }
+}
+
+
+interface ILoopsLabelProps {
+    displayName?: string
+    [key: string]: any
+}
+
+class LoopsLabel extends Loops {
+    props: ILoopsLabelProps
+    constructor(guid: string) {
+        super(guid)
+        this.needAction = 'Flow'
+        this.props = {}
+    }
+    GetError(): string {
+        return this.GetGotoLabelError('GotoLabel')
+    }
+}
+
+
+interface ILoopsGoToProps {
+    displayName?: string
+    labelName?: string
+    [key: string]: any
+}
+
+class LoopsGoTo extends Loops {
+    props: ILoopsGoToProps
+    constructor(guid: string) {
+        super(guid)
+        this.needAction = 'Flow'
+        this.props = {}
+    }
+    GetError(): string {
+        return this.GetGotoLabelError('GoTo')
+    }
+}
+
+
+interface ILoopsEndLoopProps {
+    displayName?: string
+    [key: string]: any
+}
+
+class LoopsEndLoop extends Loops {
+    props: ILoopsEndLoopProps
+    constructor(guid: string) {
+        super(guid)
+        this.props = {}
+    }
+    GetError(): string {
+        return this.GetEndContinueLoopError('EndLoop')
+    }
+}
+
+
+interface ILoopsContinueLoopProps {
+    displayName?: string
+    [key: string]: any
+}
+
+class LoopsContinueLoop extends Loops {
+    props: ILoopsContinueLoopProps
+    constructor(guid: string) {
+        super(guid)
+        this.props = {}
+    }
+    GetError(): string {
+        return this.GetEndContinueLoopError('ContinueLoop')
+    }
+}
+
+
+export {
+    LoopsWhile, LoopsDoWhile, LoopsFor, LoopsForEach, LoopsFlow,
+    LoopsLabel, LoopsGoTo, LoopsEndLoop, LoopsContinueLoop
+}
+export {
+    type ILoopsWhileProps, type ILoopsDoWhileProps, type ILoopsForProps,
+    type ILoopsForEachProps, type ILoopsFlowProps, type ILoopsLabelProps,
+    type ILoopsGoToProps, type ILoopsEndLoopProps, type ILoopsContinueLoopProps
+}

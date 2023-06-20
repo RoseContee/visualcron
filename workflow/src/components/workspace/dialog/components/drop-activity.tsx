@@ -1,25 +1,22 @@
 import React, { FC, CSSProperties, ReactElement, useEffect, useState } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCaretDown } from '@fortawesome/free-solid-svg-icons'
-import { useAppSelector } from '../../../../store'
-import { getDragSource } from '../../../../store/action'
-import { Action, ActionService } from '../../../../services'
+import store, { selectAction } from '../../../../store'
+import { Base, IActionType } from '../../../../lib/actions'
+import { ACTIONSBOX, DIALOG, DRAG_DATA_FORMAT } from '../../../../lib/constants'
+import { setDragEnd, newAction } from '../../../../lib/utils'
 
 
 interface Props {
-    action: Action, className?: string, style?: CSSProperties, hover?: boolean,
+    action: Base, className?: string, style?: CSSProperties, hover?: boolean,
     label?: boolean, placeholder?: string, bar?: boolean,
     onAdd?: Function, onHover?: Function, onContextMenu?: Function
 }
 
 const DropActivity: FC<Props> = (
-    {
-        action, className, style, hover, label, placeholder, bar,
-        onAdd, onHover, onContextMenu
-    }: Props
+    {action, className, style, hover, label, placeholder, bar, onAdd, onHover, onContextMenu}: Props
 ): ReactElement => {
-    const dragSource = useAppSelector(getDragSource),
-        [hovered, setHovered] = useState(false)
+    const [hovered, setHovered] = useState(false)
 
     useEffect(() => {
         if (onHover) onHover(hovered)
@@ -28,7 +25,7 @@ const DropActivity: FC<Props> = (
     const onDragOver = (e: React.DragEvent<HTMLDivElement>) => {
         e.preventDefault()
         if (hovered) return
-        if (dragSource) setHovered(true)
+        if (store.getState().drag.source) setHovered(true)
     }
 
     const onDragLeave = (e: React.DragEvent<HTMLDivElement>) => {
@@ -39,22 +36,27 @@ const DropActivity: FC<Props> = (
     const onDrop = (e: React.DragEvent<HTMLDivElement>) => {
         e.preventDefault()
         setHovered(false)
-        if (onAdd && dragSource) {
-            const activity = ActionService.dropActivity(e, dragSource, action.guid)
+        const state = store.getState(),
+            source = state.drag.source
+        if (onAdd && source) {
+            const type = e.dataTransfer.getData(DRAG_DATA_FORMAT)
+            let activity: Base | undefined
+            if (source === ACTIONSBOX) {
+                activity = newAction(type as IActionType)
+            } else if (source === DIALOG && type !== action.guid) {
+                const root = action.Root()
+                activity = root.Search(type)
+            }
             if (activity) {
                 onAdd(activity)
-                ActionService.selectAction(activity.guid)
+                selectAction(activity.guid)
             }
-            ActionService.dragEnd(e)
+            setDragEnd(e)
         }
     }
 
     return (
-        <div className={
-                'drop-activity '
-                + (className || '')
-                + (hovered ? ' active' : '')
-            }
+        <div className={`drop-activity ${className || ''} ${hovered ? 'active' : ''}`}
             style={style}
             onDragOver={onDragOver} onDragLeave={onDragLeave} onDrop={onDrop}
             onContextMenu={() => onContextMenu && onContextMenu()}

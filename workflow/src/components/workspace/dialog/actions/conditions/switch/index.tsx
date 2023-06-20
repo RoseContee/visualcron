@@ -1,46 +1,60 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form, { ComboBox } from '../../../../../form'
 import Activity from './case-activity'
-import { useAppSelector } from '../../../../../../store'
-import { getRendering } from '../../../../../../store/settings'
 import {
-    getCopyingAction, getPastingAction, getSelectedParent
-} from '../../../../../../store/action'
-import {
-    Action, ConditionsSwitch,
-    ActionService, PropertiesService
-} from '../../../../../../services'
-import {
-    IActionType, IBlockAreaIndex, IDialogProps
-} from '../../../../../../types'
+    Base, ConditionsSwitch,
+    IDialogProps, IBlockAreaIndex
+} from '../../../../../../lib/actions'
+import store, {
+    selectParent, pastingAction
+} from '../../../../../../store'
+import { CASES } from '../../../../../../lib/constants'
+import { newActionFromJSON } from '../../../../../../lib/utils'
 
 
 const Switch: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ConditionsSwitch,
         props = act.props,
-        actionType = act.constructor.name as IActionType,
-        rendering = useAppSelector(getRendering),
-        selectedParent = useAppSelector(getSelectedParent),
-        copyingAction = JSON.parse(JSON.stringify(useAppSelector(getCopyingAction))),
-        pastingAction = useAppSelector(getPastingAction),
         [value, setValue] = useState(props.value),
         [defaultActivity, setDefaultActivity] = useState(props.default),
         [cases, setCases] = useState(props.cases),
         [activeCase, setActiveCase] = useState(-1),
         [addNew, setAddNew] = useState(false),
-        [focusAddNew, setFocusAddNew] = useState(false)
+        [focusAddNew, setFocusAddNew] = useState(false),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
-        if (pastingAction && copyingAction && selectedParent && selectedParent.guid === act.guid) {
-            ActionService.pasteAction(false)
-            const which = selectedParent.which as number,
-                where = selectedParent.where as IBlockAreaIndex
-            onAddActivity(which, where, ActionService.newActionFromJSON(copyingAction))
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
         }
         // eslint-disable-next-line
-    }, [pastingAction])
+    }, [])
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selectedParent = store.getState().actions.selectedParent,
+                copyingAction = JSON.parse(JSON.stringify(store.getState().actions.copyingAction))
+            if (store.getState().actions.pastingAction
+                && selectedParent
+                && selectedParent.guid === action.guid
+                && copyingAction
+            ) {
+                pastingAction(false)
+                const which = selectedParent.which as number,
+                    where = selectedParent.where as IBlockAreaIndex
+                onAddActivity(which, where, newActionFromJSON(copyingAction))
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [action])
 
     useEffect(() => {
         resetLayout()
@@ -53,8 +67,9 @@ const Switch: FC<IDialogProps> = (
         setCases(props.cases)
     }
 
-    const onValueChange = (key: string, value: string) => {
-        act.SetProp(key, value)
+    const onValueChange = (value: string) => {
+        props.value = value
+        act.ForceRendering()
     }
 
     const onAddNewCase = (value: string) => {
@@ -64,6 +79,7 @@ const Switch: FC<IDialogProps> = (
                 return
             }
             act.AddNewCase(value)
+            act.ForceRendering()
             setActiveCase(props.cases.length)
         }
         setAddNew(false)
@@ -71,8 +87,8 @@ const Switch: FC<IDialogProps> = (
 
     const existsCaseValue = (value: string, index: number) => {
         let exist = false, i = 0
-        while (i < cases.length
-            && !(exist = cases[i].value === value && (!index || index - 1 !== i))
+        while (i < props.cases.length
+            && !(exist = props.cases[i].value === value && (!index || index - 1 !== i))
         ) i++
         if (exist) {
             if (value === '(empty)') value = ''
@@ -86,15 +102,16 @@ const Switch: FC<IDialogProps> = (
     }
 
     const onContextMenu = (which: number, where: IBlockAreaIndex) => {
-        ActionService.selectParent({
+        selectParent({
             guid: action.guid,
             which: which,
             where: where
         })
     }
 
-    const onAddActivity = (which: number, where: IBlockAreaIndex, activity: Action) => {
+    const onAddActivity = (which: number, where: IBlockAreaIndex, activity: Base) => {
         act.AddActivity(which, where, activity)
+        act.ForceRendering()
     }
 
     return (
@@ -103,7 +120,7 @@ const Switch: FC<IDialogProps> = (
                 <span className="input-group-text me-1">Expression:</span>
                 <Form className="form-control border-0 p-0"
                     placeholder="Enter a VB expression"
-                    property={PropertiesService.property(actionType, 'value')}
+                    property={properties.value}
                     value={value}
                     onChange={onValueChange}
                 />
@@ -112,7 +129,7 @@ const Switch: FC<IDialogProps> = (
                 active={activeCase === 0}
                 activity={defaultActivity}
                 onActivate={() => setActiveCase(0)}
-                onAddActivity={(where: IBlockAreaIndex, activity: Action) => {
+                onAddActivity={(where: IBlockAreaIndex, activity: Base) => {
                     onAddActivity(0, where, activity)
                 }}
                 onContextMenu={(where: IBlockAreaIndex) => {
@@ -120,27 +137,21 @@ const Switch: FC<IDialogProps> = (
                 }}
             />
             {
-                cases.map((el, index) => (
+                cases.map((el: {value: string, activity: Base | null}, index: number) => (
                     <Activity key={index}
                         action={act}
                         value={el.value}
                         active={activeCase === index + 1}
                         activity={el.activity}
-                        onActivate={() => {
-                            setActiveCase(index + 1)
-                        }}
-                        onUpdateCaseValue={(value: string) => {
-                            onUpdateCaseValue(index, value)
-                        }}
-                        onAddActivity={(where: IBlockAreaIndex, activity: Action) => {
+                        onActivate={() => setActiveCase(index + 1)}
+                        onUpdateCaseValue={(value: string) => onUpdateCaseValue(index, value)}
+                        onAddActivity={(where: IBlockAreaIndex, activity: Base) => {
                             onAddActivity(index + 1, where, activity)
                         }}
                         onContextMenu={(where: IBlockAreaIndex) => {
                             onContextMenu(index + 1, where)
                         }}
-                        existsCaseValue={(value: string) => {
-                            existsCaseValue(value, index + 1)
-                        }}
+                        existsCaseValue={(value: string) => existsCaseValue(value, index + 1)}
                     />
                 ))
             }
@@ -150,7 +161,7 @@ const Switch: FC<IDialogProps> = (
                     <label className="me-1">Case value</label>
                     <ComboBox className="w-50"
                         autoFocus={true} forceFocus={focusAddNew}
-                        datalist={PropertiesService.CASES}
+                        datalist={CASES}
                         onChange={onAddNewCase}
                         onForceFocused={() => setFocusAddNew(false)}
                     />

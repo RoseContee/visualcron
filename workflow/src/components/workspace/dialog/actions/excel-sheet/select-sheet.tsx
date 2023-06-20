@@ -1,23 +1,29 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    ExcelSheetSelectSheet, PropertiesService
-} from '../../../../../services'
-import {
-    IActionType, IDialogProps
-} from '../../../../../types'
+    ExcelSheetSelectSheet,
+    IDialogProps
+} from '../../../../../lib/actions'
+import store from '../../../../../store'
 
 
 const SelectSheet: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelSheetSelectSheet,
         props = act.props,
-        actionType = act.constructor.name as IActionType,
-        rendering = useAppSelector(getRendering),
-        [sheet, setSheet] = useState(props.sheet)
+        [sheet, setSheet] = useState(props.sheet),
+        [rendering, setRendering] = useState(0)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -28,8 +34,9 @@ const SelectSheet: FC<IDialogProps> = (
         setSheet(props.sheet)
     }
 
-    const onValueChange = (key: string, value: string) => {
-        act.SetProp(key, value)
+    const onSheetChange = (value: string) => {
+        props.sheet = value
+        act.ForceRendering()
     }
 
     return (
@@ -39,9 +46,9 @@ const SelectSheet: FC<IDialogProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text me-1">Sheet:</span>
-                <Form property={PropertiesService.property(actionType, 'sheet')}
+                <Form property={properties.sheet}
                     value={sheet}
-                    onChange={(value: string) => onValueChange('sheet', value)}
+                    onChange={onSheetChange}
                 />
             </div>
         </>

@@ -1,23 +1,29 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    ExcelColumnInsertColumn, PropertiesService
-} from '../../../../../services'
-import {
-    IActionType, IDialogProps
-} from '../../../../../types'
+    ExcelColumnInsertColumn,
+    IDialogProps
+} from '../../../../../lib/actions'
+import store from '../../../../../store'
 
 
 const InsertColumn: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelColumnInsertColumn,
         props = act.props,
-        actionType = act.constructor.name as IActionType,
-        rendering = useAppSelector(getRendering),
-        [column, setColumn] = useState(props.column)
+        [column, setColumn] = useState(props.column),
+        [rendering, setRendering] = useState(0)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -28,8 +34,9 @@ const InsertColumn: FC<IDialogProps> = (
         setColumn(props.column)
     }
 
-    const onValueChange = (key: string, value: string) => {
-        act.SetProp(key, value)
+    const onColumnChange = (value: string) => {
+        props.column = value
+        act.ForceRendering()
     }
 
     return (
@@ -39,9 +46,9 @@ const InsertColumn: FC<IDialogProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text me-1">Column:</span>
-                <Form property={PropertiesService.property(actionType, 'column')}
+                <Form property={properties.column}
                     value={column}
-                    onChange={(value: string) => onValueChange('column', value)}
+                    onChange={onColumnChange}
                 />
             </div>
         </>

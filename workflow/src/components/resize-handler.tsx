@@ -9,14 +9,14 @@ interface Props {
 const ResizeHandler: FC<Props> = (
     { direction, onResize }: Props
 ): ReactElement => {
-    const [_resize, _setResize] = useState(false),
-        resizeRef = useRef(_resize),
+    const [resize, _setResize] = useState(false),
+        resizeRef = useRef(resize),
         setResize = (resize: boolean) => {
             resizeRef.current = resize
             _setResize(resize)
         },
-        [_x, _setX] = useState(0),
-        xRef = useRef(_x),
+        [x, _setX] = useState(0),
+        xRef = useRef(x),
         setX = (x: number) => {
             xRef.current = x
             _setX(x)

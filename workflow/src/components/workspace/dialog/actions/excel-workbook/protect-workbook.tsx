@@ -1,24 +1,30 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    ExcelWorkbookProtectWorkbook, PropertiesService
-} from '../../../../../services'
-import {
-    IActionType, IDialogProps
-} from '../../../../../types'
+    ExcelWorkbookProtectWorkbook,
+    IDialogProps
+} from '../../../../../lib/actions'
+import store from '../../../../../store'
 
 
 const ProtectWorkbook: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelWorkbookProtectWorkbook,
         props = act.props,
-        actionType = act.constructor.name as IActionType,
-        rendering = useAppSelector(getRendering),
         [workbook, setWorkbook] = useState(props.workbook),
-        [password, setPassword] = useState(props.password)
+        [password, setPassword] = useState(props.password),
+        [rendering, setRendering] = useState(0)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -30,8 +36,14 @@ const ProtectWorkbook: FC<IDialogProps> = (
         setPassword(props.password)
     }
 
-    const onValueChange = (key: string, value: string) => {
-        act.SetProp(key, value)
+    const onWorkbookChange = (value: string) => {
+        props.workbook = value
+        act.ForceRendering()
+    }
+
+    const onPasswordChange = (value: string) => {
+        props.password = value
+        act.ForceRendering()
     }
 
     return (
@@ -41,16 +53,16 @@ const ProtectWorkbook: FC<IDialogProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-20">Workbook:</span>
-                <Form property={PropertiesService.property(actionType, 'workbook')}
+                <Form property={properties.workbook}
                     value={workbook}
-                    onChange={(value: string) => onValueChange('workbook', value)}
+                    onChange={onWorkbookChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-20">Password:</span>
-                <Form property={PropertiesService.property(actionType, 'password')}
+                <Form property={properties.password}
                     value={password}
-                    onChange={(value: string) => onValueChange('password', value)}
+                    onChange={onPasswordChange}
                 />
             </div>
         </>

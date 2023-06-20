@@ -1,8 +1,9 @@
-import React, { FC, ReactElement, useEffect, useRef } from 'react'
+import React, { FC, ReactElement, useEffect, useRef, useState } from 'react'
 import Item from './item'
-import { useAppSelector } from '../../../store'
-import { getCopyingAction, getSelectedParent } from '../../../store/action'
-import { Action, ActionService } from '../../../services'
+import { Base } from '../../../lib/actions'
+import store, {
+    copyAction, pastingAction
+} from '../../../store'
 
 import IconCollapse from '../../../assets/icons/context-menu/collapse.png'
 import IconExpand from '../../../assets/icons/context-menu/expand.png'
@@ -15,24 +16,28 @@ import IconDelete from '../../../assets/icons/context-menu/delete.png'
 interface Props {
     x: number
     y: number
-    action: Action
     isRoot?: boolean
+    action: Base
     onCollapse?: Function
     onClose?: Function
     onDelete?: Function
 }
 
 const ContextMenu: FC<Props> = (
-    {x, y, action, isRoot, onCollapse, onClose, onDelete}: Props
+    {x, y, isRoot, action, onCollapse, onClose, onDelete}: Props
 ): ReactElement => {
     const thisRef = useRef<HTMLDivElement>(null),
-        copyingAction = useAppSelector(getCopyingAction),
-        selectedParent = useAppSelector(getSelectedParent)
+        copyingAction = store.getState().actions.copyingAction,
+        [selectedParent, setSelectedParent] = useState(store.getState().actions.selectedParent)
 
     useEffect(() => {
         document.addEventListener('mousedown', onClickOutsideMenu)
+        const unsubscribe = store.subscribe(() => {
+            setSelectedParent(store.getState().actions.selectedParent)
+        })
         return () => {
             document.removeEventListener('mousedown', onClickOutsideMenu)
+            unsubscribe()
         }
         // eslint-disable-next-line
     }, [])
@@ -49,17 +54,17 @@ const ContextMenu: FC<Props> = (
     }
 
     const onCutClick = () => {
-        ActionService.copyAction(action)
+        copyAction(action)
         onDeleteClick()
     }
 
     const onCopyClick = () => {
-        ActionService.copyAction(action)
+        copyAction(action)
         onClose && onClose()
     }
 
     const onPasteClick = () => {
-        ActionService.pasteAction(true)
+        pastingAction(true)
         onClose && onClose()
     }
 

@@ -1,10 +1,12 @@
 import React, { FC, ReactElement } from 'react'
-// import { WebMacroInjectJSScript } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import {
+    //WebMacroInjectJSScript,
+    IDialogProps
+} from '../../../../../lib/actions'
 
 
 const InjectJSScript: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <></>

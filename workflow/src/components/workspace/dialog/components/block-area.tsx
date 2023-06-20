@@ -1,19 +1,16 @@
 import React, { FC, ReactElement, useState } from 'react'
 import Dialog from '../index'
 import DropActivity from './drop-activity'
-import { Action } from '../../../../services'
+import { Base } from '../../../../lib/actions'
 
 
 interface Props {
-    action: Action, className?: string, placeholder?: string, activity: Action | null,
+    action: Base, className?: string, placeholder?: string, activity: Base | null,
     onAdd?: Function, onContextMenu?: Function
 }
 
 const BlockArea: FC<Props> = (
-    {
-        action, className, placeholder, activity,
-        onAdd, onContextMenu
-    }: Props
+    {action, className, placeholder, activity, onAdd, onContextMenu}: Props
 ): ReactElement => {
     const [hovered, setHovered] = useState(false)
 
@@ -27,7 +24,7 @@ const BlockArea: FC<Props> = (
                             className="py-1"
                             hover={true}
                             bar={true}
-                            onAdd={(activity: Action) => onAdd && onAdd(0, activity)}
+                            onAdd={(activity: Base) => onAdd && onAdd(0, activity)}
                             onHover={setHovered}
                             onContextMenu={() => onContextMenu && onContextMenu(0)}
                         />
@@ -36,7 +33,7 @@ const BlockArea: FC<Props> = (
                             className="py-1"
                             hover={true}
                             bar={true}
-                            onAdd={(activity: Action) => onAdd && onAdd(1, activity)}
+                            onAdd={(activity: Base) => onAdd && onAdd(1, activity)}
                             onHover={setHovered}
                             onContextMenu={() => onContextMenu && onContextMenu(1)}
                         />
@@ -48,7 +45,7 @@ const BlockArea: FC<Props> = (
                     hover={false}
                     label={true}
                     placeholder={placeholder}
-                    onAdd={(activity: Action) => onAdd && onAdd(0, activity)}
+                    onAdd={(activity: Base) => onAdd && onAdd(0, activity)}
                     onHover={setHovered}
                     onContextMenu={() => onContextMenu && onContextMenu(0)}
                 />

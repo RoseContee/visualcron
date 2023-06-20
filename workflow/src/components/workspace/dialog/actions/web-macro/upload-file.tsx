@@ -1,10 +1,12 @@
 import React, { FC, ReactElement } from 'react'
-// import { WebMacroUploadFile } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import {
+    //WebMacroUploadFile,
+    IDialogProps
+} from '../../../../../lib/actions'
 
 
 const UploadFile: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <></>

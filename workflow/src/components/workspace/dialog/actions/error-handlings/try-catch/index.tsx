@@ -1,58 +1,68 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import { Select } from '../../../../../form'
 import Activity from './activity'
-import { useAppSelector } from '../../../../../../store'
-import { getRendering } from '../../../../../../store/settings'
 import {
-    getCopyingAction, getPastingAction, getSelectedParent
-} from '../../../../../../store/action'
-import {
-    Action, ErrorHandlingTryCatch,
-    ActionService, PropertiesService
-} from '../../../../../../services'
-import {
-    IActionType,
-    IBlockAreaIndex, IDialogProps
-} from '../../../../../../types'
+    Base, ErrorHandlingTryCatch,
+    IDialogProps, IBlockAreaIndex
+} from '../../../../../../lib/actions'
+import store, {
+    selectParent, pastingAction
+} from '../../../../../../store'
+import { EXCEPTIONS } from '../../../../../../lib/constants'
+import { newActionFromJSON } from '../../../../../../lib/utils'
 
 
 const TryCatch: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ErrorHandlingTryCatch,
         props = act.props,
-        rendering = useAppSelector(getRendering),
-        selectedParent = useAppSelector(getSelectedParent),
-        copyingAction = JSON.parse(JSON.stringify(useAppSelector(getCopyingAction))),
-        pastingAction = useAppSelector(getPastingAction),
         [tryActivity, setTryActivity] = useState(props.try),
         [finallyActivity, setFinallyActivity] = useState(props.finally),
         [catches, setCatches] = useState(props.catches),
-        [exceptions, setExceptions] = useState<Array<string>>([]),
+        [exceptions, setExceptions] = useState(EXCEPTIONS),
         [active, setActive] = useState(0),
-        [addNew, setAddNew] = useState(false)
+        [addNew, setAddNew] = useState(false),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const init = () => {
-            let exceptions = Array.from(PropertiesService.EXCEPTIONS)
-            props.catches.map(el => {
+            let exceptions = Array.from(EXCEPTIONS)
+            props.catches.map((el: {exception: string, name: string, activity: Base | null}) => {
                 return exceptions = exceptions.filter(e => e !== el.exception)
             })
             setExceptions(exceptions)
         }
         init()
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
         // eslint-disable-next-line
     }, [])
 
     useEffect(() => {
-        if (pastingAction && copyingAction && selectedParent && selectedParent.guid === act.guid) {
-            ActionService.pasteAction(false)
-            const which = selectedParent.which as number,
-                where = selectedParent.where as IBlockAreaIndex
-            onAddActivity(which, where, ActionService.newActionFromJSON(copyingAction))
+        const unsubscribe = store.subscribe(() => {
+            const selectedParent = store.getState().actions.selectedParent,
+                copyingAction = JSON.parse(JSON.stringify(store.getState().actions.copyingAction))
+            if (store.getState().actions.pastingAction
+                && selectedParent
+                && selectedParent.guid === action.guid
+                && copyingAction
+            ) {
+                pastingAction(false)
+                const which = selectedParent.which as number,
+                    where = selectedParent.where as IBlockAreaIndex
+                onAddActivity(which, where, newActionFromJSON(copyingAction))
+            }
+        })
+        return () => {
+            unsubscribe()
         }
         // eslint-disable-next-line
-    }, [pastingAction])
+    }, [action])
 
     useEffect(() => {
         resetLayout()
@@ -68,6 +78,7 @@ const TryCatch: FC<IDialogProps> = (
     const onAddNewCatch = (value: string) => {
         if (value && value !== 'Browse for Types...') {
             act.AddNewCatch(value)
+            act.ForceRendering()
             setExceptions(exceptions.filter(el => el !== value))
             setActive(props.catches.length)
         }
@@ -79,15 +90,16 @@ const TryCatch: FC<IDialogProps> = (
     }
 
     const onContextMenu = (which: number, where: IBlockAreaIndex) => {
-        ActionService.selectParent({
+        selectParent({
             guid: action.guid,
             which: which,
             where: where
         })
     }
 
-    const onAddActivity = (which: number, where: IBlockAreaIndex, activity: Action) => {
+    const onAddActivity = (which: number, where: IBlockAreaIndex, activity: Base) => {
         act.AddActivity(which, where, activity)
+        act.ForceRendering()
     }
 
     return (
@@ -97,7 +109,7 @@ const TryCatch: FC<IDialogProps> = (
                 active={active === 0}
                 activity={tryActivity}
                 onActivate={() => setActive(0)}
-                onAddActivity={(where: IBlockAreaIndex, activity: Action) => {
+                onAddActivity={(where: IBlockAreaIndex, activity: Base) => {
                     onAddActivity(0, where, activity)
                 }}
                 onContextMenu={(where: IBlockAreaIndex) => {
@@ -106,7 +118,7 @@ const TryCatch: FC<IDialogProps> = (
             />
             <p className="fw-bold border-bottom m-0 mt-2">Catch</p>
             {
-                catches.map((el, index) => (
+                catches.map((el: {exception: string, name: string, activity: Base | null}, index: number) => (
                     <Activity key={index}
                         action={act}
                         type={el.exception}
@@ -114,10 +126,8 @@ const TryCatch: FC<IDialogProps> = (
                         active={active === index + 1}
                         activity={el.activity}
                         onActivate={() => setActive(index + 1)}
-                        onUpdateName={(name: string) => {
-                            onUpdateExceptionName(index, name)
-                        }}
-                        onAddActivity={(where: IBlockAreaIndex, activity: Action) => {
+                        onUpdateName={(name: string) => onUpdateExceptionName(index, name)}
+                        onAddActivity={(where: IBlockAreaIndex, activity: Base) => {
                             onAddActivity(index + 1, where, activity)
                         }}
                         onContextMenu={(where: IBlockAreaIndex) => {
@@ -134,9 +144,7 @@ const TryCatch: FC<IDialogProps> = (
                         autoFocus={true}
                         options={exceptions}
                         value={exceptions[0]}
-                        onBlur={(value: string) => {
-                            onAddNewCatch(value)
-                        }}
+                        onBlur={(value: string) => onAddNewCatch(value)}
                     />
                 </div>
                 :
@@ -151,7 +159,7 @@ const TryCatch: FC<IDialogProps> = (
                 type="Finally"
                 active={true}
                 activity={finallyActivity}
-                onAddActivity={(where: IBlockAreaIndex, activity: Action) => {
+                onAddActivity={(where: IBlockAreaIndex, activity: Base) => {
                     onAddActivity(catches.length + 1, where, activity)
                 }}
                 onContextMenu={(where: IBlockAreaIndex) => {

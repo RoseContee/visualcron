@@ -1,10 +1,12 @@
 import React, { FC, ReactElement } from 'react'
-// import { WebBrowserChangeTab } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import {
+    //WebBrowserChangeTab,
+    IDialogProps
+} from '../../../../../lib/actions'
 
 
 const ChangeTab: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

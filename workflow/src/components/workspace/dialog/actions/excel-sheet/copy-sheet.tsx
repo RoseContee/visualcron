@@ -1,24 +1,30 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    ExcelSheetCopySheet, PropertiesService
-} from '../../../../../services'
-import {
-    IActionType, IDialogProps
-} from '../../../../../types'
+    ExcelSheetCopySheet,
+    IDialogProps
+} from '../../../../../lib/actions'
+import store from '../../../../../store'
 
 
 const CopySheet: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelSheetCopySheet,
         props = act.props,
-        actionType = act.constructor.name as IActionType,
-        rendering = useAppSelector(getRendering),
         [sourceSheet, setSourceSheet] = useState(props.sourceSheet),
-        [destSheet, setDestSheet] = useState(props.destSheet)
+        [destSheet, setDestSheet] = useState(props.destSheet),
+        [rendering, setRendering] = useState(0)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -30,8 +36,14 @@ const CopySheet: FC<IDialogProps> = (
         setDestSheet(props.destSheet)
     }
 
-    const onValueChange = (key: string, value: string) => {
-        act.SetProp(key, value)
+    const onSourceSheetChange = (value: string) => {
+        props.sourceSheet = value
+        act.ForceRendering()
+    }
+
+    const onDestSheetChange = (value: string) => {
+        props.destSheet = value
+        act.ForceRendering()
     }
 
     return (
@@ -41,16 +53,16 @@ const CopySheet: FC<IDialogProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Source:</span>
-                <Form property={PropertiesService.property(actionType, 'sourceSheet')}
+                <Form property={properties.sourceSheet}
                     value={sourceSheet}
-                    onChange={(value: string) => onValueChange('sourceSheet', value)}
+                    onChange={onSourceSheetChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-25">Destination:</span>
-                <Form property={PropertiesService.property(actionType, 'destSheet')}
+                <Form property={properties.destSheet}
                     value={destSheet}
-                    onChange={(value: string) => onValueChange('destSheet', value)}
+                    onChange={onDestSheetChange}
                 />
             </div>
         </>

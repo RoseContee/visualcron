@@ -1,25 +1,31 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    TextSendText, PropertiesService
-} from '../../../../../services'
-import {
-    IActionType, IDialogProps
-} from '../../../../../types'
+    TextSendText,
+    IDialogProps
+} from '../../../../../lib/actions'
+import store from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const SendText: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as TextSendText,
         props = act.props,
-        actionType = act.constructor.name as IActionType,
-        rendering = useAppSelector(getRendering),
-        [inputText, setInputText] = useState(props.inputText)
+        [inputText, setInputText] = useState(props.inputText),
+        [rendering, setRendering] = useState(0)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -30,8 +36,9 @@ const SendText: FC<IDialogProps> = (
         setInputText(props.inputText)
     }
 
-    const onValueChange = (key: string, value: string) => {
-        act.SetProp(key, value)
+    const onInputTextChange = (value: string) => {
+        props.inputText = value
+        act.ForceRendering()
     }
 
     return (
@@ -41,9 +48,9 @@ const SendText: FC<IDialogProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text w-15">Text:</span>
-                <Form property={PropertiesService.property(actionType, 'inputText')}
+                <Form property={properties.inputText}
                     value={inputText}
-                    onChange={(value: string) => onValueChange('inputText', value)}
+                    onChange={onInputTextChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

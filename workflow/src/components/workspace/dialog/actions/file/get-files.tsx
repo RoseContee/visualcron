@@ -1,42 +1,54 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import BlockArea from '../../components/block-area'
 import Form from '../../../../form'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    getCopyingAction, getPastingAction, getSelectedParent
-} from '../../../../../store/action'
-import {
-    Action, FileGetFiles,
-    ActionService, PropertiesService
-} from '../../../../../services'
-import {
-    IActionType,
-    IBlockAreaIndex, IDialogProps
-} from '../../../../../types'
+    Base, FileGetFiles,
+    IDialogProps, IBlockAreaIndex
+} from '../../../../../lib/actions'
+import store, {
+    selectParent, pastingAction
+} from '../../../../../store'
+import { newActionFromJSON } from '../../../../../lib/utils'
 
 
 const GetFiles: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as FileGetFiles,
         props = act.props,
-        actionType = act.constructor.name as IActionType,
-        rendering = useAppSelector(getRendering),
-        selectedParent = useAppSelector(getSelectedParent),
-        copyingAction = JSON.parse(JSON.stringify(useAppSelector(getCopyingAction))),
-        pastingAction = useAppSelector(getPastingAction),
         [filePath, setFilePath] = useState(props.filePath),
-        [body, setBody] = useState(props.body)
+        [body, setBody] = useState(props.body),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
-        if (pastingAction && copyingAction && selectedParent && selectedParent.guid === act.guid) {
-            ActionService.pasteAction(false)
-            const where = selectedParent.where as IBlockAreaIndex
-            onAddActivity(where, ActionService.newActionFromJSON(copyingAction))
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
         }
         // eslint-disable-next-line
-    }, [pastingAction])
+    }, [])
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selectedParent = store.getState().actions.selectedParent,
+                copyingAction = JSON.parse(JSON.stringify(store.getState().actions.copyingAction))
+            if (store.getState().actions.pastingAction
+                && selectedParent
+                && selectedParent.guid === action.guid
+                && copyingAction
+            ) {
+                pastingAction(false)
+                const where = selectedParent.where as IBlockAreaIndex
+                onAddActivity(where, newActionFromJSON(copyingAction))
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [action])
 
     useEffect(() => {
         resetLayout()
@@ -48,28 +60,30 @@ const GetFiles: FC<IDialogProps> = (
         setBody(props.body)
     }
 
-    const onValueChange = (key: string, value: string) => {
-        act.SetProp(key, value)
+    const onFilePathChange = (value: string) => {
+        props.filePath = value
+        act.ForceRendering()
     }
 
     const onContextMenu = (where: IBlockAreaIndex) => {
-        ActionService.selectParent({
+        selectParent({
             guid: action.guid,
             where: where
         })
     }
 
-    const onAddActivity = (where: IBlockAreaIndex, activity: Action) => {
+    const onAddActivity = (where: IBlockAreaIndex, activity: Base) => {
         act.AddActivity(where, activity)
+        act.ForceRendering()
     }
 
     return (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text me-1">File path variable name:</span>
-                <Form property={PropertiesService.property(actionType, 'filePath')}
+                <Form property={properties.filePath}
                     value={filePath}
-                    onChange={(value: string) => onValueChange('filePath', value)}
+                    onChange={onFilePathChange}
                 />
                 <div className="input-group-text form-button px-1 ms-1">
                     File filter

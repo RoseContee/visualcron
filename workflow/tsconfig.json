@@ -2,8 +2,8 @@
   "compilerOptions": {
     "target": "es6",
     "lib": [
-      "dom",
-      "dom.iterable",
+      "DOM",
+      "DOM.iterable",
       "esnext"
     ],
     "allowJs": true,
@@ -19,7 +19,7 @@
     "isolatedModules": true,
     "noEmit": true,
     "jsx": "react-jsx",
-    "typeRoots": ["./src/types/global"]
+    "typeRoots": ["./src/types"]
   },
   "include": [
     "src"

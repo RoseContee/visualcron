@@ -1,23 +1,29 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    LoopsGoTo, PropertiesService
-} from '../../../../../services'
-import {
-    IActionType, IDialogProps
-} from '../../../../../types'
+    LoopsGoTo,
+    IDialogProps
+} from '../../../../../lib/actions'
+import store from '../../../../../store'
 
 
 const GoTo: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as LoopsGoTo,
         props = act.props,
-        actionType = act.constructor.name as IActionType,
-        rendering = useAppSelector(getRendering),
-        [labelName, setLabelName] = useState(props.labelName)
+        [labelName, setLabelName] = useState(props.labelName),
+        [rendering, setRendering] = useState(0)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -28,16 +34,17 @@ const GoTo: FC<IDialogProps> = (
         setLabelName(props.labelName)
     }
 
-    const onValueChange = (key: string, value: string) => {
-        act.SetProp(key, value)
+    const onLabelNameChange = (value: string) => {
+        props.labelName = value
+        act.ForceRendering()
     }
 
     return (
         <div className="input-group">
             <span className="input-group-text me-1">Label:</span>
-            <Form property={PropertiesService.property(actionType, 'labelName')}
+            <Form property={properties.labelName}
                 value={labelName}
-                onChange={(value: string) => onValueChange('labelName', value)}
+                onChange={onLabelNameChange}
             />
         </div>
     )

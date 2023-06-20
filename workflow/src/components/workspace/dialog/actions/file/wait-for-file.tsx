@@ -1,27 +1,33 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    FileWaitForFile, PropertiesService
-} from '../../../../../services'
-import {
-    IActionType, IDialogProps
-} from '../../../../../types'
+    FileWaitForFile,
+    IDialogProps
+} from '../../../../../lib/actions'
+import store from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const WaitForFile: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as FileWaitForFile,
         props = act.props,
-        actionType = act.constructor.name as IActionType,
-        rendering = useAppSelector(getRendering),
         [filePath, setFilePath] = useState(props.filePath),
         [waitForFileTime, setWaitForFileTime] = useState(props.waitForFileTime),
-        [throwException, setThrowException] = useState(props.throwException)
+        [throwException, setThrowException] = useState(props.throwException),
+        [rendering, setRendering] = useState(0)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -34,17 +40,28 @@ const WaitForFile: FC<IDialogProps> = (
         setThrowException(props.throwException)
     }
 
-    const onValueChange = (key: string, value: string) => {
-        act.SetProp(key, value)
+    const onFilePathChange = (value: string) => {
+        props.filePath = value
+        act.ForceRendering()
+    }
+    
+    const onWaitForFileTimeChange = (value: number) => {
+        props.waitForFileTime = value
+        act.ForceRendering()
+    }
+
+    const onThrowExceptionChange = (value: boolean) => {
+        props.throwException = value
+        act.ForceRendering()
     }
 
     return (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">File path:</span>
-                <Form property={PropertiesService.property(actionType, 'filePath')}
+                <Form property={properties.filePath}
                     value={filePath}
-                    onChange={(value: string) => onValueChange('filePath', value)}
+                    onChange={onFilePathChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -52,16 +69,16 @@ const WaitForFile: FC<IDialogProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Wait for file:</span>
-                <Form property={PropertiesService.property(actionType, 'waitForFileTime')}
+                <Form property={properties.waitForFileTime}
                     value={waitForFileTime}
-                    onChange={(value: string) => onValueChange('waitForFileTime', value)}
+                    onChange={onWaitForFileTimeChange}
                 />
                 <span className="input-group-text ms-1">ms</span>
             </div>
             <label className="form-check">
-                <Form property={PropertiesService.property(actionType, 'throwException')}
+                <Form property={properties.throwException}
                     value={throwException}
-                    onChange={(value: string) => onValueChange('throwException', value)}
+                    onChange={onThrowExceptionChange}
                 />
                 <span className="form-check-label ms-1">Throw Exception</span>
             </label>

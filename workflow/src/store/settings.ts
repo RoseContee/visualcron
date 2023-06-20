@@ -1,68 +1,36 @@
-import { createSlice, PayloadAction } from '@reduxjs/toolkit'
-import { RootState } from '.'
-import { ITheme, IPropertiesType } from '../types'
+import { createSlice } from '@reduxjs/toolkit'
+import { ITheme } from '../lib/utils'
 
-const MAX_LIMIT = 32767
-
-interface ISettingsState {
+interface IState {
     theme: ITheme
     showActions: boolean
     showProperties: boolean
     playback: boolean
-    properties: IPropertiesType | null
-    resetRoot: number,
-    rendering: number
 }
 
-const initialState: ISettingsState = {
+const initialState: IState = {
     theme: 'darkblue',
     showActions: true,
     showProperties: true,
-    playback: false,
-    properties: null,
-    resetRoot: 0,
-    rendering: 0
+    playback: false
 }
 
-const settingsSlice = createSlice({
+const Slice = createSlice({
     name: 'settings',
     initialState,
     reducers: {
-        setTheme(state, action: PayloadAction<ITheme>) {
+        SetTheme(state, action) {
             state.theme = action.payload
         },
-        setShowActions(state, action: PayloadAction<boolean>) {
+        SetShowActions(state, action) {
             state.showActions = action.payload
         },
-        setShowProperties(state, action: PayloadAction<boolean>) {
+        SetShowProperties(state, action) {
             state.showProperties = action.payload
         },
-        setPlayback(state, action: PayloadAction<boolean>) {
+        SetPlayback(state, action) {
             state.playback = action.payload
-        },
-        setProperties(state, action: PayloadAction<IPropertiesType | null>) {
-            state.properties = action.payload
-        },
-        setResetRoot(state) {
-            state.resetRoot = (state.resetRoot + 1) % MAX_LIMIT
-        },
-        setRendering(state) {
-            state.rendering = (state.rendering + 1) % MAX_LIMIT
         }
     }
 })
-
-export const {
-    setTheme, setShowActions, setShowProperties, setPlayback, setProperties,
-    setResetRoot, setRendering
-} = settingsSlice.actions
-
-export const getTheme = (state: RootState) => state.settings.theme,
-    getShowActions = (state: RootState) => state.settings.showActions,
-    getShowProperties = (state: RootState) => state.settings.showProperties,
-    getPlayback = (state: RootState) => state.settings.playback,
-    getProperties = (state: RootState) => state.settings.properties,
-    getResetRoot = (state: RootState) => state.settings.resetRoot,
-    getRendering = (state: RootState) => state.settings.rendering
-
-export default settingsSlice.reducer
+export default Slice.reducer

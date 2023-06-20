@@ -1,24 +1,30 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    ExcelSheetMoveSheet, PropertiesService
-} from '../../../../../services'
-import {
-    IActionType, IDialogProps
-} from '../../../../../types'
+    ExcelSheetMoveSheet,
+    IDialogProps
+} from '../../../../../lib/actions'
+import store from '../../../../../store'
 
 
 const MoveSheet: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelSheetMoveSheet,
         props = act.props,
-        actionType = act.constructor.name as IActionType,
-        rendering = useAppSelector(getRendering),
         [sheet, setSheet] = useState(props.sheet),
-        [afterSheet, setAfterSheet] = useState(props.afterSheet)
+        [afterSheet, setAfterSheet] = useState(props.afterSheet),
+        [rendering, setRendering] = useState(0)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -30,8 +36,14 @@ const MoveSheet: FC<IDialogProps> = (
         setAfterSheet(props.afterSheet)
     }
 
-    const onValueChange = (key: string, value: string) => {
-        act.SetProp(key, value)
+    const onSheetChange = (value: string) => {
+        props.sheet = value
+        act.ForceRendering()
+    }
+
+    const onAfterSheetChange = (value: string) => {
+        props.afterSheet = value
+        act.ForceRendering()
     }
 
     return (
@@ -41,16 +53,16 @@ const MoveSheet: FC<IDialogProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Sheet:</span>
-                <Form property={PropertiesService.property(actionType, 'sheet')}
+                <Form property={properties.sheet}
                     value={sheet}
-                    onChange={(value: string) => onValueChange('sheet', value)}
+                    onChange={onSheetChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-25">After Sheet:</span>
-                <Form property={PropertiesService.property(actionType, 'afterSheet')}
+                <Form property={properties.afterSheet}
                     value={afterSheet}
-                    onChange={(value: string) => onValueChange('afterSheet', value)}
+                    onChange={onAfterSheetChange}
                 />
             </div>
         </>

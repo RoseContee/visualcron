@@ -1,25 +1,31 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    ExcelMacrosRunMacro, PropertiesService
-} from '../../../../../services'
-import {
-    IActionType, IDialogProps
-} from '../../../../../types'
+    ExcelMacrosRunMacro,
+    IDialogProps
+} from '../../../../../lib/actions'
+import store from '../../../../../store'
 
 
 const RunMacro: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelMacrosRunMacro,
         props = act.props,
-        actionType = act.constructor.name as IActionType,
-        rendering = useAppSelector(getRendering),
         [macroName, setMacroName] = useState(props.macroName),
         [args, setArgs] = useState(props.arguments),
-        [argumentDelimiter, setArgumentDelimiter] = useState(props.argumentDelimiter)
+        [argumentDelimiter, setArgumentDelimiter] = useState(props.argumentDelimiter),
+        [rendering, setRendering] = useState(0)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -32,8 +38,19 @@ const RunMacro: FC<IDialogProps> = (
         setArgumentDelimiter(props.argumentDelimiter)
     }
 
-    const onValueChange = (key: string, value: string) => {
-        act.SetProp(key, value)
+    const onMacroNameChange = (value: string) => {
+        props.macroName = value
+        act.ForceRendering()
+    }
+
+    const onArgsChange = (value: string) => {
+        props.arguments = value
+        act.ForceRendering()
+    }
+
+    const onArgumentDelimiterChange = (value: string) => {
+        props.argumentDelimiter = value
+        act.ForceRendering()
     }
 
     return (
@@ -43,23 +60,23 @@ const RunMacro: FC<IDialogProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-40">Macro name:</span>
-                <Form property={PropertiesService.property(actionType, 'macroName')}
+                <Form property={properties.macroName}
                     value={macroName}
-                    onChange={(value: string) => onValueChange('macroName', value)}
+                    onChange={onMacroNameChange}
                 />
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-40">Arguments:</span>
-                <Form property={PropertiesService.property(actionType, 'arguments')}
+                <Form property={properties.arguments}
                     value={args}
-                    onChange={(value: string) => onValueChange('arguments', value)}
+                    onChange={onArgsChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-40">Argument delimiter:</span>
-                <Form property={PropertiesService.property(actionType, 'argumentDelimiter')}
+                <Form property={properties.argumentDelimiter}
                     value={argumentDelimiter}
-                    onChange={(value: string) => onValueChange('argumentDelimiter', value)}
+                    onChange={onArgumentDelimiterChange}
                 />
             </div>
         </>

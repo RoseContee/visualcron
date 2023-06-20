@@ -1,10 +1,12 @@
 import React, { FC, ReactElement } from 'react'
-// import { WebBrowserSavePageSource } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import {
+    //WebBrowserSavePageSource,
+    IDialogProps
+} from '../../../../../lib/actions'
 
 
 const SavePageSource: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

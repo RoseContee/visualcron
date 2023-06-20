@@ -1,10 +1,12 @@
 import React, { FC, ReactElement } from 'react'
-// import { ListColumnClear } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import {
+    //ListColumnClear,
+    IDialogProps
+} from '../../../../../lib/actions'
 
 
 const ColumnClear: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

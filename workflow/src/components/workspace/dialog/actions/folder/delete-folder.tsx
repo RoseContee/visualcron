@@ -1,26 +1,32 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    FolderDeleteFolder, PropertiesService
-} from '../../../../../services'
-import {
-    IActionType, IDialogProps
-} from '../../../../../types'
+    FolderDeleteFolder,
+    IDialogProps
+} from '../../../../../lib/actions'
+import store from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const DeleteFolder: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as FolderDeleteFolder,
         props = act.props,
-        actionType = act.constructor.name as IActionType,
-        rendering = useAppSelector(getRendering),
         [folderPath, setFolderPath] = useState(props.folderPath),
-        [recursive, setRecursive] = useState(props.recursive)
+        [recursive, setRecursive] = useState(props.recursive),
+        [rendering, setRendering] = useState(0)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -32,26 +38,32 @@ const DeleteFolder: FC<IDialogProps> = (
         setRecursive(props.recursive)
     }
 
-    const onValueChange = (key: string, value: string | boolean) => {
-        act.SetProp(key, value)
+    const onFolderPathChange = (value: string) => {
+        props.folderPath = value
+        act.ForceRendering()
+    }
+
+    const onRecursiveChange = (value: boolean) => {
+        props.recursive = value
+        act.ForceRendering()
     }
 
     return (
         <>
             <div className="input-group">
                 <span className="input-group-text me-1">Folder path:</span>
-                <Form property={PropertiesService.property(actionType, 'folderPath')}
+                <Form property={properties.folderPath}
                     value={folderPath}
-                    onChange={(value: string) => onValueChange('folderPath', value)}
+                    onChange={onFolderPathChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
                 </div>
             </div>
             <label className="form-check">
-                <Form property={PropertiesService.property(actionType, 'recursive')}
+                <Form property={properties.recursive}
                     value={recursive}
-                    onChange={(value: boolean) => onValueChange('recursive', value)}
+                    onChange={onRecursiveChange}
                 />
                 <span className="form-check-label ms-1">Recursive</span>
             </label>

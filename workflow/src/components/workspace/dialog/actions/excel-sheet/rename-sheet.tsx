@@ -1,24 +1,30 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    ExcelSheetRenameSheet, PropertiesService
-} from '../../../../../services'
-import {
-    IActionType, IDialogProps
-} from '../../../../../types'
+    ExcelSheetRenameSheet,
+    IDialogProps
+} from '../../../../../lib/actions'
+import store from '../../../../../store'
 
 
 const RenameSheet: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelSheetRenameSheet,
         props = act.props,
-        actionType = act.constructor.name as IActionType,
-        rendering = useAppSelector(getRendering),
         [sheet, setSheet] = useState(props.sheet),
-        [newName, setNewName] = useState(props.newName)
+        [newName, setNewName] = useState(props.newName),
+        [rendering, setRendering] = useState(0)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -30,8 +36,14 @@ const RenameSheet: FC<IDialogProps> = (
         setNewName(props.newName)
     }
 
-    const onValueChange = (key: string, value: string) => {
-        act.SetProp(key, value)
+    const onSheetChange = (value: string) => {
+        props.sheet = value
+        act.ForceRendering()
+    }
+
+    const onNewNameChange = (value: string) => {
+        props.newName = value
+        act.ForceRendering()
     }
 
     return (
@@ -41,16 +53,16 @@ const RenameSheet: FC<IDialogProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-20">Sheet:</span>
-                <Form property={PropertiesService.property(actionType, 'sheet')}
+                <Form property={properties.sheet}
                     value={sheet}
-                    onChange={(value: string) => onValueChange('sheet', value)}
+                    onChange={onSheetChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-20">New name:</span>
-                <Form property={PropertiesService.property(actionType, 'newName')}
+                <Form property={properties.newName}
                     value={newName}
-                    onChange={(value: string) => onValueChange('newName', value)}
+                    onChange={onNewNameChange}
                 />
             </div>
         </>

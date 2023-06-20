@@ -1,10 +1,12 @@
 import React, { FC, ReactElement } from 'react'
-// import { ListRowMove } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import {
+    //ListRowMove,
+    IDialogProps
+} from '../../../../../lib/actions'
 
 
 const RowMove: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

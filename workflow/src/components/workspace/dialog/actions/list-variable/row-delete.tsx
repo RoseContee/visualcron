@@ -1,10 +1,12 @@
 import React, { FC, ReactElement } from 'react'
-// import { ListRowDelete } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import {
+    //ListRowDelete,
+    IDialogProps
+} from '../../../../../lib/actions'
 
 
 const RowDelete: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

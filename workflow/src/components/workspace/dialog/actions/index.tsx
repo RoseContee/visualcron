@@ -1,5 +1,5 @@
 import { FC } from 'react'
-import { IActionType, IDialogProps } from '../../../../types'
+import { IActionType, IDialogProps } from '../../../../lib/actions'
 import { ConditionsIf, ConditionsSwitch } from './conditions'
 import {
     ErrorHandlingTryCatch, ErrorHandlingRethrow, ErrorHandlingThrow

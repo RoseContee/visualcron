@@ -1,23 +1,29 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    ExcelWorkbookSaveWorkbook, PropertiesService
-} from '../../../../../services'
-import {
-    IActionType, IDialogProps
-} from '../../../../../types'
+    ExcelWorkbookSaveWorkbook,
+    IDialogProps
+} from '../../../../../lib/actions'
+import store from '../../../../../store'
 
 
 const SaveWorkbook: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelWorkbookSaveWorkbook,
         props = act.props,
-        actionType = act.constructor.name as IActionType,
-        rendering = useAppSelector(getRendering),
-        [workbook, setWorkbook] = useState(props.workbook)
+        [workbook, setWorkbook] = useState(props.workbook),
+        [rendering, setRendering] = useState(0)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -28,8 +34,9 @@ const SaveWorkbook: FC<IDialogProps> = (
         setWorkbook(props.workbook)
     }
 
-    const onValueChange = (key: string, value: string) => {
-        act.SetProp(key, value)
+    const onWorkbookChange = (value: string) => {
+        props.workbook = value
+        act.ForceRendering()
     }
 
     return (
@@ -39,9 +46,9 @@ const SaveWorkbook: FC<IDialogProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text me-1">Workbook:</span>
-                <Form property={PropertiesService.property(actionType, 'workbook')}
+                <Form property={properties.workbook}
                     value={workbook}
-                    onChange={(value: string) => onValueChange('workbook', value)}
+                    onChange={onWorkbookChange}
                 />
             </div>
         </>

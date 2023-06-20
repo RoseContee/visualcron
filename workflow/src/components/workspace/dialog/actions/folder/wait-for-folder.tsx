@@ -1,27 +1,33 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    FolderWaitForFolder, PropertiesService
-} from '../../../../../services'
-import {
-    IActionType, IDialogProps
-} from '../../../../../types'
+    FolderWaitForFolder,
+    IDialogProps
+} from '../../../../../lib/actions'
+import store from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const WaitForFolder: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as FolderWaitForFolder,
         props = act.props,
-        actionType = act.constructor.name as IActionType,
-        rendering = useAppSelector(getRendering),
         [folderPath, setFolderPath] = useState(props.folderPath),
         [waitForFolderTime, setWaitForFolderTime] = useState(props.waitForFolderTime),
-        [throwException, setThrowException] = useState(props.throwException)
+        [throwException, setThrowException] = useState(props.throwException),
+        [rendering, setRendering] = useState(0)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -34,17 +40,28 @@ const WaitForFolder: FC<IDialogProps> = (
         setThrowException(props.throwException)
     }
 
-    const onValueChange = (key: string, value: string | number | boolean) => {
-        act.SetProp(key, value)
+    const onFolderPathChange = (value: string) => {
+        props.folderPath = value
+        act.ForceRendering()
+    }
+
+    const onWaitForFolderTimeChange = (value: number) => {
+        props.waitForFolderTime = value
+        act.ForceRendering()
+    }
+
+    const onThrowExceptionChange = (value: boolean) => {
+        props.throwException = value
+        act.ForceRendering()
     }
 
     return (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text w-30">Folder path:</span>
-                <Form property={PropertiesService.property(actionType, 'folderPath')}
+                <Form property={properties.folderPath}
                     value={folderPath}
-                    onChange={(value: string) => onValueChange('folderPath', value)}
+                    onChange={onFolderPathChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -52,16 +69,16 @@ const WaitForFolder: FC<IDialogProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-30">Wait for folder:</span>
-                <Form property={PropertiesService.property(actionType, 'waitForFolderTime')}
+                <Form property={properties.waitForFolderTime}
                     value={waitForFolderTime}
-                    onChange={(value: number) => onValueChange('waitForFolderTime', value)}
+                    onChange={onWaitForFolderTimeChange}
                 />
                 <span className="input-group-text ms-1">ms</span>
             </div>
             <label className="form-check">
-                <Form property={PropertiesService.property(actionType, 'throwException')}
+                <Form property={properties.throwException}
                     value={throwException}
-                    onChange={(value: boolean) => onValueChange('throwException', value)}
+                    onChange={onThrowExceptionChange}
                 />
                 <span className="form-check-label ms-1">Throw Exception</span>
             </label>

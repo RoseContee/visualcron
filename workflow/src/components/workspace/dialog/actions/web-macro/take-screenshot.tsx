@@ -1,10 +1,12 @@
 import React, { FC, ReactElement } from 'react'
-// import { WebMacroTakeScreenshot } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import {
+    //WebMacroTakeScreenshot,
+    IDialogProps
+} from '../../../../../lib/actions'
 
 
 const TakeScreenshot: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <></>

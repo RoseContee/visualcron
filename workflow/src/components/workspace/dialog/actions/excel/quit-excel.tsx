@@ -1,10 +1,12 @@
 import React, { FC, ReactElement } from 'react'
-// import { ExcelQuitExcel } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import {
+    //ExcelQuitExcel,
+    IDialogProps
+} from '../../../../../lib/actions'
 
 
 const QuitExcel: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <></>

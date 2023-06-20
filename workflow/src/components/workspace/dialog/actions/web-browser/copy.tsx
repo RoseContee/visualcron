@@ -1,10 +1,12 @@
 import React, { FC, ReactElement } from 'react'
-// import { WebBrowserCopy } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import {
+    //WebBrowserCopy,
+    IDialogProps
+} from '../../../../../lib/actions'
 
 
 const Copy: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <></>

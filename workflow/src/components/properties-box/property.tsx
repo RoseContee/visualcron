@@ -1,33 +1,51 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../form'
-import { useAppSelector } from '../../store'
-import { getRendering } from '../../store/settings'
-import { ActionService } from '../../services'
-import { IPropertyType } from '../../types'
+import { Base, IPropertyType } from '../../lib/actions'
+import store from '../../store'
 
 
 interface Props {
+    root: Base
     property: IPropertyType
 }
 
 const Property: FC<Props> = (
-    { property }: Props
+    { root, property }: Props
 ): ReactElement => {
-    const action = ActionService.selectedAction(),
-        rendering = useAppSelector(getRendering),
-        [value, setValue] = useState(action?.GetProp(property.name))
+    const action = root.Search(store.getState().actions.selectedAction) as Base,
+        [selectedAction, setSelectedAction] = useState(store.getState().actions.selectedAction),
+        [value, setValue] = useState(action?.props[property.name]),
+        [rendering, setRendering] = useState(0)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+            setSelectedAction(store.getState().actions.selectedAction)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [rendering, property])
+    }, [rendering, property, selectedAction])
 
     const resetLayout = () => {
-        if (action) setValue(action.GetProp(property.name))
+        const action = root.Search(store.getState().actions.selectedAction) as Base
+        if (action) {
+            setValue(action.props[property.name])
+        }
     }
 
     const onChange = (value: any) => {
-        if (action) action.SetProp(property.name, value)
+        const action = root.Search(store.getState().actions.selectedAction) as Base
+        if (action) {
+            action.props[property.name] = value
+            action.ForceRendering()
+        }
     }
 
     return (

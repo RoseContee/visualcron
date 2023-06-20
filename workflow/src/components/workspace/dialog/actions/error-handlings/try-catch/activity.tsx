@@ -1,13 +1,13 @@
 import React, { FC, ReactElement, useState } from 'react'
 import { String } from '../../../../../form'
 import BlockArea from '../../../components/block-area'
-import { Action } from '../../../../../../services'
+import { Base } from '../../../../../../lib/actions'
 
 import IconVariables from '../../../../../../assets/icons/variables.png'
 
 
 interface Props {
-    action: Action, type: string, name?: string, activity: Action | null, active: boolean,
+    action: Base, type: string, name?: string, activity: Base | null, active: boolean,
     onActivate?: Function, onUpdateName?: Function, onAddActivity?: Function, onContextMenu?: Function
 }
 
@@ -26,10 +26,7 @@ const TryCatchActivity: FC<Props> = (
 
     return (
         <div className={!active ? 'border-bottom' : ''}>
-            <div className={
-                    'd-flex align-items-center justify-content-between'
-                    + (active ? ' my-1' : '')
-                }
+            <div className={`d-flex align-items-center justify-content-between ${active ? 'my-1' : ''}`}
                 onClick={() => !active && onActivate && onActivate()}
             >
                 <span className={['Try', 'Finally'].includes(type) ? 'fw-bold' : ''}

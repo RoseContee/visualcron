@@ -1,10 +1,12 @@
 import React, { FC, ReactElement } from 'react'
-// import { ListRename as LListRename } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import {
+    //ListRename as LListRename,
+    IDialogProps
+} from '../../../../../lib/actions'
 
 
 const ListRename: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

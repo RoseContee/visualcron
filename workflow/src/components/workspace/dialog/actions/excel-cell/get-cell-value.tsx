@@ -1,25 +1,31 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    ExcelCellGetCellValue, PropertiesService
-} from '../../../../../services'
-import {
-    IActionType, IDialogProps
-} from '../../../../../types'
+    ExcelCellGetCellValue,
+    IDialogProps
+} from '../../../../../lib/actions'
+import store from '../../../../../store'
 
 
 const GetCellValue: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelCellGetCellValue,
         props = act.props,
-        actionType = act.constructor.name as IActionType,
-        rendering = useAppSelector(getRendering),
         [address, setAddress] = useState(props.address),
         [variableType, setVariableType] = useState(props.variableType),
-        [variableName, setVariableName] = useState(props.variableName)
+        [variableName, setVariableName] = useState(props.variableName),
+        [rendering, setRendering] = useState(0)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -32,8 +38,19 @@ const GetCellValue: FC<IDialogProps> = (
         setVariableName(props.variableName)
     }
 
-    const onValueChange = (key: string, value: string) => {
-        act.SetProp(key, value)
+    const onAddressChange = (value: string) => {
+        props.address = value
+        act.ForceRendering()
+    }
+
+    const onVariableTypeChange = (value: string) => {
+        props.variableType = value
+        act.ForceRendering()
+    }
+
+    const onVariableNameChange = (value: string) => {
+        props.variableName = value
+        act.ForceRendering()
     }
 
     return (
@@ -43,23 +60,23 @@ const GetCellValue: FC<IDialogProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Address:</span>
-                <Form property={PropertiesService.property(actionType, 'address')}
+                <Form property={properties.address}
                     value={address}
-                    onChange={(value: string) => onValueChange('address', value)}
+                    onChange={onAddressChange}
                 />
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Variable Type:</span>
-                <Form property={PropertiesService.property(actionType, 'variableType')}
+                <Form property={properties.variableType}
                     value={variableType}
-                    onChange={(value: string) => onValueChange('variableType', value)}
+                    onChange={onVariableTypeChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-25">Variable:</span>
-                <Form property={PropertiesService.property(actionType, 'variableName')}
+                <Form property={properties.variableName}
                     value={variableName}
-                    onChange={(value: string) => onValueChange('variableName', value)}
+                    onChange={onVariableNameChange}
                 />
             </div>
         </>

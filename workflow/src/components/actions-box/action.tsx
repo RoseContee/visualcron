@@ -1,31 +1,30 @@
 import React, { FC, ReactElement } from 'react'
-import { ActionService } from '../../services'
-import { IActionMenuItem } from '../../types'
+import { IActionType, IActionMenuItem } from '../../lib/actions'
+import { ACTIONSBOX } from '../../lib/constants'
+import { setDragStart, setDragEnd } from '../../lib/utils'
 
 
 interface Props {
-    menu: IActionMenuItem
+    type: IActionType,
+    action: IActionMenuItem
 }
 
-const Action: FC<Props> = ({ menu }: Props): ReactElement => {
+const Action: FC<Props> = ({ type, action }: Props): ReactElement => {
     const onDragStart = (e: React.DragEvent<HTMLParagraphElement>) => {
-        ActionService.dragStart(e, ActionService.ACTIONS_BOX, menu.type)
+        setDragStart(e, ACTIONSBOX, type)
     }
 
     const onDragEnd = (e: React.DragEvent<HTMLParagraphElement>) => {
-        ActionService.dragEnd(e)
+        setDragEnd(e)
     }
 
     return (
         <li>
-            <p className="action-item"
-                title={menu.tooltip}
-                draggable
-                onDragStart={onDragStart}
-                onDragEnd={onDragEnd}
+            <p className="action-item" title={action.tooltip}
+                draggable onDragStart={onDragStart} onDragEnd={onDragEnd}
             >
-                <img src={menu.icon} className="icon" alt={menu.title} />
-                { menu.title }
+                <img src={action.icon} className="icon" alt={action.title} />
+                { action.title }
             </p>
         </li>
     )

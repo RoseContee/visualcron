@@ -1,10 +1,12 @@
 import React, { FC, ReactElement } from 'react'
-// import { ControlsExpandCollapse } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import {
+    //ControlsExpandCollapse,
+    IDialogProps
+} from '../../../../../lib/actions'
 
 
 const ExpandCollapse: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

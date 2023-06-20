@@ -1,10 +1,12 @@
 import React, { FC, ReactElement } from 'react'
-// import { WebBrowserPopulateField } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import {
+    //WebBrowserPopulateField,
+    IDialogProps
+} from '../../../../../lib/actions'
 
 
 const PopulateField: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

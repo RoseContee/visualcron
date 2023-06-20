@@ -1,10 +1,12 @@
 import React, { FC, ReactElement } from 'react'
-// import { ExcelCellSelectAllCells } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import {
+    //ExcelCellSelectAllCells,
+    IDialogProps
+} from '../../../../../lib/actions'
 
 
 const SetCellValue: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <></>

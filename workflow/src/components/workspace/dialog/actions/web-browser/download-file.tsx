@@ -1,10 +1,12 @@
 import React, { FC, ReactElement } from 'react'
-// import { WebBrowserDownloadFile } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import {
+    //WebBrowserDownloadFile,
+    IDialogProps
+} from '../../../../../lib/actions'
 
 
 const DownloadFile: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

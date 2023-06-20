@@ -1,25 +1,31 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    FileArchiveCompress, PropertiesService
-} from '../../../../../services'
-import {
-    IActionType, IDialogProps
-} from '../../../../../types'
+    FileArchiveCompress,
+    IDialogProps
+} from '../../../../../lib/actions'
+import store from '../../../../../store'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const ArchiveCompress: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as FileArchiveCompress,
         props = act.props,
-        actionType = act.constructor.name as IActionType,
-        rendering = useAppSelector(getRendering),
-        [compressedFilePath, setCompressedFilePath] = useState(props.compressedFilePath)
+        [compressedFilePath, setCompressedFilePath] = useState(props.compressedFilePath),
+        [rendering, setRendering] = useState(0)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -30,8 +36,9 @@ const ArchiveCompress: FC<IDialogProps> = (
         setCompressedFilePath(props.compressedFilePath)
     }
 
-    const onValueChange = (key: string, value: string) => {
-        act.SetProp(key, value)
+    const onCompressedFilePathChange = (value: string) => {
+        props.compressedFilePath = value
+        act.ForceRendering()
     }
 
     return (
@@ -44,9 +51,9 @@ const ArchiveCompress: FC<IDialogProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text me-1">Compressed file path:</span>
-                <Form property={PropertiesService.property(actionType, 'compressedFilePath')}
+                <Form property={properties.compressedFilePath}
                     value={compressedFilePath}
-                    onChange={(value: string) => onValueChange('compressedFilePath', value)}
+                    onChange={onCompressedFilePathChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

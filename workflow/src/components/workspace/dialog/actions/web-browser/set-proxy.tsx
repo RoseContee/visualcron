@@ -1,10 +1,12 @@
 import React, { FC, ReactElement } from 'react'
-// import { WebBrowserSetProxy } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import {
+    //WebBrowserSetProxy,
+    IDialogProps
+} from '../../../../../lib/actions'
 
 
 const SetProxy: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

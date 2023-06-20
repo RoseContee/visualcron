@@ -1,23 +1,29 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    ExcelSetExcelInteractivity, PropertiesService
-} from '../../../../../services'
-import {
-    IActionType, IDialogProps
-} from '../../../../../types'
+    ExcelSetExcelInteractivity,
+    IDialogProps
+} from '../../../../../lib/actions'
+import store from '../../../../../store'
 
 
 const SetExcelInteractivity: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelSetExcelInteractivity,
         props = act.props,
-        actionType = act.constructor.name as IActionType,
-        rendering = useAppSelector(getRendering),
-        [isInteractive, setIsInteractive] = useState(props.isInteractive)
+        [isInteractive, setIsInteractive] = useState(props.isInteractive),
+        [rendering, setRendering] = useState(0)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -28,17 +34,18 @@ const SetExcelInteractivity: FC<IDialogProps> = (
         setIsInteractive(props.isInteractive)
     }
 
-    const onValueChange = (key: string, value: boolean) => {
-        act.SetProp(key, value)
+    const onIsInteractiveChange = (value: boolean) => {
+        props.isInteractive = value
+        act.ForceRendering()
     }
 
     return (
         <div>
             <label className="form-check">
                 <span className="form-check-label me-1">Is interactive:</span>
-                <Form property={PropertiesService.property(actionType, 'isInteractive')}
+                <Form property={properties.isInteractive}
                     value={isInteractive}
-                    onChange={(value: boolean) => onValueChange('isInteractive', value)}
+                    onChange={onIsInteractiveChange}
                 />
             </label>
         </div>

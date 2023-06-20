@@ -1,24 +1,30 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    ExcelCellCopyCell, PropertiesService
-} from '../../../../../services'
-import {
-    IActionType, IDialogProps
-} from '../../../../../types'
+    ExcelCellCopyCell,
+    IDialogProps
+} from '../../../../../lib/actions'
+import store from '../../../../../store'
 
 
 const CopyCell: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelCellCopyCell,
         props = act.props,
-        actionType = act.constructor.name as IActionType,
-        rendering = useAppSelector(getRendering),
         [sourceAddress, setSourceAddress] = useState(props.sourceAddress),
-        [destAddress, setDestAddress] = useState(props.destAddress)
+        [destAddress, setDestAddress] = useState(props.destAddress),
+        [rendering, setRendering] = useState(0)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -30,8 +36,14 @@ const CopyCell: FC<IDialogProps> = (
         setDestAddress(props.destAddress)
     }
 
-    const onValueChange = (key: string, value: string) => {
-        act.SetProp(key, value)
+    const onSourceAddressChange = (value: string) => {
+        props.sourceAddress = value
+        act.ForceRendering()
+    }
+
+    const onDestAddressChange = (value: string) => {
+        props.destAddress = value
+        act.ForceRendering()
     }
 
     return (
@@ -41,16 +53,16 @@ const CopyCell: FC<IDialogProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Source:</span>
-                <Form property={PropertiesService.property(actionType, 'sourceAddress')}
+                <Form property={properties.sourceAddress}
                     value={sourceAddress}
-                    onChange={(value: string) => onValueChange('sourceAddress', value)}
+                    onChange={onSourceAddressChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-25">Destination:</span>
-                <Form property={PropertiesService.property(actionType, 'destAddress')}
+                <Form property={properties.destAddress}
                     value={destAddress}
-                    onChange={(value: string) => onValueChange('destAddress', value)}
+                    onChange={onDestAddressChange}
                 />
             </div>
         </>

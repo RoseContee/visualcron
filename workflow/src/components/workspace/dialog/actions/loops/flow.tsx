@@ -1,38 +1,54 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    getCopyingAction, getPastingAction, getSelectedParent
-} from '../../../../../store/action'
-import {
-    Action, LoopsFlow,
-    ActionService
-} from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+    Base, LoopsFlow,
+    IDialogProps
+} from '../../../../../lib/actions'
+import store, {
+    selectParent, pastingAction
+} from '../../../../../store'
+import { newActionFromJSON } from '../../../../../lib/utils'
 
 
 const Flow: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as LoopsFlow,
         props = act.props,
-        rendering = useAppSelector(getRendering),
-        selectedParent = useAppSelector(getSelectedParent),
-        copyingAction = JSON.parse(JSON.stringify(useAppSelector(getCopyingAction))),
-        pastingAction = useAppSelector(getPastingAction),
         [activities, setActivites] = useState(props.activities),
-        [maxWidth, setMaxWidth] = useState<number | undefined>()
+        [maxWidth, setMaxWidth] = useState<number | undefined>(),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
-        if (pastingAction && copyingAction && selectedParent && selectedParent.guid === act.guid) {
-            ActionService.pasteAction(false)
-            const which = selectedParent.which as number
-            onAddActivity(which, ActionService.newActionFromJSON(copyingAction))
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
         }
         // eslint-disable-next-line
-    }, [pastingAction])
+    }, [])
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selectedParent = store.getState().actions.selectedParent,
+                copyingAction = JSON.parse(JSON.stringify(store.getState().actions.copyingAction))
+            if (store.getState().actions.pastingAction
+                && selectedParent
+                && selectedParent.guid === action.guid
+                && copyingAction
+            ) {
+                pastingAction(false)
+                const index = selectedParent.which as number
+                onAddActivity(index, newActionFromJSON(copyingAction))
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [action])
 
     useEffect(() => {
         resetLayout()
@@ -42,7 +58,7 @@ const Flow: FC<IDialogProps> = (
     const resetLayout = () => {
         let width: number | undefined
         props.activities.map(el => {
-            if (el.minWidth && (width === undefined || width < el.minWidth)) width = el.minWidth
+            if (el.width && (width === undefined || width < el.width)) width = el.width
             return el
         })
         setMaxWidth(width)
@@ -50,14 +66,15 @@ const Flow: FC<IDialogProps> = (
     }
 
     const onContextMenu = (which: number) => {
-        ActionService.selectParent({
+        selectParent({
             guid: action.guid,
             which: which
         })
     }
 
-    const onAddActivity = (index: number, activity: Action) => {
+    const onAddActivity = (index: number, activity: Base) => {
         act.AddActivity(index, activity)
+        act.ForceRendering()
     }
 
     return (
@@ -65,27 +82,19 @@ const Flow: FC<IDialogProps> = (
             <DropActivity action={act}
                 hover={true}
                 label={!activities.length}
-                onAdd={(activity: Action) => {
-                    onAddActivity(0, activity)
-                }}
-                onContextMenu={() => {
-                    onContextMenu(0)
-                }}
+                onAdd={(activity: Base) => onAddActivity(0, activity)}
+                onContextMenu={() => onContextMenu(0)}
             />
             {
-                activities.map((el: Action, index: number) => (
+                activities.map((el: Base, index: number) => (
                     <React.Fragment key={index}>
                         <div className="d-flex align-items-center justify-content-center">
                             <Dialog action={el} width={maxWidth} />
                         </div>
                         <DropActivity action={act}
                             hover={true}
-                            onAdd={(activity: Action) => {
-                                onAddActivity(index + 1, activity)
-                            }}
-                            onContextMenu={() => {
-                                onContextMenu(index + 1)
-                            }}
+                            onAdd={(activity: Base) => onAddActivity(index + 1, activity)}
+                            onContextMenu={() => onContextMenu(index + 1)}
                         />
                     </React.Fragment>
                 ))

@@ -1,10 +1,12 @@
 import React, { FC, ReactElement } from 'react'
-// import { ListShuffle as LListShuffle } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import {
+    //ListShuffle as LListShuffle,
+    IDialogProps
+} from '../../../../../lib/actions'
 
 
 const ListShuffle: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

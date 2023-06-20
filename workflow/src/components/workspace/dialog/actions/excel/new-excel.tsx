@@ -1,36 +1,52 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Dialog from '../../index'
 import DropActivity from '../../components/drop-activity'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    getCopyingAction, getPastingAction, getSelectedParent
-} from '../../../../../store/action'
-import {
-    Action, ExcelNewExcel,
-    ActionService
-} from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+    Base, ExcelNewExcel,
+    IDialogProps
+} from '../../../../../lib/actions'
+import store, {
+    selectParent, pastingAction
+} from '../../../../../store'
+import { newActionFromJSON } from '../../../../../lib/utils'
 
 
 const NewExcel: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelNewExcel,
         props = act.props,
-        rendering = useAppSelector(getRendering),
-        selectedParent = useAppSelector(getSelectedParent),
-        copyingAction = JSON.parse(JSON.stringify(useAppSelector(getCopyingAction))),
-        pastingAction = useAppSelector(getPastingAction),
-        [activity, setActivity] = useState(props.activity)
+        [activity, setActivity] = useState(props.activity),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
-        if (pastingAction && copyingAction && selectedParent && selectedParent.guid === act.guid) {
-            ActionService.pasteAction(false)
-            onAddActivity(ActionService.newActionFromJSON(copyingAction))
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
         }
         // eslint-disable-next-line
-    }, [pastingAction])
+    }, [])
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selectedParent = store.getState().actions.selectedParent,
+                copyingAction = JSON.parse(JSON.stringify(store.getState().actions.copyingAction))
+            if (store.getState().actions.pastingAction
+                && selectedParent
+                && selectedParent.guid === action.guid
+                && copyingAction
+            ) {
+                pastingAction(false)
+                onAddActivity(newActionFromJSON(copyingAction))
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [action])
 
     useEffect(() => {
         resetLayout()
@@ -42,12 +58,12 @@ const NewExcel: FC<IDialogProps> = (
     }
 
     const onContextMenu = () => {
-        ActionService.selectParent({
+        selectParent({
             guid: action.guid
         })
     }
 
-    const onAddActivity = (activity: Action) => {
+    const onAddActivity = (activity: Base) => {
         act.AddActivity(activity)
         act.ForceRendering()
     }

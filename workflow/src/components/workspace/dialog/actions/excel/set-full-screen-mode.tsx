@@ -1,23 +1,29 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    ExcelSetFullScreenMode, PropertiesService
-} from '../../../../../services'
-import {
-    IActionType, IDialogProps
-} from '../../../../../types'
+    ExcelSetFullScreenMode,
+    IDialogProps
+} from '../../../../../lib/actions'
+import store from '../../../../../store'
 
 
 const SetFullScreenMode: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelSetFullScreenMode,
         props = act.props,
-        actionType = act.constructor.name as IActionType,
-        rendering = useAppSelector(getRendering),
-        [fullScreen, setFullScreen] = useState(props.fullScreen)
+        [fullScreen, setFullScreen] = useState(props.fullScreen),
+        [rendering, setRendering] = useState(0)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -28,17 +34,18 @@ const SetFullScreenMode: FC<IDialogProps> = (
         setFullScreen(props.fullScreen)
     }
 
-    const onValueChange = (key: string, value: boolean) => {
-        act.SetProp(key, value)
+    const onFullScreenChange = (value: boolean) => {
+        props.fullScreen = value
+        act.ForceRendering()
     }
 
     return (
         <div>
             <label className="form-check">
                 <span className="form-check-label me-1">Full screen:</span>
-                <Form property={PropertiesService.property(actionType, 'fullScreen')}
+                <Form property={properties.fullScreen}
                     value={fullScreen}
-                    onChange={(value: boolean) => onValueChange('fullScreen', value)}
+                    onChange={onFullScreenChange}
                 />
             </label>
         </div>

@@ -1,10 +1,12 @@
 import React, { FC, ReactElement } from 'react'
-// import { WebMacroPopulateField } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import {
+    //WebMacroPopulateField,
+    IDialogProps
+} from '../../../../../lib/actions'
 
 
 const PopulateField: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <></>

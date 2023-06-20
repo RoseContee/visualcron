@@ -1,10 +1,12 @@
 import React, { FC, ReactElement } from 'react'
-// import { ListMerge as LListMerge } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import {
+    //ListMerge as LListMerge,
+    IDialogProps
+} from '../../../../../lib/actions'
 
 
 const ListMerge: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

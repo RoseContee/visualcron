@@ -1,50 +1,62 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import BlockArea from '../../components/block-area'
 import Form from '../../../../form'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    getCopyingAction, getPastingAction, getSelectedParent
-} from '../../../../../store/action'
-import {
-    Action, ConditionsIf,
-    ActionService, PropertiesService
-} from '../../../../../services'
-import {
-    IConditionsIfBodyField, IActionType,
-    IBlockAreaIndex, IDialogProps
-} from '../../../../../types'
+    Base, ConditionsIf, IConditionsIfBodyField,
+    IDialogProps, IBlockAreaIndex
+} from '../../../../../lib/actions'
+import store, {
+    selectParent, pastingAction
+} from '../../../../../store'
+import { newActionFromJSON } from '../../../../../lib/utils'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const If: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as ConditionsIf,
         props = act.props,
-        actionType = act.constructor.name as IActionType,
-        rendering = useAppSelector(getRendering),
-        selectedParent = useAppSelector(getSelectedParent),
-        copyingAction = JSON.parse(JSON.stringify(useAppSelector(getCopyingAction))),
-        pastingAction = useAppSelector(getPastingAction),
         [leftOperand, setLeftOperand] = useState(props.leftOperand),
         [operatorType, setOperatorType] = useState(props.operatorType),
         [rightOperand, setRightOperand] = useState(props.rightOperand),
         [valueType, setValueType] = useState(props.valueType),
         [thenActivity, setThenActivity] = useState(props.then),
         [elseActivity, setElseActivity] = useState(props.else),
-        [hasChild, setHasChild] = useState(props.then || props.else)
+        [hasChild, setHasChild] = useState(props.then || props.else),
+        [rendering, setRendering] = useState(0)
 
     useEffect(() => {
-        if (pastingAction && copyingAction && selectedParent && selectedParent.guid === act.guid) {
-            ActionService.pasteAction(false)
-            const which = selectedParent.which as IConditionsIfBodyField,
-                where = selectedParent.where as IBlockAreaIndex
-            onAddActivity(which, where, ActionService.newActionFromJSON(copyingAction))
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
         }
         // eslint-disable-next-line
-    }, [pastingAction])
+    }, [])
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            const selectedParent = store.getState().actions.selectedParent,
+                copyingAction = JSON.parse(JSON.stringify(store.getState().actions.copyingAction))
+            if (store.getState().actions.pastingAction
+                && selectedParent
+                && selectedParent.guid === action.guid
+                && copyingAction
+            ) {
+                pastingAction(false)
+                const which = selectedParent.which as IConditionsIfBodyField,
+                    where = selectedParent.where as IBlockAreaIndex
+                onAddActivity(which, where, newActionFromJSON(copyingAction))
+            }
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [action])
 
     useEffect(() => {
         resetLayout()
@@ -61,29 +73,46 @@ const If: FC<IDialogProps> = (
         setHasChild(props.then || props.else)
     }
 
-    const onValueChange = (key: string, value: string) => {
-        act.SetProp(key, value)
+    const onLeftOperandChange = (value: string) => {
+        props.leftOperand = value
+        act.ForceRendering()
+    }
+
+    const onOperatorTypeChange = (value: string) => {
+        props.operatorType = value
+        act.ForceRendering()
+    }
+
+    const onRightOperandChange = (value: string) => {
+        props.rightOperand = value
+        act.ForceRendering()
+    }
+
+    const onValueTypeChange = (value: string) => {
+        props.valueType = value
+        act.ForceRendering()
     }
 
     const onContextMenu = (which: IConditionsIfBodyField, where: IBlockAreaIndex) => {
-        ActionService.selectParent({
+        selectParent({
             guid: action.guid,
             which: which,
             where: where
         })
     }
 
-    const onAddActivity = (which: IConditionsIfBodyField, where: IBlockAreaIndex, activity: Action) => {
+    const onAddActivity = (which: IConditionsIfBodyField, where: IBlockAreaIndex, activity: Base) => {
         act.AddActivity(which, where, activity)
+        act.ForceRendering()
     }
 
     return (
         <div className="py-2">
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Left operand:</span>
-                <Form property={PropertiesService.property(actionType, 'leftOperand')}
+                <Form property={properties.leftOperand}
                     value={leftOperand}
-                    onChange={(value: string) => onValueChange('leftOperand', value)}
+                    onChange={onLeftOperandChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -91,17 +120,17 @@ const If: FC<IDialogProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Operator:</span>
-                <Form property={PropertiesService.property(actionType, 'operatorType')}
+                <Form property={properties.operatorType}
                     value={operatorType}
-                    onChange={(value: string) => onValueChange('operatorType', value)}
+                    onChange={onOperatorTypeChange}
                 />
                 <div className="input-group-text form-button ms-1 invisible" />
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Right operand:</span>
-                <Form property={PropertiesService.property(actionType, 'rightOperand')}
+                <Form property={properties.rightOperand}
                     value={rightOperand}
-                    onChange={(value: string) => onValueChange('rightOperand', value)}
+                    onChange={onRightOperandChange}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -109,9 +138,9 @@ const If: FC<IDialogProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Type:</span>
-                <Form property={PropertiesService.property(actionType, 'valueType')}
+                <Form property={properties.valueType}
                     value={valueType}
-                    onChange={(value: string) => onValueChange('valueType', value)}
+                    onChange={onValueTypeChange}
                 />
                 <div className="input-group-text form-button ms-1 invisible" />
             </div>
@@ -120,7 +149,7 @@ const If: FC<IDialogProps> = (
                     <p className="text-center m-0">Then:</p>
                     <BlockArea action={act}
                         activity={thenActivity}
-                        onAdd={(where: IBlockAreaIndex, activity: Action) => {
+                        onAdd={(where: IBlockAreaIndex, activity: Base) => {
                             onAddActivity('then', where, activity)
                         }}
                         onContextMenu={(where: IBlockAreaIndex) => {
@@ -132,7 +161,7 @@ const If: FC<IDialogProps> = (
                     <p className="text-center m-0">Else:</p>
                     <BlockArea action={act}
                         activity={elseActivity}
-                        onAdd={(where: IBlockAreaIndex, activity: Action) => {
+                        onAdd={(where: IBlockAreaIndex, activity: Base) => {
                             onAddActivity('else', where, activity)
                         }}
                         onContextMenu={(where: IBlockAreaIndex) => {

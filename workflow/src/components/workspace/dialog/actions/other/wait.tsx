@@ -1,26 +1,32 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
 import {
-    OtherWait, PropertiesService
-} from '../../../../../services'
-import {
-    IActionType, IDialogProps
-} from '../../../../../types'
+    OtherWait,
+    IDialogProps
+} from '../../../../../lib/actions'
+import store from '../../../../../store'
 
 
 const Wait: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
     const act = action as OtherWait,
         props = act.props,
-        actionType = act.constructor.name as IActionType,
-        rendering = useAppSelector(getRendering),
         [hours, setHours] = useState(props.hours),
         [minutes, setMinutes] = useState(props.minutes),
         [seconds, setSeconds] = useState(props.seconds),
-        [milliseconds, setMilliseconds] = useState(props.milliseconds)
+        [milliseconds, setMilliseconds] = useState(props.milliseconds),
+        [rendering, setRendering] = useState(0)
+
+    useEffect(() => {
+        const unsubscribe = store.subscribe(() => {
+            setRendering(store.getState().actions.rendering)
+        })
+        return () => {
+            unsubscribe()
+        }
+        // eslint-disable-next-line
+    }, [])
 
     useEffect(() => {
         resetLayout()
@@ -33,39 +39,55 @@ const Wait: FC<IDialogProps> = (
         setSeconds(props.seconds)
         setMilliseconds(props.milliseconds)
     }
-
-    const onValueChange = (key: string, value: string) => {
-        act.SetProp(key, value)
+    
+    const onHoursChange = (value: string) => {
+        props.hours = value
+        act.ForceRendering()
+    }
+    
+    const onMinutesChange = (value: string) => {
+        props.minutes = value
+        act.ForceRendering()
+    }
+    
+    const onSecondsChange = (value: string) => {
+        props.seconds = value
+        act.ForceRendering()
+    }
+    
+    const onMillisecondsChange = (value: string) => {
+        props.milliseconds = value
+        act.ForceRendering()
     }
 
     return (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Hours:</span>
-                <Form property={PropertiesService.property(actionType, 'hours')}
+                <Form property={properties.hours}
                     value={hours}
-                    onChange={(value: string) => onValueChange('hours', value)}
+                    onChange={onHoursChange}
                 />
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Minutes:</span>
-                <Form property={PropertiesService.property(actionType, 'minutes')}
+                <Form property={properties.minutes}
                     value={minutes}
-                    onChange={(value: string) => onValueChange('minutes', value)}
+                    onChange={onMinutesChange}
                 />
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-35">Seconds:</span>
-                <Form property={PropertiesService.property(actionType, 'seconds')}
+                <Form property={properties.seconds}
                     value={seconds}
-                    onChange={(value: string) => onValueChange('seconds', value)}
+                    onChange={onSecondsChange}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-35">Milliseconds:</span>
-                <Form property={PropertiesService.property(actionType, 'milliseconds')}
+                <Form property={properties.milliseconds}
                     value={milliseconds}
-                    onChange={(value: string) => onValueChange('milliseconds', value)}
+                    onChange={onMillisecondsChange}
                 />
             </div>
         </>

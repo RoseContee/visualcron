@@ -1,10 +1,12 @@
 import React, { FC, ReactElement } from 'react'
-// import { ListCreate as LListCreate } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import {
+    //ListCreate as LListCreate,
+    IDialogProps
+} from '../../../../../lib/actions'
 
 
 const ListCreate: FC<IDialogProps> = (
-    { action }: IDialogProps
+    { action, properties }: IDialogProps
 ): ReactElement => {
 
     return (
