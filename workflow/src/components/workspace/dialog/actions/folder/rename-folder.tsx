@@ -1,32 +1,26 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
+import { useAppSelector } from '../../../../../store'
+import { getRendering } from '../../../../../store/settings'
 import {
-    FolderRenameFolder,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+    FolderRenameFolder, PropertiesService
+} from '../../../../../services'
+import {
+    IActionType, IDialogProps
+} from '../../../../../types'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const RenameFolder: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     const act = action as FolderRenameFolder,
         props = act.props,
+        actionType = act.constructor.name as IActionType,
+        rendering = useAppSelector(getRendering),
         [folderPath, setFolderPath] = useState(props.folderPath),
-        [newName, setNewName] = useState(props.newName),
-        [rendering, setRendering] = useState(0)
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+        [newName, setNewName] = useState(props.newName)
 
     useEffect(() => {
         resetLayout()
@@ -38,23 +32,17 @@ const RenameFolder: FC<IDialogProps> = (
         setNewName(props.newName)
     }
 
-    const onFolderPathChange = (value: string) => {
-        props.folderPath = value
-        act.ForceRendering()
-    }
-
-    const onNewNameChange = (value: string) => {
-        props.newName = value
-        act.ForceRendering()
+    const onValueChange = (key: string, value: string) => {
+        act.SetProp(key, value)
     }
 
     return (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Folder path:</span>
-                <Form property={properties.folderPath}
+                <Form property={PropertiesService.property(actionType, 'folderPath')}
                     value={folderPath}
-                    onChange={onFolderPathChange}
+                    onChange={(value: string) => onValueChange('folderPath', value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -62,9 +50,9 @@ const RenameFolder: FC<IDialogProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text w-25">New name:</span>
-                <Form property={properties.newName}
+                <Form property={PropertiesService.property(actionType, 'newName')}
                     value={newName}
-                    onChange={onNewNameChange}
+                    onChange={(value: string) => onValueChange('newName', value)}
                 />
             </div>
         </>

@@ -1,29 +1,19 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
-import {
-    ClipboardSetClipboard,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+import { useAppSelector } from '../../../../../store'
+import { getRendering } from '../../../../../store/settings'
+import { ClipboardSetClipboard, PropertiesService } from '../../../../../services'
+import { IActionType, IDialogProps } from '../../../../../types'
 
 
 const SetClipboard: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     const act = action as ClipboardSetClipboard,
         props = act.props,
-        [value, setValue] = useState(props.value),
-        [rendering, setRendering] = useState(0)
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+        actionType = act.constructor.name as IActionType,
+        rendering = useAppSelector(getRendering),
+        [value, setValue] = useState(props.value)
 
     useEffect(() => {
         resetLayout()
@@ -31,20 +21,19 @@ const SetClipboard: FC<IDialogProps> = (
     }, [rendering])
 
     const resetLayout = () => {
-        setValue(props.value)
+        setValue(act.GetProp('value'))
     }
 
-    const onValueChange = (value: string) => {
-        props.value = value
-        act.ForceRendering()
+    const onValueChange = (key: string, value: string) => {
+        act.SetProp(key, value)
     }
 
     return (
         <div className="input-group">
             <span className="input-group-text me-1">Value:</span>
-            <Form property={properties.value}
+            <Form property={PropertiesService.property(actionType, 'value')}
                 value={value}
-                onChange={onValueChange}
+                onChange={(value: string) => onValueChange('value', value)}
             />
         </div>
     )

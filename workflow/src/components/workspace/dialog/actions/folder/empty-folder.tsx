@@ -1,31 +1,25 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
+import { useAppSelector } from '../../../../../store'
+import { getRendering } from '../../../../../store/settings'
 import {
-    FolderEmptyFolder,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+    FolderEmptyFolder, PropertiesService
+} from '../../../../../services'
+import {
+    IActionType, IDialogProps
+} from '../../../../../types'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const EmptyFolder: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     const act = action as FolderEmptyFolder,
         props = act.props,
-        [folderPath, setFolderPath] = useState(props.folderPath),
-        [rendering, setRendering] = useState(0)
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+        actionType = act.constructor.name as IActionType,
+        rendering = useAppSelector(getRendering),
+        [folderPath, setFolderPath] = useState(props.folderPath)
 
     useEffect(() => {
         resetLayout()
@@ -36,17 +30,16 @@ const EmptyFolder: FC<IDialogProps> = (
         setFolderPath(props.folderPath)
     }
 
-    const onFolderPathChange = (value: string) => {
-        props.folderPath = value
-        act.ForceRendering()
+    const onValueChange = (key: string, value: string) => {
+        act.SetProp(key, value)
     }
 
     return (
         <div className="input-group">
             <span className="input-group-text me-1">Folder path:</span>
-            <Form property={properties.folderPath}
+            <Form property={PropertiesService.property(actionType, 'folderPath')}
                 value={folderPath}
-                onChange={onFolderPathChange}
+                onChange={(value: string) => onValueChange('folderPath', value)}
             />
             <div className="input-group-text form-button ms-1">
                 <img src={IconVariables} className="icon" alt="Variables" />

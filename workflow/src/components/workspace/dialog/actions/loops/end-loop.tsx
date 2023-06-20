@@ -1,12 +1,10 @@
 import React, { FC, ReactElement } from 'react'
-import {
-    //LoopsEndLoop,
-    IDialogProps
-} from '../../../../../lib/actions'
+// import { LoopsEndLoop } from '../../../../../services'
+import { IDialogProps } from '../../../../../types'
 
 
 const EndLoop: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     return (
         <></>

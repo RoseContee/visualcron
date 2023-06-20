@@ -1,69 +1,25 @@
-import React, { FC, ReactElement, useEffect, useState } from 'react'
+import React, { FC, ReactElement, useEffect } from 'react'
 import ActionsBox from './components/actions-box'
 import Workspace from './components/workspace'
 import PropertiesBox from './components/properties-box'
+import { useAppSelector } from './store'
 import {
-    OtherSequence, IActionType
-} from './lib/actions'
-import store, {
-	resetActionsFlow, selectAction
-} from './store/index'
-import { ITheme, newAction } from './lib/utils'
-import {
-	DarkblueScrollTheme, DarkgreyScrollTheme, LightgreyScrollTheme
-} from './lib/scrollbar-style'
-
-
-import { initProperties } from './lib/utils'
-initProperties()
+	getTheme, getShowActions, getShowProperties
+} from './store/settings'
+import { ThemeService } from './services'
 
 
 interface Props {}
 
-window.root = newAction(OtherSequence.name as IActionType)
-selectAction(window.root.guid)
-
 const App: FC<Props> = (): ReactElement => {
-    const [root, setRoot] = useState(window.root),
-		[showActions, setShowActions] = useState(store.getState().settings.showActions),
-		[showProperties, setShowProperties] = useState(store.getState().settings.showProperties)
+	const theme = useAppSelector(getTheme),
+		showActions = useAppSelector(getShowActions),
+		showProperties = useAppSelector(getShowProperties)
 
 	useEffect(() => {
-		resetTheme(store.getState().settings.theme as ITheme)
-		const unsubscribe = store.subscribe(() => {
-			resetTheme(store.getState().settings.theme as ITheme)
-			setShowActions(store.getState().settings.showActions)
-			setShowProperties(store.getState().settings.showProperties)
-			if (store.getState().actions.reset) {
-				setRoot(window.root)
-				resetActionsFlow(false)
-			}
-		})
-		return () => {
-			unsubscribe()
-		}
+		ThemeService.resetTheme(theme)
 		// eslint-disable-next-line
-	}, [])
-
-	useEffect(() => {
-		selectAction(root.guid)
-		root.ForceRendering()
-	}, [root])
-
-	const resetTheme = (theme: ITheme) => {
-		let themeStyle = document.querySelector('#theme')
-		if (!themeStyle) {
-			themeStyle = document.createElement('style')
-			themeStyle.id = 'theme'
-			document.head.appendChild(themeStyle)
-		}
-		themeStyle.innerHTML = theme === 'darkblue' ? DarkblueScrollTheme
-						: theme === 'darkgrey' ? DarkgreyScrollTheme
-						: LightgreyScrollTheme
-		const body = document.body
-		body.classList.remove('darkblue', 'darkgrey', 'lightgrey')
-		body.classList.add(theme)
-	}
+	}, [theme])
 
 	return (
 		<div className="main-container">
@@ -71,12 +27,13 @@ const App: FC<Props> = (): ReactElement => {
 				showActions &&
 				<ActionsBox />
 			}
-			<Workspace root={root} />
+			<Workspace />
 			{
 				showProperties &&
-				<PropertiesBox root={root} />
+				<PropertiesBox />
 			}
 		</div>
 	)
 }
+
 export default App

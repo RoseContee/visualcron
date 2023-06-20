@@ -1,31 +1,25 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
+import { useAppSelector } from '../../../../../store'
+import { getRendering } from '../../../../../store/settings'
 import {
-    FileFileExists,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+    FileFileExists, PropertiesService
+} from '../../../../../services'
+import {
+    IActionType, IDialogProps
+} from '../../../../../types'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const FileExists: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     const act = action as FileFileExists,
         props = act.props,
-        [filePath, setFilePath] = useState(props.filePath),
-        [rendering, setRendering] = useState(0)
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+        actionType = act.constructor.name as IActionType,
+        rendering = useAppSelector(getRendering),
+        [filePath, setFilePath] = useState(props.filePath)
 
     useEffect(() => {
         resetLayout()
@@ -36,17 +30,16 @@ const FileExists: FC<IDialogProps> = (
         setFilePath(props.filePath)
     }
 
-    const onFilePathChange = (value: string) => {
-        props.filePath = value
-        act.ForceRendering()
+    const onValueChange = (key: string, value: string) => {
+        act.SetProp(key, value)
     }
 
     return (
         <div className="input-group">
             <span className="input-group-text me-1">File path:</span>
-            <Form property={properties.filePath}
+            <Form property={PropertiesService.property(actionType, 'filePath')}
                 value={filePath}
-                onChange={onFilePathChange}
+                onChange={(value: string) => onValueChange('filePath', value)}
             />
             <div className="input-group-text form-button ms-1">
                 <img src={IconVariables} className="icon" alt="Variables" />

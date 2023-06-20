@@ -1,31 +1,25 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
+import { useAppSelector } from '../../../../../store'
+import { getRendering } from '../../../../../store/settings'
 import {
-    ControlsSetValue,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+    ControlsSetValue, PropertiesService
+} from '../../../../../services'
+import {
+    IActionType, IDialogProps
+} from '../../../../../types'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const SetValue: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     const act = action as ControlsSetValue,
         props = act.props,
-        [value, setValue] = useState(props.value),
-        [rendering, setRendering] = useState(0)
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+        actionType = act.constructor.name as IActionType,
+        rendering = useAppSelector(getRendering),
+        [value, setValue] = useState(props.value)
 
     useEffect(() => {
         resetLayout()
@@ -36,9 +30,8 @@ const SetValue: FC<IDialogProps> = (
         setValue(props.value)
     }
 
-    const onValueChange = (value: string) => {
-        props.value = value
-        act.ForceRendering()
+    const onValueChange = (key: string, value: string) => {
+        act.SetProp(key, value)
     }
 
     return (
@@ -48,9 +41,9 @@ const SetValue: FC<IDialogProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text me-1">Value:</span>
-                <Form property={properties.value}
+                <Form property={PropertiesService.property(actionType, 'value')}
                     value={value}
-                    onChange={onValueChange}
+                    onChange={(value: string) => onValueChange('value', value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />

@@ -1,30 +1,24 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
+import { useAppSelector } from '../../../../../store'
+import { getRendering } from '../../../../../store/settings'
 import {
-    ClipboardGetClipboard,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+    ClipboardGetClipboard, PropertiesService
+} from '../../../../../services'
+import {
+    IActionType, IDialogProps
+} from '../../../../../types'
 
 
 const GetClipboard: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     const act = action as ClipboardGetClipboard,
         props = act.props,
+        actionType = act.constructor.name as IActionType,
+        rendering = useAppSelector(getRendering),
         [variableType, setVariableType] = useState(props.variableType),
-        [variableName, setVariableName] = useState(props.variableName),
-        [rendering, setRendering] = useState(0)
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+        [variableName, setVariableName] = useState(props.variableName)
 
     useEffect(() => {
         resetLayout()
@@ -36,30 +30,24 @@ const GetClipboard: FC<IDialogProps> = (
         setVariableName(props.variableName)
     }
 
-    const onVariableTypeChange = (value: string) => {
-        props.variableType = value
-        act.ForceRendering()
-    }
-
-    const onVariableNameChange = (value: string) => {
-        props.variableName = value
-        act.ForceRendering()
+    const onValueChange = (key: string, value: string) => {
+        act.SetProp(key, value)
     }
 
     return (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text w-40">Variable type:</span>
-                <Form property={properties.variableType}
+                <Form property={PropertiesService.property(actionType, 'variableType')}
                     value={variableType}
-                    onChange={onVariableTypeChange}
+                    onChange={(value: string) => onValueChange('variableType', value)}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-40">Variable:</span>
-                <Form property={properties.variableName}
+                <Form property={PropertiesService.property(actionType, 'variableName')}
                     value={variableName}
-                    onChange={onVariableNameChange}
+                    onChange={(value: string) => onValueChange('variableName', value)}
                 />
             </div>
         </>

@@ -1,11 +1,12 @@
 import React, { FC, ReactElement, useEffect, useRef, useState } from 'react'
 import SidePanel from '../side-panel'
-import PropertyGroup from './property-group'
 import ResizeHandler from '../resize-handler'
-import {
-    Base, IPropertyType, IActionType
-} from '../../lib/actions'
-import store from '../../store'
+import PropertyGroup from './property-group'
+import { useAppSelector } from '../../store'
+import { getProperties } from '../../store/settings'
+import { getSelectedAction } from '../../store/action'
+import { PropertiesService } from '../../services'
+import { IPropertyGroup } from '../../types'
 
 import IconLeft from '../../assets/icons/side-panel/left.png'
 import IconRight from '../../assets/icons/side-panel/right.png'
@@ -14,22 +15,15 @@ import IconAlphabetical from '../../assets/icons/alphabetical.png'
 import IconClear from '../../assets/icons/clear.png'
 
 
-interface IActionPropertyGroup {
-    [name: string]: Array<IPropertyType>
-}
-interface Props {
-    root: Base
-}
+interface Props {}
 
-const Properties: FC<Props> = (
-    { root }: Props
-): ReactElement => {
-    const [open, setOpen] = useState(true),
+const Properties: FC<Props> = (): ReactElement => {
+    const properties = useAppSelector(getProperties),
+        selectedAction = useAppSelector(getSelectedAction),
+        [open, setOpen] = useState(true),
         [sortByCategorized, setSortByCategorized] = useState(true),
         [keyword, setKeyword] = useState(''),
-        [properties, setProperties] = useState(store.getState().actions.properties),
-        [selectedAction, setSelectedAction] = useState(store.getState().actions.selectedAction),
-        [propertyGroup, setPropertyGroup] = useState<IActionPropertyGroup>({}),
+        [propertyGroup, setPropertyGroup] = useState<IPropertyGroup>({}),
         [width, _setWidth] = useState(245),
         widthRef = useRef(width),
         setWidth = (width: number) => {
@@ -38,45 +32,9 @@ const Properties: FC<Props> = (
         }
 
     useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setProperties(store.getState().actions.properties)
-            setSelectedAction(store.getState().actions.selectedAction)
-        })
-        return () => {
-            unsubscribe()
-        }
+        setPropertyGroup(PropertiesService.propertyGroup(selectedAction, sortByCategorized, keyword))
         // eslint-disable-next-line
-    }, [])
-
-    useEffect(() => {
-        const action = root.Search(selectedAction) as Base
-        if (properties && action) {
-            const type = action.constructor.name as IActionType,
-                propertyGroup = {} as IActionPropertyGroup
-            if (properties[type]) {
-                const box = Array.from(properties[type])
-                box.sort((a, b) => {
-                    let result
-                    if (sortByCategorized) {
-                        result = a.groupName.localeCompare(b.groupName)
-                        if (!result) result = a.name.localeCompare(b.name)
-                    } else {
-                        result = a.name.localeCompare(b.name)
-                    }
-                    return result
-                })
-                box.forEach(property => {
-                    if (property.title.toLowerCase().includes(keyword.toLowerCase())) {
-                        const key = sortByCategorized ? property.groupName : ''
-                        if (!propertyGroup[key]) propertyGroup[key] = []
-                        propertyGroup[key].push(property)
-                    }
-                })
-            }
-            setPropertyGroup(propertyGroup)
-        }
-        // eslint-disable-next-line
-    }, [sortByCategorized, keyword, properties, selectedAction])
+    }, [properties, selectedAction, sortByCategorized, keyword])
 
     const onResize = (step: number) => {
         let width = widthRef.current + step
@@ -96,13 +54,19 @@ const Properties: FC<Props> = (
                         <div className="properties-area">
                             <p className="mb-1">Sequence</p>
                             <div className="input-group">
-                                <div className={`input-group-text form-button ${sortByCategorized ? 'active' : ''}`}
+                                <div className={
+                                        'input-group-text form-button'
+                                        + (sortByCategorized ? ' active' : '')
+                                    }
                                     title="Categorized"
                                     onClick={() => setSortByCategorized(true)}
                                 >
                                     <img src={IconCategorized} className="icon" alt="" />
                                 </div>
-                                <div className={`input-group-text form-button ms-0 ${!sortByCategorized ? 'active' : ''}`}
+                                <div className={
+                                        'input-group-text form-button ms-0'
+                                        + (!sortByCategorized ? ' active' : '')
+                                    }
                                     title="Alphabetical"
                                     onClick={() => setSortByCategorized(false)}
                                 >
@@ -112,7 +76,8 @@ const Properties: FC<Props> = (
                                 <div className="input-group-text me-1">
                                     Search:
                                 </div>
-                                <input type="text" className="form-control" placeholder=""
+                                <input type="text"
+                                    className="form-control"
                                     value={keyword}
                                     onChange={e => setKeyword(e.target.value)}
                                 />
@@ -127,8 +92,7 @@ const Properties: FC<Props> = (
                                 {
                                     Object.keys(propertyGroup).map((key, index) => (
                                         <PropertyGroup key={index}
-                                            root={root}
-                                            name={key}
+                                            title={key}
                                             properties={propertyGroup[key]}
                                         />
                                     ))

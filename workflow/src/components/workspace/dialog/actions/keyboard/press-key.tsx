@@ -1,32 +1,26 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
+import { useAppSelector } from '../../../../../store'
+import { getRendering } from '../../../../../store/settings'
 import {
-    KeyboardPressKey,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+    KeyboardPressKey, PropertiesService
+} from '../../../../../services'
+import {
+    IActionType, IDialogProps
+} from '../../../../../types'
 
 import IconVariables from '../../../../../assets/icons/variables.png'
 
 
 const PressKey: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     const act = action as KeyboardPressKey,
         props = act.props,
+        actionType = act.constructor.name as IActionType,
+        rendering = useAppSelector(getRendering),
         [keys, setKeys] = useState(props.keys),
-        [isCombination, setIsCombination] = useState(props.isCombination),
-        [rendering, setRendering] = useState(0)
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+        [isCombination, setIsCombination] = useState(props.isCombination)
 
     useEffect(() => {
         resetLayout()
@@ -38,23 +32,17 @@ const PressKey: FC<IDialogProps> = (
         setIsCombination(props.isCombination)
     }
 
-    const onKeysChange = (value: string) => {
-        props.keys = value
-        act.ForceRendering()
-    }
-
-    const onIsCombinationChange = (value: boolean) => {
-        props.isCombination = value
-        act.ForceRendering()
+    const onValueChange = (key: string, value: string | boolean) => {
+        act.SetProp(key, value)
     }
 
     return (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text w-10">Keys:</span>
-                <Form property={properties.keys}
+                <Form property={PropertiesService.property(actionType, 'keys')}
                     value={keys}
-                    onChange={onKeysChange}
+                    onChange={(value: string) => onValueChange('keys', value)}
                 />
                 <div className="input-group-text form-button ms-1">
                     <img src={IconVariables} className="icon" alt="Variables" />
@@ -62,9 +50,9 @@ const PressKey: FC<IDialogProps> = (
             </div>
             <label className="form-check">
                 <span className="form-check-label me-1">Is combination:</span>
-                <Form property={properties.isCombination}
+                <Form property={PropertiesService.property(actionType, 'isCombination')}
                     value={isCombination}
-                    onChange={onIsCombinationChange}
+                    onChange={(value: boolean) => onValueChange('isCombination', value)}
                 />
             </label>
         </>

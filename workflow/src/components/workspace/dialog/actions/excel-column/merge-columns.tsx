@@ -1,30 +1,24 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
+import { useAppSelector } from '../../../../../store'
+import { getRendering } from '../../../../../store/settings'
 import {
-    ExcelColumnMergeColumns,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+    ExcelColumnMergeColumns, PropertiesService
+} from '../../../../../services'
+import {
+    IActionType, IDialogProps
+} from '../../../../../types'
 
 
 const MergeColumns: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelColumnMergeColumns,
         props = act.props,
+        actionType = act.constructor.name as IActionType,
+        rendering = useAppSelector(getRendering),
         [sourceColumn, setSourceColumn] = useState(props.sourceColumn),
-        [destColumn, setDestColumn] = useState(props.destColumn),
-        [rendering, setRendering] = useState(0)
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+        [destColumn, setDestColumn] = useState(props.destColumn)
 
     useEffect(() => {
         resetLayout()
@@ -36,14 +30,8 @@ const MergeColumns: FC<IDialogProps> = (
         setDestColumn(props.destColumn)
     }
 
-    const onSourceColumnChange = (value: string) => {
-        props.sourceColumn = value
-        act.ForceRendering()
-    }
-
-    const onDestColumnChange = (value: string) => {
-        props.destColumn = value
-        act.ForceRendering()
+    const onValueChange = (key: string, value: string) => {
+        act.SetProp(key, value)
     }
 
     return (
@@ -53,16 +41,16 @@ const MergeColumns: FC<IDialogProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-25">Source:</span>
-                <Form property={properties.sourceColumn}
+                <Form property={PropertiesService.property(actionType, 'sourceColumn')}
                     value={sourceColumn}
-                    onChange={onSourceColumnChange}
+                    onChange={(value: string) => onValueChange('sourceColumn', value)}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-25">Destination:</span>
-                <Form property={properties.destColumn}
+                <Form property={PropertiesService.property(actionType, 'destColumn')}
                     value={destColumn}
-                    onChange={onDestColumnChange}
+                    onChange={(value: string) => onValueChange('destColumn', value)}
                 />
             </div>
         </>

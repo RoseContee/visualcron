@@ -1,29 +1,23 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
+import { useAppSelector } from '../../../../../store'
+import { getRendering } from '../../../../../store/settings'
 import {
-    ExcelCellSelectAddress,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+    ExcelCellSelectAddress, PropertiesService
+} from '../../../../../services'
+import {
+    IActionType, IDialogProps
+} from '../../../../../types'
 
 
 const SelectAddress: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelCellSelectAddress,
         props = act.props,
-        [address, setAddress] = useState(props.address),
-        [rendering, setRendering] = useState(0)
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+        actionType = act.constructor.name as IActionType,
+        rendering = useAppSelector(getRendering),
+        [address, setAddress] = useState(props.address)
 
     useEffect(() => {
         resetLayout()
@@ -34,9 +28,8 @@ const SelectAddress: FC<IDialogProps> = (
         setAddress(props.address)
     }
 
-    const onAddressChange = (value: string) => {
-        props.address = value
-        act.ForceRendering()
+    const onValueChange = (key: string, value: string) => {
+        act.SetProp(key, value)
     }
 
     return (
@@ -46,9 +39,9 @@ const SelectAddress: FC<IDialogProps> = (
             </div>
             <div className="input-group">
                 <span className="input-group-text me-1">Address:</span>
-                <Form property={properties.address}
+                <Form property={PropertiesService.property(actionType, 'address')}
                     value={address}
-                    onChange={onAddressChange}
+                    onChange={(value: string) => onValueChange('address', value)}
                 />
             </div>
         </>

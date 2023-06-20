@@ -1,12 +1,10 @@
 import React, { FC, ReactElement } from 'react'
-import {
-    //ListColumnExists,
-    IDialogProps
-} from '../../../../../lib/actions'
+// import { ListColumnExists } from '../../../../../services'
+import { IDialogProps } from '../../../../../types'
 
 
 const ColumnExists: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

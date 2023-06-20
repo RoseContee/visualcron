@@ -1,30 +1,24 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
+import { useAppSelector } from '../../../../../store'
+import { getRendering } from '../../../../../store/settings'
 import {
-    VariablesSetVariable,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+    VariablesSetVariable, PropertiesService
+} from '../../../../../services'
+import {
+    IActionType, IDialogProps
+} from '../../../../../types'
 
 
 const SetVariable: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     const act = action as VariablesSetVariable,
         props = act.props,
+        actionType = act.constructor.name as IActionType,
+        rendering = useAppSelector(getRendering),
         [variable, setVariable] = useState(props.variable),
-        [value, setValue] = useState(props.value),
-        [rendering, setRendering] = useState(0)
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+        [value, setValue] = useState(props.value)
 
     useEffect(() => {
         resetLayout()
@@ -36,30 +30,24 @@ const SetVariable: FC<IDialogProps> = (
         setValue(props.value)
     }
 
-    const onVariableChange = (value: string) => {
-        props.variable = value
-        act.ForceRendering()
-    }
-
-    const onValueChange = (value: string) => {
-        props.value = value
-        act.ForceRendering()
+    const onValueChange = (key: string, value: string) => {
+        act.SetProp(key, value)
     }
 
     return (
         <>
             <div className="input-group mb-2">
                 <span className="input-group-text w-20">Variable:</span>
-                <Form property={properties.variable}
+                <Form property={PropertiesService.property(actionType, 'variable')}
                     value={variable}
-                    onChange={onVariableChange}
+                    onChange={(value: string) => onValueChange('variable', value)}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-20">Value:</span>
-                <Form property={properties.value}
+                <Form property={PropertiesService.property(actionType, 'value')}
                     value={value}
-                    onChange={onValueChange}
+                    onChange={(value: string) => onValueChange('value', value)}
                 />
             </div>
         </>

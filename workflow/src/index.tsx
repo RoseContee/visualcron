@@ -1,20 +1,30 @@
 import React from 'react'
-import ReactDOM from 'react-dom/client'
-import 'bootstrap/dist/js/bootstrap.bundle'
-import './lib/api'
-
+import { createRoot } from 'react-dom/client'
+import { Provider } from 'react-redux'
+import store from './store'
+import { ActionService, PropertiesService } from './services'
+import './services/api'
 import App from './App'
 import reportWebVitals from './reportWebVitals'
+
+import 'bootstrap/dist/js/bootstrap.bundle'
 
 import 'bootstrap/dist/css/bootstrap.min.css'
 import './index.scss'
 
-const root = ReactDOM.createRoot(
-	document.getElementById('root') as HTMLElement
-)
+PropertiesService.initProperties()
+
+window.rootAction = ActionService.newAction('OtherSequence')
+ActionService.selectAction(window.rootAction.guid)
+
+const container = document.getElementById('root')!
+const root = createRoot(container)
+
 root.render(
 	<React.StrictMode>
-		<App />
+		<Provider store={store}>
+			<App />
+		</Provider>
 	</React.StrictMode>
 )
 

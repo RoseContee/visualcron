@@ -1,30 +1,24 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
+import { useAppSelector } from '../../../../../store'
+import { getRendering } from '../../../../../store/settings'
 import {
-    MouseMouseKey,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+    MouseMouseKey, PropertiesService
+} from '../../../../../services'
+import {
+    IActionType, IDialogProps
+} from '../../../../../types'
 
 
 const MouseKey: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     const act = action as MouseMouseKey,
         props = act.props,
+        actionType = act.constructor.name as IActionType,
+        rendering = useAppSelector(getRendering),
         [mouseButton, setMouseButton] = useState(props.mouseButton),
-        [status, setStatus] = useState(props.status),
-        [rendering, setRendering] = useState(0)
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+        [status, setStatus] = useState(props.status)
 
     useEffect(() => {
         resetLayout()
@@ -36,14 +30,8 @@ const MouseKey: FC<IDialogProps> = (
         setStatus(props.status)
     }
 
-    const onMouseButtonChange = (value: string) => {
-        props.mouseButton = value
-        act.ForceRendering()
-    }
-
-    const onStatusChange = (value: string) => {
-        props.status = value
-        act.ForceRendering()
+    const onValueChange = (key: string, value: string) => {
+        act.SetProp(key, value)
     }
 
     return (
@@ -53,16 +41,16 @@ const MouseKey: FC<IDialogProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-10">Key:</span>
-                <Form property={properties.mouseButton}
+                <Form property={PropertiesService.property(actionType, 'mouseButton')}
                     value={mouseButton}
-                    onChange={onMouseButtonChange}
+                    onChange={(value: string) => onValueChange('mouseButton', value)}
                 />
             </div>
             <div className="input-group">
                 <span className="input-group-text w-10">Status:</span>
-                <Form property={properties.status}
+                <Form property={PropertiesService.property(actionType, 'status')}
                     value={status}
-                    onChange={onStatusChange}
+                    onChange={(value: string) => onValueChange('status', value)}
                 />
             </div>
         </>

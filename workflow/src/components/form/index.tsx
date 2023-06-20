@@ -7,7 +7,8 @@ import Multiline from './multiline'
 import Number from './number'
 import Select from './select'
 import String from './string'
-import { IPropertyType } from '../../lib/actions'
+import { IPropertyType } from '../../types'
+
 
 interface Props {
     className?: string

@@ -1,12 +1,10 @@
 import React, { FC, ReactElement } from 'react'
-import {
-    //WebMacroSetProxy,
-    IDialogProps
-} from '../../../../../lib/actions'
+// import { WebMacroSetProxy } from '../../../../../services'
+import { IDialogProps } from '../../../../../types'
 
 
 const SetProxy: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     return (
         <></>

@@ -1,12 +1,10 @@
 import React, { FC, ReactElement } from 'react'
-import {
-    //WebBrowserSelectText,
-    IDialogProps
-} from '../../../../../lib/actions'
+// import { WebBrowserSelectText } from '../../../../../services'
+import { IDialogProps } from '../../../../../types'
 
 
 const SelectText: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

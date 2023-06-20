@@ -1,12 +1,10 @@
 import React, { FC, ReactElement } from 'react'
-import {
-    //ErrorHandlingThrow,
-    IDialogProps
-} from '../../../../../lib/actions'
+// import { ErrorHandlingThrow } from '../../../../../services'
+import { IDialogProps } from '../../../../../types'
 
 
 const Throw: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     return (
         <></>

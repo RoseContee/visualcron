@@ -1,12 +1,10 @@
 import React, { FC, ReactElement } from 'react'
-import {
-    //ListSetValue as LListSetValue,
-    IDialogProps
-} from '../../../../../lib/actions'
+// import { ListSetValue as LListSetValue } from '../../../../../services'
+import { IDialogProps } from '../../../../../types'
 
 
 const ListSetValue: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     return (
         <div className="text-center">

@@ -1,31 +1,25 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
+import { useAppSelector } from '../../../../../store'
+import { getRendering } from '../../../../../store/settings'
 import {
-    OCRSearchTextAndClick,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+    OCRSearchTextAndClick, PropertiesService
+} from '../../../../../services'
+import {
+    IActionType, IDialogProps
+} from '../../../../../types'
 
 
 const SearchTextAndClick: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     const act = action as OCRSearchTextAndClick,
         props = act.props,
+        actionType = act.constructor.name as IActionType,
+        rendering = useAppSelector(getRendering),
         [searchString, setSearchString] = useState(props.searchString),
         [ocrLang, setOCRLang] = useState(props.ocrLang),
-        [isCaseSensitive, setIsCaseSensitive] = useState(props.isCaseSensitive),
-        [rendering, setRendering] = useState(0)
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+        [isCaseSensitive, setIsCaseSensitive] = useState(props.isCaseSensitive)
 
     useEffect(() => {
         resetLayout()
@@ -38,19 +32,8 @@ const SearchTextAndClick: FC<IDialogProps> = (
         setIsCaseSensitive(props.isCaseSensitive)
     }
 
-    const onSearchStringChange = (value: string) => {
-        props.searchString = value
-        act.ForceRendering()
-    }
-
-    const onOCRLangChange = (value: string) => {
-        props.ocrLang = value
-        act.ForceRendering()
-    }
-
-    const onIsCaseSensitiveChange = (value: boolean) => {
-        props.isCaseSensitive = value
-        act.ForceRendering()
+    const onValueChange = (key: string, value: string | boolean) => {
+        act.SetProp(key, value)
     }
 
     return (
@@ -60,22 +43,22 @@ const SearchTextAndClick: FC<IDialogProps> = (
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-30">Search text:</span>
-                <Form property={properties.searchString}
+                <Form property={PropertiesService.property(actionType, 'searchString')}
                     value={searchString}
-                    onChange={onSearchStringChange}
+                    onChange={(value: string) => onValueChange('searchString', value)}
                 />
             </div>
             <div className="input-group mb-2">
                 <span className="input-group-text w-30">OCR language:</span>
-                <Form property={properties.ocrLang}
+                <Form property={PropertiesService.property(actionType, 'ocrLang')}
                     value={ocrLang}
-                    onChange={onOCRLangChange}
+                    onChange={(value: string) => onValueChange('ocrLang', value)}
                 />
             </div>
             <label className="form-check">
-                <Form property={properties.isCaseSensitive}
+                <Form property={PropertiesService.property(actionType, 'isCaseSensitive')}
                     value={isCaseSensitive}
-                    onChange={onIsCaseSensitiveChange}
+                    onChange={(value: boolean) => onValueChange('isCaseSensitive', value)}
                 />
                 <span className="form-check-label ms-1">Is Case Sensitive</span>
             </label>

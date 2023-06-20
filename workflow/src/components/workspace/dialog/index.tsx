@@ -1,84 +1,61 @@
 import React, { FC, ReactElement, useEffect, useState, useRef } from 'react'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faAnglesUp, faAnglesDown, faTimes } from '@fortawesome/free-solid-svg-icons'
-import ActionsComponent from './actions'
 import ContextMenu from '../context-menu'
-
-import store, {
-    selectingAction, openContextMenu, selectAction, selectParent
-} from '../../../store'
+import ActionsComponent from './actions'
+import store, { useAppSelector } from '../../../store'
 import {
-    Base, OtherSequence, IActionType,
-    IPropertiesType, getProperties
-} from '../../../lib/actions'
-import { DIALOG } from '../../../lib/constants'
+    getPlayback, getProperties, getRendering
+} from '../../../store/settings'
 import {
-    setDragStart, setDragEnd, defaultPropValue
-} from '../../../lib/utils'
+    getSelectedAction
+} from '../../../store/action'
+import {
+    Action, OtherSequence, ActionService
+} from '../../../services'
+import { IActionType } from '../../../types'
 
 import IconFailure from '../../../assets/icons/failure.png'
 
 
 type IContextMenuPos = {x: number, y: number} | null
 interface Props {
-    action: Base
+    action: Action
     width?: number
     isRoot?: boolean
 }
 
-const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
-    const dialogRef = useRef<HTMLDivElement>(null),
-        [properties, setProperties] = useState<IPropertiesType | null>(store.getState().actions.properties),
-        [playback, setPlayback] = useState(store.getState().settings.playback),
-        [rendering, setRendering] = useState(0),
+const Dialog: FC<Props> = (
+    { action, width, isRoot }: Props
+): ReactElement => {
+    const actionType = action.constructor.name as IActionType,
+        View = ActionsComponent[actionType],
+        { guid, icon, minWidth, tooltipType, emptyBody } = action,
+        dialogRef = useRef<HTMLDivElement>(null),
+        rendering = useAppSelector(getRendering),
+        playback = useAppSelector(getPlayback),
+        properties = useAppSelector(getProperties),
+        selectedAction = useAppSelector(getSelectedAction),
         [active, setActive] = useState(!!isRoot),
         [menuPos, setMenuPos] = useState<IContextMenuPos>(null),
-        actionType = action.constructor.name as IActionType,
-        View = ActionsComponent[actionType as keyof typeof ActionsComponent],
-        { guid, icon, width: w, type, emptyBody } = action,
+        [title, setTitle] = useState(action.props.displayName),
         [collapsed, setCollapsed] = useState(action.collapsed),
         [error, setError] = useState(action.error),
-        [title, setTitle] = useState(action.props.displayName),
         [editTitle, setEditTitle] = useState(false)
 
     useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setPlayback(store.getState().settings.playback)
-            setRendering(store.getState().actions.rendering)
-            setProperties(store.getState().actions.properties)
-        })
-        return () => {
-            unsubscribe()
+        const active = selectedAction === guid
+        setActive(active)
+        if (active && playback) {
+            dialogRef.current?.scrollIntoView()
         }
         // eslint-disable-next-line
-    }, [])
+    }, [action, selectedAction, playback])
 
     useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            const active = store.getState().actions.selectedAction === guid
-            setActive(active)
-            if (active && store.getState().settings.playback) {
-                dialogRef.current?.scrollIntoView()
-            }
-        })
-        return () => {
-            unsubscribe()
-        }
+        action.InitProps((properties || {})[actionType])
         // eslint-disable-next-line
-    }, [action])
-
-    useEffect(() => {
-        if (properties && properties[actionType]) {
-            properties[actionType].map(el => {
-                if (action.props[el.name] === undefined) {
-                    action.props[el.name] = defaultPropValue(el)
-                }
-                return el
-            })
-            action.ForceRendering()
-        }
-        // eslint-disable-next-line
-    }, [properties])
+    }, [action, properties])
 
     useEffect(() => {
         resetLayout()
@@ -91,76 +68,83 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
         setTitle(action.props.displayName)
     }
 
-    const onDragStart = (e: React.DragEvent<HTMLDivElement>) => {
-        if (playback || isRoot || store.getState().drag.source) return
-        setDragStart(e, DIALOG, guid)
+    const onActionDragStart = (e: React.DragEvent<HTMLDivElement>) => {
+        if (playback || isRoot || store.getState().action.dragSource) return
+        ActionService.dragStart(e, ActionService.DIALOG, guid)
     }
 
-    const onDragEnd = (e: React.DragEvent<HTMLDivElement>) => {
+    const onActionDragEnd = (e: React.DragEvent<HTMLDivElement>) => {
         if (playback || isRoot) return
-        setDragEnd(e)
+        ActionService.dragEnd(e)
     }
 
-    const onSelect = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-        if (playback || store.getState().actions.selectingAction) return
-        selectingAction(true)
-        selectAction(guid)
+    const onSelectAction = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+        if (playback || store.getState().action.isActionSelecting) return
+        ActionService.selectingAction(guid)
     }
 
-    const onSelected = () => {
-        selectingAction(false)
+    const onSelectedAction = () => {
+        ActionService.clearSelectingAction()
     }
 
-    const onContextMenu = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
-        if (playback || store.getState().actions.openContextMenu) return
+    const onContextMenuOpen = (e: React.MouseEvent<HTMLDivElement, MouseEvent>) => {
+        if (playback || store.getState().action.isMenuOpened) return
         const node = e.target as HTMLElement
         if (node.nodeName !== 'INPUT' && node.nodeName !== 'LI') {
             e.preventDefault()
-            openContextMenu(true)
+            ActionService.openContextMenu()
             setMenuPos({x: e.clientX, y: e.clientY})
         }
     }
 
     const onContextMenuClose = () => {
-        openContextMenu(false)
-        selectParent(null)
+        ActionService.closeContextMenu()
         setMenuPos(null)
     }
 
     const onToggleCollapse = () => {
         if (playback) return
-        action.collapsed = !action.collapsed
+        action.ToggleCollapse()
         resetLayout()
     }
 
     const onTitleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         if (playback) return
-        action.props.displayName = e.target.value
-        action.ForceRendering()
+        action.SetProp('displayName', e.target.value)
     }
 
     const onDelete = () => {
         if (playback) return
         action.Remove()
-        selectAction(window.root.guid)
     }
 
     return (
-        <div className={`dialog ${collapsed ? 'collapsed' : ''} ${active ? 'active' : ''}`} //${emptyBody ? 'empty' : ''}
+        <div className={
+                'dialog'
+                + (collapsed ? ' collapsed' : '')
+                + (active ? ' active' : '')
+                //+ (emptyBody ? ' empty' : '')
+            }
             style={{
                 minWidth: width ? width
+                    : collapsed ? undefined
                     : isRoot && (action as OtherSequence).props.activities.length ? 'auto'
-                    : collapsed ? undefined : w
+                    : minWidth
             }}
-            ref={dialogRef} data-guid={guid} draggable={!isRoot && !playback}
-            onDragStart={onDragStart} onDragEnd={onDragEnd}
-            onContextMenu={onContextMenu}
-            onMouseDown={onSelect} onMouseUp={onSelected}
+            ref={dialogRef}
+            data-guid={guid}
+            draggable={!playback && !isRoot}
+            onDragStart={onActionDragStart}
+            onDragEnd={onActionDragEnd}
+            onContextMenu={onContextMenuOpen}
+            onMouseDown={onSelectAction}
+            onMouseUp={onSelectedAction}
         >
             {
                 menuPos &&
                 <ContextMenu x={menuPos.x} y={menuPos.y}
-                    isRoot={isRoot} action={action}
+                    action={action}
+                    isRoot={isRoot}
                     onCollapse={onToggleCollapse}
                     onClose={onContextMenuClose}
                     onDelete={onDelete}
@@ -169,9 +153,9 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
             <div className="dialog-header">
                 <div className="dialog-title"
                     title={
-                        type ? `Type:   ${type}\n` +
-                               `Name: ${title}`
-                            : ''
+                        tooltipType ? `Type:   ${tooltipType}\n`
+                                    + `Name: ${title}`
+                                : ''
                     }
                 >
                     <div className="dialog-icon">
@@ -222,9 +206,7 @@ const Dialog: FC<Props> = ({ action, width, isRoot }: Props): ReactElement => {
                     collapsed && !emptyBody ?
                     <p className="text-center m-0">This is the collapsed view</p>
                     :
-                    <View action={action}
-                        properties={getProperties(properties && properties[actionType])}
-                    />
+                    <View action={action} />
                 }
             </div>
         </div>

@@ -1,0 +1,127 @@
+import Action from './_action'
+import {
+    IConditionsIfProps, IConditionsSwitchProps,
+    IConditionsIfBodyField, IConditionsSwitchCaseItem,
+    IBlockAreaIndex
+} from '../../types'
+
+
+class Conditions extends Action {
+}
+
+
+class ConditionsIf extends Conditions {
+    props: IConditionsIfProps
+    constructor(guid: string) {
+        super(guid)
+        this.minWidth = 275
+        this.props = {
+            then: null,
+            else: null
+        }
+    }
+    SetProps(props: IConditionsIfProps) {
+        for (const key in props) {
+            if (['then', 'else'].includes(key)) {
+                props[key] = this.NewAction(props[key])
+            }
+            this.props[key] = props[key]
+        }
+    }
+    AddActivity(which: IConditionsIfBodyField, where: IBlockAreaIndex, action: Action) {
+        this.props[which] = this.GetNewActivity(action, where, this.props[which])
+        this.ForceRendering()
+    }
+    RemoveChild(guid: string) {
+        if (this.props.then?.guid === guid) this.props.then = null
+        else if (this.props.else?.guid === guid) this.props.else = null
+    }
+    Search(guid: string): Action | undefined {
+        return super.Search(guid) ?? this.props.then?.Search(guid)
+            ?? this.props.else?.Search(guid)
+    }
+    CheckError() {
+        super.CheckError()
+        this.props.then?.CheckError()
+        this.props.else?.CheckError()
+    }
+}
+
+class ConditionsSwitch extends Conditions {
+    props: IConditionsSwitchProps
+    constructor(guid: string) {
+        super(guid)
+        this.minWidth = 400
+        this.tooltipType = 'Switch<String>'
+        this.props = {
+            default: null,
+            cases: []
+        }
+    }
+    SetProps(props: IConditionsSwitchProps) {
+        for (const key in props) {
+            if (['default'].includes(key)) {
+                props[key] = this.NewAction(props[key])
+            } else if (['cases'].includes(key)) {
+                props[key] = props.cases.map((el: any) => {
+                    return {
+                        value: el.value,
+                        activity: this.NewAction(el.activity)
+                    }
+                })
+            }
+            this.props[key] = props[key]
+        }
+    }
+    AddNewCase(value: string) {
+        this.props.cases.push({value: value, activity: null})
+        this.props.cases = Array.from(this.props.cases)
+        this.ForceRendering()
+    }
+    UpdateCaseValue(index: number, value: string) {
+        this.props.cases[index].value = value
+    }
+    AddActivity(which: number, where: IBlockAreaIndex, action: Action) {
+        const activity = !which ? this.props.default
+                    : this.props.cases[which - 1]?.activity
+        const newActivity = this.GetNewActivity(action, where, activity)
+        if (!which) this.props.default = newActivity
+        else {
+            this.props.cases = this.props.cases.map((el: IConditionsSwitchCaseItem, index: number) => {
+                if (index === which - 1) el.activity = newActivity
+                return el
+            })
+        }
+        this.ForceRendering()
+    }
+    RemoveChild(guid: string) {
+        if (this.props.default?.guid === guid) this.props.default = null
+        else this.RemoveChildFromCases(guid)
+    }
+    RemoveChildFromCases(guid: string) {
+        this.props.cases = this.props.cases.map((el: IConditionsSwitchCaseItem) => {
+            if (el.activity?.guid === guid) el.activity = null
+            return el
+        })
+    }
+    Search(guid: string): Action | undefined {
+        return super.Search(guid) ?? this.props.default?.Search(guid)
+            ?? this.SearchFromCases(guid)
+    }
+    SearchFromCases(guid: string): Action | undefined {
+        let action: Action | undefined
+        for (let i = 0; i < this.props.cases.length; i++) {
+            if ((action = this.props.cases[i].activity?.Search(guid))) return action
+        }
+        return undefined
+    }
+    CheckError() {
+        super.CheckError()
+        this.props.default?.CheckError()
+        for (let i = 0; i < this.props.cases.length; i++) {
+            this.props.cases[i].activity?.CheckError()
+        }
+    }
+}
+
+export { ConditionsIf, ConditionsSwitch }

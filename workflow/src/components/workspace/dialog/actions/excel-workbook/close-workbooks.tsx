@@ -1,12 +1,10 @@
 import React, { FC, ReactElement } from 'react'
-import {
-    //ExcelWorkbookCloseWorkbooks,
-    IDialogProps
-} from '../../../../../lib/actions'
+// import { ExcelWorkbookCloseWorkbooks } from '../../../../../services'
+import { IDialogProps } from '../../../../../types'
 
 
 const CloseWorkbooks: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     return (
         <></>

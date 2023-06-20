@@ -1,12 +1,10 @@
 import React, { FC, ReactElement } from 'react'
-import {
-    //WebMacroCheckedElement,
-    IDialogProps
-} from '../../../../../lib/actions'
+// import { WebMacroCheckedElement } from '../../../../../services'
+import { IDialogProps } from '../../../../../types'
 
 
 const CheckedElement: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     return (
         <></>

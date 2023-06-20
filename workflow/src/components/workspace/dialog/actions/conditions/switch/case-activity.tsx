@@ -1,14 +1,13 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import { ComboBox } from '../../../../../form'
 import BlockArea from '../../../components/block-area'
-import { Base } from '../../../../../../lib/actions'
-import { CASES } from '../../../../../../lib/constants'
+import { Action, PropertiesService } from '../../../../../../services'
 
 
 interface Props {
-    action: Base, value?: string, active?: boolean, activity: Base | null,
-    onActivate?: Function, onUpdateCaseValue?: Function, onAddActivity?: Function, onContextMenu?: Function,
-    existsCaseValue?: Function
+    action: Action, value?: string, active?: boolean, activity: Action | null,
+    onActivate?: Function, onUpdateCaseValue?: Function, onAddActivity?: Function,
+    onContextMenu?: Function, existsCaseValue?: Function
 }
 
 const SwitchCaseActivity: FC<Props> = (
@@ -41,13 +40,16 @@ const SwitchCaseActivity: FC<Props> = (
             >
                 {
                     value ?
-                    <div className={`d-flex align-items-center ${active ? 'my-1' : ''}`}>
+                    <div className={
+                        'd-flex align-items-center'
+                        + (active ? ' my-1' : '')
+                    }>
                         <span className="text-muted me-2">Case</span>
                         {
                             active ?
                             <ComboBox className="w-50"
                                 autoFocus={true} forceFocus={focus}
-                                datalist={CASES}
+                                datalist={PropertiesService.CASES}
                                 value={caseValue}
                                 onChange={onValueChange}
                                 onForceFocused={() => setFocus(false)}

@@ -1,29 +1,23 @@
 import React, { FC, ReactElement, useEffect, useState } from 'react'
 import Form from '../../../../form'
+import { useAppSelector } from '../../../../../store'
+import { getRendering } from '../../../../../store/settings'
 import {
-    ExcelSetExcelVisibility,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+    ExcelSetExcelVisibility, PropertiesService
+} from '../../../../../services'
+import {
+    IActionType, IDialogProps
+} from '../../../../../types'
 
 
 const SetExcelVisibility: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
+    { action }: IDialogProps
 ): ReactElement => {
     const act = action as ExcelSetExcelVisibility,
         props = act.props,
-        [isVisible, setIsVisible] = useState(props.isVisible),
-        [rendering, setRendering] = useState(0)
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+        actionType = act.constructor.name as IActionType,
+        rendering = useAppSelector(getRendering),
+        [isVisible, setIsVisible] = useState(props.isVisible)
 
     useEffect(() => {
         resetLayout()
@@ -34,18 +28,17 @@ const SetExcelVisibility: FC<IDialogProps> = (
         setIsVisible(props.isVisible)
     }
 
-    const onIsVisibleChange = (value: boolean) => {
-        props.isVisible = value
-        act.ForceRendering()
+    const onValueChange = (key: string, value: boolean) => {
+        act.SetProp(key, value)
     }
 
     return (
         <div>
             <label className="form-check">
                 <span className="form-check-label me-1">Is visible:</span>
-                <Form property={properties.isVisible}
+                <Form property={PropertiesService.property(actionType, 'isVisible')}
                     value={isVisible}
-                    onChange={onIsVisibleChange}
+                    onChange={(value: boolean) => onValueChange('isVisible', value)}
                 />
             </label>
         </div>
