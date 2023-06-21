@@ -13,14 +13,12 @@ const Property: FC<Props> = (
     { root, property }: Props
 ): ReactElement => {
     const action = root.Search(store.getState().actions.selectedAction) as Base,
-        [selectedAction, setSelectedAction] = useState(store.getState().actions.selectedAction),
         [value, setValue] = useState(action?.props[property.name]),
         [rendering, setRendering] = useState(0)
 
     useEffect(() => {
         const unsubscribe = store.subscribe(() => {
             setRendering(store.getState().actions.rendering)
-            setSelectedAction(store.getState().actions.selectedAction)
         })
         return () => {
             unsubscribe()
@@ -31,7 +29,7 @@ const Property: FC<Props> = (
     useEffect(() => {
         resetLayout()
         // eslint-disable-next-line
-    }, [rendering, property, selectedAction])
+    }, [rendering, property, action])
 
     const resetLayout = () => {
         const action = root.Search(store.getState().actions.selectedAction) as Base
