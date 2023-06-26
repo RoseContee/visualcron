@@ -1,7 +1,8 @@
+import { IValueType } from '../..';
+
 interface IImageTakeScreenshotProps {
-    displayName?: string
-    [key: string]: any
+  displayName?: string;
+  [key: string]: IValueType;
 }
 
-
-export { type IImageTakeScreenshotProps }
+export { type IImageTakeScreenshotProps };

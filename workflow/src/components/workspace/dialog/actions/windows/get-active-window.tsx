@@ -1,74 +1,66 @@
-import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Dialog from '../../index'
-import DropActivity from '../../components/drop-activity'
-import { useAppSelector } from '../../../../../store'
-import { getRendering } from '../../../../../store/settings'
-import {
-    getCopyingAction, getIsActionPasting, getSelectedParent
-} from '../../../../../store/action'
-import {
-    Action, WindowsGetActiveWindow,
-    ActionService
-} from '../../../../../services'
-import { IDialogProps} from '../../../../../types'
+import React, { FC, ReactElement, useEffect, useState } from 'react';
+import Dialog from '../../index';
+import DropActivity from '../../components/drop-activity';
+import { useAppSelector } from '../../../../../store';
+import { getRendering } from '../../../../../store/settings';
+import { getCopyingAction, getIsActionPasting, getSelectedParent } from '../../../../../store/action';
+import { Action, WindowsGetActiveWindow, ActionService } from '../../../../../services';
+import { IDialogProps } from '../../../../../types';
 
+const GetActiveWindow: FC<IDialogProps> = ({ action }: IDialogProps): ReactElement => {
+  const act = action as WindowsGetActiveWindow,
+    props = act.props,
+    rendering = useAppSelector(getRendering),
+    selectedParent = useAppSelector(getSelectedParent),
+    copyingAction = JSON.parse(JSON.stringify(useAppSelector(getCopyingAction))),
+    isActionPasting = useAppSelector(getIsActionPasting),
+    [activity, setActivity] = useState(props.activity);
 
-const GetActiveWindow: FC<IDialogProps> = (
-    { action }: IDialogProps
-): ReactElement => {
-    const act = action as WindowsGetActiveWindow,
-        props = act.props,
-        rendering = useAppSelector(getRendering),
-        selectedParent = useAppSelector(getSelectedParent),
-        copyingAction = JSON.parse(JSON.stringify(useAppSelector(getCopyingAction))),
-        isActionPasting = useAppSelector(getIsActionPasting),
-        [activity, setActivity] = useState(props.activity)
-
-    useEffect(() => {
-        if (isActionPasting && copyingAction && selectedParent && selectedParent.guid === act.guid) {
-            ActionService.clearPastingAction()
-            onAddActivity(ActionService.newActionFromJSON(copyingAction))
-        }
-        // eslint-disable-next-line
-    }, [isActionPasting])
-
-    useEffect(() => {
-        resetLayout()
-        // eslint-disable-next-line
-    }, [rendering])
-
-    const resetLayout = () => {
-        setActivity(props.activity)
+  useEffect(() => {
+    if (isActionPasting && copyingAction && selectedParent && selectedParent.guid === act.guid) {
+      ActionService.clearPastingAction();
+      onAddActivity(ActionService.newActionFromJSON(copyingAction));
     }
+    // eslint-disable-next-line
+  }, [isActionPasting]);
 
-    const onContextMenu = () => {
-        ActionService.selectParent({
-            guid: action.guid
-        })
-    }
+  useEffect(() => {
+    resetLayout();
+    // eslint-disable-next-line
+  }, [rendering]);
 
-    const onAddActivity = (activity: Action) => {
-        act.AddActivity(activity)
-    }
+  const resetLayout = () => {
+    setActivity(props.activity);
+  };
 
-    return (
-        <>
-            {
-                activity ?
-                <div className="d-flex align-items-center justify-content-center">
-                    <Dialog action={activity} />
-                </div>
-                :
-                <DropActivity action={act}
-                    hover={false}
-                    label={true}
-                    placeholder="Drop Sequence Here"
-                    onAdd={onAddActivity}
-                    onContextMenu={onContextMenu}
-                />
-            }
-        </>
-    )
-}
+  const onContextMenu = () => {
+    ActionService.selectParent({
+      guid: action.guid,
+    });
+  };
 
-export default GetActiveWindow
+  const onAddActivity = (activity: Action) => {
+    act.AddActivity(activity);
+  };
+
+  return (
+    <>
+      {activity ? (
+        <div className="d-flex align-items-center justify-content-center">
+          <Dialog action={activity} />
+        </div>
+      ) : (
+        <DropActivity
+          action={act}
+          hover={false}
+          label={true}
+          placeholder="Drop Sequence Here"
+          onAdd={onAddActivity}
+          onContextMenu={onContextMenu}
+        />
+      )}
+    </>
+  );
+};
+
+export default GetActiveWindow;

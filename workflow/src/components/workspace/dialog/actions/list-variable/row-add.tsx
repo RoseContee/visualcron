@@ -1,16 +1,13 @@
-import React, { FC, ReactElement } from 'react'
+import React, { FC, ReactElement } from 'react';
 // import { ListRowAdd } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import { IDialogProps } from '../../../../../types';
 
+const RowAdd: FC<IDialogProps> = (): ReactElement => {
+  return (
+    <div className="text-center">
+      <span className="text-link">Click to open settings</span>
+    </div>
+  );
+};
 
-const RowAdd: FC<IDialogProps> = (
-    { action }: IDialogProps
-): ReactElement => {
-    return (
-        <div className="text-center">
-            <span className="text-link">Click to open settings</span>
-        </div>
-    )
-}
-
-export default RowAdd
+export default RowAdd;

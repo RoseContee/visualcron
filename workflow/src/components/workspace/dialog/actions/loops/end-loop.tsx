@@ -1,14 +1,9 @@
-import React, { FC, ReactElement } from 'react'
+import React, { FC, ReactElement } from 'react';
 // import { LoopsEndLoop } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import { IDialogProps } from '../../../../../types';
 
+const EndLoop: FC<IDialogProps> = (): ReactElement => {
+  return <></>;
+};
 
-const EndLoop: FC<IDialogProps> = (
-    { action }: IDialogProps
-): ReactElement => {
-    return (
-        <></>
-    )
-}
-
-export default EndLoop
+export default EndLoop;

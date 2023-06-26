@@ -1,14 +1,9 @@
-import React, { FC, ReactElement } from 'react'
+import React, { FC, ReactElement } from 'react';
 // import { WebMacroExtractData } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import { IDialogProps } from '../../../../../types';
 
+const ExtractData: FC<IDialogProps> = (): ReactElement => {
+  return <></>;
+};
 
-const ExtractData: FC<IDialogProps> = (
-    { action }: IDialogProps
-): ReactElement => {
-    return (
-        <></>
-    )
-}
-
-export default ExtractData
+export default ExtractData;

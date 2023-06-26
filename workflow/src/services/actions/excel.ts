@@ -1,160 +1,162 @@
-import Action from './_action'
+import Action from './_action';
+import { OtherSequence, ActionService } from '..';
 import {
-    OtherSequence,
-    ActionService
-} from '..'
-import {
-    IExcelNewExcelProps, IExcelAttachToExcelProps,
-    IExcelQuitExcelProps, IExcelSetExcelVisibilityProps,
-    IExcelSetExcelInteractivityProps, IExcelSetDisplayAlertsProps,
-    IExcelSetFullScreenModeProps,
-    IActionType
-} from '../../types'
-
+  IExcelNewExcelProps,
+  IExcelAttachToExcelProps,
+  IExcelQuitExcelProps,
+  IExcelSetExcelVisibilityProps,
+  IExcelSetExcelInteractivityProps,
+  IExcelSetDisplayAlertsProps,
+  IExcelSetFullScreenModeProps,
+  IActionType,
+} from '../../types';
 
 class Excel extends Action {
-    constructor(guid: string) {
-        super(guid)
-        this.minWidth = 320
-    }
+  constructor(guid: string) {
+    super(guid);
+    this.minWidth = 320;
+  }
 }
 
-
 class ExcelNewExcel extends Excel {
-    props: IExcelNewExcelProps
-    constructor(guid: string) {
-        super(guid)
+  props: IExcelNewExcelProps;
+  constructor(guid: string) {
+    super(guid);
 
-        const activity = ActionService.newAction(OtherSequence.name as IActionType)
-        activity.props.displayName = 'Do'
-        activity.parent = this
-        this.props = {
-            activity: activity
-        }
+    const activity = ActionService.newAction(OtherSequence.name as IActionType);
+    activity.props.displayName = 'Do';
+    activity.parent = this;
+    this.props = {
+      activity: activity,
+    };
+  }
+  SetProps(props: IExcelNewExcelProps) {
+    for (const key in props) {
+      if (['activity'].includes(key)) {
+        props[key] = this.NewAction(props[key]);
+      }
+      this.props[key] = props[key];
     }
-    SetProps(props: IExcelNewExcelProps) {
-        for (const key in props) {
-            if (['activity'].includes(key)) {
-                props[key] = this.NewAction(props[key])
-            }
-            this.props[key] = props[key]
-        }
-    }
-    AddActivity(action: Action) {
-        this.props.activity = this.GetNewActivity(action)
-    }
-    RemoveChild(guid: string) {
-        if (this.props.activity?.guid === guid) this.props.activity = null
-    }
-    Search(guid: string): Action | undefined {
-        return super.Search(guid) ?? this.props.activity?.Search(guid)
-    }
-    CheckError() {
-        super.CheckError()
-        this.props.activity?.CheckError()
-    }
+  }
+  AddActivity(action: Action) {
+    this.props.activity = this.GetNewActivity(action);
+  }
+  RemoveChild(guid: string) {
+    if (this.props.activity?.guid === guid) this.props.activity = null;
+  }
+  Search(guid: string): Action | undefined {
+    return super.Search(guid) ?? this.props.activity?.Search(guid);
+  }
+  CheckError() {
+    super.CheckError();
+    this.props.activity?.CheckError();
+  }
 }
 
 class ExcelAttachToExcel extends Excel {
-    props: IExcelAttachToExcelProps
-    constructor(guid: string) {
-        super(guid)
+  props: IExcelAttachToExcelProps;
+  constructor(guid: string) {
+    super(guid);
 
-        const activity = ActionService.newAction(OtherSequence.name as IActionType)
-        activity.props.displayName = 'Do'
-        activity.parent = this
-        this.props = {
-            activity: activity
-        }
+    const activity = ActionService.newAction(OtherSequence.name as IActionType);
+    activity.props.displayName = 'Do';
+    activity.parent = this;
+    this.props = {
+      activity: activity,
+    };
+  }
+  SetProps(props: IExcelAttachToExcelProps) {
+    for (const key in props) {
+      if (['activity'].includes(key)) {
+        props[key] = this.NewAction(props[key]);
+      }
+      this.props[key] = props[key];
     }
-    SetProps(props: IExcelAttachToExcelProps) {
-        for (const key in props) {
-            if (['activity'].includes(key)) {
-                props[key] = this.NewAction(props[key])
-            }
-            this.props[key] = props[key]
-        }
-    }
-    AddActivity(action: Action) {
-        this.props.activity = this.GetNewActivity(action)
-        this.ForceRendering()
-    }
-    RemoveChild(guid: string) {
-        if (this.props.activity?.guid === guid) this.props.activity = null
-    }
-    Search(guid: string): Action | undefined {
-        return super.Search(guid) ?? this.props.activity?.Search(guid)
-    }
-    CheckError() {
-        super.CheckError()
-        this.props.activity?.CheckError()
-    }
+  }
+  AddActivity(action: Action) {
+    this.props.activity = this.GetNewActivity(action);
+    this.ForceRendering();
+  }
+  RemoveChild(guid: string) {
+    if (this.props.activity?.guid === guid) this.props.activity = null;
+  }
+  Search(guid: string): Action | undefined {
+    return super.Search(guid) ?? this.props.activity?.Search(guid);
+  }
+  CheckError() {
+    super.CheckError();
+    this.props.activity?.CheckError();
+  }
 }
 
 class ExcelQuitExcel extends Excel {
-    props: IExcelQuitExcelProps
-    constructor(guid: string) {
-        super(guid)
-        delete this.minWidth
-        this.emptyBody = true
-        this.needAction = 'Excel'
-        this.props = {}
-    }
-    GetError(): string {
-        return this.GetExcelActionsError()
-    }
+  props: IExcelQuitExcelProps;
+  constructor(guid: string) {
+    super(guid);
+    delete this.minWidth;
+    this.emptyBody = true;
+    this.needAction = 'Excel';
+    this.props = {};
+  }
+  GetError(): string {
+    return this.GetExcelActionsError();
+  }
 }
 
 class ExcelSetExcelVisibility extends Excel {
-    props: IExcelSetExcelVisibilityProps
-    constructor(guid: string) {
-        super(guid)
-        this.needAction = 'Excel'
-        this.props = {}
-    }
-    GetError(): string {
-        return this.GetExcelActionsError()
-    }
+  props: IExcelSetExcelVisibilityProps;
+  constructor(guid: string) {
+    super(guid);
+    this.needAction = 'Excel';
+    this.props = {};
+  }
+  GetError(): string {
+    return this.GetExcelActionsError();
+  }
 }
 
 class ExcelSetExcelInteractivity extends Excel {
-    props: IExcelSetExcelInteractivityProps
-    constructor(guid: string) {
-        super(guid)
-        this.needAction = 'Excel'
-        this.props = {}
-    }
-    GetError(): string {
-        return this.GetExcelActionsError()
-    }
+  props: IExcelSetExcelInteractivityProps;
+  constructor(guid: string) {
+    super(guid);
+    this.needAction = 'Excel';
+    this.props = {};
+  }
+  GetError(): string {
+    return this.GetExcelActionsError();
+  }
 }
 
 class ExcelSetDisplayAlerts extends Excel {
-    props: IExcelSetDisplayAlertsProps
-    constructor(guid: string) {
-        super(guid)
-        this.needAction = 'Excel'
-        this.props = {}
-    }
-    GetError(): string {
-        return this.GetExcelActionsError()
-    }
+  props: IExcelSetDisplayAlertsProps;
+  constructor(guid: string) {
+    super(guid);
+    this.needAction = 'Excel';
+    this.props = {};
+  }
+  GetError(): string {
+    return this.GetExcelActionsError();
+  }
 }
 
 class ExcelSetFullScreenMode extends Excel {
-    props: IExcelSetFullScreenModeProps
-    constructor(guid: string) {
-        super(guid)
-        this.needAction = 'Excel'
-        this.props = {}
-    }
-    GetError(): string {
-        return this.GetExcelActionsError()
-    }
+  props: IExcelSetFullScreenModeProps;
+  constructor(guid: string) {
+    super(guid);
+    this.needAction = 'Excel';
+    this.props = {};
+  }
+  GetError(): string {
+    return this.GetExcelActionsError();
+  }
 }
 
 export {
-    ExcelNewExcel, ExcelAttachToExcel, ExcelQuitExcel,
-    ExcelSetExcelVisibility, ExcelSetExcelInteractivity,
-    ExcelSetDisplayAlerts, ExcelSetFullScreenMode
-}
+  ExcelNewExcel,
+  ExcelAttachToExcel,
+  ExcelQuitExcel,
+  ExcelSetExcelVisibility,
+  ExcelSetExcelInteractivity,
+  ExcelSetDisplayAlerts,
+  ExcelSetFullScreenMode,
+};

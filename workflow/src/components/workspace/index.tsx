@@ -1,28 +1,25 @@
-import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Dialog from './dialog'
-import { useAppSelector } from '../../store'
-import { getResetRoot } from '../../store/settings'
-import { AppService } from '../../services'
+import React, { FC, ReactElement, useEffect, useState } from 'react';
+import Dialog from './dialog';
+import { useAppSelector } from '../../store';
+import { getResetRoot } from '../../store/settings';
+import { AppService } from '../../services';
 
+const Workspace: FC = (): ReactElement => {
+  const resetRoot = useAppSelector(getResetRoot),
+    [root, setRoot] = useState(AppService.root());
 
-interface Props {}
+  useEffect(() => {
+    setRoot(AppService.root());
+    // eslint-disable-next-line
+  }, [resetRoot]);
 
-const Workspace: FC<Props> = (): ReactElement => {
-    const resetRoot = useAppSelector(getResetRoot),
-        [root, setRoot] = useState(AppService.root())
+  return (
+    <div className="workspace">
+      <div className="workspace-area">
+        <Dialog action={root} isRoot={true} />
+      </div>
+    </div>
+  );
+};
 
-    useEffect(() => {
-        setRoot(AppService.root())
-		// eslint-disable-next-line
-    }, [resetRoot])
-
-    return (
-        <div className="workspace">
-            <div className="workspace-area">
-                <Dialog action={root} isRoot={true} />
-            </div>
-        </div>
-    )
-}
-
-export default Workspace
+export default Workspace;

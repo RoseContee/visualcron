@@ -1,8 +1,9 @@
+import { IValueType } from '../..';
+
 interface ITextSendTextProps {
-    displayName?: string
-    inputText?: string
-    [key: string]: any
+  displayName?: string;
+  inputText?: string;
+  [key: string]: IValueType;
 }
 
-
-export { type ITextSendTextProps }
+export { type ITextSendTextProps };

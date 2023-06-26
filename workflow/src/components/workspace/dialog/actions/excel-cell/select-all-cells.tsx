@@ -1,14 +1,9 @@
-import React, { FC, ReactElement } from 'react'
+import React, { FC, ReactElement } from 'react';
 // import { ExcelCellSelectAllCells } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import { IDialogProps } from '../../../../../types';
 
+const SetCellValue: FC<IDialogProps> = (): ReactElement => {
+  return <></>;
+};
 
-const SetCellValue: FC<IDialogProps> = (
-    { action }: IDialogProps
-): ReactElement => {
-    return (
-        <></>
-    )
-}
-
-export default SetCellValue
+export default SetCellValue;

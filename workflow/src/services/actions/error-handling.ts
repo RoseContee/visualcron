@@ -1,139 +1,145 @@
-import Action from './_action'
+import Action from './_action';
 import {
-    IErrorHandlingTryCatchProps, IErrorHandlingRethrowProps,
-    IErrorHandlingThrowProps,
-    IErrorHandlingTryCatchItem,
-    IBlockAreaIndex
-} from '../../types'
+  IErrorHandlingTryCatchProps,
+  IErrorHandlingRethrowProps,
+  IErrorHandlingThrowProps,
+  IErrorHandlingTryCatchItem,
+  IBlockAreaIndex,
+} from '../../types';
 
-
-class ErrorHandling extends Action {
-}
-
+class ErrorHandling extends Action {}
 
 class ErrorHandlingTryCatch extends ErrorHandling {
-    props: IErrorHandlingTryCatchProps
-    constructor(guid: string) {
-        super(guid)
-        this.minWidth = 400
-        this.tooltipType = 'TryCatch'
-        this.props = {
-            try: null,
-            catches: [],
-            finally: null
-        }
+  props: IErrorHandlingTryCatchProps;
+  constructor(guid: string) {
+    super(guid);
+    this.minWidth = 400;
+    this.tooltipType = 'TryCatch';
+    this.props = {
+      try: null,
+      catches: [],
+      finally: null,
+    };
+  }
+  SetProps(props: IErrorHandlingTryCatchProps) {
+    for (const key in props) {
+      if (['try', 'finally'].includes(key)) {
+        props[key] = this.NewAction(props[key]);
+      } else if (['catches'].includes(key)) {
+        // eslint-disable-next-line
+        props[key] = props.catches.map((el: any) => {
+          return {
+            exception: el.exception,
+            name: el.name,
+            activity: this.NewAction(el.activity),
+          };
+        });
+      }
+      this.props[key] = props[key];
     }
-    SetProps(props: IErrorHandlingTryCatchProps) {
-        for (const key in props) {
-            if (['try', 'finally'].includes(key)) {
-                props[key] = this.NewAction(props[key])
-            } else if (['catches'].includes(key)) {
-                props[key] = props.catches.map((el: any) => {
-                    return {
-                        exception: el.exception,
-                        name: el.name,
-                        activity: this.NewAction(el.activity)
-                    }
-                })
-            }
-            this.props[key] = props[key]
-        }
+  }
+  GetError(): string {
+    return this.props.finally || this.props.catches.length
+      ? ''
+      : `Catch or Finally excepted for TryCatch activity '${this.props.displayName}'.`;
+  }
+  AddNewCatch(exception: string) {
+    this.props.catches.push({ exception: exception, name: 'exception', activity: null });
+    this.props.catches = Array.from(this.props.catches);
+    this.ForceRendering();
+  }
+  UpdateExceptionName(index: number, name: string) {
+    this.props.catches[index].name = name;
+  }
+  AddActivity(which: number, where: IBlockAreaIndex, action: Action) {
+    const activity = !which
+      ? this.props.try
+      : which === this.props.catches.length + 1
+      ? this.props.finally
+      : this.props.catches[which - 1].activity;
+    const newActivity = this.GetNewActivity(action, where, activity);
+    if (!which) this.props.try = newActivity;
+    else if (which === this.props.catches.length + 1) this.props.finally = newActivity;
+    else {
+      this.props.catches = this.props.catches.map((el: IErrorHandlingTryCatchItem, index: number) => {
+        if (index === which - 1) el.activity = newActivity;
+        return el;
+      });
     }
-    GetError(): string {
-        return this.props.finally || this.props.catches.length ? ''
-            : `Catch or Finally excepted for TryCatch activity '${this.props.displayName}'.`
+    this.ForceRendering();
+  }
+  RemoveChild(guid: string) {
+    if (this.props.try?.guid === guid) this.props.try = null;
+    else if (this.props.finally?.guid === guid) this.props.finally = null;
+    else this.RemoveChildFromCatches(guid);
+  }
+  RemoveChildFromCatches(guid: string) {
+    this.props.catches = this.props.catches.map((el: IErrorHandlingTryCatchItem) => {
+      if (el.activity?.guid === guid) el.activity = null;
+      return el;
+    });
+  }
+  Search(guid: string): Action | undefined {
+    return (
+      super.Search(guid) ??
+      this.props.try?.Search(guid) ??
+      this.props.finally?.Search(guid) ??
+      this.SearchFromCatches(guid)
+    );
+  }
+  SearchFromCatches(guid: string): Action | undefined {
+    let action: Action | undefined;
+    for (let i = 0; i < this.props.catches.length; i++) {
+      if ((action = this.props.catches[i].activity?.Search(guid))) return action;
     }
-    AddNewCatch(exception: string) {
-        this.props.catches.push({exception: exception, name: 'exception', activity: null})
-        this.props.catches = Array.from(this.props.catches)
-        this.ForceRendering()
+    return undefined;
+  }
+  CheckError() {
+    super.CheckError();
+    this.props.try?.CheckError();
+    this.props.finally?.CheckError();
+    for (let i = 0; i < this.props.catches.length; i++) {
+      this.props.catches[i].activity?.CheckError();
     }
-    UpdateExceptionName(index: number, name: string) {
-        this.props.catches[index].name = name
-    }
-    AddActivity(which: number, where: IBlockAreaIndex, action: Action) {
-        const activity = !which ? this.props.try
-                    : which === this.props.catches.length + 1 ? this.props.finally
-                    : this.props.catches[which - 1].activity
-        const newActivity = this.GetNewActivity(action, where, activity)
-        if (!which) this.props.try = newActivity
-        else if (which === this.props.catches.length + 1) this.props.finally = newActivity
-        else {
-            this.props.catches = this.props.catches.map((el: IErrorHandlingTryCatchItem, index: number) => {
-                if (index === which - 1) el.activity = newActivity
-                return el
-            })
-        }
-        this.ForceRendering()
-    }
-    RemoveChild(guid: string) {
-        if (this.props.try?.guid === guid) this.props.try = null
-        else if (this.props.finally?.guid === guid) this.props.finally = null
-        else this.RemoveChildFromCatches(guid)
-    }
-    RemoveChildFromCatches(guid: string) {
-        this.props.catches = this.props.catches.map((el: IErrorHandlingTryCatchItem) => {
-            if (el.activity?.guid === guid) el.activity = null
-            return el
-        })
-    }
-    Search(guid: string): Action | undefined {
-        return super.Search(guid) ?? this.props.try?.Search(guid)
-            ?? this.props.finally?.Search(guid) ?? this.SearchFromCatches(guid)
-    }
-    SearchFromCatches(guid: string): Action | undefined {
-        let action: Action | undefined
-        for (let i = 0; i < this.props.catches.length; i++) {
-            if ((action = this.props.catches[i].activity?.Search(guid))) return action
-        }
-        return undefined
-    }
-    CheckError() {
-        super.CheckError()
-        this.props.try?.CheckError()
-        this.props.finally?.CheckError()
-        for (let i = 0; i < this.props.catches.length; i++) {
-            this.props.catches[i].activity?.CheckError()
-        }
-    }
+  }
 }
 
 class ErrorHandlingRethrow extends ErrorHandling {
-    props: IErrorHandlingRethrowProps
-    constructor(guid: string) {
-        super(guid)
-        this.tooltipType = 'Rethrow'
-        this.emptyBody = true
-        this.props = {}
+  props: IErrorHandlingRethrowProps;
+  constructor(guid: string) {
+    super(guid);
+    this.tooltipType = 'Rethrow';
+    this.emptyBody = true;
+    this.props = {};
+  }
+  GetError(): string {
+    let node = this.parent,
+      noError = false;
+    while (node && !(node instanceof ErrorHandlingTryCatch)) {
+      node = node.parent;
     }
-    GetError(): string {
-        let node = this.parent, noError = false
-        while (node && !(node instanceof ErrorHandlingTryCatch)) {
-            node = node.parent
-        }
-        if (node) {
-            for (let i = 0; i < node.props.catches.length; i++) {
-                if ((noError = !!node.props.catches[i].activity?.Search(this.guid))) break
-            }
-        }
-        return noError ? ''
-            : `Rethrow activity '${this.props}' must be the child of a Catch handler of a TryCatch activity.`
+    if (node) {
+      for (let i = 0; i < node.props.catches.length; i++) {
+        if ((noError = !!node.props.catches[i].activity?.Search(this.guid))) break;
+      }
     }
+    return noError
+      ? ''
+      : `Rethrow activity '${this.props}' must be the child of a Catch handler of a TryCatch activity.`;
+  }
 }
 
 class ErrorHandlingThrow extends ErrorHandling {
-    props: IErrorHandlingThrowProps
-    constructor(guid: string) {
-        super(guid)
-        this.tooltipType = 'Throw'
-        this.emptyBody = true
-        this.props = {}
-    }
-    GetError(): string {
-        return `Value for a required activity argument 'Exception' was not supplied.`
-    }
+  props: IErrorHandlingThrowProps;
+  constructor(guid: string) {
+    super(guid);
+    this.tooltipType = 'Throw';
+    this.emptyBody = true;
+    this.props = {};
+  }
+  GetError(): string {
+    return `Value for a required activity argument 'Exception' was not supplied.`;
+  }
 }
 
-export {
-    ErrorHandlingTryCatch, ErrorHandlingRethrow, ErrorHandlingThrow
-}
+export { ErrorHandlingTryCatch, ErrorHandlingRethrow, ErrorHandlingThrow };

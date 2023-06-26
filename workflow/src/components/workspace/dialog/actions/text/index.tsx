@@ -1,1 +1,1 @@
-export { default as TextSendText } from './send-text'
+export { default as TextSendText } from './send-text';

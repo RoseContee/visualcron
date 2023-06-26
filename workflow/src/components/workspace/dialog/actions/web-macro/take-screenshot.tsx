@@ -1,14 +1,9 @@
-import React, { FC, ReactElement } from 'react'
+import React, { FC, ReactElement } from 'react';
 // import { WebMacroTakeScreenshot } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import { IDialogProps } from '../../../../../types';
 
+const TakeScreenshot: FC<IDialogProps> = (): ReactElement => {
+  return <></>;
+};
 
-const TakeScreenshot: FC<IDialogProps> = (
-    { action }: IDialogProps
-): ReactElement => {
-    return (
-        <></>
-    )
-}
-
-export default TakeScreenshot
+export default TakeScreenshot;

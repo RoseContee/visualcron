@@ -1,7 +1,7 @@
-import { ITheme } from '../types'
+import { ITheme } from '../types';
 
 class ThemeService {
-    static DarkblueScrollTheme = `
+  static DarkblueScrollTheme = `
 ::-webkit-scrollbar-thumb {
     background: #59687a;
 }
@@ -40,8 +40,8 @@ class ThemeService {
 ::-webkit-scrollbar-button:horizontal:single-button:increment:hover {
     border-color: #2c445d #2c445d #2c445d #c4c4c4;
 }
-`
-    static DarkgreyScrollTheme = `
+`;
+  static DarkgreyScrollTheme = `
 ::-webkit-scrollbar-thumb {
     background: #434343;
 }
@@ -79,8 +79,8 @@ class ThemeService {
 ::-webkit-scrollbar-button:horizontal:single-button:increment:hover {
     border-color: transparent transparent transparent #c4c4c4;
 }
-`
-    static LightgreyScrollTheme = `
+`;
+  static LightgreyScrollTheme = `
 ::-webkit-scrollbar-thumb:vertical {
     background-image: linear-gradient(to right, #f2f2f2, #cfcfcf);
     border: 1px solid #707070;
@@ -126,21 +126,24 @@ class ThemeService {
 ::-webkit-scrollbar-button:horizontal:single-button:increment:hover {
     border-color: #f1d13e #f1d13e #f1d13e #000000;
 }
-`
-    static resetTheme(theme: ITheme) {
-		let themeStyle = document.querySelector('#theme')
-		if (!themeStyle) {
-			themeStyle = document.createElement('style')
-			themeStyle.id = 'theme'
-			document.head.appendChild(themeStyle)
-		}
-		themeStyle.innerHTML = theme === 'darkblue' ? this.DarkblueScrollTheme
-						: theme === 'darkgrey' ? this.DarkgreyScrollTheme
-						: this.LightgreyScrollTheme
-		const body = document.body
-		body.classList.remove('darkblue', 'darkgrey', 'lightgrey')
-		body.classList.add(theme)
+`;
+  static resetTheme(theme: ITheme) {
+    let themeStyle = document.querySelector('#theme');
+    if (!themeStyle) {
+      themeStyle = document.createElement('style');
+      themeStyle.id = 'theme';
+      document.head.appendChild(themeStyle);
     }
+    themeStyle.innerHTML =
+      theme === 'darkblue'
+        ? this.DarkblueScrollTheme
+        : theme === 'darkgrey'
+        ? this.DarkgreyScrollTheme
+        : this.LightgreyScrollTheme;
+    const body = document.body;
+    body.classList.remove('darkblue', 'darkgrey', 'lightgrey');
+    body.classList.add(theme);
+  }
 }
 
-export default ThemeService
+export default ThemeService;

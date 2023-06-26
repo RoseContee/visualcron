@@ -1,18 +1,11 @@
-import React, { FC, ReactElement } from 'react'
+import React, { FC, ReactElement } from 'react';
 
+const Additional: FC = (): ReactElement => {
+  return (
+    <div className="d-flex justify-content-end">
+      <span className="form-button">...</span>
+    </div>
+  );
+};
 
-interface Props {
-    className?: string
-}
-
-const Additional: FC<Props> = (
-    { className }: Props
-): ReactElement => {
-    return (
-        <div className="d-flex justify-content-end">
-            <span className="form-button">...</span>
-        </div>
-    )
-}
-
-export default Additional
+export default Additional;

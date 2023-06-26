@@ -1,14 +1,9 @@
-import React, { FC, ReactElement } from 'react'
+import React, { FC, ReactElement } from 'react';
 // import { WebMacroRespondToJSDialog } from '../../../../../services'
-import { IDialogProps } from '../../../../../types'
+import { IDialogProps } from '../../../../../types';
 
+const RespondToJSDialog: FC<IDialogProps> = (): ReactElement => {
+  return <></>;
+};
 
-const RespondToJSDialog: FC<IDialogProps> = (
-    { action }: IDialogProps
-): ReactElement => {
-    return (
-        <></>
-    )
-}
-
-export default RespondToJSDialog
+export default RespondToJSDialog;

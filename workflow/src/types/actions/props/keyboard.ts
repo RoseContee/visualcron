@@ -1,18 +1,17 @@
+import { IValueType } from '../..';
+
 interface IKeyboardKeyEventProps {
-    displayName?: string
-    key?: string
-    status?: string
-    [key: string]: any
+  displayName?: string;
+  key?: string;
+  status?: string;
+  [key: string]: IValueType;
 }
 
 interface IKeyboardPressKeyProps {
-    displayName?: string
-    keys?: string
-    isCombination?: boolean
-    [key: string]: any
+  displayName?: string;
+  keys?: string;
+  isCombination?: boolean;
+  [key: string]: IValueType;
 }
 
-
-export {
-    type IKeyboardKeyEventProps, type IKeyboardPressKeyProps
-}
+export { type IKeyboardKeyEventProps, type IKeyboardPressKeyProps };

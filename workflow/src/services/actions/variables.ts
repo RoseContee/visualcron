@@ -1,20 +1,19 @@
-import Action from './_action'
-import { IVariablesSetVariableProps } from '../../types'
-
+import Action from './_action';
+import { IVariablesSetVariableProps } from '../../types';
 
 class Variables extends Action {
-    constructor(guid: string) {
-        super(guid)
-        this.minWidth = 320
-    }
+  constructor(guid: string) {
+    super(guid);
+    this.minWidth = 320;
+  }
 }
 
 class VariablesSetVariable extends Variables {
-    props: IVariablesSetVariableProps
-    constructor(guid: string) {
-        super(guid)
-        this.props = {}
-    }
+  props: IVariablesSetVariableProps;
+  constructor(guid: string) {
+    super(guid);
+    this.props = {};
+  }
 }
 
-export { VariablesSetVariable }
+export { VariablesSetVariable };

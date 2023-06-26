@@ -1,39 +1,28 @@
-import React, { FC, ReactElement, useEffect } from 'react'
-import ActionsBox from './components/actions-box'
-import Workspace from './components/workspace'
-import PropertiesBox from './components/properties-box'
-import { useAppSelector } from './store'
-import {
-	getTheme, getShowActions, getShowProperties
-} from './store/settings'
-import { ThemeService } from './services'
+import React, { FC, ReactElement, useEffect } from 'react';
+import ActionsBox from './components/actions-box';
+import Workspace from './components/workspace';
+import PropertiesBox from './components/properties-box';
+import { useAppSelector } from './store';
+import { getTheme, getShowActions, getShowProperties } from './store/settings';
+import { ThemeService } from './services';
 
+const App: FC = (): ReactElement => {
+  const theme = useAppSelector(getTheme),
+    showActions = useAppSelector(getShowActions),
+    showProperties = useAppSelector(getShowProperties);
 
-interface Props {}
+  useEffect(() => {
+    ThemeService.resetTheme(theme);
+    // eslint-disable-next-line
+  }, [theme]);
 
-const App: FC<Props> = (): ReactElement => {
-	const theme = useAppSelector(getTheme),
-		showActions = useAppSelector(getShowActions),
-		showProperties = useAppSelector(getShowProperties)
+  return (
+    <div className="main-container">
+      {showActions && <ActionsBox />}
+      <Workspace />
+      {showProperties && <PropertiesBox />}
+    </div>
+  );
+};
 
-	useEffect(() => {
-		ThemeService.resetTheme(theme)
-		// eslint-disable-next-line
-	}, [theme])
-
-	return (
-		<div className="main-container">
-			{
-				showActions &&
-				<ActionsBox />
-			}
-			<Workspace />
-			{
-				showProperties &&
-				<PropertiesBox />
-			}
-		</div>
-	)
-}
-
-export default App
+export default App;

@@ -1,1 +1,1 @@
-export { default as ExcelMacrosRunMacro } from './run-macro'
+export { default as ExcelMacrosRunMacro } from './run-macro';
