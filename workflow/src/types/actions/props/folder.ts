@@ -1,69 +1,69 @@
 import { Action } from '../../../services';
-import { IValueType } from '../..';
+import { IPropertyValue } from '../..';
 
 interface IFolderCopyFolderProps {
   displayName?: string;
   sourceFolder?: string;
   destinationFolder?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IFolderCreateFolderProps {
   displayName?: string;
   folderPath?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IFolderDeleteFolderProps {
   displayName?: string;
   folderPath?: string;
   recursive?: boolean;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IFolderEmptyFolderProps {
   displayName?: string;
   folderPath?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IFolderFolderExistsProps {
   displayName?: string;
   folderPath?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IFolderMoveFolderProps {
   displayName?: string;
   sourceFolder?: string;
   destinationFolder?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IFolderOpenFolderProps {
   displayName?: string;
   folderPath?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IFolderRenameFolderProps {
   displayName?: string;
   folderPath?: string;
   newName?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IFolderTouchFolderProps {
   displayName?: string;
   folderPath?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IFolderGetFoldersProps {
   displayName?: string;
   folderPath?: string;
   body: Action | null;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IFolderWaitForFolderProps {
@@ -71,7 +71,7 @@ interface IFolderWaitForFolderProps {
   folderPath?: string;
   waitForFolderTime?: number;
   throwException?: boolean;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 export {

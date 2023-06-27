@@ -232,7 +232,7 @@ export { type INeedAction, type IBlockAreaIndex } from './actions';
 export { type ITheme } from './others';
 export { type IDialogProps } from './others';
 export { type IActionMenuItem, type IActionMenuGroup } from './others';
-export { type IValueType } from './others';
+export { type IPropertyValue } from './others';
 export { type IPropertyType, type IPropertiesType, type IPropertyGroup } from './others';
 export { type ISelectedParent } from './others';
 export { type IFlowType } from './others';

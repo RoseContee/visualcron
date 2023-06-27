@@ -1,5 +1,5 @@
 import { Action } from '../../../services';
-import { IValueType } from '../..';
+import { IPropertyValue } from '../..';
 
 interface IErrorHandlingTryCatchItem {
   exception: string;
@@ -11,17 +11,17 @@ interface IErrorHandlingTryCatchProps {
   try: Action | null;
   catches: Array<IErrorHandlingTryCatchItem>;
   finally: Action | null;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IErrorHandlingRethrowProps {
   displayName?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IErrorHandlingThrowProps {
   displayName?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 export { type IErrorHandlingTryCatchProps, type IErrorHandlingRethrowProps, type IErrorHandlingThrowProps };

@@ -1,90 +1,90 @@
-import { IValueType } from '../..';
+import { IPropertyValue } from '../..';
 
 interface IExcelWorkbookActivateWorkbookProps {
   displayName?: string;
   workbook?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IExcelWorkbookOpenWorkbookProps {
   displayName?: string;
   fileName?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IExcelWorkbookCloseWorkbookProps {
   displayName?: string;
   workbook?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IExcelWorkbookCloseWorkbooksProps {
   displayName?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IExcelWorkbookCreateWorkbookProps {
   displayName?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IExcelWorkbookSaveWorkbookProps {
   displayName?: string;
   workbook?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IExcelWorkbookSaveAsWorkbookProps {
   displayName?: string;
   workbook?: string;
   fileName?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IExcelWorkbookSaveCopyAsWorkbookProps {
   displayName?: string;
   workbook?: string;
   fileName?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IExcelWorkbookProtectWorkbookProps {
   displayName?: string;
   workbook?: string;
   password?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IExcelWorkbookUnprotectWorkbookProps {
   displayName?: string;
   workbook?: string;
   password?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IExcelWorkbookPrintWorkbookProps {
   displayName?: string;
   workbook?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IExcelWorkbookZoomWorkbookProps {
   displayName?: string;
   workbook?: string;
   zoom?: number;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IExcelWorkbookFreezeWorkbookPanesProps {
   displayName?: string;
   workbook?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IExcelWorkbookUnfreezeWorkbookPanesProps {
   displayName?: string;
   workbook?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IExcelWorkbookGetInfoWorkbookProps {
@@ -93,7 +93,7 @@ interface IExcelWorkbookGetInfoWorkbookProps {
   info?: string;
   variableType?: string;
   variableName?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 export {

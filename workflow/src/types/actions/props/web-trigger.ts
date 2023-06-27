@@ -1,8 +1,8 @@
-import { IValueType } from '../..';
+import { IPropertyValue } from '../..';
 
 interface IWebTriggerElementAttributeChangedProps {
   displayName?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 export { type IWebTriggerElementAttributeChangedProps };

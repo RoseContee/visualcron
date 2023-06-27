@@ -1,21 +1,21 @@
-import { IValueType } from '../..';
+import { IPropertyValue } from '../..';
 
 interface IClipboardSetClipboardProps {
   displayName?: string;
   value?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IClipboardGetClipboardProps {
   displayName?: string;
   variableType?: string;
   variableName?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IClipboardClearClipboardProps {
   displayName?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 export { type IClipboardSetClipboardProps, type IClipboardGetClipboardProps, type IClipboardClearClipboardProps };

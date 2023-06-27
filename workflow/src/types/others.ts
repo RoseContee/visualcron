@@ -19,7 +19,7 @@ interface IActionMenuGroup {
 }
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
-type IValueType = any;
+type IPropertyValue = any;
 
 interface IPropertyType {
   name: string;
@@ -27,7 +27,7 @@ interface IPropertyType {
   title: string;
   type: string;
   values?: Array<{ value: string; text: string } | string>;
-  default?: IValueType;
+  default?: IPropertyValue;
 }
 type IPropertiesType = {
   [action in IActionType]: Array<IPropertyType>;
@@ -58,7 +58,7 @@ interface IProperties {
 export { type ITheme };
 export { type IDialogProps };
 export { type IActionMenuItem, type IActionMenuGroup };
-export { type IValueType };
+export { type IPropertyValue };
 export { type IPropertyType, type IPropertiesType, type IPropertyGroup };
 export { type ISelectedParent };
 export { type IFlowType };

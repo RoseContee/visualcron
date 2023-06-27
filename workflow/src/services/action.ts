@@ -1,3 +1,4 @@
+import { v4 as uuidv4 } from 'uuid';
 import { dispatch } from '../store';
 import ActionClasses, { Action } from './actions';
 import { IActionType, ISelectedParent, IFlowType } from '../types';
@@ -13,10 +14,7 @@ class ActionService {
   }
 
   static newAction(type: IActionType): Action {
-    const guid = 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx'.replace(/[x]/g, function () {
-      return ((16 * Math.random()) | 0).toString(16);
-    });
-    return new ActionClasses[type](guid);
+    return new ActionClasses[type](uuidv4());
   }
 
   static newActionFromJSON = (flow: IFlowType) => {

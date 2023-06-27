@@ -1,36 +1,36 @@
-import { IValueType } from '../..';
+import { IPropertyValue } from '../..';
 
 interface IControlsInvokeProps {
   displayName?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IControlsSetValueProps {
   displayName?: string;
   value?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IControlsGetValueProps {
   displayName?: string;
   variableType?: string;
   variableName?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IControlsSelectionStateProps {
   displayName?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IControlsExpandCollapseProps {
   displayName?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IControlsSetFocusProps {
   displayName?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 export {

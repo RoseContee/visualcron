@@ -1,5 +1,5 @@
 import { Action } from '../../../services';
-import { IValueType } from '../..';
+import { IPropertyValue } from '../..';
 
 interface IConditionsIfProps {
   displayName?: string;
@@ -9,7 +9,7 @@ interface IConditionsIfProps {
   valueType?: string;
   then: Action | null;
   else: Action | null;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 type IConditionsIfBodyField = 'then' | 'else';
 
@@ -22,7 +22,7 @@ interface IConditionsSwitchProps {
   value?: string;
   default: Action | null;
   cases: Array<IConditionsSwitchCaseItem>;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 export { type IConditionsIfProps, type IConditionsSwitchProps };

@@ -7,14 +7,14 @@ import Multiline from './multiline';
 import Number from './number';
 import Select from './select';
 import String from './string';
-import { IPropertyType, IValueType } from '../../types';
+import { IPropertyType, IPropertyValue } from '../../types';
 
 interface Props {
   className?: string;
   placeholder?: string;
   property?: IPropertyType | null;
-  value?: IValueType;
-  onChange?: (value?: IValueType) => void;
+  value?: IPropertyValue;
+  onChange?: (value?: IPropertyValue) => void;
 }
 
 const Form: FC<Props> = ({ className, placeholder, property, value, onChange }: Props): ReactElement => {

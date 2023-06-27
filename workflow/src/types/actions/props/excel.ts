@@ -1,45 +1,45 @@
 import { Action } from '../../../services';
-import { IValueType } from '../..';
+import { IPropertyValue } from '../..';
 
 interface IExcelNewExcelProps {
   displayName?: string;
   activity: Action | null;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IExcelAttachToExcelProps {
   displayName?: string;
   activity: Action | null;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IExcelQuitExcelProps {
   displayName?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IExcelSetExcelVisibilityProps {
   displayName?: string;
   isVisible?: boolean;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IExcelSetExcelInteractivityProps {
   displayName?: string;
   isInteractive?: boolean;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IExcelSetDisplayAlertsProps {
   displayName?: string;
   displayAlerts?: boolean;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IExcelSetFullScreenModeProps {
   displayName?: string;
   fullScreen?: boolean;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 export {

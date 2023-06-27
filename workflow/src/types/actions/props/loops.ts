@@ -1,5 +1,5 @@
 import { Action } from '../../../services';
-import { IValueType } from '../..';
+import { IPropertyValue } from '../..';
 
 interface ILoopsWhileProps {
   displayName?: string;
@@ -8,7 +8,7 @@ interface ILoopsWhileProps {
   rightOperand?: string;
   valueType?: string;
   body: Action | null;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface ILoopsDoWhileProps {
@@ -18,7 +18,7 @@ interface ILoopsDoWhileProps {
   operatorType?: string;
   rightOperand?: string;
   valueType?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface ILoopsForProps {
@@ -27,7 +27,7 @@ interface ILoopsForProps {
   to?: string;
   step?: string;
   body: Action | null;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface ILoopsForEachProps {
@@ -39,34 +39,34 @@ interface ILoopsForEachProps {
   lineBreak?: string;
   startRow?: string;
   body: Action | null;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface ILoopsFlowProps {
   displayName?: string;
   activities: Array<Action>;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface ILoopsLabelProps {
   displayName?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface ILoopsGoToProps {
   displayName?: string;
   labelName?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface ILoopsEndLoopProps {
   displayName?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface ILoopsContinueLoopProps {
   displayName?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 export {

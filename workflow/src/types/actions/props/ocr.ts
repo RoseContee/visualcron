@@ -1,11 +1,11 @@
-import { IValueType } from '../..';
+import { IPropertyValue } from '../..';
 
 interface IOCRSearchTextAndClickProps {
   displayName?: string;
   searchString?: string;
   ocrLang?: string;
   isCaseSensitive?: boolean;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IOCRSearchTextAndHoverProps {
@@ -13,7 +13,7 @@ interface IOCRSearchTextAndHoverProps {
   searchString?: string;
   ocrLang?: string;
   isCaseSensitive?: boolean;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IOCRRecognizeAndGetTextProps {
@@ -21,7 +21,7 @@ interface IOCRRecognizeAndGetTextProps {
   searchString?: string;
   ocrLang?: string;
   isCaseSensitive?: boolean;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IOCRWaitForTextProps {
@@ -29,7 +29,7 @@ interface IOCRWaitForTextProps {
   searchString?: string;
   ocrLang?: string;
   isCaseSensitive?: boolean;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 export {

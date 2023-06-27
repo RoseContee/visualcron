@@ -1,17 +1,17 @@
 import { Action } from '../../../services';
-import { IValueType } from '../..';
+import { IPropertyValue } from '../..';
 
 interface IOtherAssignProps {
   displayName?: string;
   assignTo?: string;
   assignValue?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IOtherSequenceProps {
   displayName?: string;
   activities: Array<Action>;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 interface IOtherWaitProps {
@@ -20,7 +20,7 @@ interface IOtherWaitProps {
   minutes?: string;
   seconds?: string;
   milliseconds?: string;
-  [key: string]: IValueType;
+  [key: string]: IPropertyValue;
 }
 
 export { type IOtherAssignProps, type IOtherSequenceProps, type IOtherWaitProps };

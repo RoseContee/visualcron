@@ -4,7 +4,7 @@ import { useAppSelector } from '../../store';
 import { getRendering } from '../../store/settings';
 import { getSelectedAction } from '../../store/action';
 import { ActionService } from '../../services';
-import { IPropertyType, IValueType } from '../../types';
+import { IPropertyType, IPropertyValue } from '../../types';
 
 interface Props {
   property: IPropertyType;
@@ -25,7 +25,7 @@ const Property: FC<Props> = ({ property }: Props): ReactElement => {
     if (action) setValue(action.GetProp(property.name));
   };
 
-  const onChange = (value: IValueType) => {
+  const onChange = (value: IPropertyValue) => {
     if (action) action.SetProp(property.name, value);
   };
 
