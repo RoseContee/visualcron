@@ -1,18 +1,13 @@
-import React, { FC, ReactElement } from 'react'
-import {
-    //WebMacroClickElement,
-    IDialogProps
-} from '../../../../../lib/actions'
+import React, { FC, ReactElement } from 'react';
+// import { WebMacroClickElement } from '../../../../../services'
+import { IDialogProps } from '../../../../../types';
 
+const ClickElement: FC<IDialogProps> = (): ReactElement => {
+  return (
+    <div className="text-center">
+      <span className="text-link">Click to open settings</span>
+    </div>
+  );
+};
 
-const ClickElement: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    return (
-        <div className="text-center">
-            <span className="text-link">Click to open settings</span>
-        </div>
-    )
-}
-
-export default ClickElement
+export default ClickElement;

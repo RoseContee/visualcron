@@ -1,16 +1,9 @@
-import React, { FC, ReactElement } from 'react'
-import {
-    //WebBrowserPaste,
-    IDialogProps
-} from '../../../../../lib/actions'
+import React, { FC, ReactElement } from 'react';
+// import { WebBrowserPaste } from '../../../../../services'
+import { IDialogProps } from '../../../../../types';
 
+const Paste: FC<IDialogProps> = (): ReactElement => {
+  return <></>;
+};
 
-const Paste: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    return (
-        <></>
-    )
-}
-
-export default Paste
+export default Paste;

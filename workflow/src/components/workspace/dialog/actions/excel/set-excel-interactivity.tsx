@@ -1,55 +1,42 @@
-import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Form from '../../../../form'
-import {
-    ExcelSetExcelInteractivity,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+import React, { FC, ReactElement, useEffect, useState } from 'react';
+import Form from '../../../../form';
+import { useAppSelector } from '../../../../../store';
+import { getRendering } from '../../../../../store/settings';
+import { ExcelSetExcelInteractivity, PropertiesService } from '../../../../../services';
+import { IActionType, IDialogProps } from '../../../../../types';
 
+const SetExcelInteractivity: FC<IDialogProps> = ({ action }: IDialogProps): ReactElement => {
+  const act = action as ExcelSetExcelInteractivity,
+    props = act.props,
+    actionType = act.constructor.name as IActionType,
+    rendering = useAppSelector(getRendering),
+    [isInteractive, setIsInteractive] = useState(props.isInteractive);
 
-const SetExcelInteractivity: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    const act = action as ExcelSetExcelInteractivity,
-        props = act.props,
-        [isInteractive, setIsInteractive] = useState(props.isInteractive),
-        [rendering, setRendering] = useState(0)
+  useEffect(() => {
+    resetLayout();
+    // eslint-disable-next-line
+  }, [rendering]);
 
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+  const resetLayout = () => {
+    setIsInteractive(props.isInteractive);
+  };
 
-    useEffect(() => {
-        resetLayout()
-        // eslint-disable-next-line
-    }, [rendering])
+  const onValueChange = (key: string, value: boolean) => {
+    act.SetProp(key, value);
+  };
 
-    const resetLayout = () => {
-        setIsInteractive(props.isInteractive)
-    }
+  return (
+    <div>
+      <label className="form-check">
+        <span className="form-check-label me-1">Is interactive:</span>
+        <Form
+          property={PropertiesService.property(actionType, 'isInteractive')}
+          value={isInteractive}
+          onChange={(value: boolean) => onValueChange('isInteractive', value)}
+        />
+      </label>
+    </div>
+  );
+};
 
-    const onIsInteractiveChange = (value: boolean) => {
-        props.isInteractive = value
-        act.ForceRendering()
-    }
-
-    return (
-        <div>
-            <label className="form-check">
-                <span className="form-check-label me-1">Is interactive:</span>
-                <Form property={properties.isInteractive}
-                    value={isInteractive}
-                    onChange={onIsInteractiveChange}
-                />
-            </label>
-        </div>
-    )
-}
-
-export default SetExcelInteractivity
+export default SetExcelInteractivity;

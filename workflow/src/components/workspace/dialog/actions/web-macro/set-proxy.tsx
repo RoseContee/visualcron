@@ -1,16 +1,9 @@
-import React, { FC, ReactElement } from 'react'
-import {
-    //WebMacroSetProxy,
-    IDialogProps
-} from '../../../../../lib/actions'
+import React, { FC, ReactElement } from 'react';
+// import { WebMacroSetProxy } from '../../../../../services'
+import { IDialogProps } from '../../../../../types';
 
+const SetProxy: FC<IDialogProps> = (): ReactElement => {
+  return <></>;
+};
 
-const SetProxy: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    return (
-        <></>
-    )
-}
-
-export default SetProxy
+export default SetProxy;

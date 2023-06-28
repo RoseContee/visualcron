@@ -1,74 +1,57 @@
-import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Form from '../../../../form'
-import {
-    KeyboardPressKey,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+import React, { FC, ReactElement, useEffect, useState } from 'react';
+import Form from '../../../../form';
+import { useAppSelector } from '../../../../../store';
+import { getRendering } from '../../../../../store/settings';
+import { KeyboardPressKey, PropertiesService } from '../../../../../services';
+import { IActionType, IDialogProps } from '../../../../../types';
 
-import IconVariables from '../../../../../assets/icons/variables.png'
+import IconVariables from '../../../../../assets/icons/variables.png';
 
+const PressKey: FC<IDialogProps> = ({ action }: IDialogProps): ReactElement => {
+  const act = action as KeyboardPressKey,
+    props = act.props,
+    actionType = act.constructor.name as IActionType,
+    rendering = useAppSelector(getRendering),
+    [keys, setKeys] = useState(props.keys),
+    [isCombination, setIsCombination] = useState(props.isCombination);
 
-const PressKey: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    const act = action as KeyboardPressKey,
-        props = act.props,
-        [keys, setKeys] = useState(props.keys),
-        [isCombination, setIsCombination] = useState(props.isCombination),
-        [rendering, setRendering] = useState(0)
+  useEffect(() => {
+    resetLayout();
+    // eslint-disable-next-line
+  }, [rendering]);
 
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+  const resetLayout = () => {
+    setKeys(props.keys);
+    setIsCombination(props.isCombination);
+  };
 
-    useEffect(() => {
-        resetLayout()
-        // eslint-disable-next-line
-    }, [rendering])
+  const onValueChange = (key: string, value: string | boolean) => {
+    act.SetProp(key, value);
+  };
 
-    const resetLayout = () => {
-        setKeys(props.keys)
-        setIsCombination(props.isCombination)
-    }
+  return (
+    <>
+      <div className="input-group mb-2">
+        <span className="input-group-text w-10">Keys:</span>
+        <Form
+          property={PropertiesService.property(actionType, 'keys')}
+          value={keys}
+          onChange={(value: string) => onValueChange('keys', value)}
+        />
+        <div className="input-group-text form-button ms-1">
+          <img src={IconVariables} className="icon" alt="Variables" />
+        </div>
+      </div>
+      <label className="form-check">
+        <span className="form-check-label me-1">Is combination:</span>
+        <Form
+          property={PropertiesService.property(actionType, 'isCombination')}
+          value={isCombination}
+          onChange={(value: boolean) => onValueChange('isCombination', value)}
+        />
+      </label>
+    </>
+  );
+};
 
-    const onKeysChange = (value: string) => {
-        props.keys = value
-        act.ForceRendering()
-    }
-
-    const onIsCombinationChange = (value: boolean) => {
-        props.isCombination = value
-        act.ForceRendering()
-    }
-
-    return (
-        <>
-            <div className="input-group mb-2">
-                <span className="input-group-text w-10">Keys:</span>
-                <Form property={properties.keys}
-                    value={keys}
-                    onChange={onKeysChange}
-                />
-                <div className="input-group-text form-button ms-1">
-                    <img src={IconVariables} className="icon" alt="Variables" />
-                </div>
-            </div>
-            <label className="form-check">
-                <span className="form-check-label me-1">Is combination:</span>
-                <Form property={properties.isCombination}
-                    value={isCombination}
-                    onChange={onIsCombinationChange}
-                />
-            </label>
-        </>
-    )
-}
-
-export default PressKey
+export default PressKey;

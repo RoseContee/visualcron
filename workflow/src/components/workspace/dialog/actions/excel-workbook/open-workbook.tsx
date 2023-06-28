@@ -1,53 +1,40 @@
-import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Form from '../../../../form'
-import {
-    ExcelWorkbookOpenWorkbook,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+import React, { FC, ReactElement, useEffect, useState } from 'react';
+import Form from '../../../../form';
+import { useAppSelector } from '../../../../../store';
+import { getRendering } from '../../../../../store/settings';
+import { ExcelWorkbookOpenWorkbook, PropertiesService } from '../../../../../services';
+import { IActionType, IDialogProps } from '../../../../../types';
 
+const OpenWorkbook: FC<IDialogProps> = ({ action }: IDialogProps): ReactElement => {
+  const act = action as ExcelWorkbookOpenWorkbook,
+    props = act.props,
+    actionType = act.constructor.name as IActionType,
+    rendering = useAppSelector(getRendering),
+    [fileName, setFileName] = useState(props.fileName);
 
-const OpenWorkbook: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    const act = action as ExcelWorkbookOpenWorkbook,
-        props = act.props,
-        [fileName, setFileName] = useState(props.fileName),
-        [rendering, setRendering] = useState(0)
+  useEffect(() => {
+    resetLayout();
+    // eslint-disable-next-line
+  }, [rendering]);
 
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+  const resetLayout = () => {
+    setFileName(props.fileName);
+  };
 
-    useEffect(() => {
-        resetLayout()
-        // eslint-disable-next-line
-    }, [rendering])
+  const onValueChange = (key: string, value: string) => {
+    act.SetProp(key, value);
+  };
 
-    const resetLayout = () => {
-        setFileName(props.fileName)
-    }
+  return (
+    <div className="input-group">
+      <span className="input-group-text me-1">File name:</span>
+      <Form
+        property={PropertiesService.property(actionType, 'fileName')}
+        value={fileName}
+        onChange={(value: string) => onValueChange('fileName', value)}
+      />
+    </div>
+  );
+};
 
-    const onFileNameChange = (value: string) => {
-        props.fileName = value
-        act.ForceRendering()
-    }
-
-    return (
-        <div className="input-group">
-            <span className="input-group-text me-1">File name:</span>
-            <Form property={properties.fileName}
-                value={fileName}
-                onChange={onFileNameChange}
-            />
-        </div>
-    )
-}
-
-export default OpenWorkbook
+export default OpenWorkbook;

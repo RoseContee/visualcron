@@ -1,86 +1,65 @@
-import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Form from '../../../../form'
-import {
-    ExcelMacrosRunMacro,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+import React, { FC, ReactElement, useEffect, useState } from 'react';
+import Form from '../../../../form';
+import { useAppSelector } from '../../../../../store';
+import { getRendering } from '../../../../../store/settings';
+import { ExcelMacrosRunMacro, PropertiesService } from '../../../../../services';
+import { IActionType, IDialogProps } from '../../../../../types';
 
+const RunMacro: FC<IDialogProps> = ({ action }: IDialogProps): ReactElement => {
+  const act = action as ExcelMacrosRunMacro,
+    props = act.props,
+    actionType = act.constructor.name as IActionType,
+    rendering = useAppSelector(getRendering),
+    [macroName, setMacroName] = useState(props.macroName),
+    [args, setArgs] = useState(props.arguments),
+    [argumentDelimiter, setArgumentDelimiter] = useState(props.argumentDelimiter);
 
-const RunMacro: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    const act = action as ExcelMacrosRunMacro,
-        props = act.props,
-        [macroName, setMacroName] = useState(props.macroName),
-        [args, setArgs] = useState(props.arguments),
-        [argumentDelimiter, setArgumentDelimiter] = useState(props.argumentDelimiter),
-        [rendering, setRendering] = useState(0)
+  useEffect(() => {
+    resetLayout();
+    // eslint-disable-next-line
+  }, [rendering]);
 
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+  const resetLayout = () => {
+    setMacroName(props.macroName);
+    setArgs(props.arguments);
+    setArgumentDelimiter(props.argumentDelimiter);
+  };
 
-    useEffect(() => {
-        resetLayout()
-        // eslint-disable-next-line
-    }, [rendering])
+  const onValueChange = (key: string, value: string) => {
+    act.SetProp(key, value);
+  };
 
-    const resetLayout = () => {
-        setMacroName(props.macroName)
-        setArgs(props.arguments)
-        setArgumentDelimiter(props.argumentDelimiter)
-    }
+  return (
+    <>
+      <div className="text-center mb-2">
+        <span className="text-link">Click to select Excel element</span>
+      </div>
+      <div className="input-group mb-2">
+        <span className="input-group-text w-40">Macro name:</span>
+        <Form
+          property={PropertiesService.property(actionType, 'macroName')}
+          value={macroName}
+          onChange={(value: string) => onValueChange('macroName', value)}
+        />
+      </div>
+      <div className="input-group mb-2">
+        <span className="input-group-text w-40">Arguments:</span>
+        <Form
+          property={PropertiesService.property(actionType, 'arguments')}
+          value={args}
+          onChange={(value: string) => onValueChange('arguments', value)}
+        />
+      </div>
+      <div className="input-group">
+        <span className="input-group-text w-40">Argument delimiter:</span>
+        <Form
+          property={PropertiesService.property(actionType, 'argumentDelimiter')}
+          value={argumentDelimiter}
+          onChange={(value: string) => onValueChange('argumentDelimiter', value)}
+        />
+      </div>
+    </>
+  );
+};
 
-    const onMacroNameChange = (value: string) => {
-        props.macroName = value
-        act.ForceRendering()
-    }
-
-    const onArgsChange = (value: string) => {
-        props.arguments = value
-        act.ForceRendering()
-    }
-
-    const onArgumentDelimiterChange = (value: string) => {
-        props.argumentDelimiter = value
-        act.ForceRendering()
-    }
-
-    return (
-        <>
-            <div className="text-center mb-2">
-                <span className="text-link">Click to select Excel element</span>
-            </div>
-            <div className="input-group mb-2">
-                <span className="input-group-text w-40">Macro name:</span>
-                <Form property={properties.macroName}
-                    value={macroName}
-                    onChange={onMacroNameChange}
-                />
-            </div>
-            <div className="input-group mb-2">
-                <span className="input-group-text w-40">Arguments:</span>
-                <Form property={properties.arguments}
-                    value={args}
-                    onChange={onArgsChange}
-                />
-            </div>
-            <div className="input-group">
-                <span className="input-group-text w-40">Argument delimiter:</span>
-                <Form property={properties.argumentDelimiter}
-                    value={argumentDelimiter}
-                    onChange={onArgumentDelimiterChange}
-                />
-            </div>
-        </>
-    )
-}
-
-export default RunMacro
+export default RunMacro;

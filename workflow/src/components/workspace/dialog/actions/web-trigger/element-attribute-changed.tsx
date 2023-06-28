@@ -1,16 +1,9 @@
-import React, { FC, ReactElement } from 'react'
-import {
-    //WebTriggerElementAttributeChanged,
-    IDialogProps
-} from '../../../../../lib/actions'
+import React, { FC, ReactElement } from 'react';
+// import { WebTriggerElementAttributeChanged } from '../../../../../services'
+import { IDialogProps } from '../../../../../types';
 
+const ElementAttributeChanged: FC<IDialogProps> = (): ReactElement => {
+  return <></>;
+};
 
-const ElementAttributeChanged: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    return (
-        <></>
-    )
-}
-
-export default ElementAttributeChanged
+export default ElementAttributeChanged;

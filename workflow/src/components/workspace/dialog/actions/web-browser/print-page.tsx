@@ -1,16 +1,9 @@
-import React, { FC, ReactElement } from 'react'
-import {
-    //WebBrowserPrintPage,
-    IDialogProps
-} from '../../../../../lib/actions'
+import React, { FC, ReactElement } from 'react';
+// import { WebBrowserPrintPage } from '../../../../../services'
+import { IDialogProps } from '../../../../../types';
 
+const PrintPage: FC<IDialogProps> = (): ReactElement => {
+  return <></>;
+};
 
-const PrintPage: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    return (
-        <></>
-    )
-}
-
-export default PrintPage
+export default PrintPage;

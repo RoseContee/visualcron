@@ -1,16 +1,9 @@
-import React, { FC, ReactElement } from 'react'
-import {
-    //WebBrowserGoForward,
-    IDialogProps
-} from '../../../../../lib/actions'
+import React, { FC, ReactElement } from 'react';
+// import { WebBrowserGoForward } from '../../../../../services'
+import { IDialogProps } from '../../../../../types';
 
+const GoForward: FC<IDialogProps> = (): ReactElement => {
+  return <></>;
+};
 
-const GoForward: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    return (
-        <></>
-    )
-}
-
-export default GoForward
+export default GoForward;

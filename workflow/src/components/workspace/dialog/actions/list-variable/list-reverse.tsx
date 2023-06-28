@@ -1,18 +1,13 @@
-import React, { FC, ReactElement } from 'react'
-import {
-    //ListReverse as LListReverse,
-    IDialogProps
-} from '../../../../../lib/actions'
+import React, { FC, ReactElement } from 'react';
+// import { ListReverse as LListReverse } from '../../../../../services'
+import { IDialogProps } from '../../../../../types';
 
+const ListReverse: FC<IDialogProps> = (): ReactElement => {
+  return (
+    <div className="text-center">
+      <span className="text-link">Click to open settings</span>
+    </div>
+  );
+};
 
-const ListReverse: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    return (
-        <div className="text-center">
-            <span className="text-link">Click to open settings</span>
-        </div>
-    )
-}
-
-export default ListReverse
+export default ListReverse;

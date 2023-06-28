@@ -1,74 +1,57 @@
-import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Form from '../../../../form'
-import {
-    FileRenameFile,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+import React, { FC, ReactElement, useEffect, useState } from 'react';
+import Form from '../../../../form';
+import { useAppSelector } from '../../../../../store';
+import { getRendering } from '../../../../../store/settings';
+import { FileRenameFile, PropertiesService } from '../../../../../services';
+import { IActionType, IDialogProps } from '../../../../../types';
 
-import IconVariables from '../../../../../assets/icons/variables.png'
+import IconVariables from '../../../../../assets/icons/variables.png';
 
+const RenameFile: FC<IDialogProps> = ({ action }: IDialogProps): ReactElement => {
+  const act = action as FileRenameFile,
+    props = act.props,
+    actionType = act.constructor.name as IActionType,
+    rendering = useAppSelector(getRendering),
+    [filePath, setFilePath] = useState(props.filePath),
+    [newName, setNewName] = useState(props.newName);
 
-const RenameFile: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    const act = action as FileRenameFile,
-        props = act.props,
-        [filePath, setFilePath] = useState(props.filePath),
-        [newName, setNewName] = useState(props.newName),
-        [rendering, setRendering] = useState(0)
+  useEffect(() => {
+    resetLayout();
+    // eslint-disable-next-line
+  }, [rendering]);
 
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+  const resetLayout = () => {
+    setFilePath(props.filePath);
+    setNewName(props.newName);
+  };
 
-    useEffect(() => {
-        resetLayout()
-        // eslint-disable-next-line
-    }, [rendering])
+  const onValueChange = (key: string, value: string) => {
+    act.SetProp(key, value);
+  };
 
-    const resetLayout = () => {
-        setFilePath(props.filePath)
-        setNewName(props.newName)
-    }
+  return (
+    <>
+      <div className="input-group mb-2">
+        <span className="input-group-text w-20">File path:</span>
+        <Form
+          property={PropertiesService.property(actionType, 'filePath')}
+          value={filePath}
+          onChange={(value: string) => onValueChange('filePath', value)}
+        />
+        <div className="input-group-text form-button ms-1">
+          <img src={IconVariables} className="icon" alt="Variables" />
+        </div>
+      </div>
+      <div className="input-group">
+        <span className="input-group-text w-20">New name:</span>
+        <Form
+          property={PropertiesService.property(actionType, 'newName')}
+          value={newName}
+          onChange={(value: string) => onValueChange('newName', value)}
+        />
+      </div>
+    </>
+  );
+};
 
-    const onFilePathChange = (value: string) => {
-        props.filePath = value
-        act.ForceRendering()
-    }
-
-    const onNewNameChange = (value: string) => {
-        props.newName = value
-        act.ForceRendering()
-    }
-
-    return (
-        <>
-            <div className="input-group mb-2">
-                <span className="input-group-text w-20">File path:</span>
-                <Form property={properties.filePath}
-                    value={filePath}
-                    onChange={onFilePathChange}
-                />
-                <div className="input-group-text form-button ms-1">
-                    <img src={IconVariables} className="icon" alt="Variables" />
-                </div>
-            </div>
-            <div className="input-group">
-                <span className="input-group-text w-20">New name:</span>
-                <Form property={properties.newName}
-                    value={newName}
-                    onChange={onNewNameChange}
-                />
-            </div>
-        </>
-    )
-}
-
-export default RenameFile
+export default RenameFile;

@@ -1,18 +1,13 @@
-import React, { FC, ReactElement } from 'react'
-import {
-    //WebBrowserCloseTab,
-    IDialogProps
-} from '../../../../../lib/actions'
+import React, { FC, ReactElement } from 'react';
+// import { WebBrowserCloseTab } from '../../../../../services'
+import { IDialogProps } from '../../../../../types';
 
+const CloseTab: FC<IDialogProps> = (): ReactElement => {
+  return (
+    <div className="text-center">
+      <span className="text-link">Click to open settings</span>
+    </div>
+  );
+};
 
-const CloseTab: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    return (
-        <div className="text-center">
-            <span className="text-link">Click to open settings</span>
-        </div>
-    )
-}
-
-export default CloseTab
+export default CloseTab;

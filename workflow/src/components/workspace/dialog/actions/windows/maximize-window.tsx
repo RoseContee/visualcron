@@ -1,18 +1,13 @@
-import React, { FC, ReactElement } from 'react'
-import {
-    //WindowsMaximizeWindow,
-    IDialogProps
-} from '../../../../../lib/actions'
+import React, { FC, ReactElement } from 'react';
+// import { WindowsMaximizeWindow } from '../../../../../services'
+import { IDialogProps } from '../../../../../types';
 
+const MaximizeWindow: FC<IDialogProps> = (): ReactElement => {
+  return (
+    <div className="text-center">
+      <span className="text-link">Click to select</span>
+    </div>
+  );
+};
 
-const MaximizeWindow: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    return (
-        <div className="text-center">
-            <span className="text-link">Click to select</span>
-        </div>
-    )
-}
-
-export default MaximizeWindow
+export default MaximizeWindow;

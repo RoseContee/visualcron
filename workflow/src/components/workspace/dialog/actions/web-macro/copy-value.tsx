@@ -1,16 +1,9 @@
-import React, { FC, ReactElement } from 'react'
-import {
-    //WebMacroCopyValue,
-    IDialogProps
-} from '../../../../../lib/actions'
+import React, { FC, ReactElement } from 'react';
+// import { WebMacroCopyValue } from '../../../../../services'
+import { IDialogProps } from '../../../../../types';
 
+const CopyValue: FC<IDialogProps> = (): ReactElement => {
+  return <></>;
+};
 
-const CopyValue: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    return (
-        <></>
-    )
-}
-
-export default CopyValue
+export default CopyValue;

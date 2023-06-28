@@ -1,106 +1,89 @@
-import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Dialog from '../../index'
-import DropActivity from '../../components/drop-activity'
-import {
-    Base, LoopsFlow,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store, {
-    selectParent, pastingAction
-} from '../../../../../store'
-import { newActionFromJSON } from '../../../../../lib/utils'
+import React, { FC, ReactElement, useEffect, useState } from 'react';
+import Dialog from '../../index';
+import DropActivity from '../../components/drop-activity';
+import { useAppSelector } from '../../../../../store';
+import { getRendering } from '../../../../../store/settings';
+import { getCopyingAction, getIsActionPasting, getSelectedParent } from '../../../../../store/action';
+import { Action, LoopsFlow, ActionService } from '../../../../../services';
+import { IDialogProps } from '../../../../../types';
 
+const Flow: FC<IDialogProps> = ({ action }: IDialogProps): ReactElement => {
+  const act = action as LoopsFlow,
+    props = act.props,
+    rendering = useAppSelector(getRendering),
+    selectedParent = useAppSelector(getSelectedParent),
+    copyingAction = JSON.parse(JSON.stringify(useAppSelector(getCopyingAction))),
+    isActionPasting = useAppSelector(getIsActionPasting),
+    [activities, setActivites] = useState(props.activities),
+    [maxWidth, setMaxWidth] = useState<number | undefined>();
 
-const Flow: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    const act = action as LoopsFlow,
-        props = act.props,
-        [activities, setActivites] = useState(props.activities),
-        [maxWidth, setMaxWidth] = useState<number | undefined>(),
-        [rendering, setRendering] = useState(0)
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            const selectedParent = store.getState().actions.selectedParent,
-                copyingAction = JSON.parse(JSON.stringify(store.getState().actions.copyingAction))
-            if (store.getState().actions.pastingAction
-                && selectedParent
-                && selectedParent.guid === action.guid
-                && copyingAction
-            ) {
-                pastingAction(false)
-                const index = selectedParent.which as number
-                onAddActivity(index, newActionFromJSON(copyingAction))
-            }
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [action])
-
-    useEffect(() => {
-        resetLayout()
-        // eslint-disable-next-line
-    }, [rendering])
-
-    const resetLayout = () => {
-        let width: number | undefined
-        props.activities.map(el => {
-            if (el.width && (width === undefined || width < el.width)) width = el.width
-            return el
-        })
-        setMaxWidth(width)
-        setActivites(props.activities)
+  useEffect(() => {
+    if (isActionPasting && copyingAction && selectedParent && selectedParent.guid === act.guid) {
+      ActionService.clearPastingAction();
+      const which = selectedParent.which as number;
+      onAddActivity(which, ActionService.newActionFromJSON(copyingAction));
     }
+    // eslint-disable-next-line
+  }, [isActionPasting]);
 
-    const onContextMenu = (which: number) => {
-        selectParent({
-            guid: action.guid,
-            which: which
-        })
-    }
+  useEffect(() => {
+    resetLayout();
+    // eslint-disable-next-line
+  }, [rendering]);
 
-    const onAddActivity = (index: number, activity: Base) => {
-        act.AddActivity(index, activity)
-        act.ForceRendering()
-    }
+  const resetLayout = () => {
+    let width: number | undefined;
+    props.activities.map((el) => {
+      if (el.minWidth && (width === undefined || width < el.minWidth)) width = el.minWidth;
+      return el;
+    });
+    setMaxWidth(width);
+    setActivites(props.activities);
+  };
 
-    return (
-        <>
-            <DropActivity action={act}
-                hover={true}
-                label={!activities.length}
-                onAdd={(activity: Base) => onAddActivity(0, activity)}
-                onContextMenu={() => onContextMenu(0)}
-            />
-            {
-                activities.map((el: Base, index: number) => (
-                    <React.Fragment key={index}>
-                        <div className="d-flex align-items-center justify-content-center">
-                            <Dialog action={el} width={maxWidth} />
-                        </div>
-                        <DropActivity action={act}
-                            hover={true}
-                            onAdd={(activity: Base) => onAddActivity(index + 1, activity)}
-                            onContextMenu={() => onContextMenu(index + 1)}
-                        />
-                    </React.Fragment>
-                ))
-            }
-        </>
-    )
-}
+  const onContextMenu = (which: number) => {
+    ActionService.selectParent({
+      guid: action.guid,
+      which: which,
+    });
+  };
 
-export default Flow
+  const onAddActivity = (index: number, activity: Action) => {
+    act.AddActivity(index, activity);
+  };
+
+  return (
+    <>
+      <DropActivity
+        action={act}
+        hover={true}
+        label={!activities.length}
+        onAdd={(activity: Action) => {
+          onAddActivity(0, activity);
+        }}
+        onContextMenu={() => {
+          onContextMenu(0);
+        }}
+      />
+      {activities.map((el: Action, index: number) => (
+        <React.Fragment key={index}>
+          <div className="d-flex align-items-center justify-content-center">
+            <Dialog action={el} width={maxWidth} />
+          </div>
+          <DropActivity
+            action={act}
+            hover={true}
+            onAdd={(activity: Action) => {
+              onAddActivity(index + 1, activity);
+            }}
+            onContextMenu={() => {
+              onContextMenu(index + 1);
+            }}
+          />
+        </React.Fragment>
+      ))}
+    </>
+  );
+};
+
+export default Flow;

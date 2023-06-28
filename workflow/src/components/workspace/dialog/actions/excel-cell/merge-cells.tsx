@@ -1,72 +1,55 @@
-import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Form from '../../../../form'
-import {
-    ExcelCellMergeCells,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+import React, { FC, ReactElement, useEffect, useState } from 'react';
+import Form from '../../../../form';
+import { useAppSelector } from '../../../../../store';
+import { getRendering } from '../../../../../store/settings';
+import { ExcelCellMergeCells, PropertiesService } from '../../../../../services';
+import { IActionType, IDialogProps } from '../../../../../types';
 
+const MergeCells: FC<IDialogProps> = ({ action }: IDialogProps): ReactElement => {
+  const act = action as ExcelCellMergeCells,
+    props = act.props,
+    actionType = act.constructor.name as IActionType,
+    rendering = useAppSelector(getRendering),
+    [sourceAddress, setSourceAddress] = useState(props.sourceAddress),
+    [destAddress, setDestAddress] = useState(props.destAddress);
 
-const MergeCells: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    const act = action as ExcelCellMergeCells,
-        props = act.props,
-        [sourceAddress, setSourceAddress] = useState(props.sourceAddress),
-        [destAddress, setDestAddress] = useState(props.destAddress),
-        [rendering, setRendering] = useState(0)
+  useEffect(() => {
+    resetLayout();
+    // eslint-disable-next-line
+  }, [rendering]);
 
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+  const resetLayout = () => {
+    setSourceAddress(props.sourceAddress);
+    setDestAddress(props.destAddress);
+  };
 
-    useEffect(() => {
-        resetLayout()
-        // eslint-disable-next-line
-    }, [rendering])
+  const onValueChange = (key: string, value: string) => {
+    act.SetProp(key, value);
+  };
 
-    const resetLayout = () => {
-        setSourceAddress(props.sourceAddress)
-        setDestAddress(props.destAddress)
-    }
+  return (
+    <>
+      <div className="text-center mb-2">
+        <span className="text-link">Click to select Excel element</span>
+      </div>
+      <div className="input-group mb-2">
+        <span className="input-group-text w-25">Source:</span>
+        <Form
+          property={PropertiesService.property(actionType, 'sourceAddress')}
+          value={sourceAddress}
+          onChange={(value: string) => onValueChange('sourceAddress', value)}
+        />
+      </div>
+      <div className="input-group">
+        <span className="input-group-text w-25">Destination:</span>
+        <Form
+          property={PropertiesService.property(actionType, 'destAddress')}
+          value={destAddress}
+          onChange={(value: string) => onValueChange('destAddress', value)}
+        />
+      </div>
+    </>
+  );
+};
 
-    const onSourceAddressChange = (value: string) => {
-        props.sourceAddress = value
-        act.ForceRendering()
-    }
-
-    const onDestAddressChange = (value: string) => {
-        props.destAddress = value
-        act.ForceRendering()
-    }
-
-    return (
-        <>
-            <div className="text-center mb-2">
-                <span className="text-link">Click to select Excel element</span>
-            </div>
-            <div className="input-group mb-2">
-                <span className="input-group-text w-25">Source:</span>
-                <Form property={properties.sourceAddress}
-                    value={sourceAddress}
-                    onChange={onSourceAddressChange}
-                />
-            </div>
-            <div className="input-group">
-                <span className="input-group-text w-25">Destination:</span>
-                <Form property={properties.destAddress}
-                    value={destAddress}
-                    onChange={onDestAddressChange}
-                />
-            </div>
-        </>
-    )
-}
-
-export default MergeCells
+export default MergeCells;

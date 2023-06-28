@@ -1,16 +1,9 @@
-import React, { FC, ReactElement } from 'react'
-import {
-    //ControlsSetFocus,
-    IDialogProps
-} from '../../../../../lib/actions'
+import React, { FC, ReactElement } from 'react';
+// import { ControlsSetFocus } from '../../../../../services'
+import { IDialogProps } from '../../../../../types';
 
+const SetFocus: FC<IDialogProps> = (): ReactElement => {
+  return <></>;
+};
 
-const SetFocus: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    return (
-        <></>
-    )
-}
-
-export default SetFocus
+export default SetFocus;

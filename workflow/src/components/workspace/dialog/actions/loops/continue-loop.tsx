@@ -1,16 +1,9 @@
-import React, { FC, ReactElement } from 'react'
-import {
-    //LoopsContinueLoop,
-    IDialogProps
-} from '../../../../../lib/actions'
+import React, { FC, ReactElement } from 'react';
+// import { LoopsContinueLoop } from '../../../../../services'
+import { IDialogProps } from '../../../../../types';
 
+const ContinueLoop: FC<IDialogProps> = (): ReactElement => {
+  return <></>;
+};
 
-const ContinueLoop: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    return (
-        <></>
-    )
-}
-
-export default ContinueLoop
+export default ContinueLoop;

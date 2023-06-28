@@ -1,103 +1,78 @@
-import React, { FC, ReactElement, useEffect, useState } from 'react'
-import BlockArea from '../../components/block-area'
-import Form from '../../../../form'
-import {
-    Base, FolderGetFolders,
-    IDialogProps, IBlockAreaIndex
-} from '../../../../../lib/actions'
-import store, {
-    selectParent, pastingAction
-} from '../../../../../store'
-import { newActionFromJSON } from '../../../../../lib/utils'
+import React, { FC, ReactElement, useEffect, useState } from 'react';
+import BlockArea from '../../components/block-area';
+import Form from '../../../../form';
+import { useAppSelector } from '../../../../../store';
+import { getRendering } from '../../../../../store/settings';
+import { getCopyingAction, getIsActionPasting, getSelectedParent } from '../../../../../store/action';
+import { Action, FolderGetFolders, ActionService, PropertiesService } from '../../../../../services';
+import { IActionType, IBlockAreaIndex, IDialogProps } from '../../../../../types';
 
+const GetFolders: FC<IDialogProps> = ({ action }: IDialogProps): ReactElement => {
+  const act = action as FolderGetFolders,
+    props = act.props,
+    actionType = act.constructor.name as IActionType,
+    rendering = useAppSelector(getRendering),
+    selectedParent = useAppSelector(getSelectedParent),
+    copyingAction = JSON.parse(JSON.stringify(useAppSelector(getCopyingAction))),
+    isActionPasting = useAppSelector(getIsActionPasting),
+    [folderPath, setFolderPath] = useState(props.folderPath),
+    [body, setBody] = useState(props.body);
 
-const GetFolders: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    const act = action as FolderGetFolders,
-        props = act.props,
-        [folderPath, setFolderPath] = useState(props.folderPath),
-        [body, setBody] = useState(props.body),
-        [rendering, setRendering] = useState(0)
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
-
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            const selectedParent = store.getState().actions.selectedParent,
-                copyingAction = JSON.parse(JSON.stringify(store.getState().actions.copyingAction))
-            if (store.getState().actions.pastingAction
-                && selectedParent
-                && selectedParent.guid === action.guid
-                && copyingAction
-            ) {
-                pastingAction(false)
-                const where = selectedParent.where as IBlockAreaIndex
-                onAddActivity(where, newActionFromJSON(copyingAction))
-            }
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [action])
-
-    useEffect(() => {
-        resetLayout()
-        // eslint-disable-next-line
-    }, [rendering])
-
-    const resetLayout = () => {
-        setFolderPath(props.folderPath)
-        setBody(props.body)
+  useEffect(() => {
+    if (isActionPasting && copyingAction && selectedParent && selectedParent.guid === act.guid) {
+      ActionService.clearPastingAction();
+      const where = selectedParent.where as IBlockAreaIndex;
+      onAddActivity(where, ActionService.newActionFromJSON(copyingAction));
     }
+    // eslint-disable-next-line
+  }, [isActionPasting]);
 
-    const onFolderPathChange = (value: string) => {
-        props.folderPath = value
-        act.ForceRendering()
-    }
+  useEffect(() => {
+    resetLayout();
+    // eslint-disable-next-line
+  }, [rendering]);
 
-    const onContextMenu = (where: IBlockAreaIndex) => {
-        selectParent({
-            guid: action.guid,
-            where: where
-        })
-    }
+  const resetLayout = () => {
+    setFolderPath(props.folderPath);
+    setBody(props.body);
+  };
 
-    const onAddActivity = (where: IBlockAreaIndex, activity: Base) => {
-        act.AddActivity(where, activity)
-        act.ForceRendering()
-    }
+  const onValueChange = (key: string, value: string) => {
+    act.SetProp(key, value);
+  };
 
-    return (
-        <>
-            <div className="input-group mb-2">
-                <span className="input-group-text me-1">Folder path variable name:</span>
-                <Form property={properties.folderPath}
-                    value={folderPath}
-                    onChange={onFolderPathChange}
-                />
-                <div className="input-group-text form-button px-1 ms-1">
-                    Folder filter
-                </div>
-            </div>
-            <p className="mb-0">Body:</p>
-            <BlockArea action={act}
-                placeholder="Drop Sequence Here"
-                activity={body}
-                onAdd={onAddActivity}
-                onContextMenu={onContextMenu}
-            />
-        </>
-    )
-}
+  const onContextMenu = (where: IBlockAreaIndex) => {
+    ActionService.selectParent({
+      guid: action.guid,
+      where: where,
+    });
+  };
 
-export default GetFolders
+  const onAddActivity = (where: IBlockAreaIndex, activity: Action) => {
+    act.AddActivity(where, activity);
+  };
+
+  return (
+    <>
+      <div className="input-group mb-2">
+        <span className="input-group-text me-1">Folder path variable name:</span>
+        <Form
+          property={PropertiesService.property(actionType, 'folderPath')}
+          value={folderPath}
+          onChange={(value: string) => onValueChange('folderPath', value)}
+        />
+        <div className="input-group-text form-button px-1 ms-1">Folder filter</div>
+      </div>
+      <p className="mb-0">Body:</p>
+      <BlockArea
+        action={act}
+        placeholder="Drop Sequence Here"
+        activity={body}
+        onAdd={onAddActivity}
+        onContextMenu={onContextMenu}
+      />
+    </>
+  );
+};
+
+export default GetFolders;

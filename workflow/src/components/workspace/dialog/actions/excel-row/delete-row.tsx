@@ -1,58 +1,45 @@
-import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Form from '../../../../form'
-import {
-    ExcelRowDeleteRow,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+import React, { FC, ReactElement, useEffect, useState } from 'react';
+import Form from '../../../../form';
+import { useAppSelector } from '../../../../../store';
+import { getRendering } from '../../../../../store/settings';
+import { ExcelRowDeleteRow, PropertiesService } from '../../../../../services';
+import { IActionType, IDialogProps } from '../../../../../types';
 
+const DeleteRow: FC<IDialogProps> = ({ action }: IDialogProps): ReactElement => {
+  const act = action as ExcelRowDeleteRow,
+    props = act.props,
+    actionType = act.constructor.name as IActionType,
+    rendering = useAppSelector(getRendering),
+    [row, setRow] = useState(props.row);
 
-const DeleteRow: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    const act = action as ExcelRowDeleteRow,
-        props = act.props,
-        [row, setRow] = useState(props.row),
-        [rendering, setRendering] = useState(0)
+  useEffect(() => {
+    resetLayout();
+    // eslint-disable-next-line
+  }, [rendering]);
 
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+  const resetLayout = () => {
+    setRow(props.row);
+  };
 
-    useEffect(() => {
-        resetLayout()
-        // eslint-disable-next-line
-    }, [rendering])
+  const onValueChange = (key: string, value: string) => {
+    act.SetProp(key, value);
+  };
 
-    const resetLayout = () => {
-        setRow(props.row)
-    }
+  return (
+    <>
+      <div className="text-center mb-2">
+        <span className="text-link">Click to select Excel element</span>
+      </div>
+      <div className="input-group">
+        <span className="input-group-text me-1">Row:</span>
+        <Form
+          property={PropertiesService.property(actionType, 'row')}
+          value={row}
+          onChange={(value: string) => onValueChange('row', value)}
+        />
+      </div>
+    </>
+  );
+};
 
-    const onRowChange = (value: string) => {
-        props.row = value
-        act.ForceRendering()
-    }
-
-    return (
-        <>
-            <div className="text-center mb-2">
-                <span className="text-link">Click to select Excel element</span>
-            </div>
-            <div className="input-group">
-                <span className="input-group-text me-1">Row:</span>
-                <Form property={properties.row}
-                    value={row}
-                    onChange={onRowChange}
-                />
-            </div>
-        </>
-    )
-}
-
-export default DeleteRow
+export default DeleteRow;

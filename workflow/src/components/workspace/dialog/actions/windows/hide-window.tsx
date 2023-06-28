@@ -1,18 +1,13 @@
-import React, { FC, ReactElement } from 'react'
-import {
-    //WindowsHideWindow,
-    IDialogProps
-} from '../../../../../lib/actions'
+import React, { FC, ReactElement } from 'react';
+// import { WindowsHideWindow } from '../../../../../services'
+import { IDialogProps } from '../../../../../types';
 
+const HideWindow: FC<IDialogProps> = (): ReactElement => {
+  return (
+    <div className="text-center">
+      <span className="text-link">Click to select</span>
+    </div>
+  );
+};
 
-const HideWindow: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    return (
-        <div className="text-center">
-            <span className="text-link">Click to select</span>
-        </div>
-    )
-}
-
-export default HideWindow
+export default HideWindow;

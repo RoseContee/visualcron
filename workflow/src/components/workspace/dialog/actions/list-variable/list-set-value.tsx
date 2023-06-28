@@ -1,18 +1,13 @@
-import React, { FC, ReactElement } from 'react'
-import {
-    //ListSetValue as LListSetValue,
-    IDialogProps
-} from '../../../../../lib/actions'
+import React, { FC, ReactElement } from 'react';
+// import { ListSetValue as LListSetValue } from '../../../../../services'
+import { IDialogProps } from '../../../../../types';
 
+const ListSetValue: FC<IDialogProps> = (): ReactElement => {
+  return (
+    <div className="text-center">
+      <span className="text-link">Click to open settings</span>
+    </div>
+  );
+};
 
-const ListSetValue: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    return (
-        <div className="text-center">
-            <span className="text-link">Click to open settings</span>
-        </div>
-    )
-}
-
-export default ListSetValue
+export default ListSetValue;

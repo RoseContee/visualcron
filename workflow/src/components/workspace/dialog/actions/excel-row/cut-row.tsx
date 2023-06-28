@@ -1,72 +1,55 @@
-import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Form from '../../../../form'
-import {
-    ExcelRowCutRow,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+import React, { FC, ReactElement, useEffect, useState } from 'react';
+import Form from '../../../../form';
+import { useAppSelector } from '../../../../../store';
+import { getRendering } from '../../../../../store/settings';
+import { ExcelRowCutRow, PropertiesService } from '../../../../../services';
+import { IActionType, IDialogProps } from '../../../../../types';
 
+const CutRow: FC<IDialogProps> = ({ action }: IDialogProps): ReactElement => {
+  const act = action as ExcelRowCutRow,
+    props = act.props,
+    actionType = act.constructor.name as IActionType,
+    rendering = useAppSelector(getRendering),
+    [sourceRow, setSourceRow] = useState(props.sourceRow),
+    [destRow, setDestRow] = useState(props.destRow);
 
-const CutRow: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    const act = action as ExcelRowCutRow,
-        props = act.props,
-        [sourceRow, setSourceRow] = useState(props.sourceRow),
-        [destRow, setDestRow] = useState(props.destRow),
-        [rendering, setRendering] = useState(0)
+  useEffect(() => {
+    resetLayout();
+    // eslint-disable-next-line
+  }, [rendering]);
 
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+  const resetLayout = () => {
+    setSourceRow(props.sourceRow);
+    setDestRow(props.destRow);
+  };
 
-    useEffect(() => {
-        resetLayout()
-        // eslint-disable-next-line
-    }, [rendering])
+  const onValueChange = (key: string, value: string) => {
+    act.SetProp(key, value);
+  };
 
-    const resetLayout = () => {
-        setSourceRow(props.sourceRow)
-        setDestRow(props.destRow)
-    }
+  return (
+    <>
+      <div className="text-center mb-2">
+        <span className="text-link">Click to select Excel element</span>
+      </div>
+      <div className="input-group mb-2">
+        <span className="input-group-text w-25">Source:</span>
+        <Form
+          property={PropertiesService.property(actionType, 'sourceRow')}
+          value={sourceRow}
+          onChange={(value: string) => onValueChange('sourceRow', value)}
+        />
+      </div>
+      <div className="input-group">
+        <span className="input-group-text w-25">Destination:</span>
+        <Form
+          property={PropertiesService.property(actionType, 'destRow')}
+          value={destRow}
+          onChange={(value: string) => onValueChange('destRow', value)}
+        />
+      </div>
+    </>
+  );
+};
 
-    const onSourceRowChange = (value: string) => {
-        props.sourceRow = value
-        act.ForceRendering()
-    }
-
-    const onDestRowChange = (value: string) => {
-        props.destRow = value
-        act.ForceRendering()
-    }
-
-    return (
-        <>
-            <div className="text-center mb-2">
-                <span className="text-link">Click to select Excel element</span>
-            </div>
-            <div className="input-group mb-2">
-                <span className="input-group-text w-25">Source:</span>
-                <Form property={properties.sourceRow}
-                    value={sourceRow}
-                    onChange={onSourceRowChange}
-                />
-            </div>
-            <div className="input-group">
-                <span className="input-group-text w-25">Destination:</span>
-                <Form property={properties.destRow}
-                    value={destRow}
-                    onChange={onDestRowChange}
-                />
-            </div>
-        </>
-    )
-}
-
-export default CutRow
+export default CutRow;

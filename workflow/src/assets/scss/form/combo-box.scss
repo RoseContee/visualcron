@@ -1,52 +1,52 @@
 .combo-box {
-    position: relative;
-    .input-group {
-        &:hover {
-            .form-control {
-                border-color: var(--form-control-hover-border) !important;
-            }
-            .input-group-text {
-                border-color: var(--form-control-hover-border) !important;
-                background-color: var(--form-control-select-button-group-hover-bg) !important;
-            }
-        }
-        .input-group-text {
-            padding: 0 .25rem !important;
-            background-color: var(--form-control-select-button-bg) !important;
-            border: 1px solid var(--form-control-border) !important;
-            transition: border-color .15s ease-in-out,box-shadow .15s ease-in-out;
-            &:hover {
-                background-color: var(--form-control-select-button-hover-bg) !important;
-            }
-        }
+  position: relative;
+  .input-group {
+    &:hover {
+      .form-control {
+        border-color: var(--form-control-hover-border) !important;
+      }
+      .input-group-text {
+        border-color: var(--form-control-hover-border) !important;
+        background-color: var(--form-control-select-button-group-hover-bg) !important;
+      }
     }
-    ul.datalist {
-        &.open {
-            display: block;
-        }
-        display: none;
-        position: fixed;
-        padding: 0;
-        margin: 0;
-        border: 1px solid var(--form-control-border);
-        border-radius: 3px;
-        max-height: 200px;
-        overflow-x: hidden;
-        overflow-y: auto;
-        z-index: 99999;
-        li:nth-of-type(2n) {
-            background-color: var(--form-control-option-even-bg);
-        }
-        li {
-            list-style: none;
-            padding: 0 .25rem;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            background-color: var(--form-control-option-bg);
-            &.hover {
-                background-color: var(--form-control-option-hover-bg);
-            }
-        }
+    .input-group-text {
+      padding: 0 0.25rem !important;
+      background-color: var(--form-control-select-button-bg) !important;
+      border: 1px solid var(--form-control-border) !important;
+      transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+      &:hover {
+        background-color: var(--form-control-select-button-hover-bg) !important;
+      }
     }
+  }
+  ul.datalist {
+    &.open {
+      display: block;
+    }
+    display: none;
+    position: fixed;
+    padding: 0;
+    margin: 0;
+    border: 1px solid var(--form-control-border);
+    border-radius: 3px;
+    max-height: 200px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    z-index: 99999;
+    li:nth-of-type(2n) {
+      background-color: var(--form-control-option-even-bg);
+    }
+    li {
+      list-style: none;
+      padding: 0 0.25rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      background-color: var(--form-control-option-bg);
+      &.hover {
+        background-color: var(--form-control-option-hover-bg);
+      }
+    }
+  }
 }

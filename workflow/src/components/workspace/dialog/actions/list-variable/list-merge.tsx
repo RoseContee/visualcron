@@ -1,18 +1,13 @@
-import React, { FC, ReactElement } from 'react'
-import {
-    //ListMerge as LListMerge,
-    IDialogProps
-} from '../../../../../lib/actions'
+import React, { FC, ReactElement } from 'react';
+// import { ListMerge as LListMerge } from '../../../../../services'
+import { IDialogProps } from '../../../../../types';
 
+const ListMerge: FC<IDialogProps> = (): ReactElement => {
+  return (
+    <div className="text-center">
+      <span className="text-link">Click to open settings</span>
+    </div>
+  );
+};
 
-const ListMerge: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    return (
-        <div className="text-center">
-            <span className="text-link">Click to open settings</span>
-        </div>
-    )
-}
-
-export default ListMerge
+export default ListMerge;

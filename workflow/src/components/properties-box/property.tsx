@@ -1,64 +1,42 @@
-import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Form from '../form'
-import { Base, IPropertyType } from '../../lib/actions'
-import store from '../../store'
-
+import React, { FC, ReactElement, useEffect, useState } from 'react';
+import Form from '../form';
+import { useAppSelector } from '../../store';
+import { getRendering } from '../../store/settings';
+import { getSelectedAction } from '../../store/action';
+import { ActionService } from '../../services';
+import { IPropertyType, IPropertyValue } from '../../types';
 
 interface Props {
-    root: Base
-    property: IPropertyType
+  property: IPropertyType;
 }
 
-const Property: FC<Props> = (
-    { root, property }: Props
-): ReactElement => {
-    const action = root.Search(store.getState().actions.selectedAction) as Base,
-        [value, setValue] = useState(action?.props[property.name]),
-        [rendering, setRendering] = useState(0)
+const Property: FC<Props> = ({ property }: Props): ReactElement => {
+  const selectedAction = useAppSelector(getSelectedAction),
+    action = ActionService.findAction(selectedAction),
+    rendering = useAppSelector(getRendering),
+    [value, setValue] = useState(action?.GetProp(property.name));
 
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+  useEffect(() => {
+    resetLayout();
+    // eslint-disable-next-line
+  }, [property, rendering, selectedAction]);
 
-    useEffect(() => {
-        resetLayout()
-        // eslint-disable-next-line
-    }, [rendering, property, action])
+  const resetLayout = () => {
+    if (action) setValue(action.GetProp(property.name));
+  };
 
-    const resetLayout = () => {
-        const action = root.Search(store.getState().actions.selectedAction) as Base
-        if (action) {
-            setValue(action.props[property.name])
-        }
-    }
+  const onChange = (value: IPropertyValue) => {
+    if (action) action.SetProp(property.name, value);
+  };
 
-    const onChange = (value: any) => {
-        const action = root.Search(store.getState().actions.selectedAction) as Base
-        if (action) {
-            action.props[property.name] = value
-            action.ForceRendering()
-        }
-    }
+  return (
+    <div className="row">
+      <div className="col-6">{property.title}</div>
+      <div className="col-6">
+        <Form property={property} value={value} onChange={onChange} />
+      </div>
+    </div>
+  );
+};
 
-    return (
-        <div className="row">
-            <div className="col-6">
-                { property.title }
-            </div>
-            <div className="col-6">
-                <Form property={property}
-                    value={value}
-                    onChange={onChange}
-                />
-            </div>
-        </div>
-    )
-}
-
-export default Property
+export default Property;

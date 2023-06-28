@@ -1,86 +1,65 @@
-import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Form from '../../../../form'
-import {
-    ExcelCellGetCellValue,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+import React, { FC, ReactElement, useEffect, useState } from 'react';
+import Form from '../../../../form';
+import { useAppSelector } from '../../../../../store';
+import { getRendering } from '../../../../../store/settings';
+import { ExcelCellGetCellValue, PropertiesService } from '../../../../../services';
+import { IActionType, IDialogProps } from '../../../../../types';
 
+const GetCellValue: FC<IDialogProps> = ({ action }: IDialogProps): ReactElement => {
+  const act = action as ExcelCellGetCellValue,
+    props = act.props,
+    actionType = act.constructor.name as IActionType,
+    rendering = useAppSelector(getRendering),
+    [address, setAddress] = useState(props.address),
+    [variableType, setVariableType] = useState(props.variableType),
+    [variableName, setVariableName] = useState(props.variableName);
 
-const GetCellValue: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    const act = action as ExcelCellGetCellValue,
-        props = act.props,
-        [address, setAddress] = useState(props.address),
-        [variableType, setVariableType] = useState(props.variableType),
-        [variableName, setVariableName] = useState(props.variableName),
-        [rendering, setRendering] = useState(0)
+  useEffect(() => {
+    resetLayout();
+    // eslint-disable-next-line
+  }, [rendering]);
 
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+  const resetLayout = () => {
+    setAddress(props.address);
+    setVariableType(props.variableType);
+    setVariableName(props.variableName);
+  };
 
-    useEffect(() => {
-        resetLayout()
-        // eslint-disable-next-line
-    }, [rendering])
+  const onValueChange = (key: string, value: string) => {
+    act.SetProp(key, value);
+  };
 
-    const resetLayout = () => {
-        setAddress(props.address)
-        setVariableType(props.variableType)
-        setVariableName(props.variableName)
-    }
+  return (
+    <>
+      <div className="text-center mb-2">
+        <span className="text-link">Click to select Excel element</span>
+      </div>
+      <div className="input-group mb-2">
+        <span className="input-group-text w-25">Address:</span>
+        <Form
+          property={PropertiesService.property(actionType, 'address')}
+          value={address}
+          onChange={(value: string) => onValueChange('address', value)}
+        />
+      </div>
+      <div className="input-group mb-2">
+        <span className="input-group-text w-25">Variable Type:</span>
+        <Form
+          property={PropertiesService.property(actionType, 'variableType')}
+          value={variableType}
+          onChange={(value: string) => onValueChange('variableType', value)}
+        />
+      </div>
+      <div className="input-group">
+        <span className="input-group-text w-25">Variable:</span>
+        <Form
+          property={PropertiesService.property(actionType, 'variableName')}
+          value={variableName}
+          onChange={(value: string) => onValueChange('variableName', value)}
+        />
+      </div>
+    </>
+  );
+};
 
-    const onAddressChange = (value: string) => {
-        props.address = value
-        act.ForceRendering()
-    }
-
-    const onVariableTypeChange = (value: string) => {
-        props.variableType = value
-        act.ForceRendering()
-    }
-
-    const onVariableNameChange = (value: string) => {
-        props.variableName = value
-        act.ForceRendering()
-    }
-
-    return (
-        <>
-            <div className="text-center mb-2">
-                <span className="text-link">Click to select Excel element</span>
-            </div>
-            <div className="input-group mb-2">
-                <span className="input-group-text w-25">Address:</span>
-                <Form property={properties.address}
-                    value={address}
-                    onChange={onAddressChange}
-                />
-            </div>
-            <div className="input-group mb-2">
-                <span className="input-group-text w-25">Variable Type:</span>
-                <Form property={properties.variableType}
-                    value={variableType}
-                    onChange={onVariableTypeChange}
-                />
-            </div>
-            <div className="input-group">
-                <span className="input-group-text w-25">Variable:</span>
-                <Form property={properties.variableName}
-                    value={variableName}
-                    onChange={onVariableNameChange}
-                />
-            </div>
-        </>
-    )
-}
-
-export default GetCellValue
+export default GetCellValue;

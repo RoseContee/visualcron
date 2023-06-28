@@ -1,58 +1,45 @@
-import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Form from '../../../../form'
-import {
-    ExcelSheetHideSheet,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+import React, { FC, ReactElement, useEffect, useState } from 'react';
+import Form from '../../../../form';
+import { useAppSelector } from '../../../../../store';
+import { getRendering } from '../../../../../store/settings';
+import { ExcelSheetHideSheet, PropertiesService } from '../../../../../services';
+import { IActionType, IDialogProps } from '../../../../../types';
 
+const HideSheet: FC<IDialogProps> = ({ action }: IDialogProps): ReactElement => {
+  const act = action as ExcelSheetHideSheet,
+    props = act.props,
+    actionType = act.constructor.name as IActionType,
+    rendering = useAppSelector(getRendering),
+    [sheet, setSheet] = useState(props.sheet);
 
-const HideSheet: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    const act = action as ExcelSheetHideSheet,
-        props = act.props,
-        [sheet, setSheet] = useState(props.sheet),
-        [rendering, setRendering] = useState(0)
+  useEffect(() => {
+    resetLayout();
+    // eslint-disable-next-line
+  }, [rendering]);
 
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+  const resetLayout = () => {
+    setSheet(props.sheet);
+  };
 
-    useEffect(() => {
-        resetLayout()
-        // eslint-disable-next-line
-    }, [rendering])
+  const onValueChange = (key: string, value: string) => {
+    act.SetProp(key, value);
+  };
 
-    const resetLayout = () => {
-        setSheet(props.sheet)
-    }
+  return (
+    <>
+      <div className="text-center mb-2">
+        <span className="text-link">Click to select Excel element</span>
+      </div>
+      <div className="input-group">
+        <span className="input-group-text me-1">Sheet:</span>
+        <Form
+          property={PropertiesService.property(actionType, 'sheet')}
+          value={sheet}
+          onChange={(value: string) => onValueChange('sheet', value)}
+        />
+      </div>
+    </>
+  );
+};
 
-    const onSheetChange = (value: string) => {
-        props.sheet = value
-        act.ForceRendering()
-    }
-
-    return (
-        <>
-            <div className="text-center mb-2">
-                <span className="text-link">Click to select Excel element</span>
-            </div>
-            <div className="input-group">
-                <span className="input-group-text me-1">Sheet:</span>
-                <Form property={properties.sheet}
-                    value={sheet}
-                    onChange={onSheetChange}
-                />
-            </div>
-        </>
-    )
-}
-
-export default HideSheet
+export default HideSheet;

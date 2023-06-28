@@ -1,80 +1,63 @@
-import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Form from '../../../../form'
-import {
-    WindowsMoveWindow,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+import React, { FC, ReactElement, useEffect, useState } from 'react';
+import Form from '../../../../form';
+import { useAppSelector } from '../../../../../store';
+import { getRendering } from '../../../../../store/settings';
+import { WindowsMoveWindow, PropertiesService } from '../../../../../services';
+import { IActionType, IDialogProps } from '../../../../../types';
 
-import IconVariables from '../../../../../assets/icons/variables.png'
+import IconVariables from '../../../../../assets/icons/variables.png';
 
+const MoveWindow: FC<IDialogProps> = ({ action }: IDialogProps): ReactElement => {
+  const act = action as WindowsMoveWindow,
+    props = act.props,
+    actionType = act.constructor.name as IActionType,
+    rendering = useAppSelector(getRendering),
+    [x, setX] = useState(props.x),
+    [y, setY] = useState(props.y);
 
-const MoveWindow: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    const act = action as WindowsMoveWindow,
-        props = act.props,
-        [x, setX] = useState(props.x),
-        [y, setY] = useState(props.y),
-        [rendering, setRendering] = useState(0)
+  useEffect(() => {
+    resetLayout();
+    // eslint-disable-next-line
+  }, [rendering]);
 
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+  const resetLayout = () => {
+    setX(props.x);
+    setY(props.y);
+  };
 
-    useEffect(() => {
-        resetLayout()
-        // eslint-disable-next-line
-    }, [rendering])
+  const onValueChange = (key: string, value: string) => {
+    act.SetProp(key, value);
+  };
 
-    const resetLayout = () => {
-        setX(props.x)
-        setY(props.y)
-    }
+  return (
+    <>
+      <div className="text-center mb-2">
+        <span className="text-link">Click to select</span>
+      </div>
+      <div className="input-group mb-1">
+        <span className="input-group-text w-5">X:</span>
+        <Form
+          property={PropertiesService.property(actionType, 'x')}
+          value={x}
+          onChange={(value: string) => onValueChange('x', value)}
+        />
+        <div className="input-group-text form-button ms-1">
+          <img src={IconVariables} className="icon" alt="Variables" />
+        </div>
+      </div>
+      <div className="input-group">
+        <span className="input-group-text w-5">Y:</span>
+        <Form
+          property={PropertiesService.property(actionType, 'y')}
+          value={y}
+          onChange={(value: string) => onValueChange('y', value)}
+        />
+        <div className="input-group-text form-button ms-1">
+          <img src={IconVariables} className="icon" alt="Variables" />
+        </div>
+      </div>
+    </>
+  );
+};
 
-    const onXChange = (value: string) => {
-        props.x = value
-        act.ForceRendering()
-    }
-
-    const onYChange = (value: string) => {
-        props.y = value
-        act.ForceRendering()
-    }
-
-    return (
-        <>
-            <div className="text-center mb-2">
-                <span className="text-link">Click to select</span>
-            </div>
-            <div className="input-group mb-1">
-                <span className="input-group-text w-5">X:</span>
-                <Form property={properties.x}
-                    value={x}
-                    onChange={onXChange}
-                />
-                <div className="input-group-text form-button ms-1">
-                    <img src={IconVariables} className="icon" alt="Variables" />
-                </div>
-            </div>
-            <div className="input-group">
-                <span className="input-group-text w-5">Y:</span>
-                <Form property={properties.y}
-                    value={y}
-                    onChange={onYChange}
-                />
-                <div className="input-group-text form-button ms-1">
-                    <img src={IconVariables} className="icon" alt="Variables" />
-                </div>
-            </div>
-        </>
-    )
-}
-
-export default MoveWindow
+export default MoveWindow;

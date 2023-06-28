@@ -1,16 +1,9 @@
-import React, { FC, ReactElement } from 'react'
-import {
-    //ErrorHandlingThrow,
-    IDialogProps
-} from '../../../../../lib/actions'
+import React, { FC, ReactElement } from 'react';
+// import { ErrorHandlingThrow } from '../../../../../services'
+import { IDialogProps } from '../../../../../types';
 
+const Throw: FC<IDialogProps> = (): ReactElement => {
+  return <></>;
+};
 
-const Throw: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    return (
-        <></>
-    )
-}
-
-export default Throw
+export default Throw;

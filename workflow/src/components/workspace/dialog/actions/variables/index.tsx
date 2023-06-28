@@ -1,1 +1,1 @@
-export { default as VariablesSetVariable } from './set-variable'
+export { default as VariablesSetVariable } from './set-variable';

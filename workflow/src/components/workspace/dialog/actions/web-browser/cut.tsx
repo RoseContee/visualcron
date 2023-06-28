@@ -1,16 +1,9 @@
-import React, { FC, ReactElement } from 'react'
-import {
-    //WebBrowserCut,
-    IDialogProps
-} from '../../../../../lib/actions'
+import React, { FC, ReactElement } from 'react';
+// import { WebBrowserCut } from '../../../../../services'
+import { IDialogProps } from '../../../../../types';
 
+const Cut: FC<IDialogProps> = (): ReactElement => {
+  return <></>;
+};
 
-const Cut: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    return (
-        <></>
-    )
-}
-
-export default Cut
+export default Cut;

@@ -1,55 +1,42 @@
-import React, { FC, ReactElement, useEffect, useState } from 'react'
-import Form from '../../../../form'
-import {
-    ExcelSetFullScreenMode,
-    IDialogProps
-} from '../../../../../lib/actions'
-import store from '../../../../../store'
+import React, { FC, ReactElement, useEffect, useState } from 'react';
+import Form from '../../../../form';
+import { useAppSelector } from '../../../../../store';
+import { getRendering } from '../../../../../store/settings';
+import { ExcelSetFullScreenMode, PropertiesService } from '../../../../../services';
+import { IActionType, IDialogProps } from '../../../../../types';
 
+const SetFullScreenMode: FC<IDialogProps> = ({ action }: IDialogProps): ReactElement => {
+  const act = action as ExcelSetFullScreenMode,
+    props = act.props,
+    actionType = act.constructor.name as IActionType,
+    rendering = useAppSelector(getRendering),
+    [fullScreen, setFullScreen] = useState(props.fullScreen);
 
-const SetFullScreenMode: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    const act = action as ExcelSetFullScreenMode,
-        props = act.props,
-        [fullScreen, setFullScreen] = useState(props.fullScreen),
-        [rendering, setRendering] = useState(0)
+  useEffect(() => {
+    resetLayout();
+    // eslint-disable-next-line
+  }, [rendering]);
 
-    useEffect(() => {
-        const unsubscribe = store.subscribe(() => {
-            setRendering(store.getState().actions.rendering)
-        })
-        return () => {
-            unsubscribe()
-        }
-        // eslint-disable-next-line
-    }, [])
+  const resetLayout = () => {
+    setFullScreen(props.fullScreen);
+  };
 
-    useEffect(() => {
-        resetLayout()
-        // eslint-disable-next-line
-    }, [rendering])
+  const onValueChange = (key: string, value: boolean) => {
+    act.SetProp(key, value);
+  };
 
-    const resetLayout = () => {
-        setFullScreen(props.fullScreen)
-    }
+  return (
+    <div>
+      <label className="form-check">
+        <span className="form-check-label me-1">Full screen:</span>
+        <Form
+          property={PropertiesService.property(actionType, 'fullScreen')}
+          value={fullScreen}
+          onChange={(value: boolean) => onValueChange('fullScreen', value)}
+        />
+      </label>
+    </div>
+  );
+};
 
-    const onFullScreenChange = (value: boolean) => {
-        props.fullScreen = value
-        act.ForceRendering()
-    }
-
-    return (
-        <div>
-            <label className="form-check">
-                <span className="form-check-label me-1">Full screen:</span>
-                <Form property={properties.fullScreen}
-                    value={fullScreen}
-                    onChange={onFullScreenChange}
-                />
-            </label>
-        </div>
-    )
-}
-
-export default SetFullScreenMode
+export default SetFullScreenMode;

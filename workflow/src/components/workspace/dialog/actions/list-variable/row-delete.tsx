@@ -1,18 +1,13 @@
-import React, { FC, ReactElement } from 'react'
-import {
-    //ListRowDelete,
-    IDialogProps
-} from '../../../../../lib/actions'
+import React, { FC, ReactElement } from 'react';
+// import { ListRowDelete } from '../../../../../services'
+import { IDialogProps } from '../../../../../types';
 
+const RowDelete: FC<IDialogProps> = (): ReactElement => {
+  return (
+    <div className="text-center">
+      <span className="text-link">Click to open settings</span>
+    </div>
+  );
+};
 
-const RowDelete: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    return (
-        <div className="text-center">
-            <span className="text-link">Click to open settings</span>
-        </div>
-    )
-}
-
-export default RowDelete
+export default RowDelete;

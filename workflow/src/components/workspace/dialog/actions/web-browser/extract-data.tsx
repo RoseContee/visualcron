@@ -1,18 +1,13 @@
-import React, { FC, ReactElement } from 'react'
-import {
-    //WebBrowserExtractData,
-    IDialogProps
-} from '../../../../../lib/actions'
+import React, { FC, ReactElement } from 'react';
+// import { WebBrowserExtractData } from '../../../../../services'
+import { IDialogProps } from '../../../../../types';
 
+const ExtractData: FC<IDialogProps> = (): ReactElement => {
+  return (
+    <div className="text-center">
+      <span className="text-link">Click to open settings</span>
+    </div>
+  );
+};
 
-const ExtractData: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    return (
-        <div className="text-center">
-            <span className="text-link">Click to open settings</span>
-        </div>
-    )
-}
-
-export default ExtractData
+export default ExtractData;

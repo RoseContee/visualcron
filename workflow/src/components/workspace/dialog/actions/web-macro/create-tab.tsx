@@ -1,16 +1,9 @@
-import React, { FC, ReactElement } from 'react'
-import {
-    //WebMacroCreateTab,
-    IDialogProps
-} from '../../../../../lib/actions'
+import React, { FC, ReactElement } from 'react';
+// import { WebMacroCreateTab } from '../../../../../services'
+import { IDialogProps } from '../../../../../types';
 
+const CreateTab: FC<IDialogProps> = (): ReactElement => {
+  return <></>;
+};
 
-const CreateTab: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    return (
-        <></>
-    )
-}
-
-export default CreateTab
+export default CreateTab;

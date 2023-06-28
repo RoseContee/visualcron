@@ -1,36 +1,34 @@
-import React, { FC, ReactElement, useEffect, useState } from 'react'
-
+import React, { FC, ReactElement, useEffect, useState } from 'react';
 
 interface Props {
-    className?: string,
-    placeholder?: string,
-    value?: string,
-    onChange?: Function
+  className?: string;
+  placeholder?: string;
+  value?: string;
+  onChange?: (value: string) => void;
 }
 
-const String: FC<Props> = (
-    { className, placeholder, value, onChange }: Props
-): ReactElement => {
-    const [val, setVal] = useState(value)
+const String: FC<Props> = ({ className, placeholder, value, onChange }: Props): ReactElement => {
+  const [val, setVal] = useState(value);
 
-    useEffect(() => {
-        setVal(value)
-        // eslint-disable-next-line
-    }, [value])
+  useEffect(() => {
+    setVal(value);
+    // eslint-disable-next-line
+  }, [value]);
 
-    const onValChange = (value: string) => {
-        setVal(value)
-        onChange && onChange(value)
-    }
+  const onValChange = (value: string) => {
+    setVal(value);
+    onChange && onChange(value);
+  };
 
-    return (
-        <input type="text"
-            className={`form-control ${className || ''}`}
-            placeholder={placeholder}
-            value={val}
-            onChange={e => onValChange(e.target.value)}
-        />
-    )
-}
+  return (
+    <input
+      type="text"
+      className={`form-control ${className || ''}`}
+      placeholder={placeholder}
+      value={val}
+      onChange={(e) => onValChange(e.target.value)}
+    />
+  );
+};
 
-export default String
+export default String;

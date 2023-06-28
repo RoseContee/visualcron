@@ -1,18 +1,13 @@
-import React, { FC, ReactElement } from 'react'
-import {
-    //WindowsShowWindow,
-    IDialogProps
-} from '../../../../../lib/actions'
+import React, { FC, ReactElement } from 'react';
+// import { WindowsShowWindow } from '../../../../../services'
+import { IDialogProps } from '../../../../../types';
 
+const ShowWindow: FC<IDialogProps> = (): ReactElement => {
+  return (
+    <div className="text-center">
+      <span className="text-link">Click to select</span>
+    </div>
+  );
+};
 
-const ShowWindow: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    return (
-        <div className="text-center">
-            <span className="text-link">Click to select</span>
-        </div>
-    )
-}
-
-export default ShowWindow
+export default ShowWindow;

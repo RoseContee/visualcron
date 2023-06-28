@@ -1,168 +1,169 @@
 ::-webkit-scrollbar {
-    width: 16px;
+  width: 16px;
 }
 ::-webkit-scrollbar-button:single-button {
-	border-width: 8px;
-    height: 16px;
-    width: 16px;
+  border-width: 8px;
+  height: 16px;
+  width: 16px;
 }
 body {
-    margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-		'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-		sans-serif;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    font-size: 12px;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans',
+    'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: 12px;
 }
 code {
-    font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
 }
 .main-container {
-    display: flex;
-    background-color: var(--body-bg);
-    color: var(--body-text);
+  display: flex;
+  background-color: var(--body-bg);
+  color: var(--body-text);
 }
-input:focus, input:focus-visible,
-select:focus, select:focus-visible {
-    outline: none !important;
-    box-shadow: none !important;
+input:focus,
+input:focus-visible,
+select:focus,
+select:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
 }
 hr {
-    border-color: var(--primary-border);
-    opacity: 1;
+  border-color: var(--primary-border);
+  opacity: 1;
 }
 .icon {
-    width: 16px;
-    height: 16px;
+  width: 16px;
+  height: 16px;
 }
 .row {
-    --bs-gutter-x: .5rem;
-    --bs-gutter-y: 0;
+  --bs-gutter-x: 0.5rem;
+  --bs-gutter-y: 0;
 }
 .text-holder {
-    color: var(--text-muted);
-    font-style: italic;
+  color: var(--text-muted);
+  font-style: italic;
 }
 .text-muted {
-    color: var(--text-muted) !important;
+  color: var(--text-muted) !important;
 }
 .text-link {
-    color: var(--text-link) !important;
-    text-decoration: underline;
+  color: var(--text-link) !important;
+  text-decoration: underline;
 }
 .text-danger {
-    color: var(--text-danger) !important;
+  color: var(--text-danger) !important;
 }
 .border,
 .border-top,
 .border-end,
 .border-bottom,
 .border-start {
-    --bs-border-color: var(--primary-border);
+  --bs-border-color: var(--primary-border);
 }
 .w-5 {
-    width: 5%;
+  width: 5%;
 }
 .w-10 {
-    width: 10%;
+  width: 10%;
 }
 .w-15 {
-    width: 15%;
+  width: 15%;
 }
 .w-20 {
-    width: 20%;
+  width: 20%;
 }
 .w-30 {
-    width: 30%;
+  width: 30%;
 }
 .w-35 {
-    width: 35%;
+  width: 35%;
 }
 .w-40 {
-    width: 40%;
+  width: 40%;
 }
 .w-45 {
-    width: 45%;
+  width: 45%;
 }
 .bg-none {
-    background: none !important;
+  background: none !important;
 }
 .input-group-text {
-    font-size: 12px;
-    color: var(--body-text);
-    // background-color: var(--body-bg);
-    background-color: transparent;
-    border: none;
-    border-radius: 0;
-    padding: 0;
+  font-size: 12px;
+  color: var(--body-text);
+  // background-color: var(--body-bg);
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
 }
 .form-control {
-    height: 20px;
-    font-size: 12px;
-    padding: 0 .25rem;
-    border-radius: 0;
+  height: 20px;
+  font-size: 12px;
+  padding: 0 0.25rem;
+  border-radius: 0;
+  color: var(--body-text);
+  background-color: var(--form-control-bg);
+  border: 1px solid var(--form-control-border);
+  appearance: auto;
+  &::placeholder,
+  &:-ms-input-placeholder,
+  &::-ms-input-placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+  }
+  &:hover {
+    background-color: var(--form-control-hover-bg);
+    border-color: var(--form-control-hover-border);
+  }
+  &:focus {
     color: var(--body-text);
     background-color: var(--form-control-bg);
-    border: 1px solid var(--form-control-border);
-    appearance: auto;
-    &::placeholder,
-    &:-ms-input-placeholder,
-    &::-ms-input-placeholder {
-        color: var(--text-muted);
-        opacity: 1;
-    }
+    border-color: var(--form-control-border);
+    box-shadow: none;
     &:hover {
-        background-color: var(--form-control-hover-bg);
-        border-color: var(--form-control-hover-border);
+      border-color: var(--form-control-hover-border);
     }
-    &:focus {
-        color: var(--body-text);
-        background-color: var(--form-control-bg);
-        border-color: var(--form-control-border);
-        box-shadow: none;
-        &:hover {
-            border-color: var(--form-control-hover-border);
-        }
-    }
+  }
 }
 textarea.form-control {
-    min-height: 20px;
-    resize: none;
+  min-height: 20px;
+  resize: none;
 }
 .form-button {
-    min-width: 20px;
-    height: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background-color: var(--body-bg);
-    border: 1px solid var(--form-control-border);
-    cursor: pointer;
-    &:hover {
-        background-color: var(--form-button-hover-bg);
-        border-color: var(--form-button-hover-border);
-    }
+  min-width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--body-bg);
+  border: 1px solid var(--form-control-border);
+  cursor: pointer;
+  &:hover {
+    background-color: var(--form-button-hover-bg);
+    border-color: var(--form-button-hover-border);
+  }
 }
 .form-check {
-    min-height: auto;
-    margin-bottom: 0;
-    padding-left: 0;
-    display: flex;
-    align-items: center;
-    .form-check-input {
-        width: 15px;
-        height: 15px;
-        background-color: var(--form-control-bg);
-        border-color: var(--form-control-border);
-        float: none;
-        margin: 2px 0 0 0;
-    
-        &[type=checkbox] {
-            border-radius: 0;
-        }
+  min-height: auto;
+  margin-bottom: 0;
+  padding-left: 0;
+  display: flex;
+  align-items: center;
+  .form-check-input {
+    width: 15px;
+    height: 15px;
+    background-color: var(--form-control-bg);
+    border-color: var(--form-control-border);
+    float: none;
+    margin: 2px 0 0 0;
+
+    &[type='checkbox'] {
+      border-radius: 0;
     }
+  }
 }
 .form-label {
-    margin-bottom: .25rem;
+  margin-bottom: 0.25rem;
 }

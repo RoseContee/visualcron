@@ -1,16 +1,9 @@
-import React, { FC, ReactElement } from 'react'
-import {
-    //ClipboardClearClipboard,
-    IDialogProps
-} from '../../../../../lib/actions'
+import React, { FC, ReactElement } from 'react';
+// import { ClipboardClearClipboard } from '../../../../../services'
+import { IDialogProps } from '../../../../../types';
 
+const ClearClipboard: FC<IDialogProps> = (): ReactElement => {
+  return <></>;
+};
 
-const ClearClipboard: FC<IDialogProps> = (
-    { action, properties }: IDialogProps
-): ReactElement => {
-    return (
-        <></>
-    )
-}
-
-export default ClearClipboard
+export default ClearClipboard;
