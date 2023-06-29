@@ -32,13 +32,13 @@ class OtherSequence extends Other {
   }
   SetProps(props: IOtherSequenceProps) {
     for (const key in props) {
+      this.props[key] = props[key];
       if (key === 'activities') {
         // eslint-disable-next-line
-        props[key] = props.activities.map((el: any) => {
+        this.props[key] = props.activities.map((el: any) => {
           return this.NewAction(el) as Action;
         });
       }
-      this.props[key] = props[key];
     }
   }
   AddActivity(which: number, action: Action) {

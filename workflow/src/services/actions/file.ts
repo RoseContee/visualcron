@@ -125,10 +125,10 @@ class FileGetFiles extends File {
   }
   SetProps(props: IFileGetFilesProps) {
     for (const key in props) {
-      if (['body'].includes(key)) {
-        props[key] = this.NewAction(props[key]);
-      }
       this.props[key] = props[key];
+      if (['body'].includes(key)) {
+        this.props[key] = this.NewAction(props[key]);
+      }
     }
   }
   AddActivity(where: IBlockAreaIndex, action: Action) {

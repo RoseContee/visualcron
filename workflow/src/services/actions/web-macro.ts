@@ -43,10 +43,10 @@ class WebMacroOpenBrowser extends WebMacro {
   }
   SetProps(props: IWebMacroOpenBrowserProps) {
     for (const key in props) {
-      if (['activity'].includes(key)) {
-        props[key] = this.NewAction(props[key]);
-      }
       this.props[key] = props[key];
+      if (['activity'].includes(key)) {
+        this.props[key] = this.NewAction(props[key]);
+      }
     }
   }
   AddActivity(action: Action) {
@@ -81,10 +81,10 @@ class WebMacroLaunchNewInstance extends WebMacro {
   }
   SetProps(props: IWebMacroLaunchNewInstanceProps) {
     for (const key in props) {
-      if (['activity'].includes(key)) {
-        props[key] = this.NewAction(props[key]);
-      }
       this.props[key] = props[key];
+      if (['activity'].includes(key)) {
+        this.props[key] = this.NewAction(props[key]);
+      }
     }
   }
   AddActivity(action: Action) {

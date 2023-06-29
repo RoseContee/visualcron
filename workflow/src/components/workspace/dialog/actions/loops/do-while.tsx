@@ -15,7 +15,7 @@ const DoWhile: FC<IDialogProps> = ({ action }: IDialogProps): ReactElement => {
     actionType = act.constructor.name as IActionType,
     rendering = useAppSelector(getRendering),
     selectedParent = useAppSelector(getSelectedParent),
-    copyingAction = JSON.parse(JSON.stringify(useAppSelector(getCopyingAction))),
+    copyingAction = useAppSelector(getCopyingAction),
     isActionPasting = useAppSelector(getIsActionPasting),
     [bodyActivity, setBodyActivity] = useState(props.body),
     [leftOperand, setLeftOperand] = useState(props.leftOperand),

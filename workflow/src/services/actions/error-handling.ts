@@ -23,11 +23,12 @@ class ErrorHandlingTryCatch extends ErrorHandling {
   }
   SetProps(props: IErrorHandlingTryCatchProps) {
     for (const key in props) {
+      this.props[key] = props[key];
       if (['try', 'finally'].includes(key)) {
-        props[key] = this.NewAction(props[key]);
+        this.props[key] = this.NewAction(props[key]);
       } else if (['catches'].includes(key)) {
         // eslint-disable-next-line
-        props[key] = props.catches.map((el: any) => {
+        this.props[key] = props.catches.map((el: any) => {
           return {
             exception: el.exception,
             name: el.name,
@@ -35,7 +36,6 @@ class ErrorHandlingTryCatch extends ErrorHandling {
           };
         });
       }
-      this.props[key] = props[key];
     }
   }
   GetError(): string {

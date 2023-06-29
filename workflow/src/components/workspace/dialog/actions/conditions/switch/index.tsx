@@ -13,7 +13,7 @@ const Switch: FC<IDialogProps> = ({ action }: IDialogProps): ReactElement => {
     actionType = act.constructor.name as IActionType,
     rendering = useAppSelector(getRendering),
     selectedParent = useAppSelector(getSelectedParent),
-    copyingAction = JSON.parse(JSON.stringify(useAppSelector(getCopyingAction))),
+    copyingAction = useAppSelector(getCopyingAction),
     isActionPasting = useAppSelector(getIsActionPasting),
     [value, setValue] = useState(props.value),
     [defaultActivity, setDefaultActivity] = useState(props.default),

@@ -12,7 +12,7 @@ const Flow: FC<IDialogProps> = ({ action }: IDialogProps): ReactElement => {
     props = act.props,
     rendering = useAppSelector(getRendering),
     selectedParent = useAppSelector(getSelectedParent),
-    copyingAction = JSON.parse(JSON.stringify(useAppSelector(getCopyingAction))),
+    copyingAction = useAppSelector(getCopyingAction),
     isActionPasting = useAppSelector(getIsActionPasting),
     [activities, setActivites] = useState(props.activities),
     [maxWidth, setMaxWidth] = useState<number | undefined>();

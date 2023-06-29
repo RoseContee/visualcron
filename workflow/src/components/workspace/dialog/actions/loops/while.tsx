@@ -15,7 +15,7 @@ const While: FC<IDialogProps> = ({ action }: IDialogProps): ReactElement => {
     actionType = act.constructor.name as IActionType,
     rendering = useAppSelector(getRendering),
     selectedParent = useAppSelector(getSelectedParent),
-    copyingAction = JSON.parse(JSON.stringify(useAppSelector(getCopyingAction))),
+    copyingAction = useAppSelector(getCopyingAction),
     isActionPasting = useAppSelector(getIsActionPasting),
     [leftOperand, setLeftOperand] = useState(props.leftOperand),
     [operatorType, setOperatorType] = useState(props.operatorType),

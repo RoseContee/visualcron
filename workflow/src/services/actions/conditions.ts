@@ -21,10 +21,10 @@ class ConditionsIf extends Conditions {
   }
   SetProps(props: IConditionsIfProps) {
     for (const key in props) {
-      if (['then', 'else'].includes(key)) {
-        props[key] = this.NewAction(props[key]);
-      }
       this.props[key] = props[key];
+      if (['then', 'else'].includes(key)) {
+        this.props[key] = this.NewAction(props[key]);
+      }
     }
   }
   AddActivity(which: IConditionsIfBodyField, where: IBlockAreaIndex, action: Action) {
@@ -58,18 +58,18 @@ class ConditionsSwitch extends Conditions {
   }
   SetProps(props: IConditionsSwitchProps) {
     for (const key in props) {
+      this.props[key] = props[key];
       if (['default'].includes(key)) {
-        props[key] = this.NewAction(props[key]);
+        this.props[key] = this.NewAction(props[key]);
       } else if (['cases'].includes(key)) {
         // eslint-disable-next-line
-        props[key] = props.cases.map((el: any) => {
+        this.props[key] = props.cases.map((el: any) => {
           return {
             value: el.value,
             activity: this.NewAction(el.activity),
           };
         });
       }
-      this.props[key] = props[key];
     }
   }
   AddNewCase(value: string) {

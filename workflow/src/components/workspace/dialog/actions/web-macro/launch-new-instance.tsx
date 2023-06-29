@@ -12,7 +12,7 @@ const LaunchNewInstance: FC<IDialogProps> = ({ action }: IDialogProps): ReactEle
     props = act.props,
     rendering = useAppSelector(getRendering),
     selectedParent = useAppSelector(getSelectedParent),
-    copyingAction = JSON.parse(JSON.stringify(useAppSelector(getCopyingAction))),
+    copyingAction = useAppSelector(getCopyingAction),
     isActionPasting = useAppSelector(getIsActionPasting),
     [activity, setActivity] = useState(props.activity);
 

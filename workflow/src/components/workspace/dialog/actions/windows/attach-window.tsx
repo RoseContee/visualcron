@@ -12,7 +12,7 @@ const AttachWindow: FC<IDialogProps> = ({ action }: IDialogProps): ReactElement 
     props = act.props,
     rendering = useAppSelector(getRendering),
     selectedParent = useAppSelector(getSelectedParent),
-    copyingAction = JSON.parse(JSON.stringify(useAppSelector(getCopyingAction))),
+    copyingAction = useAppSelector(getCopyingAction),
     isActionPasting = useAppSelector(getIsActionPasting),
     [activity, setActivity] = useState(props.activity);
 

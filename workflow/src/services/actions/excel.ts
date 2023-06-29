@@ -32,10 +32,10 @@ class ExcelNewExcel extends Excel {
   }
   SetProps(props: IExcelNewExcelProps) {
     for (const key in props) {
-      if (['activity'].includes(key)) {
-        props[key] = this.NewAction(props[key]);
-      }
       this.props[key] = props[key];
+      if (['activity'].includes(key)) {
+        this.props[key] = this.NewAction(props[key]);
+      }
     }
   }
   AddActivity(action: Action) {
@@ -67,10 +67,10 @@ class ExcelAttachToExcel extends Excel {
   }
   SetProps(props: IExcelAttachToExcelProps) {
     for (const key in props) {
-      if (['activity'].includes(key)) {
-        props[key] = this.NewAction(props[key]);
-      }
       this.props[key] = props[key];
+      if (['activity'].includes(key)) {
+        this.props[key] = this.NewAction(props[key]);
+      }
     }
   }
   AddActivity(action: Action) {

@@ -15,7 +15,7 @@ const For: FC<IDialogProps> = ({ action }: IDialogProps): ReactElement => {
     actionType = act.constructor.name as IActionType,
     rendering = useAppSelector(getRendering),
     selectedParent = useAppSelector(getSelectedParent),
-    copyingAction = JSON.parse(JSON.stringify(useAppSelector(getCopyingAction))),
+    copyingAction = useAppSelector(getCopyingAction),
     isActionPasting = useAppSelector(getIsActionPasting),
     [from, setFrom] = useState(props.from),
     [to, setTo] = useState(props.to),

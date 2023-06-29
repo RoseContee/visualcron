@@ -35,10 +35,10 @@ class WindowsAttachWindow extends Windows {
   }
   SetProps(props: IWindowsAttachWindowProps) {
     for (const key in props) {
-      if (['activity'].includes(key)) {
-        props[key] = this.NewAction(props[key]);
-      }
       this.props[key] = props[key];
+      if (['activity'].includes(key)) {
+        this.props[key] = this.NewAction(props[key]);
+      }
     }
   }
   AddActivity(action: Action) {
@@ -71,10 +71,10 @@ class WindowsGetActiveWindow extends Windows {
   }
   SetProps(props: IWindowsGetActiveWindowProps) {
     for (const key in props) {
-      if (['activity'].includes(key)) {
-        props[key] = this.NewAction(props[key]);
-      }
       this.props[key] = props[key];
+      if (['activity'].includes(key)) {
+        this.props[key] = this.NewAction(props[key]);
+      }
     }
   }
   AddActivity(action: Action) {

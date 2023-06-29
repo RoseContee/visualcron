@@ -51,10 +51,10 @@ class LoopsWhile extends Loops {
   }
   SetProps(props: ILoopsWhileProps) {
     for (const key in props) {
-      if (['body'].includes(key)) {
-        props[key] = this.NewAction(props[key]);
-      }
       this.props[key] = props[key];
+      if (['body'].includes(key)) {
+        this.props[key] = this.NewAction(props[key]);
+      }
     }
   }
   AddActivity(where: IBlockAreaIndex, action: Action) {
@@ -84,10 +84,10 @@ class LoopsDoWhile extends Loops {
   }
   SetProps(props: ILoopsDoWhileProps) {
     for (const key in props) {
-      if (['body'].includes(key)) {
-        props[key] = this.NewAction(props[key]);
-      }
       this.props[key] = props[key];
+      if (['body'].includes(key)) {
+        this.props[key] = this.NewAction(props[key]);
+      }
     }
   }
   AddActivity(where: IBlockAreaIndex, action: Action) {
@@ -117,10 +117,10 @@ class LoopsFor extends Loops {
   }
   SetProps(props: ILoopsForProps) {
     for (const key in props) {
-      if (['body'].includes(key)) {
-        props[key] = this.NewAction(props[key]);
-      }
       this.props[key] = props[key];
+      if (['body'].includes(key)) {
+        this.props[key] = this.NewAction(props[key]);
+      }
     }
   }
   AddActivity(where: IBlockAreaIndex, action: Action) {
@@ -150,10 +150,10 @@ class LoopsForEach extends Loops {
   }
   SetProps(props: ILoopsForEachProps) {
     for (const key in props) {
-      if (['body'].includes(key)) {
-        props[key] = this.NewAction(props[key]);
-      }
       this.props[key] = props[key];
+      if (['body'].includes(key)) {
+        this.props[key] = this.NewAction(props[key]);
+      }
     }
   }
   AddActivity(where: IBlockAreaIndex, action: Action) {
@@ -182,13 +182,13 @@ class LoopsFlow extends Loops {
   }
   SetProps(props: ILoopsFlowProps) {
     for (const key in props) {
+      this.props[key] = props[key];
       if (['activities'].includes(key)) {
         // eslint-disable-next-line
-        props[key] = props.activities.map((el: any) => {
+        this.props[key] = props.activities.map((el: any) => {
           return this.NewAction(el) as Action;
         });
       }
-      this.props[key] = props[key];
     }
   }
   AddActivity(which: number, action: Action) {
