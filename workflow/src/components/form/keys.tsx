@@ -46,7 +46,7 @@ const Keys: FC<Props> = ({ className, placeholder, value, onChange }: Props): Re
 
   return (
     <>
-      <div className={`input-group ${className || ''}`}>
+      <div className={`input-group form-control border-0 p-0 ${className || ''}`}>
         <input
           type="text"
           className="form-control"
