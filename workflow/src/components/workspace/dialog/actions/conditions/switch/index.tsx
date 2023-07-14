@@ -91,7 +91,6 @@ const Switch: FC<IDialogProps> = ({ action }: IDialogProps): ReactElement => {
       <div className="input-group mb-3">
         <span className="input-group-text me-1">Expression:</span>
         <Form
-          className="form-control border-0 p-0"
           placeholder="Enter a VB expression"
           property={PropertiesService.property(actionType, 'value')}
           value={value}

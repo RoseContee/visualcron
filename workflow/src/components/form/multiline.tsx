@@ -41,7 +41,7 @@ const Multiline: FC<Props> = ({ className, placeholder, value, onChange }: Props
 
   return (
     <>
-      <div className={`input-group ${className || ''}`}>
+      <div className={`input-group form-control border-0 p-0 ${className || ''}`}>
         <textarea
           className="form-control"
           placeholder={placeholder}

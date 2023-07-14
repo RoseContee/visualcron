@@ -143,7 +143,7 @@ class LoopsForEach extends Loops {
   props: ILoopsForEachProps;
   constructor(guid: string) {
     super(guid);
-    this.minWidth = 540;
+    this.minWidth = 552;
     this.props = {
       body: null,
     };
