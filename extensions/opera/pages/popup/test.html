@@ -1,0 +1,339 @@
+<style type="text/css">
+    .params {
+        display: none;
+    }
+</style>
+
+<div class="container my-3">
+    <h2 class="text-center mb-3">Test Page</h2>
+    <div id="error-message" class="hidden">
+        <div class="alert alert-danger alert-dismissible">
+            <span>The system is running now. Please wait for it to complete.</span>
+        </div>
+    </div>
+    <div id="commands" class="row mb-3">
+        <div class="col-12">
+            <label>Actions:</label>
+        </div>
+        <div class="col-4">
+            <div class="form-check">
+                <input type="radio" id="action1" name="action" class="form-check-input" value="clickElement">
+                <label for="action1" class="form-check-label">clickElement</label>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="form-check">
+                <input type="radio" id="action2" name="action" class="form-check-input" value="checkElement">
+                <label for="action2" class="form-check-label">checkElement</label>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="form-check">
+                <input type="radio" id="action3" name="action" class="form-check-input" value="downloadFile">
+                <label for="action3" class="form-check-label">downloadFile</label>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="form-check">
+                <input type="radio" id="action4" name="action" class="form-check-input" value="extractData">
+                <label for="action4" class="form-check-label">extractData</label>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="form-check">
+                <input type="radio" id="action5" name="action" class="form-check-input" value="navigateToURL">
+                <label for="action5" class="form-check-label">navigateToURL</label>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="form-check">
+                <input type="radio" id="action6" name="action" class="form-check-input" value="populateField">
+                <label for="action6" class="form-check-label">populateField</label>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="form-check">
+                <input type="radio" id="action7" name="action" class="form-check-input" value="printPage">
+                <label for="action7" class="form-check-label">printPage</label>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="form-check">
+                <input type="radio" id="action8" name="action" class="form-check-input" value="selectElement">
+                <label for="action8" class="form-check-label">selectElement</label>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="form-check">
+                <input type="radio" id="action9" name="action" class="form-check-input" value="newTab">
+                <label for="action9" class="form-check-label">newTab</label>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="form-check">
+                <input type="radio" id="action10" name="action" class="form-check-input" value="changeTab">
+                <label for="action10" class="form-check-label">changeTab</label>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="form-check">
+                <input type="radio" id="action11" name="action" class="form-check-input" value="closeTab">
+                <label for="action11" class="form-check-label">closeTab</label>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="form-check">
+                <input type="radio" id="action12" name="action" class="form-check-input" value="screenshot">
+                <label for="action12" class="form-check-label">screenshot</label>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="form-check">
+                <input type="radio" id="action13" name="action" class="form-check-input" value="proxySetting">
+                <label for="action13" class="form-check-label">proxySetting</label>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="form-check">
+                <input type="radio" id="action14" name="action" class="form-check-input" value="extractTable">
+                <label for="action14" class="form-check-label">extractTable</label>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="form-check">
+                <input type="radio" id="action15" name="action" class="form-check-input" value="pageSource">
+                <label for="action15" class="form-check-label">pageSource</label>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="form-check">
+                <input type="radio" id="action16" name="action" class="form-check-input" value="waitElement">
+                <label for="action16" class="form-check-label">waitElement</label>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="form-check">
+                <input type="radio" id="action17" name="action" class="form-check-input" value="elementExists">
+                <label for="action17" class="form-check-label">elementExists</label>
+            </div>
+        </div>
+        <div class="col-4">
+            <div class="form-check">
+                <input type="radio" id="action18" name="action" class="form-check-input" value="waitAttributeChange">
+                <label for="action18" class="form-check-label">waitChange</label>
+            </div>
+        </div>
+        <div class="col-12">
+            <span id="action-error" class="small text-danger errors"></span>
+        </div>
+    </div>
+    <div class="params mb-3 downloadFile">
+        <div class="row">
+            <div class="col-12">
+                <label>Download By:</label>
+            </div>
+            <div class="col-4">
+                <div class="form-check">
+                    <input type="radio" id="downloadBy1" name="downloadBy" class="form-check-input" value="byClick" checked>
+                    <label for="downloadBy1" class="form-check-label">byClick</label>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="form-check">
+                    <input type="radio" id="downloadBy2" name="downloadBy" class="form-check-input" value="byURL">
+                    <label for="downloadBy2" class="form-check-label">byURL</label>
+                </div>
+            </div>
+            <div class="col-12">
+                <span id="downloadBy-error" class="small text-danger errors"></span>
+            </div>
+        </div>
+    </div>
+    <div class="params mb-3 clickElement checkElement downloadFile extractData populateField selectElement extractTable waitElement elementExists waitAttributeChange subparams byClick">
+        <label for="selector">Selector:</label>
+        <input type="text" id="selector" name="selector" class="form-control" placeholder="html > body > a">
+        <span id="selector-error" class="small text-danger errors"></span>
+    </div>
+    <div class="params mb-3 clickElement checkElement downloadFile extractData populateField selectElement extractTable waitElement waitAttributeChange subparams byClick">
+        <label for="waitElement">waitElement:</label>
+        <input type="number" id="waitElement" name="waitElement" value="0" class="form-control" placeholder="5000">
+        <span id="waitElement-error" class="small text-danger errors"></span>
+    </div>
+    <div class="params mb-3 checkElement">
+        <div class="form-check">
+            <input type="checkbox" id="checked" name="checked" class="form-check-input">
+            <label for="checked" class="form-check-label">Checked</label>
+        </div>
+        <span id="checked-error" class="small text-danger errors"></span>
+    </div>
+    <div class="params mb-3 extractData waitAttributeChange">
+        <label for="attribute">Attribute:</label>
+        <input type="text" id="attribute" name="attribute" class="form-control" placeholder="href">
+        <span id="attribute-error" class="small text-danger errors"></span>
+    </div>
+    <div class="params mb-3 downloadFile navigateToURL subparams byURL">
+        <label for="url">URL:</label>
+        <input type="url" id="url" name="url" class="form-control" placeholder="https://www.google.com">
+        <span id="url-error" class="small text-danger errors"></span>
+    </div>
+    <div class="params mb-3 populateField">
+        <div class="form-check">
+            <input type="checkbox" id="isEncrypted" name="isEncrypted" class="form-check-input">
+            <label for="isEncrypted" class="form-check-label">isEncrypted</label>
+        </div>
+        <span id="isEncrypted-error" class="small text-danger errors"></span>
+    </div>
+    <div class="params mb-3 populateField">
+        <label for="value">Value:</label>
+        <textarea id="value" name="value" class="form-control" placeholder="value" rows="5"></textarea>
+        <span id="value-error" class="small text-danger errors"></span>
+    </div>
+    <div class="params mb-3 populateField">
+        <label for="typingSpeed">typingSpeed:</label>
+        <input type="number" id="typingSpeed" name="typingSpeed" value="0" class="form-control" placeholder="200">
+        <span id="typingSpeed-error" class="small text-danger errors"></span>
+    </div>
+    <div class="params mb-3 selectElement">
+        <div class="form-check">
+            <input type="checkbox" id="select" name="select" class="form-check-input">
+            <label for="select" class="form-check-label">select</label>
+        </div>
+        <span id="selfFocus-error" class="small text-danger errors"></span>
+    </div>
+    <div class="params mb-3 selectElement">
+        <div class="form-check">
+            <input type="checkbox" id="selfFocus" name="selfFocus" class="form-check-input">
+            <label for="selfFocus" class="form-check-label">selfFocus</label>
+        </div>
+        <span id="selfFocus-error" class="small text-danger errors"></span>
+    </div>
+    <div class="params mb-3 newTab">
+        <div class="form-check">
+            <input type="checkbox" id="isIncognito" name="isIncognito" class="form-check-input">
+            <label for="isIncognito" class="form-check-label">isIncognito</label>
+        </div>
+        <span id="isIncognito-error" class="small text-danger errors"></span>
+    </div>
+    <div class="params mb-3 changeTab closeTab">
+        <div class="row">
+            <div class="col-12">
+                <label>searchType:</label>
+            </div>
+            <div class="col-3">
+                <div class="form-check">
+                    <input type="radio" id="searchType1" name="searchType" class="form-check-input" value="byName" checked>
+                    <label for="searchType1" class="form-check-label">byName</label>
+                </div>
+            </div>
+            <div class="col-3">
+                <div class="form-check">
+                    <input type="radio" id="searchType2" name="searchType" class="form-check-input" value="byIndex">
+                    <label for="searchType2" class="form-check-label">byIndex</label>
+                </div>
+            </div>
+            <div class="params col-3 closeTab">
+                <div class="form-check">
+                    <input type="radio" id="searchType3" name="searchType" class="form-check-input" value="current">
+                    <label for="searchType3" class="form-check-label">current</label>
+                </div>
+            </div>
+            <div class="col-12">
+                <span id="searchType-error" class="small text-danger errors"></span>
+            </div>
+        </div>
+    </div>
+    <div class="params mb-3 changeTab closeTab subparams byName">
+        <label for="tabName">tabName:</label>
+        <input type="text" id="tabName" name="tabName" class="form-control" placeholder="Google Do">
+        <span id="tabName-error" class="small text-danger errors"></span>
+    </div>
+    <div class="params mb-3 changeTab closeTab subparams byIndex">
+        <label for="tabIndex">tabIndex:</label>
+        <input type="number" id="tabIndex" name="tabIndex" class="form-control" placeholder="2">
+        <span id="tabIndex-error" class="small text-danger errors"></span>
+    </div>
+    <div class="params mb-3 screenshot">
+        <div class="row">
+            <div class="col-12">
+                <label>Type:</label>
+            </div>
+            <div class="col-4">
+                <div class="form-check">
+                    <input type="radio" id="type2" name="type" class="form-check-input" value="window" checked>
+                    <label for="type2" class="form-check-label">window</label>
+                </div>
+            </div>
+            <div class="col-4">
+                <div class="form-check">
+                    <input type="radio" id="type1" name="type" class="form-check-input" value="page">
+                    <label for="type1" class="form-check-label">page</label>
+                </div>
+            </div>
+            <div class="col-12">
+                <span id="type-error" class="small text-danger errors"></span>
+            </div>
+        </div>
+    </div>
+    <div class="params mb-3 proxySetting">
+        <div class="form-check">
+            <input type="checkbox" id="direct" name="direct" class="form-check-input">
+            <label for="direct" class="form-check-label">direct</label>
+        </div>
+        <span id="direct-error" class="small text-danger errors"></span>
+    </div>
+    <div class="params mb-3 proxySetting subparams">
+        <label for="scheme">scheme:</label>
+        <input type="text" id="scheme" name="scheme" class="form-control" placeholder="http/https/socks4/socks5">
+        <span id="scheme-error" class="small text-danger errors"></span>
+    </div>
+    <div class="params mb-3 proxySetting subparams">
+        <label for="host">host:</label>
+        <input type="text" id="host" name="host" class="form-control" placeholder="185.135.193.38">
+        <span id="host-error" class="small text-danger errors"></span>
+    </div>
+    <div class="params mb-3 proxySetting subparams">
+        <label for="port">port:</label>
+        <input type="text" id="port" name="port" class="form-control" placeholder="3128">
+        <span id="port-error" class="small text-danger errors"></span>
+    </div>
+    <div class="params mb-3 proxySetting subparams">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" class="form-control" placeholder="Enter username">
+        <span id="username-error" class="small text-danger errors"></span>
+    </div>
+    <div class="params mb-3 proxySetting subparams">
+        <label for="password">Password:</label>
+        <input type="text" id="password" name="password" class="form-control" placeholder="Enter password">
+        <span id="password-error" class="small text-danger errors"></span>
+    </div>
+    <div class="params mb-3 extractTable">
+        <label for="rowSeparator">rowSeparator:</label>
+        <input type="text" id="rowSeparator" name="rowSeparator" class="form-control" placeholder="\r\n">
+        <span id="rowSeparator-error" class="small text-danger errors"></span>
+    </div>
+    <div class="params mb-3 extractTable">
+        <label for="columnSeparator">columnSeparator:</label>
+        <input type="text" id="columnSeparator" name="columnSeparator" class="form-control" placeholder="">
+        <span id="columnSeparator-error" class="small text-danger errors"></span>
+    </div>
+    <div class="params mb-3 extractTable">
+        <label for="textQualifierChar">textQualifierChar:</label>
+        <input type="text" id="textQualifierChar" name="textQualifierChar" class="form-control" placeholder="&quot;">
+        <span id="textQualifierChar-error" class="small text-danger errors"></span>
+    </div>
+    <div class="params mb-3 extractTable">
+        <div class="form-check">
+            <input type="checkbox" id="includeColumnNames" name="includeColumnNames" class="form-check-input">
+            <label for="includeColumnNames" class="form-check-label">includeColumnNames</label>
+        </div>
+        <span id="includeColumnNames-error" class="small text-danger errors"></span>
+    </div>
+    <div class="params mb-3 waitAttributeChange">
+        <label for="timeout">Timeout:</label>
+        <input type="number" id="timeout" name="timeout" value="0" class="form-control" placeholder="timeout">
+        <span id="timeout-error" class="small text-danger errors"></span>
+    </div>
+    <div class="text-center">
+        <button id="run" class="btn btn-primary hidden">Run</button>
+    </div>
+</div>

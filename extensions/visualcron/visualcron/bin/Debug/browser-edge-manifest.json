@@ -1,0 +1,9 @@
+{
+  "name": "com.visualcron.edge_automation",
+  "description": "VisualCron Edge Automation",
+  "path": "visualcron.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://jepjmmakjdiniifeaapaginankacdfha/"
+  ]
+}

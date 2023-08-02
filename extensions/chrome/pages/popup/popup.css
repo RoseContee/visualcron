@@ -1,0 +1,56 @@
+body,
+#mainpage {
+    min-width: 400px;
+    max-width: 450px;
+    min-height: 400px;
+    color: #48b9e3;
+}
+
+.hidden {
+    display: none;
+}
+
+#mainpage {
+    border: #48b9e3 solid 1px;
+    background-color: #071d34;
+    margin-bottom: 1px;
+}
+
+#mainpage .main-container {
+    padding: .8rem;
+    min-height: 400px;
+}
+
+#mainpage ul.main-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#mainpage ul.main-menu li hr {
+    background-color: #44c2f1;
+    height: 1px;
+    opacity: 1;
+}
+
+#mainpage ul.main-menu li a {
+    color: #48b9e3;
+    text-decoration: none;
+    display: block;
+}
+
+#mainpage ul.main-menu li a span {
+    display: block;
+}
+
+#mainpage ul.main-menu li a span + img {
+    margin-top: -28px;
+}
+
+#mainpage .form-control,
+#mainpage .form-control:focus,
+#mainpage .form-check-input {
+    background-color: transparent;
+    color: #48b9e3;
+    border-color: #48b9e3;
+}

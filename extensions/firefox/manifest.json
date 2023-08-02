@@ -1,0 +1,38 @@
+{
+    "name": "VisualCron",
+    "description": "VisualCron",
+    "version": "1.0.0",
+    "manifest_version": 2,
+    "browser_specific_settings": {
+        "gecko": {
+            "id": "automation@visualcron.com"
+        }
+    },
+    "background": {
+        "scripts": ["/js/background.js"]
+    },
+    "browser_action": {
+        "default_popup": "/pages/popup/popup.html"
+    },
+    "content_scripts" : [{
+        "matches": [ "<all_urls>" ],
+        "match_about_blank": true,
+        "js": [ "/js/content-scripts/main.js" ]
+    }, {
+        "matches": [ "<all_urls>" ],
+        "all_frames": true,
+        "match_about_blank": true,
+        "js": [ "/js/content-scripts/recordActions.js" ]
+    }],
+    "icons": {
+        "16": "/img/icons/default.png",
+        "32": "/img/icons/32.png",
+        "48": "/img/icons/48.png",
+        "128": "/img/icons/128.png"
+    },
+    "permissions": [
+        "<all_urls>", "tabs", "activeTab", "storage", "downloads", "proxy",
+        "management", "webNavigation", "webRequest", "notifications", "nativeMessaging"
+    ],
+    "content_security_policy": "script-src 'self' 'unsafe-eval'; object-src 'self'"
+}

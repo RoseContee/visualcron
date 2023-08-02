@@ -1,0 +1,36 @@
+{
+    "name": "VisualCron",
+    "description": "VisualCron",
+    "version": "1.0.0",
+    "manifest_version": 3,
+    "background": {
+        "service_worker": "/js/background.js"
+    },
+    "action": {
+        "default_popup": "/pages/popup/popup.html"
+    },
+    "content_scripts" : [{
+        "matches": [ "<all_urls>" ],
+        "match_about_blank": true,
+        "js": [ "/js/content-scripts/main.js" ]
+    }, {
+        "matches": [ "<all_urls>" ],
+        "all_frames": true,
+        "match_about_blank": true,
+        "js": [ "/js/content-scripts/recordActions.js" ]
+    }],
+    "icons": {
+        "16": "/img/icons/default.png",
+        "32": "/img/icons/32.png",
+        "48": "/img/icons/48.png",
+        "128": "/img/icons/128.png"
+    },
+    "host_permissions": [ "<all_urls>" ],
+    "permissions": [
+        "tabs", "activeTab", "storage", "downloads", "scripting", "proxy",
+        "management", "webRequest", "notifications", "nativeMessaging"
+    ],
+    "content_security_policy": {
+        "extension_pages": "script-src 'self'; object-src 'self'"
+    }
+}
