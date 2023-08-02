@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Debug | VisualCron Extension</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="/plugins/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link href="/plugins/daterangepicker/daterangepicker.css" rel="stylesheet">
+    <link href="logs.css" rel="stylesheet">
+
+    <script src="/plugins/jquery/jquery.min.js"></script>
+    <script src="/plugins/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="/plugins/moment.min.js"></script>
+    <script src="/plugins/daterangepicker/daterangepicker.min.js"></script>
+    <script src="logs.js"></script>
+</head>
+
+<body>
+    <div class="px-3">
+        <div class="row">
+            <div class="col-12 text-end mt-3">
+                <img src="/img/logo.png" alt="logo" class="logo">
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-6 mt-3">
+                <h4>Logs:</h4>
+            </div>
+            <div class="col-6 mt-3 text-end">
+                <button id="clear-btn" class="btn btn-danger">Clear</button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-lg-4 mt-2">
+                <label for="date-range" class="form-label">Date range</label>
+                <input type="text" id="date-range" class="form-control" placeholder="Select date range" readonly>
+            </div>
+            <div class="col-md-6 col-lg-3 mt-2">
+                <label for="search" class="form-label">Search Text</label>
+                <input type="text" id="search" class="form-control" placeholder="Log details for search">
+            </div>
+            <div class="col-md-6 col-lg-2 mt-2">
+                <label for="log-type" class="form-label">Log Type</label>
+                <select id="log-type" class="form-control">
+                    <option value="all">All</option>
+                    <option value="info">Info</option>
+                    <option value="error">Error</option>
+                </select>
+            </div>
+            <div class="col-md-6 col-lg-2 mt-2">
+                <label for="last-logs" class="form-label">Last Logs</label>
+                <input type="number" id="last-logs" class="form-control" placeholder="Last logs">
+            </div>
+            <div class="col-lg-1 text-end align-self-end mt-2">
+                <button id="filter-btn" class="btn btn-info">Filter</button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12 mt-5">
+                <table class="table table-bordered table-striped">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Log Type</th>
+                            <th>Details</th>
+                            <th>Job ID</th>
+                            <th>Task ID</th>
+                            <th>Server Version</th>
+                            <th>Build Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logs-data">
+                        <tr>
+                            <td colspan="9" class="text-center">Not found logs</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

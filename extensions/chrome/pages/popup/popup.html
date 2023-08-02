@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>VisualCron Extension</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="/plugins/bootstrap/bootstrap.min.css" rel="stylesheet">
+    <link href="popup.css" rel="stylesheet">
+
+    <script src="/plugins/jquery/jquery.min.js"></script>
+    <script src="/plugins/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="popup.js"></script>
+</head>
+
+<body id="main">
+    <div id="mainpage">
+        <div class="main-container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <img src="/img/logo.png" alt="logo" class="img-fluid">
+                </div>
+                <div class="col-12">
+                    <ul class="main-menu">
+                        <li><hr></li>
+                        <li>
+                            <a id="homepage-btn" href="#" class="pb-2">
+                                Homepage
+                            </a>
+                        </li>
+                        <li>
+                            <a id="document-btn" href="#" class="pb-2">
+                                Documentation
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#">
+                                <span id="webclient-btn">Web Client</span>
+                                <img src="/img/Settings.png" alt="settings" class="float-end"
+                                    data-bs-toggle="collapse" data-bs-target="#webclient-container">
+                            </a>
+                            <div id="webclient-container" class="w-100 collapse">
+                                <div class="mt-2">
+                                    <label for="webclient-url" class="form-label">URL:</label>
+                                    <input type="text" id="webclient-url" class="form-control" placeholder="Enter url">
+                                    <span id="webclient-url-error" class="small text-danger hidden">Please input URL</span>
+                                </div>
+                                <div class="mt-2">
+                                    <label for="webclient-port" class="form-label">Port:</label>
+                                    <input type="number" id="webclient-port" class="form-control" placeholder="Enter port">
+                                    <span id="webclient-port-error" class="small text-danger hidden">Please input Port</span>
+                                </div>
+                                <div class="mt-2 text-end">
+                                    <button id="webclient-save-btn" class="btn btn-info btn-sm">Save</button>
+                                </div>
+                            </div>
+                        </li>
+                        <li><hr></li>
+                        <li>
+                            <a href="#">
+                                <span id="logs-btn">Logs</span>
+                                <img src="/img/Settings.png" alt="settings" class="float-end"
+                                    data-bs-toggle="collapse" data-bs-target="#logs-container">
+                            </a>
+                            <div id="logs-container" class="w-100 collapse">
+                                <div class="mt-2">
+                                    <div class="form-check">
+                                        <input type="checkbox" id="extended-debug" class="form-check-input">
+                                        <label for="extended-debug" class="form-check-label">Extended debugging</label>
+                                    </div>
+                                </div>
+                                <div class="mt-2">
+                                    <label for="max-log" class="form-label">Maximum number of logs:</label>
+                                    <input type="number" id="max-log" class="form-control" placeholder="Enter maximum number of logs">
+                                    <span id="max-log-error" class="small text-danger hidden">Please input maximum number of logs</span>
+                                </div>
+                                <div class="mt-2 text-end">
+                                    <button id="logs-save-btn" class="btn btn-info btn-sm">Save</button>
+                                </div>
+                            </div>
+                        </li>
+                        <li><hr></li>
+                        <li>
+                            Version <span id="version">x.x.x</span> - <span id="date">xxxx-xx-xx</span>
+                        </li>
+
+
+                        <!-- End Test Controls -->
+                        <li><hr></li>
+                        <li>
+                            <a id="testpage-btn" href="#">Test Page</a>
+                        </li>
+                        <li>
+                            <div class="pt-2">Record & Playback</div>
+                            <div class="mt-3 d-flex justify-content-around">
+                                <button id="start-record-btn" class="btn btn-primary btn-sm">Start Record</button>
+                                <button id="pause-record-btn" class="btn btn-warning btn-sm hidden">Pause Record</button>
+                                <button id="resume-record-btn" class="btn btn-info btn-sm hidden">Resume Record</button>
+                                <button id="stop-record-btn" class="btn btn-danger btn-sm hidden">Stop Record</button>
+
+                                <button id="start-play-btn" class="btn btn-primary btn-sm">Start Play</button>
+                                <button id="pause-play-btn" class="btn btn-warning btn-sm hidden">Pause Play</button>
+                                <button id="resume-play-btn" class="btn btn-info btn-sm hidden">Resume Play</button>
+                                <button id="stop-play-btn" class="btn btn-danger btn-sm hidden">Stop Play</button>
+                            </div>
+                        </li>
+                        <!-- End Test Controls -->
+
+
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

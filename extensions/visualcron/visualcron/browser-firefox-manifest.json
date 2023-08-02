@@ -1,0 +1,9 @@
+{
+  "name": "com.visualcron.firefox_automation",
+  "description": "VisualCron Firefox Automation",
+  "path": "visualcron.exe",
+  "type": "stdio",
+  "allowed_extensions": [
+    "automation@visualcron.com"
+  ]
+}

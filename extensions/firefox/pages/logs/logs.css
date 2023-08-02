@@ -1,0 +1,36 @@
+body {
+    color: #48b9e3;
+    background-color: #071d34;
+}
+
+.logo {
+    max-width: 400px;
+}
+
+.word-break-all {
+    word-break: break-all;
+}
+
+.form-control:disabled,
+.form-control[readonly],
+.form-control,
+.form-control:focus {
+    background-color: transparent;
+    color: #48b9e3;
+    border-color: #48b9e3;
+}
+
+.form-control option {
+    background-color: #071d34;
+}
+
+table.table {
+    border-radius: 5px;
+    color: #48b9e3;
+    border-color: #2c445d;
+}
+
+.table-striped > tbody > tr:nth-of-type(odd) > * {
+    color: #48b9e3;
+    background-color: #11263d;
+}

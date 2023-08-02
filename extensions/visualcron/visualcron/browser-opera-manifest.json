@@ -1,0 +1,9 @@
+{
+  "name": "com.visualcron.opera_automation",
+  "description": "VisualCron Opera Automation",
+  "path": "visualcron.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://pkpjnfgeihkigfnjnpkdiglncfpfmcco/"
+  ]
+}

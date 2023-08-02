@@ -1,0 +1,9 @@
+{
+  "name": "com.visualcron.chrome_automation",
+  "description": "VisualCron Chrome Automation",
+  "path": "visualcron.exe",
+  "type": "stdio",
+  "allowed_origins": [
+    "chrome-extension://mfepfhgdlbgoaepomhdiaokakgeepcaf/"
+  ]
+}
