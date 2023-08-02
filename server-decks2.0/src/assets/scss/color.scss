@@ -1,0 +1,128 @@
+/* Define Theme Color */
+.main-container,
+.main-container.darkblue {
+  --body-bg: #071d34;
+  --body-text: #c4c4c4;
+
+  --text-danger: #ff4848;
+
+  --deck-border: #213951;
+  --deck-header-text: #c4c4c4;
+  --deck-header-bg: #041527;
+  --deck-footer-bg: #041527;
+
+  --main-toggle: #ffa500;
+  --dropdown-bg: #1c3146;
+  --dropdown-border: #53616d;
+  --dropdown-hover-border: #2f455c;
+
+  --dialog-border: #20374e;
+  --dialog-header-text: #c4c4c4;
+  --dialog-header-bg: #041527;
+  --dialog-header-hover-bg: #091b2d;
+  --dialog-body-bg: #1c3146;
+
+  --form-control-bg: #071d34;
+  --form-control-border: #2c445d;
+  --form-control-hover-bg: #071d34;
+  --form-control-hover-border: #21c2f8;
+  --form-control-select-button-bg: #071d34;
+  --form-control-select-button-hover-bg: #1c3146;
+  --form-control-select-button-group-active-bg: #1c3146;
+  --form-control-select-button-group-hover-bg: #071d34;
+  --form-control-option-bg: #11263d;
+  --form-control-option-even-bg: #0c2138;
+  --form-control-option-hover-bg: #213951;
+
+  --form-button-hover-bg: #2c445d;
+  --form-button-hover-border: #21c2f8;
+
+  --chart-axis-label: #c4c4c4;
+  --chart-marker-bg: #c4c4c4;
+  --chart-tooltip-bg: #17293bad;
+  --chart-tooltip-border: #20374e;
+  --chart-cpu-bg: #14aced;
+  --chart-cpu-track-bg: #c4c4c4;
+  --chart-health-bg: #14aced;
+  --chart-success-ratio-bg: #38b879;
+  --chart-failed-ratio-bg: #ef4b4d;
+  --chart-roi-bg: #3cb879;
+}
+.main-container.darkgrey {
+  --body-bg: #252525;
+  --body-text: #c4c4c4;
+
+  --deck-border: #434343;
+  --deck-header-text: #c4c4c4;
+  --deck-header-bg: #0a0a0a;
+  --deck-footer-bg: #0a0a0a;
+
+  --main-toggle: #ffa500;
+  --dropdown-bg: #303030;
+  --dropdown-border: #808080;
+  --dropdown-hover-border: #505050;
+
+  --dialog-border: #434343;
+  --dialog-header-text: #c4c4c4;
+  --dialog-header-bg: #0a0a0a;
+  --dialog-header-hover-bg: #121212;
+  --dialog-body-bg: #303030;
+
+  --form-control-bg: #252525;
+  --form-control-border: #434343;
+  --form-control-hover-bg: #252525;
+  --form-control-hover-border: #505050;
+  --form-control-select-button-bg: #434343;
+  --form-control-select-button-hover-bg: #434343;
+  --form-control-select-button-group-active-bg: #434343;
+  --form-control-select-button-group-hover-bg: #434343;
+  --form-control-option-bg: #252525;
+  --form-control-option-even-bg: #303030;
+  --form-control-option-hover-bg: #434343;
+
+  --form-button-hover-bg: #434343;
+  --form-button-hover-border: #21c2f8;
+
+  --chart-tooltip-bg: #282828ad;
+  --chart-tooltip-border: #434343;
+}
+.main-container.lightgrey {
+  --body-bg: #f5f5f5;
+  --body-text: #000000;
+
+  --deck-border: #2d589b;
+  --deck-header-text: #777777;
+  --deck-header-bg: #444e5a;
+  --deck-footer-bg: #808080;
+
+  --main-toggle: #ffa500;
+  --dropdown-bg: #f0f0f0;
+  --dropdown-border: #808080;
+  --dropdown-hover-border: #505050;
+
+  --dialog-border: #444e5a;
+  --dialog-header-text: #e7e8ea;
+  --dialog-header-bg: #444e5a;
+  --dialog-header-hover-bg: #666e78;
+  --dialog-body-bg: #f0f0f0;
+
+  --form-control-bg: #ffffff;
+  --form-control-border: #acacac;
+  --form-control-hover-bg: #f0ffff;
+  --form-control-hover-border: #a3bde3;
+  --form-control-select-button-bg: #ffffff;
+  --form-control-select-button-hover-bg: #f1d13e;
+  --form-control-select-button-group-active-bg: #a3bde3;
+  --form-control-select-button-group-hover-bg: #d5e1f2;
+  --form-control-option-bg: #ffffff;
+  --form-control-option-even-bg: #f2f2f2;
+  --form-control-option-hover-bg: #d5e1f2;
+
+  --form-button-hover-bg: #ffd700;
+  --form-button-hover-border: #7eb4ea;
+
+  --chart-axis-label: #000000;
+  --chart-tooltip-bg: #cacacaad;
+  --chart-tooltip-border: #444e5a;
+}
+/* End Define Color */

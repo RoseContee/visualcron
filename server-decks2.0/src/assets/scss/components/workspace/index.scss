@@ -1,0 +1,74 @@
+@import './overview.scss';
+@import './scrollable.scss';
+@import './single-deck.scss';
+
+.workspace {
+  .workspace-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    .form-button {
+      height: auto;
+    }
+  }
+  .workspace-body {
+    height: calc(100vh - 44px - 36px);
+    padding: 0.5rem;
+    overflow: auto;
+    .decks-container {
+      position: relative;
+    }
+  }
+  .workspace-footer {
+    position: relative;
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 1rem;
+    .workspace-footer-middle {
+      position: absolute;
+      display: flex;
+      justify-content: center;
+      width: 100%;
+      left: 0;
+    }
+    .workspace-footer-left {
+      z-index: 1;
+    }
+    .workspace-footer-right {
+      display: flex;
+      z-index: 1;
+      .zoom-slider {
+        width: 200px;
+        .rc-slider {
+          padding: 6px 0;
+          .rc-slider-rail,
+          .rc-slider-track {
+            height: 2px;
+            border-radius: 0;
+            background-color: var(--body-text);
+          }
+          .rc-slider-step {
+            height: 2px;
+            .rc-slider-dot {
+              width: 1px;
+              height: 10px;
+              bottom: -4px;
+              border: 0;
+              border-radius: 0;
+            }
+          }
+          .rc-slider-handle {
+            width: 6px;
+            margin-top: -6px;
+            background-color: var(--body-text);
+            border: none;
+            border-radius: 0;
+            box-shadow: none !important;
+            opacity: 1;
+          }
+        }
+      }
+    }
+  }
+}

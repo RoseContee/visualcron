@@ -1,0 +1,130 @@
+/* Define Theme Color */
+body,
+body.darkblue {
+  --body-bg: #1c3146;
+  --body-text: #c4c4c4;
+
+  --primary-bg: #2c4d6d;
+  --primary-border: #45586e;
+  --primary-active-bg: #4f7ca8;
+  --primary-active-border: #57b8fb;
+
+  --text-link: #21c2f8;
+  --drop-activity-color: #c4c4c4;
+  --text-muted: #6d6d6d;
+  --text-danger: #ff4848;
+  --text-disabled: #808080;
+
+  --action-group-title-bg: #1c3146;
+  --action-hover-bg: #2c4d6d;
+  --action-hover-border: #45586e;
+
+  --form-control-bg: #071d34;
+  --form-control-border: #2c445d;
+  --form-control-hover-bg: #071d34;
+  --form-control-hover-border: #21c2f8;
+  --form-control-select-button-bg: #071d34;
+  --form-control-select-button-hover-bg: #1c3146;
+  --form-control-select-button-group-active-bg: #1c3146;
+  --form-control-select-button-group-hover-bg: #071d34;
+  --form-control-option-bg: #11263d;
+  --form-control-option-even-bg: #0c2138;
+  --form-control-option-hover-bg: #213951;
+
+  --form-button-hover-bg: #2c445d;
+  --form-button-hover-border: #21c2f8;
+
+  --menu-bg1: #1c3146;
+  --menu-bg2: #1c3146;
+  --menu-border: #2c4d6d;
+  --menu-item-hover-bg1: #4f7ca8;
+  --menu-item-hover-bg2: #4f7ca8;
+  --menu-item-hover-border: #2c4d6d;
+
+  --modal-border: #20374f;
+  --modal-header-bg: #041527;
+  --modal-title: #c4c4c4;
+}
+body.darkgrey {
+  --body-bg: #303030;
+  --body-text: #c4c4c4;
+
+  --primary-bg: #252525;
+  --primary-border: #666565;
+  --primary-active-bg: #434343;
+  --primary-active-border: #57b8fb;
+
+  --text-link: #21c2f8;
+  --drop-activity-color: #c4c4c4;
+
+  --action-group-title-bg: #303030;
+  --action-hover-bg: #676767;
+  --action-hover-border: #161616;
+
+  --form-control-bg: #252525;
+  --form-control-border: #434343;
+  --form-control-hover-bg: #252525;
+  --form-control-hover-border: #505050;
+  --form-control-select-button-bg: #434343;
+  --form-control-select-button-hover-bg: #434343;
+  --form-control-select-button-group-active-bg: #434343;
+  --form-control-select-button-group-hover-bg: #434343;
+  --form-control-option-bg: #252525;
+  --form-control-option-even-bg: #303030;
+  --form-control-option-hover-bg: #434343;
+
+  --form-button-hover-bg: #434343;
+  --form-button-hover-border: #21c2f8;
+
+  --menu-bg1: #303030;
+  --menu-bg2: #303030;
+  --menu-border: #252525;
+  --menu-item-hover-bg1: #434343;
+  --menu-item-hover-bg2: #434343;
+  --menu-item-hover-border: #252525;
+
+  --modal-border: #363636;
+  --modal-header-bg: #0a0a0a;
+}
+body.lightgrey {
+  --body-bg: #ffffff;
+  --body-text: #000000;
+
+  --primary-bg: #e9ecee;
+  --primary-border: #d0d7e2;
+  --primary-active-bg: #ffe8a6;
+  --primary-active-border: #e5c365;
+
+  --text-link: #0000ff;
+  --drop-activity-color: #a8b3c2;
+
+  --action-group-title-bg: #e9ecee;
+  --action-hover-bg: #ffe8a6;
+  --action-hover-border: #ffe8a6;
+
+  --form-control-bg: #ffffff;
+  --form-control-border: #acacac;
+  --form-control-hover-bg: #f0ffff;
+  --form-control-hover-border: #a3bde3;
+  --form-control-select-button-bg: #ffffff;
+  --form-control-select-button-hover-bg: #f1d13e;
+  --form-control-select-button-group-active-bg: #a3bde3;
+  --form-control-select-button-group-hover-bg: #d5e1f2;
+  --form-control-option-bg: #ffffff;
+  --form-control-option-even-bg: #f2f2f2;
+  --form-control-option-hover-bg: #d5e1f2;
+
+  --form-button-hover-bg: #ffd700;
+  --form-button-hover-border: #7eb4ea;
+
+  --menu-bg1: #e9ecee;
+  --menu-bg2: #d0d7e2;
+  --menu-border: #9ba7b7;
+  --menu-item-hover-bg1: #fffcf2;
+  --menu-item-hover-bg2: #ffecb5;
+  --menu-item-hover-border: #e5c365;
+
+  --modal-border: #b1b1b1;
+  --modal-header-bg: #444e5a;
+}
+/* End Define Color */

@@ -1,0 +1,76 @@
+@import './components/index.scss';
+
+.dialog {
+  margin-left: auto;
+  margin-right: auto;
+  border: 1px solid var(--primary-border);
+  border-radius: 2px;
+  &.active {
+    border-color: var(--primary-active-border);
+    & > .dialog-header {
+      background-color: var(--primary-active-bg);
+      border-color: var(--primary-active-border);
+    }
+  }
+  &.collapsed {
+    .dialog-body {
+      p {
+        min-width: 200px;
+        margin-top: -0.25rem !important;
+        margin-bottom: -0.25rem !important;
+      }
+    }
+  }
+  &.empty {
+    .dialog-header {
+      border-bottom: none;
+    }
+    .dialog-body {
+      display: none;
+    }
+  }
+  .dialog-header {
+    padding: 1px;
+    background-color: var(--primary-bg);
+    border-bottom: 1px solid var(--primary-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    .dialog-title {
+      display: flex;
+      align-items: center;
+      .dialog-icon {
+        margin-right: 0.1rem;
+        pointer-events: none;
+      }
+      span {
+        min-width: 100px;
+      }
+    }
+    .dialog-toolbox {
+      padding-left: 0.25rem;
+      display: flex;
+      align-items: center;
+      .dialog-button {
+        cursor: pointer;
+        &:hover {
+          background-color: var(--form-button-hover-bg);
+          &.close {
+            background-color: var(--text-danger);
+          }
+        }
+      }
+    }
+    .dialog-icon,
+    .dialog-button {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+  .dialog-body {
+    padding: 0.5rem;
+  }
+}

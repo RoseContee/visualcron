@@ -1,0 +1,34 @@
+.drop-activity {
+  & * {
+    pointer-events: none;
+  }
+  width: 100%;
+  text-align: center;
+  &.active {
+    .bar-area {
+      background-color: var(--drop-activity-color);
+    }
+    .hover-area > *:not(:first-child) {
+      display: block;
+    }
+  }
+  .hover-area {
+    width: 100%;
+    color: var(--drop-activity-color);
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+    overflow: hidden;
+    & > *:not(:first-child) {
+      display: none;
+    }
+  }
+  .text-holder {
+    width: 100%;
+    white-space: nowrap;
+  }
+  .bar-area {
+    width: 100%;
+    padding-top: 0.25rem;
+    padding-bottom: 0.25rem;
+  }
+}

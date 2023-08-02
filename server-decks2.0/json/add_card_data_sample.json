@@ -1,0 +1,475 @@
+{
+  "cardsData": [
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (OperatingSystemInfo)",
+      "data": {
+        "os": "Microsoft Windows 10 Pro 64-bit",
+        "installedOn": "Installed on: 31.08.2022"
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (NetworkInfo)",
+      "data": {
+        "address": "localhost(127.0.0.1)",
+        "domain": "WORKGROUP"
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (OsCpuUsage)",
+      "data": {
+        "usage": 30.5
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (OsMemoryUsage)",
+      "data": {
+        "used": 30.5,
+        "total": 100
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (OsUptime)",
+      "data": {
+        "uptime": "01:09:10.0"
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (ComputerInfo)",
+      "data": {
+        "processor": "Intel(R) Core(TM) i5-3470 CPU @ 3.20GHz 3.20 GHz",
+        "ram": "12.0 GB"
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (ClientConnectionsList)",
+      "data": {
+        "connections": [
+          {
+            "type": "VCCClient",
+            "userName": "admin",
+            "windowsUser": "MyCom",
+            "sid": "1",
+            "date": "7/20/2018 12.42:07 PM",
+            "address": "127.0.0.1"
+          },
+          {
+            "type": "TrayClient",
+            "userName": "VCTray Client",
+            "windowsUser": "MyCom",
+            "sid": "1",
+            "date": "7/20/2018 12.42:07 PM",
+            "address": "127.0.0.1"
+          }
+        ]
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (ClientConnectionsCount)",
+      "data": {
+        "clients": 2,
+        "users": 1
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (CurrentVersion)",
+      "data": {
+        "version": "10.0.0",
+        "date": "2023-02-17"
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (ServerEvents)",
+      "data": {
+        "events": [
+          {
+            "date": "5/20/2023 12:42 PM",
+            "server": "localhost",
+            "type": "Update available",
+            "message": "An update of VisualCron software is available (10.0.0)"
+          },
+          {
+            "date": "5/20/2023 12:42 PM",
+            "server": "localhost",
+            "type": "User logon",
+            "message": "User 'VisualCron Default Admin' logged in successfully through Windows Client from DESKTOP-GVAI32U"
+          }
+        ]
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (RunningJobs)",
+      "data": {
+        "running": 1,
+        "total": 2
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (JobNextRun)",
+      "data": {
+        "jobs": [
+          {
+            "name": "Backup settings",
+            "time": "09:44:34.5",
+            "nextRun": "7/20/2023 11:00:00 PM"
+          },
+          {
+            "name": "Delete old log files",
+            "time": "09:44:34.5",
+            "nextRun": "7/20/2023 11:00:00 PM"
+          }
+        ]
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (JobRuns)",
+      "data": {
+        "jobs": [
+          {
+            "name": "Backup settings",
+            "today": 0,
+            "lastWeek": 5,
+            "lastMonth": 20
+          },
+          {
+            "name": "Delete old log files",
+            "today": 0,
+            "lastWeek": 5,
+            "lastMonth": 20
+          }
+        ]
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (JobsRunning)",
+      "data": {
+        "running": 1,
+        "total": 2
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (JobCount)",
+      "data": {
+        "jobs": 2
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (JobSuccessRatio)",
+      "data": {
+        "jobs": [
+          {
+            "name": "Backup settings",
+            "today": {
+              "success": 0,
+              "total": 2
+            },
+            "week": {
+              "success": 10,
+              "total": 10
+            },
+            "month": {
+              "success": 10,
+              "total": 20
+            },
+            "year": {
+              "success": 200,
+              "total": 300
+            },
+            "all": {
+              "success": 220,
+              "total": 332
+            }
+          },
+          {
+            "name": "Delete old log files",
+            "today": {
+              "success": 0,
+              "total": 2
+            },
+            "week": {
+              "success": 10,
+              "total": 10
+            },
+            "month": {
+              "success": 10,
+              "total": 20
+            },
+            "year": {
+              "success": 200,
+              "total": 300
+            },
+            "all": {
+              "success": 220,
+              "total": 332
+            }
+          }
+        ]
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (NextExecution)",
+      "data": {
+        "jobs": [
+          {
+            "nextExecution": "7/20/2023 11:00:00 PM",
+            "name": "Backup settings"
+          },
+          {
+            "nextExecution": "7/20/2023 11:00:00 PM",
+            "name": "Delete old log files"
+          }
+        ]
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (NumberOfMFTServers)",
+      "data": {
+        "servers": [
+          {
+            "serverName": "localhost",
+            "ports": "80",
+            "type": "VCCClient",
+            "state": "state",
+            "connections": "1",
+            "status": "status"
+          },
+          {
+            "serverName": "localhost",
+            "ports": "80",
+            "type": "TrayClient",
+            "state": "state",
+            "connections": "1",
+            "status": "status"
+          }
+        ]
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (NumberOfConnectedUsers)",
+      "data": {
+        "users": [
+          {
+            "email": "admin@admin.com",
+            "username": "admin",
+            "name": "admin",
+            "lastAccess": "7/20/2018 10:00:00 PM"
+          }
+        ]
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (ServerHealth)",
+      "data": {
+        "serverHealth": 5
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (ServerHealthChart)",
+      "data": {
+        "serverHealth": [
+          {
+            "time": "02:45:30",
+            "health": 5
+          },
+          {
+            "time": "02:45:32",
+            "health": 4
+          },
+          {
+            "time": "02:45:34",
+            "health": 5
+          }
+        ]
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (ServerHealthLogHistory)",
+      "data": {
+        "serverHealth": [
+          {
+            "eventDate": "7/20/2018 2:54:27 PM",
+            "health": 5,
+            "serverName": "DESKTOP-GVAI32U",
+            "reasonForChange": "Default (success): Any"
+          },
+          {
+            "eventDate": "7/20/2018 2:54:25 PM",
+            "health": 4,
+            "serverName": "DESKTOP-GVAI32U",
+            "reasonForChange": "OSCPU > 25% or VCCPU > 10%: OSCPUStatus:25.75 OR VCServerCPUStatus > 10"
+          },
+          {
+            "eventDate": "7/20/2018 2:54:11 PM",
+            "health": 5,
+            "serverName": "DESKTOP-GVAI32U",
+            "reasonForChange": "Default (success): Any"
+          }
+        ]
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (ROITotalAmount)",
+      "data": {
+        "roi": [
+          {
+            "date": "2018-07-20",
+            "amount": 5
+          },
+          {
+            "date": "2018-07-19",
+            "amount": 15
+          }
+        ]
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (ROITotalTime)",
+      "data": {
+        "roi": [
+          {
+            "date": "2018-07-20",
+            "time (milliseconds)": 100
+          },
+          {
+            "date": "2018-07-19",
+            "time": 150
+          }
+        ]
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (ROIAmountChart)",
+      "data": {
+        "roi": [
+          {
+            "job": "Backup settings",
+            "date": "7/20/2023 11:00:00 PM",
+            "amount": 5
+          },
+          {
+            "job": "Delete old log files",
+            "date": "7/20/2023 11:00:00 PM",
+            "amount": 15
+          }
+        ]
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (ROITimeChart)",
+      "data": {
+        "roi": [
+          {
+            "job": "Backup settings",
+            "date": "7/20/2023 11:00:00 PM",
+            "time (milliseconds)": 5
+          },
+          {
+            "job": "Delete old log files",
+            "date": "7/20/2023 11:00:00 PM",
+            "time": 15
+          }
+        ]
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (VcCpuUsage)",
+      "data": {
+        "usage": 30.5
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (VcMemoryUsage)",
+      "data": {
+        "used": 30.5,
+        "total": 100
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (VcUptime)",
+      "data": {
+        "uptime": "01:09:10.0"
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (DBStats)",
+      "data": {
+        "insert": {
+          "second": 1,
+          "minute": 1,
+          "hour": 1,
+          "day": 1
+        },
+        "select": {
+          "second": 1,
+          "minute": 1,
+          "hour": 1,
+          "day": 1
+        },
+        "update": {
+          "second": 1,
+          "minute": 1,
+          "hour": 1,
+          "day": 1
+        },
+        "delete": {
+          "second": 1,
+          "minute": 1,
+          "hour": 1,
+          "day": 1
+        }
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (MessagesSentReceived)",
+      "data": {
+        "sent": {
+          "month": 1,
+          "day": 1,
+          "hour": 1,
+          "minute": 1,
+          "second": 1
+        },
+        "received": {
+          "month": 1,
+          "day": 1,
+          "hour": 1,
+          "minute": 1,
+          "second": 1
+        }
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (DataSentReceived)",
+      "data": {
+        "sent": {
+          "month": 1,
+          "day": 1,
+          "hour": 1,
+          "minute": 1,
+          "second": 1
+        },
+        "received": {
+          "month": 1,
+          "day": 1,
+          "hour": 1,
+          "minute": 1,
+          "second": 1
+        }
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (Roles)",
+      "data": {
+        "roles": ["SCHEDULE"]
+      }
+    },
+    {
+      "cardId": "8b969211-20ee-454d-b3e5-f81674e67fed (ServerLicense)",
+      "data": {
+        "productName": "Site License (Pro) - 1 year subscription",
+        "licenseStatus": "Activated",
+        "activationCode": "8b969211-20ee-454d-b3e5-f81674e67fed",
+        "expires": "3/2/2025"
+      }
+    }
+  ]
+}

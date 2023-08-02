@@ -1,0 +1,35 @@
+{
+  "deck": {
+    "deckId": "1f1bd065-02f4-42dc-b97d-facbe773a8f8",
+    "server": {
+      "name": "AGENT-004-B",
+      "version": "10.0.2"
+    },
+    "layout": {
+      "x (Overview only)": 1,
+      "y (Overview only)": 1,
+      "width": 1,
+      "height": 1
+    },
+    "cards": [
+      {
+        "cardId": "b319a744-dc88-4d6c-8e8c-0df091495384",
+        "cardType": "VisualcronRoles",
+        "layout": {
+          "width": 488.0,
+          "height": 0.0,
+          "pinned": true
+        }
+      },
+      {
+        "cardId": "a319a744-dc88-4d6c-8e8c-0df091495384",
+        "cardType": "VisualcronRoles",
+        "layout": {
+          "width": 488.0,
+          "height": 0.0,
+          "pinned": false
+        }
+      }
+    ]
+  }
+}

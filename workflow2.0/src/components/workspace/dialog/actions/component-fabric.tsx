@@ -1,0 +1,295 @@
+import React, { FC, ReactElement } from 'react';
+import * as Conditions from './conditions';
+import * as ErrorHandling from './error-handlings';
+import * as Loops from './loops';
+import * as Other from './other';
+import * as Processes from './processes';
+import * as Windows from './windows';
+import * as Text from './text';
+import * as Image from './image';
+import * as Controls from './controls';
+import * as Mouse from './mouse';
+import * as OCR from './ocr';
+import * as Variables from './variables';
+import * as Keyboard from './keyboard';
+import * as Clipboard from './clipboard';
+import * as File from './file';
+import * as Folder from './folder';
+import * as ListVariable from './list-variable';
+import * as Excel from './excel';
+import * as ExcelCell from './excel-cell';
+import * as ExcelRow from './excel-row';
+import * as ExcelColumn from './excel-column';
+import * as ExcelSheet from './excel-sheet';
+import * as ExcelWorkbook from './excel-workbook';
+import * as ExcelMacros from './excel-macros';
+import * as WebMacro from './web-macro';
+import * as WebTrigger from './web-trigger';
+import * as WebBrowser from './web-browser';
+import { INode } from '../../../../store/workflowReducer';
+import { NodeType } from '../../../../workflow/node-type';
+
+interface IProps {
+  node: INode;
+}
+
+export const GetComponent: FC<IProps> = ({ node }): ReactElement => {
+  const newComponent = components.get(node.type);
+  return newComponent ? newComponent(node) : <></>;
+};
+
+export const GetChildComponent: FC<IProps> = ({ node }): ReactElement => {
+  const newChildComponent = childComponents.get(node.type);
+  return newChildComponent ? newChildComponent(node) : <></>;
+};
+
+export const GetTopChildComponent: FC<IProps> = ({ node }): ReactElement => {
+  const newChildComponent = topChildComponents.get(node.type);
+  return newChildComponent ? newChildComponent(node) : <></>;
+};
+
+const components: Map<NodeType, (node: INode) => ReactElement> = new Map([
+  [NodeType.ConditionsIf, (node) => <Conditions.If node={node} />],
+  [NodeType.ConditionsSwitch, (node) => <Conditions.Switch node={node} />],
+  [NodeType.ErrorHandlingTryCatch, (node) => <ErrorHandling.TryCatch node={node} />],
+  [NodeType.ErrorHandlingRethrow, (node) => <ErrorHandling.Rethrow node={node} />],
+  [NodeType.ErrorHandlingThrow, (node) => <ErrorHandling.Throw node={node} />],
+  [NodeType.LoopsWhile, (node) => <Loops.While node={node} />],
+  [NodeType.LoopsDoWhile, (node) => <Loops.DoWhile node={node} />],
+  [NodeType.LoopsFor, (node) => <Loops.For node={node} />],
+  [NodeType.LoopsForEach, (node) => <Loops.ForEach node={node} />],
+  [NodeType.LoopsFlow, (node) => <Loops.Flow node={node} />],
+  [NodeType.LoopsLabel, (node) => <Loops.Label node={node} />],
+  [NodeType.LoopsGoTo, (node) => <Loops.GoTo node={node} />],
+  [NodeType.LoopsEndLoop, (node) => <Loops.EndLoop node={node} />],
+  [NodeType.LoopsContinueLoop, (node) => <Loops.ContinueLoop node={node} />],
+  [NodeType.OtherAssign, (node) => <Other.Assign node={node} />],
+  [NodeType.OtherSequence, (node) => <Other.Sequence node={node} />],
+  [NodeType.OtherWait, (node) => <Other.Wait node={node} />],
+  [NodeType.ProcessesStartProcess, (node) => <Processes.StartProcess node={node} />],
+  [NodeType.ProcessesCloseProcess, (node) => <Processes.CloseProcess node={node} />],
+  [NodeType.WindowsAttachWindow, (node) => <Windows.AttachWindow node={node} />],
+  [NodeType.WindowsGetActiveWindow, (node) => <Windows.GetActiveWindow node={node} />],
+  [NodeType.WindowsCloseWindow, (node) => <Windows.CloseWindow node={node} />],
+  [NodeType.WindowsHideWindow, (node) => <Windows.HideWindow node={node} />],
+  [NodeType.WindowsShowWindow, (node) => <Windows.ShowWindow node={node} />],
+  [NodeType.WindowsMaximizeWindow, (node) => <Windows.MaximizeWindow node={node} />],
+  [NodeType.WindowsMinimizeWindow, (node) => <Windows.MinimizeWindow node={node} />],
+  [NodeType.WindowsRestoreWindow, (node) => <Windows.RestoreWindow node={node} />],
+  [NodeType.WindowsResizeWindow, (node) => <Windows.ResizeWindow node={node} />],
+  [NodeType.WindowsMoveWindow, (node) => <Windows.MoveWindow node={node} />],
+  [NodeType.TextSendText, (node) => <Text.SendText node={node} />],
+  [NodeType.ImageTakeScreenshot, (node) => <Image.TakeScreenshot node={node} />],
+  [NodeType.ControlsInvoke, (node) => <Controls.Invoke node={node} />],
+  [NodeType.ControlsSetValue, (node) => <Controls.SetValue node={node} />],
+  [NodeType.ControlsGetValue, (node) => <Controls.GetValue node={node} />],
+  [NodeType.ControlsSelectionState, (node) => <Controls.SelectionState node={node} />],
+  [NodeType.ControlsExpandCollapse, (node) => <Controls.ExpandCollapse node={node} />],
+  [NodeType.ControlsSetFocus, (node) => <Controls.SetFocus node={node} />],
+  [NodeType.MouseClick, (node) => <Mouse.Click node={node} />],
+  [NodeType.MouseDoubleClick, (node) => <Mouse.DoubleClick node={node} />],
+  [NodeType.MouseMouseMove, (node) => <Mouse.MouseMove node={node} />],
+  [NodeType.MouseMouseKey, (node) => <Mouse.MouseKey node={node} />],
+  [NodeType.OCRSearchTextAndClick, (node) => <OCR.SearchTextAndClick node={node} />],
+  [NodeType.OCRSearchTextAndHover, (node) => <OCR.SearchTextAndHover node={node} />],
+  [NodeType.OCRRecognizeAndGetText, (node) => <OCR.RecognizeAndGetText node={node} />],
+  [NodeType.OCRWaitForText, (node) => <OCR.WaitForText node={node} />],
+  [NodeType.VariablesSetVariable, (node) => <Variables.SetVariable node={node} />],
+  [NodeType.KeyboardKeyEvent, (node) => <Keyboard.KeyEvent node={node} />],
+  [NodeType.KeyboardPressKey, (node) => <Keyboard.PressKey node={node} />],
+  [NodeType.ClipboardSetClipboard, (node) => <Clipboard.SetClipboard node={node} />],
+  [NodeType.ClipboardGetClipboard, (node) => <Clipboard.GetClipboard node={node} />],
+  [NodeType.ClipboardClearClipboard, (node) => <Clipboard.ClearClipboard node={node} />],
+  [NodeType.FileWriteFile, (node) => <File.WriteFile node={node} />],
+  [NodeType.FileAppendFile, (node) => <File.AppendFile node={node} />],
+  [NodeType.FileDeleteFile, (node) => <File.DeleteFile node={node} />],
+  [NodeType.FileCopyFile, (node) => <File.CopyFile node={node} />],
+  [NodeType.FileMoveFile, (node) => <File.MoveFile node={node} />],
+  [NodeType.FileFileExists, (node) => <File.FileExists node={node} />],
+  [NodeType.FileDownloadFile, (node) => <File.DownloadFile node={node} />],
+  [NodeType.FileReadFile, (node) => <File.ReadFile node={node} />],
+  [NodeType.FileOpenFile, (node) => <File.OpenFile node={node} />],
+  [NodeType.FileRenameFile, (node) => <File.RenameFile node={node} />],
+  [NodeType.FileTouchFile, (node) => <File.TouchFile node={node} />],
+  [NodeType.FileGetFiles, (node) => <File.GetFiles node={node} />],
+  [NodeType.FileArchiveCompress, (node) => <File.ArchiveCompress node={node} />],
+  [NodeType.FileArchiveExtract, (node) => <File.ArchiveExtract node={node} />],
+  [NodeType.FileWaitForFile, (node) => <File.WaitForFile node={node} />],
+  [NodeType.FileCreateShortcut, (node) => <File.CreateShortcut node={node} />],
+  [NodeType.FileEmptyRecycleBin, (node) => <File.EmptyRecycleBin node={node} />],
+  [NodeType.FolderCopyFolder, (node) => <Folder.CopyFolder node={node} />],
+  [NodeType.FolderCreateFolder, (node) => <Folder.CreateFolder node={node} />],
+  [NodeType.FolderDeleteFolder, (node) => <Folder.DeleteFolder node={node} />],
+  [NodeType.FolderEmptyFolder, (node) => <Folder.EmptyFolder node={node} />],
+  [NodeType.FolderFolderExists, (node) => <Folder.FolderExists node={node} />],
+  [NodeType.FolderMoveFolder, (node) => <Folder.MoveFolder node={node} />],
+  [NodeType.FolderOpenFolder, (node) => <Folder.OpenFolder node={node} />],
+  [NodeType.FolderRenameFolder, (node) => <Folder.RenameFolder node={node} />],
+  [NodeType.FolderTouchFolder, (node) => <Folder.TouchFolder node={node} />],
+  [NodeType.FolderGetFolders, (node) => <Folder.GetFolders node={node} />],
+  [NodeType.FolderWaitForFolder, (node) => <Folder.WaitForFolder node={node} />],
+  [NodeType.ListCreate, (node) => <ListVariable.ListCreate node={node} />],
+  [NodeType.ListUpdate, (node) => <ListVariable.ListUpdate node={node} />],
+  [NodeType.ListDelete, (node) => <ListVariable.ListDelete node={node} />],
+  [NodeType.ListClear, (node) => <ListVariable.ListClear node={node} />],
+  [NodeType.ListSetValue, (node) => <ListVariable.ListSetValue node={node} />],
+  [NodeType.ListExists, (node) => <ListVariable.ListExists node={node} />],
+  [NodeType.ListDuplicate, (node) => <ListVariable.ListDuplicate node={node} />],
+  [NodeType.ListMerge, (node) => <ListVariable.ListMerge node={node} />],
+  [NodeType.ListRename, (node) => <ListVariable.ListRename node={node} />],
+  [NodeType.ListReverse, (node) => <ListVariable.ListReverse node={node} />],
+  [NodeType.ListShuffle, (node) => <ListVariable.ListShuffle node={node} />],
+  [NodeType.ListSort, (node) => <ListVariable.ListSort node={node} />],
+  [NodeType.ListSubtract, (node) => <ListVariable.ListSubtract node={node} />],
+  [NodeType.ListDistinct, (node) => <ListVariable.ListDistinct node={node} />],
+  [NodeType.ListSave, (node) => <ListVariable.ListSave node={node} />],
+  [NodeType.ListGetInfo, (node) => <ListVariable.ListGetInfo node={node} />],
+  [NodeType.ListColumnCreate, (node) => <ListVariable.ColumnCreate node={node} />],
+  [NodeType.ListColumnDelete, (node) => <ListVariable.ColumnDelete node={node} />],
+  [NodeType.ListColumnDuplicate, (node) => <ListVariable.ColumnDuplicate node={node} />],
+  [NodeType.ListColumnClear, (node) => <ListVariable.ColumnClear node={node} />],
+  [NodeType.ListColumnExists, (node) => <ListVariable.ColumnExists node={node} />],
+  [NodeType.ListColumnMove, (node) => <ListVariable.ColumnMove node={node} />],
+  [NodeType.ListColumnRename, (node) => <ListVariable.ColumnRename node={node} />],
+  [NodeType.ListRowAdd, (node) => <ListVariable.RowAdd node={node} />],
+  [NodeType.ListRowInsert, (node) => <ListVariable.RowInsert node={node} />],
+  [NodeType.ListRowUpdate, (node) => <ListVariable.RowUpdate node={node} />],
+  [NodeType.ListRowDelete, (node) => <ListVariable.RowDelete node={node} />],
+  [NodeType.ListRowClear, (node) => <ListVariable.RowClear node={node} />],
+  [NodeType.ListRowMove, (node) => <ListVariable.RowMove node={node} />],
+  [NodeType.ExcelNewExcel, (node) => <Excel.NewExcel node={node} />],
+  [NodeType.ExcelAttachToExcel, (node) => <Excel.AttachToExcel node={node} />],
+  [NodeType.ExcelQuitExcel, (node) => <Excel.QuitExcel node={node} />],
+  [NodeType.ExcelSetExcelVisibility, (node) => <Excel.SetExcelVisibility node={node} />],
+  [NodeType.ExcelSetExcelInteractivity, (node) => <Excel.SetExcelInteractivity node={node} />],
+  [NodeType.ExcelSetDisplayAlerts, (node) => <Excel.SetDisplayAlerts node={node} />],
+  [NodeType.ExcelSetFullScreenMode, (node) => <Excel.SetFullScreenMode node={node} />],
+  [NodeType.ExcelCellActivateCell, (node) => <ExcelCell.ActivateCell node={node} />],
+  [NodeType.ExcelCellSelectAddress, (node) => <ExcelCell.SelectAddress node={node} />],
+  [NodeType.ExcelCellSelectAllCells, (node) => <ExcelCell.SelectAllCells node={node} />],
+  [NodeType.ExcelCellSetCellValue, (node) => <ExcelCell.SetCellValue node={node} />],
+  [NodeType.ExcelCellGetCellValue, (node) => <ExcelCell.GetCellValue node={node} />],
+  [NodeType.ExcelCellClearCell, (node) => <ExcelCell.ClearCell node={node} />],
+  [NodeType.ExcelCellDeleteCell, (node) => <ExcelCell.DeleteCell node={node} />],
+  [NodeType.ExcelCellInsertCell, (node) => <ExcelCell.InsertCell node={node} />],
+  [NodeType.ExcelCellCopyCell, (node) => <ExcelCell.CopyCell node={node} />],
+  [NodeType.ExcelCellCutCell, (node) => <ExcelCell.CutCell node={node} />],
+  [NodeType.ExcelCellMergeCells, (node) => <ExcelCell.MergeCells node={node} />],
+  [NodeType.ExcelCellUnmergeCells, (node) => <ExcelCell.UnmergeCells node={node} />],
+  [NodeType.ExcelCellPasteToCell, (node) => <ExcelCell.PasteToCell node={node} />],
+  [NodeType.ExcelRowSelectRow, (node) => <ExcelRow.SelectRow node={node} />],
+  [NodeType.ExcelRowSetRowValue, (node) => <ExcelRow.SetRowValue node={node} />],
+  [NodeType.ExcelRowClearRow, (node) => <ExcelRow.ClearRow node={node} />],
+  [NodeType.ExcelRowDeleteRow, (node) => <ExcelRow.DeleteRow node={node} />],
+  [NodeType.ExcelRowInsertRow, (node) => <ExcelRow.InsertRow node={node} />],
+  [NodeType.ExcelRowCopyRow, (node) => <ExcelRow.CopyRow node={node} />],
+  [NodeType.ExcelRowCutRow, (node) => <ExcelRow.CutRow node={node} />],
+  [NodeType.ExcelRowMergeRows, (node) => <ExcelRow.MergeRows node={node} />],
+  [NodeType.ExcelRowUnmergeRows, (node) => <ExcelRow.UnmergeRows node={node} />],
+  [NodeType.ExcelColumnSelectColumn, (node) => <ExcelColumn.SelectColumn node={node} />],
+  [NodeType.ExcelColumnSetColumnValue, (node) => <ExcelColumn.SetColumnValue node={node} />],
+  [NodeType.ExcelColumnClearColumn, (node) => <ExcelColumn.ClearColumn node={node} />],
+  [NodeType.ExcelColumnDeleteColumn, (node) => <ExcelColumn.DeleteColumn node={node} />],
+  [NodeType.ExcelColumnInsertColumn, (node) => <ExcelColumn.InsertColumn node={node} />],
+  [NodeType.ExcelColumnCopyColumn, (node) => <ExcelColumn.CopyColumn node={node} />],
+  [NodeType.ExcelColumnCutColumn, (node) => <ExcelColumn.CutColumn node={node} />],
+  [NodeType.ExcelColumnMergeColumns, (node) => <ExcelColumn.MergeColumns node={node} />],
+  [NodeType.ExcelColumnUnmergeColumns, (node) => <ExcelColumn.UnmergeColumns node={node} />],
+  [NodeType.ExcelSheetActivateSheet, (node) => <ExcelSheet.ActivateSheet node={node} />],
+  [NodeType.ExcelSheetSelectAllSheets, (node) => <ExcelSheet.SelectAllSheets node={node} />],
+  [NodeType.ExcelSheetSelectSheet, (node) => <ExcelSheet.SelectSheet node={node} />],
+  [NodeType.ExcelSheetCreateSheet, (node) => <ExcelSheet.CreateSheet node={node} />],
+  [NodeType.ExcelSheetDeleteSheet, (node) => <ExcelSheet.DeleteSheet node={node} />],
+  [NodeType.ExcelSheetHideSheet, (node) => <ExcelSheet.HideSheet node={node} />],
+  [NodeType.ExcelSheetShowSheet, (node) => <ExcelSheet.ShowSheet node={node} />],
+  [NodeType.ExcelSheetCopySheet, (node) => <ExcelSheet.CopySheet node={node} />],
+  [NodeType.ExcelSheetMoveSheet, (node) => <ExcelSheet.MoveSheet node={node} />],
+  [NodeType.ExcelSheetRenameSheet, (node) => <ExcelSheet.RenameSheet node={node} />],
+  [NodeType.ExcelSheetProtectSheet, (node) => <ExcelSheet.ProtectSheet node={node} />],
+  [NodeType.ExcelSheetUnprotectSheet, (node) => <ExcelSheet.UnprotectSheet node={node} />],
+  [NodeType.ExcelSheetSetPageOrientation, (node) => <ExcelSheet.SetPageOrientation node={node} />],
+  [NodeType.ExcelWorkbookActivateWorkbook, (node) => <ExcelWorkbook.ActivateWorkbook node={node} />],
+  [NodeType.ExcelWorkbookOpenWorkbook, (node) => <ExcelWorkbook.OpenWorkbook node={node} />],
+  [NodeType.ExcelWorkbookCloseWorkbook, (node) => <ExcelWorkbook.CloseWorkbook node={node} />],
+  [NodeType.ExcelWorkbookCloseWorkbooks, (node) => <ExcelWorkbook.CloseWorkbooks node={node} />],
+  [NodeType.ExcelWorkbookCreateWorkbook, (node) => <ExcelWorkbook.CreateWorkbook node={node} />],
+  [NodeType.ExcelWorkbookSaveWorkbook, (node) => <ExcelWorkbook.SaveWorkbook node={node} />],
+  [NodeType.ExcelWorkbookSaveAsWorkbook, (node) => <ExcelWorkbook.SaveAsWorkbook node={node} />],
+  [NodeType.ExcelWorkbookSaveCopyAsWorkbook, (node) => <ExcelWorkbook.SaveCopyAsWorkbook node={node} />],
+  [NodeType.ExcelWorkbookProtectWorkbook, (node) => <ExcelWorkbook.ProtectWorkbook node={node} />],
+  [NodeType.ExcelWorkbookUnprotectWorkbook, (node) => <ExcelWorkbook.UnprotectWorkbook node={node} />],
+  [NodeType.ExcelWorkbookPrintWorkbook, (node) => <ExcelWorkbook.PrintWorkbook node={node} />],
+  [NodeType.ExcelWorkbookZoomWorkbook, (node) => <ExcelWorkbook.ZoomWorkbook node={node} />],
+  [NodeType.ExcelWorkbookFreezeWorkbookPanes, (node) => <ExcelWorkbook.FreezeWorkbookPanes node={node} />],
+  [NodeType.ExcelWorkbookUnfreezeWorkbookPanes, (node) => <ExcelWorkbook.UnfreezeWorkbookPanes node={node} />],
+  [NodeType.ExcelWorkbookGetInfoWorkbook, (node) => <ExcelWorkbook.GetInfoWorkbook node={node} />],
+  [NodeType.ExcelMacrosRunMacro, (node) => <ExcelMacros.RunMacro node={node} />],
+  [NodeType.WebMacroOpenBrowser, (node) => <WebMacro.OpenBrowser node={node} />],
+  [NodeType.WebMacroLaunchNewInstance, (node) => <WebMacro.LaunchNewInstance node={node} />],
+  [NodeType.WebMacroCheckedElement, (node) => <WebMacro.CheckedElement node={node} />],
+  [NodeType.WebMacroClickElement, (node) => <WebMacro.ClickElement node={node} />],
+  [NodeType.WebMacroCopyLink, (node) => <WebMacro.CopyLink node={node} />],
+  [NodeType.WebMacroCopyValue, (node) => <WebMacro.CopyValue node={node} />],
+  [NodeType.WebMacroDownloadFile, (node) => <WebMacro.DownloadFile node={node} />],
+  [NodeType.WebMacroExtractData, (node) => <WebMacro.ExtractData node={node} />],
+  [NodeType.WebMacroInjectJSScript, (node) => <WebMacro.InjectJSScript node={node} />],
+  [NodeType.WebMacroRespondToJSDialog, (node) => <WebMacro.RespondToJSDialog node={node} />],
+  [NodeType.WebMacroPopulateField, (node) => <WebMacro.PopulateField node={node} />],
+  [NodeType.WebMacroPrintPage, (node) => <WebMacro.PrintPage node={node} />],
+  [NodeType.WebMacroSavePageSource, (node) => <WebMacro.SavePageSource node={node} />],
+  [NodeType.WebMacroNavigateToURL, (node) => <WebMacro.NavigateToURL node={node} />],
+  [NodeType.WebMacroCreateTab, (node) => <WebMacro.CreateTab node={node} />],
+  [NodeType.WebMacroTakeScreenshot, (node) => <WebMacro.TakeScreenshot node={node} />],
+  [NodeType.WebMacroUploadFile, (node) => <WebMacro.UploadFile node={node} />],
+  [NodeType.WebMacroSetProxy, (node) => <WebMacro.SetProxy node={node} />],
+  [NodeType.WebTriggerElementAttributeChanged, (node) => <WebTrigger.ElementAttributeChanged node={node} />],
+  [NodeType.WebBrowserNewTab, (node) => <WebBrowser.NewTab node={node} />],
+  [NodeType.WebBrowserChangeTab, (node) => <WebBrowser.ChangeTab node={node} />],
+  [NodeType.WebBrowserCloseTab, (node) => <WebBrowser.CloseTab node={node} />],
+  [NodeType.WebBrowserNavigateToURL, (node) => <WebBrowser.NavigateToURL node={node} />],
+  [NodeType.WebBrowserClickElement, (node) => <WebBrowser.ClickElement node={node} />],
+  [NodeType.WebBrowserCheckElement, (node) => <WebBrowser.CheckElement node={node} />],
+  [NodeType.WebBrowserPopulateField, (node) => <WebBrowser.PopulateField node={node} />],
+  [NodeType.WebBrowserDownloadFile, (node) => <WebBrowser.DownloadFile node={node} />],
+  [NodeType.WebBrowserExtractData, (node) => <WebBrowser.ExtractData node={node} />],
+  [NodeType.WebBrowserTakeScreenshot, (node) => <WebBrowser.TakeScreenshot node={node} />],
+  [NodeType.WebBrowserFocusElement, (node) => <WebBrowser.FocusElement node={node} />],
+  [NodeType.WebBrowserElementExists, (node) => <WebBrowser.ElementExists node={node} />],
+  [NodeType.WebBrowserExtractTable, (node) => <WebBrowser.ExtractTable node={node} />],
+  [NodeType.WebBrowserSelectElement, (node) => <WebBrowser.SelectElement node={node} />],
+  [NodeType.WebBrowserSavePageSource, (node) => <WebBrowser.SavePageSource node={node} />],
+  [NodeType.WebBrowserPrintPage, (node) => <WebBrowser.PrintPage node={node} />],
+  [NodeType.WebBrowserSetProxy, (node) => <WebBrowser.SetProxy node={node} />],
+  [NodeType.WebBrowserWaitElement, (node) => <WebBrowser.WaitElement node={node} />],
+  [NodeType.WebBrowserWaitAttributeChange, (node) => <WebBrowser.WaitAttributeChange node={node} />],
+  [NodeType.WebBrowserGoBack, (node) => <WebBrowser.GoBack node={node} />],
+  [NodeType.WebBrowserGoForward, (node) => <WebBrowser.GoForward node={node} />],
+  [NodeType.WebBrowserReloadPage, (node) => <WebBrowser.ReloadPage node={node} />],
+  [NodeType.WebBrowserSelectText, (node) => <WebBrowser.SelectText node={node} />],
+  [NodeType.WebBrowserCopy, (node) => <WebBrowser.Copy node={node} />],
+  [NodeType.WebBrowserCut, (node) => <WebBrowser.Cut node={node} />],
+  [NodeType.WebBrowserPaste, (node) => <WebBrowser.Paste node={node} />],
+]);
+
+const childComponents: Map<NodeType, (parentNode: INode) => ReactElement> = new Map([
+  [NodeType.ConditionsIf, (parentNode) => <Conditions.IfChildren node={parentNode} />],
+  [NodeType.ConditionsSwitch, (parentNode) => <Conditions.SwitchChildren node={parentNode} />],
+  [NodeType.ErrorHandlingTryCatch, (parentNode) => <ErrorHandling.TryCatchChildren node={parentNode} />],
+  [NodeType.LoopsWhile, (parentNode) => <Loops.WhileChildren node={parentNode} />],
+  [NodeType.LoopsFor, (parentNode) => <Loops.ForChildren node={parentNode} />],
+  [NodeType.LoopsForEach, (parentNode) => <Loops.ForEachChildren node={parentNode} />],
+  [NodeType.LoopsFlow, (parentNode) => <Loops.FlowChildren node={parentNode} />],
+  [NodeType.OtherSequence, (parentNode) => <Other.SequenceChildren node={parentNode} />],
+  [NodeType.WindowsAttachWindow, (parentNode) => <Windows.AttachWindowChildren node={parentNode} />],
+  [NodeType.WindowsGetActiveWindow, (parentNode) => <Windows.GetActiveWindowChildren node={parentNode} />],
+  [NodeType.FileGetFiles, (parentNode) => <File.GetFilesChildren node={parentNode} />],
+  [NodeType.FolderGetFolders, (parentNode) => <Folder.GetFoldersChildren node={parentNode} />],
+  [NodeType.ExcelNewExcel, (parentNode) => <Excel.NewExcelChildren node={parentNode} />],
+  [NodeType.ExcelAttachToExcel, (parentNode) => <Excel.AttachToExcelChildren node={parentNode} />],
+  [NodeType.WebMacroOpenBrowser, (parentNode) => <WebMacro.OpenBrowserChildren node={parentNode} />],
+  [NodeType.WebMacroLaunchNewInstance, (parentNode) => <WebMacro.LaunchNewInstanceChildren node={parentNode} />],
+]);
+
+const topChildComponents: Map<NodeType, (parentNode: INode) => ReactElement> = new Map([
+  [NodeType.LoopsDoWhile, (parentNode) => <Loops.DoWhileChildren node={parentNode} />],
+]);

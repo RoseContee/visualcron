@@ -1,0 +1,9 @@
+{
+  "connection": {
+    "connectionId": "a319a744-dc88-4d6c-8e8c-0df091495384",
+    "type": "Type1",
+    "description": "Description",
+    "startDeckId": "1f1bd065-02f4-42dc-b97d-facbe773a8f8",
+    "endDeckId": "1f1bd065-02f4-42dc-b97d-facbe773a8f8"
+  }
+}

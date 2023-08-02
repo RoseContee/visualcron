@@ -1,0 +1,11 @@
+.block-area {
+  padding: 0.5rem;
+  height: calc(100% - 18px);
+  display: flex;
+  justify-content: center;
+  border: 1px solid var(--primary-border);
+  &:hover,
+  &.active {
+    border-color: var(--form-button-hover-border);
+  }
+}

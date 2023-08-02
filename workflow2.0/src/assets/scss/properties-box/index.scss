@@ -1,0 +1,86 @@
+.properties-box {
+  display: flex;
+  height: 100vh;
+  background-color: var(--body-bg);
+  .resize-handler {
+    height: 100%;
+    border-left: 1px solid var(--primary-border);
+    &:hover {
+      border-width: 5px;
+      cursor: w-resize;
+    }
+  }
+  & > div {
+    height: 100%;
+    overflow-x: hidden;
+    overflow-y: auto;
+    .properties-area {
+      padding-top: 0.25rem;
+      background-color: var(--primary-bg);
+      & > p {
+        padding: 0 2px;
+      }
+      & > .input-group {
+        padding: 0 2px;
+        .input-group-text {
+          background-color: transparent;
+        }
+        .form-button {
+          border-color: transparent;
+          &:hover {
+            border-color: var(--form-button-hover-border);
+          }
+          &.active {
+            background-color: var(--primary-active-bg);
+            border-color: var(--form-button-hover-border);
+          }
+        }
+      }
+      & > ul {
+        margin: 0;
+        padding: 0 2px 0 13px;
+        list-style: none;
+        .property-group {
+          &.active {
+            .properties {
+              display: block;
+            }
+          }
+          p {
+            margin: 0;
+          }
+          .property-group-title {
+            position: relative;
+            font-weight: bold;
+            padding-left: 2px;
+            min-height: 20px;
+            .group-button {
+              position: absolute;
+              left: -12px;
+              cursor: pointer;
+            }
+          }
+          .properties {
+            display: none;
+            .row {
+              margin: 0;
+              .col-6:first-child {
+                padding-left: 0.25rem;
+                border-right: 1px solid var(--primary-bg);
+              }
+              .col-6 {
+                min-height: 20px;
+                padding: 0;
+                background-color: var(--body-bg);
+                border-bottom: 1px solid var(--primary-bg);
+                white-space: pre;
+                text-overflow: ellipsis;
+                overflow: hidden;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
